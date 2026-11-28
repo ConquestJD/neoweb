@@ -17,7 +17,7 @@ interface Project {
   technologies: string[];
   technologyImages?: string[];
   features: string[];
-  serviceType: 'landing-page' | 'pagina-web' | 'tienda-virtual' | 'full-digital' | 'digitalizacion-procesos';
+  serviceType: 'landing-page' | 'pagina-web' | 'full-digital' | 'digitalizacion-procesos';
   results: {
     title: string;
     metrics: Array<{ label: string; value: string; icon: string }>;
@@ -89,7 +89,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
         'Diseño responsive completo',
         'Integración con redes sociales'
       ],
-      serviceType: 'tienda-virtual',
+      serviceType: 'full-digital',
       results: {
         title: 'Transformación Digital en Medicina',
         metrics: [
@@ -107,7 +107,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
         problem: 'LICEUM necesitaba presencia digital profesional para promocionar sus cursos de cirugía mínimamente invasiva y facilitar las inscripciones online.',
         solution: 'Desarrollé una plataforma web completa con sistema de pagos integrado, permitiendo inscripciones online y mayor alcance internacional.',
         websiteUrl: 'https://www.liceum.pe',
-        type: 'Tienda Online'
+        type: 'Plataforma Web'
       }
     },
     {
@@ -501,42 +501,6 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           'Ves cuánta gente entra a tu web',
           'Lista en 2 a 3 semanas',
           'Un panel para editar tú se cotiza aparte'
-        ]
-      }
-    ],
-    'tienda-virtual': [
-      {
-        name: 'EMPRENDE',
-        price: 'S/ 2,000',
-        icon: 'star',
-        features: [
-          'Tienda para cobrar: catálogo, carrito y un tipo de pago (Yape o tarjeta)',
-          'Tú ves los pedidos; WhatsApp y correo al comprar',
-          'Productos simples, sin talla ni color',
-          'Subo 20 productos para arrancar',
-          'Nombre de tu web 6 meses'
-        ]
-      },
-      {
-        name: 'CRECE',
-        price: 'S/ 3,000',
-        icon: 'rocket_launch',
-        featured: true,
-        features: [
-          'Todo lo de Emprende',
-          'Talla, color u otra opción',
-          'Cupones y aviso si dejan la compra a medias',
-          'Lista para anuncios de Facebook e Instagram'
-        ]
-      },
-      {
-        name: 'ESCALA',
-        price: 'Desde S/ 4,500',
-        icon: 'diamond',
-        features: [
-          'Todo lo de Crece',
-          'Eliges una: un empleado ve pedidos, o cada compra se copia a otro programa',
-          'S/ 4,500 es el piso; se cotiza'
         ]
       }
     ],

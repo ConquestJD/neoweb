@@ -47,9 +47,9 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('processStory') processStory?: ElementRef<HTMLElement>;
 
   private readonly pageTitle =
-    'Agencia Digital en Perú | Desarrollo Web y Marketing Digital | NeoWeb';
+    'Agencia Digital en Perú | Desarrollo Web y Software a Medida | NeoWeb';
   private readonly metaDescription =
-    'Agencia digital en Perú: desarrollo web a medida, tiendas online, apps y marketing digital. Sitios rápidos, optimizados para SEO y pensados para vender más. Cotiza con NeoWeb.';
+    'Agencia digital en Perú: páginas web, rediseño web y software a medida. Sitios rápidos, optimizados para SEO y pensados para vender más. Cotiza con NeoWeb.';
 
   constructor(
     private router: Router,
@@ -207,10 +207,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       details: [
         'Página web: desde S/ 600 (Landing)',
         'Rediseño web: desde S/ 600 (Actualiza)',
-        'Tienda online: desde S/ 2,000 (Emprende)',
-        'App móvil: desde S/ 2,500 (Lanzamiento)',
-        'Software a medida: desde S/ 2,000 (Diario)',
-        'Marketing digital: desde S/ 500/mes'
+        'Software a medida: desde S/ 2,000 (Diario)'
       ]
     },
     {
@@ -232,33 +229,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       ]
     },
     {
-      question: '¿Qué diferencia hay entre los planes de marketing?',
-      answer: 'Cada plan hace un trabajo distinto. No es la misma gestión con más publicaciones:',
-      details: [
-        'Start (S/ 500/mes): presencia en Facebook e Instagram. No incluye anuncios.',
-        'Pro (S/ 900/mes): contenido con objetivo de consultas o visitas a tu web. Sin pauta.',
-        'Premium (S/ 1,400/mes): lo de Pro más gestión de Meta Ads. La pauta la inviertes tú.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de tienda online?',
-      answer: 'Cada uno hace un trabajo distinto. No es “más productos”:',
-      details: [
-        'Emprende (S/ 2,000): el cliente paga y tú ves el pedido. Productos simples, sin talla ni color.',
-        'Crece (S/ 3,000): talla o color, cupones, aviso si dejan la compra, y lista para anuncios de Facebook e Instagram.',
-        'Escala (desde S/ 4,500): un empleado también ve pedidos, o cada compra se copia a un programa que ya usas. Se cotiza.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de apps móviles?',
-      answer: 'Cada uno hace un trabajo distinto. No es “más pantallas”:',
-      details: [
-        'Lanzamiento (S/ 2,500): sin cuentas, solo Android. Ven lo que ofreces y te escriben por WhatsApp.',
-        'Crecimiento (S/ 4,500): se registran y les llega un aviso. Solo Android.',
-        'Escala (desde S/ 6,500): una extra cotizada: iPhone, cobrar, un empleado, o copiar datos a otro programa.'
-      ]
-    },
-    {
       question: '¿Qué diferencia hay entre los planes de software a medida?',
       answer: 'Es el mismo sistema, en tres fases. No es “más pantallas”:',
       details: [
@@ -273,9 +243,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       details: [
         'Landing o Actualiza: 1 semana',
         'Sitio, Sitio Pro, Evoluciona o Transforma: 1 a 3 semanas',
-        'Tienda online: más de 1 mes según alcance',
-        'App Lanzamiento: 3 a 4 semanas',
-        'App Crecimiento o Escala: 2 a 3 meses',
         'Software Diario: 4 a 6 semanas',
         'Software Control o Amplía: 2 a 3 meses'
       ]
@@ -286,7 +253,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       question: '¿El nombre de la web y el alojamiento van incluidos?',
-      answer: 'En página, tienda o rediseño va el nombre de tu web y el alojamiento los primeros 6 meses. Después puedes seguir con un mantenimiento mensual o pasarlo a tu propio proveedor.'
+      answer: 'En página o rediseño va el nombre de tu web y el alojamiento los primeros 6 meses. Después puedes seguir con un mantenimiento mensual o pasarlo a tu propio proveedor.'
     },
     {
       question: '¿Incluye soporte?',
@@ -311,26 +278,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       audience: 'Para quien quiere saber exactamente qué va a recibir'
     },
     {
-      name: 'Tienda Online',
-      route: '/servicios/tienda-virtual',
-      icon: 'shopping_bag',
-      image: '/assets/services/tienda online.webp',
-      tag: 'Tienda',
-      outcome: 'Empezar a vender, vender más o con equipo',
-      description: 'Emprende: cobrar. Crece: talla, cupones y anuncios. Escala: un empleado ve pedidos, o se copian a otro programa.',
-      audience: 'Para quien quiere saber qué plan de tienda le toca'
-    },
-    {
-      name: 'Marketing Digital',
-      route: '/servicios/marketing-digital',
-      icon: 'campaign',
-      image: '/assets/services/marketing.webp',
-      tag: 'Redes',
-      outcome: 'Contenido con un objetivo claro',
-      description: 'Presencia en redes, contenido hacia tu web o captación con Meta Ads. Elige el trabajo, no la cantidad de posts.',
-      audience: 'Para negocios que quieren saber qué plan les toca'
-    },
-    {
       name: 'Rediseño Web',
       route: '/servicios/rediseno-paginas-web',
       icon: 'autorenew',
@@ -339,16 +286,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       outcome: 'Cara nueva, otro camino o hacerla de nuevo',
       description: 'Actualiza: se ve nueva. Evoluciona: además te escriben. Transforma: la armo de nuevo y muevo lo que sirve.',
       audience: 'Para quien ya tiene web y no sabe qué plan le toca'
-    },
-    {
-      name: 'Apps Móviles',
-      route: '/servicios/aplicaciones-moviles',
-      icon: 'phone_iphone',
-      image: '/assets/services/app movil.webp',
-      tag: 'Producto',
-      outcome: 'Sin cuentas, con usuarios o una extra',
-      description: 'Lanzamiento: Android y WhatsApp. Crecimiento: cuentas en Android. Escala: iPhone, cobrar, un empleado u otro programa, cotizado.',
-      audience: 'Para quien quiere saber qué app le toca'
     },
     {
       name: 'Software a Medida',

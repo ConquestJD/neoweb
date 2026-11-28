@@ -31,11 +31,8 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
 
   servicios = [
     'Página web (landing o sitio)',
-    'Tienda online',
     'Rediseño de web',
-    'Aplicación móvil',
     'Software a medida',
-    'Marketing digital',
     'Otro'
   ];
 
@@ -62,9 +59,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       details: [
         'Landing o Actualiza: 1 semana',
         'Sitio, Sitio Pro, Evoluciona o Transforma: 1 a 3 semanas',
-        'Tienda online: más de 1 mes según alcance',
-        'App Lanzamiento: 3 a 4 semanas',
-        'App Crecimiento o Escala: 2 a 3 meses',
         'Software Diario: 4 a 6 semanas',
         'Software Control o Amplía: 2 a 3 meses'
       ]
@@ -85,33 +79,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
         'Actualiza (S/ 600): misma web, cara nueva. Conservas páginas y textos.',
         'Evoluciona (S/ 1,000): eso, y además cambio qué ven primero para que te escriban.',
         'Transforma (S/ 1,500): la armo de nuevo, paso textos y fotos, y conservo tu dirección.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de marketing?',
-      answer: 'Cada plan hace un trabajo distinto. No es la misma gestión con más publicaciones:',
-      details: [
-        'Start (S/ 500/mes): presencia en Facebook e Instagram. No incluye anuncios.',
-        'Pro (S/ 900/mes): contenido con objetivo de consultas o visitas a tu web. Sin pauta.',
-        'Premium (S/ 1,400/mes): lo anterior más gestión de Meta Ads. La pauta la inviertes tú.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de tienda online?',
-      answer: 'Cada uno hace un trabajo distinto. No es “más productos”:',
-      details: [
-        'Emprende (S/ 2,000): el cliente paga y tú ves el pedido. Productos simples, sin talla ni color.',
-        'Crece (S/ 3,000): talla o color, cupones, aviso si dejan la compra, y lista para anuncios de Facebook e Instagram.',
-        'Escala (desde S/ 4,500): un empleado también ve pedidos, o cada compra se copia a un programa que ya usas. Se cotiza.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de apps móviles?',
-      answer: 'Cada uno hace un trabajo distinto. No es “más pantallas”:',
-      details: [
-        'Lanzamiento (S/ 2,500): sin cuentas, solo Android. Ven lo que ofreces y te escriben por WhatsApp.',
-        'Crecimiento (S/ 4,500): se registran y les llega un aviso. Solo Android.',
-        'Escala (desde S/ 6,500): una extra cotizada: iPhone, cobrar, un empleado, o copiar datos a otro programa.'
       ]
     },
     {

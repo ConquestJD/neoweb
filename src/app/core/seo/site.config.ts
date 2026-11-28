@@ -28,24 +28,9 @@ export const SITE_SERVICES = [
     description: 'Una sola página para que te escriban, o un sitio de 5 páginas con menú. Hecho a medida, sin plantillas.'
   },
   {
-    slug: 'tienda-virtual',
-    name: 'Tienda Online / E-commerce',
-    description: 'Empezar a cobrar, vender más con descuentos y anuncios, o que un empleado vea pedidos. Un tipo de pago: Yape o tarjeta.'
-  },
-  {
-    slug: 'marketing-digital',
-    name: 'Marketing Digital',
-    description: 'Gestión de Facebook e Instagram: presencia, contenido hacia tu web o captación con Meta Ads. La pauta no está incluida en el fee.'
-  },
-  {
     slug: 'rediseno-paginas-web',
     name: 'Rediseño de Páginas Web',
     description: 'Ya tienes web: cara nueva, otro camino para que te escriban, o la armo de nuevo y conservo tu dirección.'
-  },
-  {
-    slug: 'aplicaciones-moviles',
-    name: 'Aplicaciones Móviles',
-    description: 'App sin cuentas o con usuarios en Android, o una extra cotizada (iPhone, cobrar, empleado u otro programa).'
   },
   {
     slug: 'digitalizacion-procesos',

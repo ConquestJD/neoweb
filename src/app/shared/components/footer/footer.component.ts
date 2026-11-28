@@ -24,10 +24,7 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
 
   serviceLinks = [
     { label: 'Página Web', route: '/servicios/pagina-web' },
-    { label: 'Tienda Online', route: '/servicios/tienda-virtual' },
-    { label: 'Marketing Digital', route: '/servicios/marketing-digital' },
     { label: 'Rediseño Web', route: '/servicios/rediseno-paginas-web' },
-    { label: 'Apps Móviles', route: '/servicios/aplicaciones-moviles' },
     { label: 'Software a medida', route: '/servicios/digitalizacion-procesos' }
   ];
 

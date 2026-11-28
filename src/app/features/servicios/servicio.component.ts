@@ -69,31 +69,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       '/assets/home/por que neoweb/velocidad.webp',
       '/assets/home/proceso/lanzamiento.webp'
     ],
-    'tienda-virtual': [
-      '/assets/home/proceso/discovery.webp',
-      '/assets/services/tienda online.webp',
-      '/assets/home/proceso/desarrollo.webp',
-      '/assets/portfolio/liceum-incripcion.webp',
-      '/assets/portfolio/gestion-financiera-omed-login.webp'
-    ],
-    'marketing-digital': [
-      '/assets/home/proceso/discovery.webp',
-      '/assets/services/marketing.webp',
-      '/assets/home/por que neoweb/diseño web.webp',
-      '/assets/home/por que neoweb/seo.webp'
-    ],
     'rediseno-paginas-web': [
       '/assets/home/proceso/discovery.webp',
       '/assets/services/rediseño.webp',
       '/assets/home/proceso/desarrollo.webp',
       '/assets/home/por que neoweb/codigo real.webp',
-      '/assets/home/proceso/lanzamiento.webp'
-    ],
-    'aplicaciones-moviles': [
-      '/assets/home/proceso/uxui.webp',
-      '/assets/services/app movil.webp',
-      '/assets/home/proceso/desarrollo.webp',
-      '/assets/home/por que neoweb/velocidad.webp',
       '/assets/home/proceso/lanzamiento.webp'
     ],
     'digitalizacion-procesos': [

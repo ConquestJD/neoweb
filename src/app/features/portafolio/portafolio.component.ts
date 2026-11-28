@@ -37,7 +37,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly pageTitle =
     'Portafolio de Proyectos Web en Perú | Casos Reales | NeoWeb';
   private readonly metaDescription =
-    'Portafolio NeoWeb: proyectos web, tiendas online y software a medida en Perú. Casos reales con diseño, desarrollo y resultados medibles. Cotiza tu proyecto.';
+    'Portafolio NeoWeb: proyectos web, plataformas y software a medida en Perú. Casos reales con diseño, desarrollo y resultados medibles. Cotiza tu proyecto.';
 
   sectionVisible = {
     grid: false,
@@ -84,7 +84,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
         problem: 'LICEUM necesitaba presencia digital profesional para promocionar sus cursos de cirugía mínimamente invasiva y facilitar las inscripciones online.',
         solution: 'Desarrollé una plataforma web completa con sistema de pagos integrado, permitiendo inscripciones online y mayor alcance internacional.',
         websiteUrl: 'https://www.liceum.pe',
-        type: 'Tienda Online'
+        type: 'Plataforma Web'
       }
     },
     {
