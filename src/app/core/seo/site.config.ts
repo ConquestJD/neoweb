@@ -13,6 +13,23 @@ export const SITE_SAME_AS = [
 ] as const;
 
 /**
+ * Quién está detrás de NeoWeb. Se muestra en "Sobre mí" y en los datos estructurados.
+ * `photo`: ruta en /public (ej. '/assets/nosotros/juan-diego.webp'). Vacío = muestra iniciales.
+ */
+export const SITE_OWNER = {
+  name: 'Juan Diego Huamán Monzón',
+  initials: 'JD',
+  role: 'Desarrollador full-stack',
+  study: 'Ingeniería de Software',
+  university: 'Universidad Peruana de Ciencias Aplicadas (UPC)',
+  universityShort: 'UPC',
+  city: 'Lima, Perú',
+  linkedin: 'https://www.linkedin.com/in/juandiegohuaman/',
+  github: 'https://github.com/ConquestJD',
+  photo: ''
+} as const;
+
+/**
  * hreflang: el sitio solo tiene versión en español.
  * Cuando existan otras lenguas, agregar aquí las URLs alternativas.
  */

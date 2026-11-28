@@ -762,6 +762,124 @@
 }
 
 /* ----- Responsive ----- */
+/* ----- Tarjeta de perfil (Sobre mí) ----- */
+.nos-profile {
+  border: 1px solid rgba(31, 21, 12, 0.12);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.nos-profile-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1f150c;
+}
+
+.nos-figure .nos-profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+.nos-profile-initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nos-profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+.nos-profile-name {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #1f150c;
+}
+
+.nos-profile-role {
+  margin: 0 0 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: rgba(31, 21, 12, 0.6);
+}
+
+.nos-profile-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(31, 21, 12, 0.1);
+}
+
+.nos-profile-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(31, 21, 12, 0.75);
+}
+
+.nos-profile-facts .material-icons {
+  font-size: 18px;
+  line-height: 1.3;
+  color: rgba(31, 21, 12, 0.45);
+}
+
+.nos-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nos-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(31, 21, 12, 0.18);
+  border-radius: 999px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f150c;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nos-profile-link .material-icons {
+  font-size: 16px;
+}
+
+.nos-profile-link:hover,
+.nos-profile-link:focus-visible {
+  background: #1f150c;
+  border-color: #1f150c;
+  color: #ffffff;
+}
+
 @media (max-width: 968px) {
   .nos-header {
     grid-template-columns: 1fr;

@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, Eleme
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
-import { PORTFOLIO_PROJECTS } from '../../core/seo/site.config';
+import { PORTFOLIO_PROJECTS, SITE_OWNER } from '../../core/seo/site.config';
 
 @Component({
   selector: 'app-nosotros',
@@ -26,6 +26,8 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   ctaMagnetY = 0;
   ctaMagnetActive = false;
   private ctaMagnetRect: DOMRect | null = null;
+
+  readonly owner = SITE_OWNER;
 
   stats = [
     { value: '2025', label: 'Inicio del proyecto' },
