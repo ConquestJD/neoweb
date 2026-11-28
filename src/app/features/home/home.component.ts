@@ -138,35 +138,35 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       title: 'Código real, no plantillas',
-      description: 'Construimos tu página desde cero con código personalizado, sin plantillas, sin Wix, sin WordPress. Esto garantiza rendimiento, seguridad y un diseño único para tu negocio.',
+      description: 'Construyo tu página desde cero con código personalizado, sin plantillas, sin Wix, sin WordPress. Esto garantiza rendimiento, seguridad y un diseño único para tu negocio.',
       icon: 'code',
       points: ['Sin Wix ni WordPress', 'Mejor rendimiento y seguridad'],
       image: '/assets/home/por que neoweb/codigo real.webp'
     },
     {
       title: 'Correo empresarial profesional',
-      description: 'Configuramos tu correo corporativo con el dominio de tu negocio, para que tu marca se vea más seria y confiable en cada comunicación.',
+      description: 'Configuro tu correo corporativo con el dominio de tu negocio, para que tu marca se vea más seria y confiable en cada comunicación.',
       icon: 'alternate_email',
       points: ['nombre@tuempresa.com', 'Mayor credibilidad'],
       image: '/assets/home/por que neoweb/correo empresarial.webp'
     },
     {
       title: 'Optimización SEO desde la base',
-      description: 'Estructuramos el sitio para que los buscadores lo entiendan desde el día uno: metadatos, velocidad y contenido pensado para posicionar.',
+      description: 'Estructuro el sitio para que los buscadores lo entiendan desde el día uno: metadatos, velocidad y contenido pensado para posicionar.',
       icon: 'travel_explore',
       points: ['Estructura indexable', 'Mejor posicionamiento'],
       image: '/assets/home/por que neoweb/seo.webp'
     },
     {
       title: 'Velocidad y rendimiento',
-      description: 'Optimizamos cada recurso para que tu página cargue rápido en cualquier dispositivo, mejorando la experiencia y el posicionamiento.',
+      description: 'Optimizo cada recurso para que tu página cargue rápido en cualquier dispositivo, mejorando la experiencia y el posicionamiento.',
       icon: 'speed',
       points: ['Carga rápida', 'Optimizado para móvil'],
       image: '/assets/home/por que neoweb/velocidad.webp'
     },
     {
       title: 'Soporte y acompañamiento',
-      description: 'Te guiamos en todo el proceso: mejoras, recomendaciones, actualizaciones y soporte técnico rápido cuando lo necesites.',
+      description: 'Te acompaño en todo el proceso: mejoras, recomendaciones, actualizaciones y soporte técnico rápido cuando lo necesites.',
       icon: 'support_agent',
       points: ['Comunicación directa', 'Mejoras continuas'],
       image: '/assets/home/por que neoweb/soporte.webp'
@@ -246,6 +246,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         'Software Diario: 4 a 6 semanas',
         'Software Control o Amplía: 2 a 3 meses'
       ]
+    },
+    {
+      question: '¿Quién hace el trabajo?',
+      answer: 'Yo. NeoWeb es mi agencia y, por ahora, trabajo sin equipo: el diseño, el código y el soporte los hago yo, y hablas directo conmigo. Si algún proyecto necesita a alguien más, te lo digo antes de empezar.'
     },
     {
       question: '¿Usas WordPress, Wix o plantillas?',

@@ -18,7 +18,7 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
   navLinks = [
     { index: '01', label: 'Inicio', route: '/inicio' },
     { index: '02', label: 'Portafolio', route: '/portafolio' },
-    { index: '03', label: 'Nosotros', route: '/nosotros' },
+    { index: '03', label: 'Sobre mí', route: '/nosotros' },
     { index: '04', label: 'Contacto', route: '/contacto' }
   ];
 

@@ -53,7 +53,7 @@ export const ROUTE_LABELS: Record<string, string> = {
   inicio: 'Inicio',
   servicios: 'Servicios',
   portafolio: 'Portafolio',
-  nosotros: 'Nosotros',
+  nosotros: 'Sobre mí',
   contacto: 'Contacto',
   'politica-privacidad': 'Política de Privacidad',
   'terminos-condiciones': 'Términos y Condiciones'

@@ -134,7 +134,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "code",
         "title": "Sin plantillas",
-        "description": "Cada proyecto se programa a medida. No usamos Wix, WordPress ni temas genéricos."
+        "description": "Cada proyecto se programa a medida. No uso Wix, WordPress ni temas genéricos."
       },
       {
         "icon": "devices",
@@ -183,7 +183,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "code",
         "title": "Sin plantillas",
-        "description": "Cada proyecto se programa a medida. No usamos Wix, WordPress ni temas genéricos."
+        "description": "Cada proyecto se programa a medida. No uso Wix, WordPress ni temas genéricos."
       },
       {
         "icon": "devices",
@@ -772,7 +772,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "step": "01",
         "title": "Qué registran hoy",
-        "description": "Vemos qué está en Excel, cuadernos o WhatsApp. Con eso sale si empiezas en Diario, Control o Amplía. Si es una web o una tienda, te mando a ese servicio.",
+        "description": "Vemos qué está en Excel, cuadernos o WhatsApp. Con eso sale si empiezas en Diario, Control o Amplía. Si es una web, te mando a ese servicio.",
         "icon": "assessment"
       },
       {
@@ -790,7 +790,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "step": "04",
         "title": "Pruebas con tu equipo",
-        "description": "Registramos datos de prueba y vemos que se pueda buscar y que el reporte salga bien.",
+        "description": "Registro datos de prueba y reviso que se pueda buscar y que el reporte salga bien.",
         "icon": "bug_report"
       },
       {

@@ -4,12 +4,12 @@ Agencia digital en Perú: páginas web, rediseño web y software a medida. Sitio
 
 ## Páginas
 
-- [Inicio](https://neoweb.website/inicio): qué hacemos, proceso y preguntas frecuentes.
+- [Inicio](https://neoweb.website/inicio): qué hago, proceso y preguntas frecuentes.
 - [Páginas web](https://neoweb.website/servicios/pagina-web): una página o un sitio con menú. Desde S/600.
 - [Rediseño web](https://neoweb.website/servicios/rediseno-paginas-web): cara nueva o armarla de nuevo. Desde S/600.
 - [Software a medida](https://neoweb.website/servicios/digitalizacion-procesos): sistema interno para el equipo. Desde S/2,000.
 - [Portafolio](https://neoweb.website/portafolio): proyectos reales en Perú.
-- [Nosotros](https://neoweb.website/nosotros): quién hace el trabajo.
+- [Sobre mí](https://neoweb.website/nosotros): quién hace el trabajo (trabajo solo, sin equipo por ahora).
 - [Contacto](https://neoweb.website/contacto): WhatsApp +51 942 820 836 o contacto@neoweb.website.
 
 ## Opcional

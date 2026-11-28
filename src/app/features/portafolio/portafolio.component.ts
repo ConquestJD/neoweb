@@ -256,7 +256,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   stats = [
-    { number: '7', label: 'Proyectos entregados', icon: 'rocket_launch' },
+    { number: String(this.projects.length), label: 'Proyectos entregados', icon: 'rocket_launch' },
     { number: '5', label: 'Clientes reales', icon: 'groups' },
     { number: 'Multi-país', label: 'Alcance (Perú · El Salvador · Bolivia)', icon: 'public' },
     { number: 'Full-stack', label: 'Front + Back end', icon: 'code' }

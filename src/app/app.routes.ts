@@ -18,7 +18,7 @@ export const routes: Routes = [
   {
     path: 'portafolio',
     loadComponent: () => import('./features/portafolio/portafolio.component').then(m => m.PortafolioComponent),
-    title: 'Portafolio - NeoWeb | Nuestros Proyectos'
+    title: 'Portafolio - NeoWeb | Proyectos Realizados'
   },
   {
     path: 'portafolio/:id',
@@ -28,7 +28,7 @@ export const routes: Routes = [
   {
     path: 'nosotros',
     loadComponent: () => import('./features/nosotros/nosotros.component').then(m => m.NosotrosComponent),
-    title: 'Nosotros - Agencia Digital NeoWeb | Equipo de Desarrollo Web en Perú'
+    title: 'Sobre mí - NeoWeb | Desarrollador Web y de Software en Perú'
   },
   {
     path: 'contacto',

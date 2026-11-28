@@ -2,6 +2,7 @@ import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, Eleme
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
+import { PORTFOLIO_PROJECTS } from '../../core/seo/site.config';
 
 @Component({
   selector: 'app-nosotros',
@@ -28,7 +29,7 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   stats = [
     { value: '2025', label: 'Inicio del proyecto' },
-    { value: '6', label: 'Proyectos entregados' }
+    { value: String(Object.keys(PORTFOLIO_PROJECTS).length), label: 'Proyectos entregados' }
   ];
 
   missionVision = [
