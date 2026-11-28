@@ -205,36 +205,59 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       question: '¿Cuánto cuesta un proyecto?',
       answer: 'Depende de qué te entrego, no de “más grande”. Referencias:',
       details: [
-        'Página web: desde S/ 600 (Landing)',
-        'Rediseño web: desde S/ 600 (Actualiza)',
-        'Software a medida: desde S/ 2,000 (Diario)'
+        'Página web: desde S/ 900 (Landing)',
+        'Rediseño web: desde S/ 900 (Actualiza)',
+        'Software a medida: desde S/ 6,000 (Diario), con diagnóstico previo de S/ 600',
+        'Mantenimiento mensual: desde S/ 150'
       ]
     },
     {
       question: '¿Qué diferencia hay entre los planes de páginas web?',
       answer: 'Cada uno te entrega una web distinta. No es la misma un poco más grande:',
       details: [
-        'Landing (S/ 600): una sola página. Quien abre el link baja y te escribe. Para un anuncio o WhatsApp.',
-        'Sitio (S/ 1,000): 5 páginas con menú (Inicio, Nosotros, Servicios, Preguntas, Contacto).',
-        'Sitio Pro (S/ 1,500): el Sitio más hasta 4 páginas extra (un servicio, el equipo, una sede…) y ves cuánta gente entra.'
+        'Landing (S/ 900): una sola página. Quien abre el link baja y te escribe. Para un anuncio o WhatsApp.',
+        'Sitio (S/ 1,800): 5 páginas con menú (Inicio, Nosotros, Servicios, Preguntas, Contacto).',
+        'Sitio Pro (S/ 2,800): el Sitio más hasta 4 páginas extra (un servicio, el equipo, una sede…) y ves cuánta gente entra.'
       ]
     },
     {
       question: '¿Qué diferencia hay entre los planes de rediseño web?',
       answer: 'Cada uno hace un trabajo distinto con la web que ya tienes. Si no tienes web, el servicio es Páginas web:',
       details: [
-        'Actualiza (S/ 600): misma web, cara nueva. Conservas páginas y textos.',
-        'Evoluciona (S/ 1,000): eso, y además cambio qué ven primero para que te escriban.',
-        'Transforma (S/ 1,500): la armo de nuevo, paso textos y fotos, y conservo tu dirección.'
+        'Actualiza (S/ 900): misma web, cara nueva. Conservas páginas y textos.',
+        'Evoluciona (S/ 1,500): eso, y además cambio qué ven primero para que te escriban.',
+        'Transforma (S/ 2,500): la armo de nuevo, paso textos y fotos, y conservo tu dirección.'
       ]
     },
     {
       question: '¿Qué diferencia hay entre los planes de software a medida?',
       answer: 'Es el mismo sistema, en tres fases. No es “más pantallas”:',
       details: [
-        'Diario (S/ 2,000): el equipo registra el trabajo del día y lo consulta. Sin ingresos ni gastos.',
-        'Control (S/ 3,500): eso, más ingresos, gastos y un reporte de las finanzas.',
-        'Amplía (desde S/ 5,000): una extra cotizada: otra sede, otro módulo, o copiar datos a otro programa.'
+        'Diario (S/ 6,000): el equipo registra el trabajo del día y lo consulta. Sin ingresos ni gastos.',
+        'Control (S/ 9,000): eso, más ingresos, gastos y un reporte de las finanzas.',
+        'Amplía (desde S/ 12,000): una extra cotizada: otra sede, otro módulo, o copiar datos a otro programa.'
+      ]
+    },
+    {
+      question: '¿Cómo empieza un software a medida?',
+      answer: 'Con un diagnóstico de S/ 600. Reviso cómo trabajan hoy y te entrego por escrito el alcance, la fase que te toca, el precio y el tiempo. Si contratas el sistema, esos S/ 600 se descuentan.'
+    },
+    {
+      question: '¿Cuánto cuesta el mantenimiento mensual?',
+      answer: 'Los primeros 30 días después de publicar corrijo fallas sin costo. Después puedes elegir un plan:',
+      details: [
+        'Básico (S/ 150/mes): alojamiento y nombre de tu web, copias de seguridad, actualizaciones de seguridad y corrección de fallas.',
+        'Estándar (S/ 300/mes): lo de Básico más hasta 2 horas de cambios al mes y respuesta en 48 horas hábiles.',
+        'Prioritario (S/ 450/mes): lo de Estándar más hasta 5 horas de cambios al mes, respuesta en 24 horas hábiles y un reporte mensual.'
+      ]
+    },
+    {
+      question: '¿Cómo se paga?',
+      answer: 'Por partes, según avanza el proyecto:',
+      details: [
+        'Página web y rediseño: 50% para empezar y 50% antes de publicar.',
+        'Software a medida: el diagnóstico por adelantado; luego 40% al empezar, 30% cuando ves el sistema funcionando y 30% al entregar.',
+        'Mantenimiento: cada mes por adelantado.'
       ]
     },
     {
@@ -257,11 +280,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       question: '¿El nombre de la web y el alojamiento van incluidos?',
-      answer: 'En página o rediseño va el nombre de tu web y el alojamiento los primeros 6 meses. Después puedes seguir con un mantenimiento mensual o pasarlo a tu propio proveedor.'
+      answer: 'En página o rediseño va el nombre de tu web y el alojamiento los primeros 6 meses. Después puedes seguir con un mantenimiento mensual (desde S/ 150) o pasarlo a tu propio proveedor.'
     },
     {
       question: '¿Incluye soporte?',
-      answer: 'Sí. Después de publicar te ayudo con fallas y ajustes chicos que entren en el plan. Un mantenimiento mensual para cambios y prioridad se contrata aparte.'
+      answer: 'Sí. Los primeros 30 días después de publicar corrijo fallas y ajustes chicos sin costo. Para cambios y prioridad después, está el mantenimiento mensual desde S/ 150.'
     },
     {
       question: '¿Trabajas remoto?',

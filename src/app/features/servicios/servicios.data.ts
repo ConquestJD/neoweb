@@ -279,7 +279,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "plans": [
       {
         "name": "LANDING",
-        "price": "S/ 600",
+        "price": "S/ 900",
         "icon": "star",
         "color": "from-blue-500 to-cyan-500",
         "tagline": "Recibes una sola página web. Quien abre el link baja y te escribe. No hay menú con más páginas.",
@@ -297,7 +297,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "SITIO",
-        "price": "S/ 1,000",
+        "price": "S/ 1,800",
         "icon": "rocket_launch",
         "color": "from-gray-700 to-gray-900",
         "featured": true,
@@ -317,7 +317,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "SITIO PRO",
-        "price": "S/ 1,500",
+        "price": "S/ 2,800",
         "icon": "diamond",
         "color": "from-orange-500 to-red-500",
         "tagline": "Recibes el Sitio y hasta 4 páginas extra que tú eliges, por ejemplo un servicio, el equipo o una sede.",
@@ -348,7 +348,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Otra página tipo anuncio si ya tienes un Sitio conmigo"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra.",
+    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Landing",
       "pro": "Sitio",
@@ -555,7 +555,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "plans": [
       {
         "name": "ACTUALIZA",
-        "price": "S/ 600",
+        "price": "S/ 900",
         "icon": "star",
         "color": "from-gray-600 to-gray-800",
         "tagline": "Recibes la misma web con cara nueva: colores, fotos y que se lea en el celular. Conservas páginas y textos.",
@@ -572,7 +572,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "EVOLUCIONA",
-        "price": "S/ 1,000",
+        "price": "S/ 1,500",
         "icon": "rocket_launch",
         "color": "from-gray-700 to-gray-900",
         "featured": true,
@@ -591,7 +591,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "TRANSFORMA",
-        "price": "S/ 1,500",
+        "price": "S/ 2,500",
         "icon": "diamond",
         "color": "from-orange-500 to-red-500",
         "tagline": "Recibes la web hecha de nuevo. Paso textos y fotos. Conservo tu dirección para que no arranques de cero.",
@@ -622,7 +622,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Si no tienes web: eso es el servicio Páginas web, no rediseño"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra.",
+    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Actualiza",
       "pro": "Evoluciona",
@@ -680,9 +680,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "label": "Precio",
-        "start": "S/ 600",
-        "pro": "S/ 1,000",
-        "premium": "S/ 1,500"
+        "start": "S/ 900",
+        "pro": "S/ 1,500",
+        "premium": "S/ 2,500"
       }
     ]
   },
@@ -698,7 +698,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "titleHighlight": "en tres fases",
       "description": "No es una web. Es el sistema con el que tu equipo trabaja. Diario: registran el día a día y lo consultan. Control: eso, y ves ingresos y gastos. Amplía: otra sede, otro módulo u otro programa, se cotiza."
     },
-    "plansSubtitle": "Diario es el trabajo de cada día. Control suma ingresos y gastos. Amplía es una extra cotizada. En los tres el equipo entra con usuario. Si lo que quieres es una web, ese es otro servicio.",
+    "plansSubtitle": "Diario es el trabajo de cada día. Control suma ingresos y gastos. Amplía es una extra cotizada. En los tres el equipo entra con usuario. Todo empieza con un diagnóstico de S/ 600 que se descuenta si contratas.",
     "includesSection": {
       "badgeIcon": "check_circle",
       "badgeText": "Qué recibes",
@@ -771,8 +771,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "methodology": [
       {
         "step": "01",
-        "title": "Qué registran hoy",
-        "description": "Vemos qué está en Excel, cuadernos o WhatsApp. Con eso sale si empiezas en Diario, Control o Amplía. Si es una web, te mando a ese servicio.",
+        "title": "Diagnóstico (S/ 600)",
+        "description": "Reviso qué está hoy en Excel, cuadernos o WhatsApp y te entrego por escrito qué fase te toca, cuánto cuesta y en cuánto tiempo. Se descuenta si contratas el sistema.",
         "icon": "assessment"
       },
       {
@@ -835,7 +835,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "plans": [
       {
         "name": "DIARIO",
-        "price": "S/ 2,000",
+        "price": "S/ 6,000",
         "icon": "star",
         "color": "from-gray-600 to-gray-800",
         "tagline": "Recibes el sistema del día a día: tu equipo entra, registra el trabajo y lo puede consultar después.",
@@ -852,7 +852,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "CONTROL",
-        "price": "S/ 3,500",
+        "price": "S/ 9,000",
         "icon": "rocket_launch",
         "color": "from-blue-500 to-cyan-500",
         "featured": true,
@@ -870,7 +870,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "name": "AMPLÍA",
-        "price": "Desde S/ 5,000",
+        "price": "Desde S/ 12,000",
         "icon": "diamond",
         "color": "from-orange-500 to-red-500",
         "tagline": "Recibes lo de Control más una extra que eliges al cotizar: otra sede, otro módulo, o copiar datos a otro programa.",
@@ -881,7 +881,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Opción 1: otra sede en el mismo sistema",
           "Opción 2: otro módulo (otra parte de la operación)",
           "Opción 3: los datos se copian a un programa que ya usas",
-          "S/ 5,000 es el piso; si pides dos cosas o algo más, se cotiza extra"
+          "S/ 12,000 es el piso; si pides dos cosas o algo más, se cotiza extra"
         ],
         "note": "Si con el día a día y las finanzas te alcanza, quédate en Control. Chat, app o una tienda para clientes no entran aquí."
       }
@@ -896,10 +896,11 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "plansBenefitsTitle": "Esto se cotiza aparte",
     "plansBenefits": [
       "Una segunda extra en Amplía (la primera se acuerda al cotizar)",
-      "Una web para que te encuentren: eso es Páginas web"
+      "Una web para que te encuentren: eso es Páginas web",
+      "El servidor del sistema después de la entrega: se cotiza según uso"
     ],
     "plansGuaranteeLabel": "Después de entregarlo",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra.",
+    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Diario",
       "pro": "Control",
@@ -963,9 +964,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "label": "Precio",
-        "start": "S/ 2,000",
-        "pro": "S/ 3,500",
-        "premium": "Desde S/ 5,000"
+        "start": "S/ 6,000",
+        "pro": "S/ 9,000",
+        "premium": "Desde S/ 12,000"
       }
     ]
   }
