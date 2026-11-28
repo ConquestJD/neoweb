@@ -31,16 +31,6 @@ export const routes: Routes = [
     title: 'Nosotros - Agencia Digital NeoWeb | Equipo de Desarrollo Web en Perú'
   },
   {
-    path: 'blog/:slug',
-    redirectTo: '/404',
-    pathMatch: 'full'
-  },
-  {
-    path: 'blog',
-    redirectTo: '/404',
-    pathMatch: 'full'
-  },
-  {
     path: 'contacto',
     loadComponent: () => import('./features/contacto/contacto.component').then(m => m.ContactoComponent),
     title: 'Contacto - Agencia Digital NeoWeb | Lima, Perú'

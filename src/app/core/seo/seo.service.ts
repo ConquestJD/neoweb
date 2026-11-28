@@ -45,9 +45,7 @@ export class SeoService {
   }
 
   private setRobots(path: string): void {
-    const noIndex =
-      path === '/404' ||
-      path.startsWith('/blog');
+    const noIndex = path === '/404';
 
     const content = noIndex
       ? 'noindex, follow'
