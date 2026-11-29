@@ -32,69 +32,67 @@
   class="services-section"
   id="services-section"
   aria-labelledby="services-title">
+  <span class="services-cursor" aria-hidden="true">
+    Ver servicio
+    <span class="material-icons">arrow_outward</span>
+  </span>
+
   <div class="container">
     <header class="services-header">
       <h2 id="services-title">Lo que hago</h2>
-      <p>Tres servicios, cada uno con sus planes y precios publicados. Elige uno y mira un proyecto que ya entregué.</p>
+      <p>Tres servicios, cada uno con sus planes y precios publicados. Baja y elige el tuyo.</p>
     </header>
 
-    <div class="services-body">
-      <div class="services-tabs" role="tablist" aria-label="Servicios" aria-orientation="vertical">
-        <button
-          *ngFor="let service of services; let i = index"
-          type="button"
-          role="tab"
-          class="services-tab"
-          [id]="'service-tab-' + i"
-          [class.is-active]="i === activeServiceIndex"
-          [attr.aria-selected]="i === activeServiceIndex"
-          [attr.aria-controls]="'service-panel-' + i"
-          [attr.tabindex]="i === activeServiceIndex ? 0 : -1"
-          (click)="selectService(i)"
-          (keydown)="onServiceTabKeydown($event, i)">
-          <span class="services-tab-name">{{ service.name }}</span>
-          <span class="services-tab-price">Desde {{ service.plans[0].price }}</span>
-        </button>
-      </div>
-
-      <div class="services-panels">
-        <article
-          *ngFor="let service of services; let i = index"
-          class="services-panel"
-          role="tabpanel"
-          [id]="'service-panel-' + i"
-          [attr.aria-labelledby]="'service-tab-' + i"
-          [class.is-active]="i === activeServiceIndex">
-          <figure class="services-shot">
+    <div class="services-stack">
+      <article
+        *ngFor="let service of services; let i = index"
+        class="services-card"
+        [style.--i]="i"
+        [attr.aria-labelledby]="'service-title-' + i">
+        <div class="services-card-inner">
+          <a
+            class="services-card-media"
+            [routerLink]="service.route"
+            tabindex="-1"
+            aria-hidden="true">
             <img
-              [src]="service.shot"
-              [alt]="service.shotAlt"
-              width="880"
-              height="586"
+              [src]="service.image"
+              [alt]="service.imageAlt"
+              width="1600"
+              height="1000"
               loading="lazy"
               decoding="async">
-            <figcaption>{{ service.caption }}</figcaption>
-          </figure>
+            <span class="services-card-scrim"></span>
+          </a>
+          <div class="services-card-dim" aria-hidden="true"></div>
 
-          <div class="services-detail">
-            <div class="services-detail-intro">
-              <h3 class="services-panel-title">{{ service.name }}</h3>
-              <p class="services-summary">{{ service.summary }}</p>
-              <a class="services-link" [routerLink]="service.route" [attr.aria-label]="'Ver los planes de ' + (service.name | lowercase)">Ver los planes</a>
+          <div class="services-card-content">
+            <div class="services-card-intro">
+              <h3 [id]="'service-title-' + i">{{ service.name }}</h3>
+              <p>{{ service.summary }}</p>
+              <a
+                class="services-card-link"
+                [routerLink]="service.route"
+                [attr.aria-label]="'Ver los planes de ' + (service.name | lowercase)">
+                <span>Ver los planes</span>
+                <span class="material-icons" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
 
-            <ul class="services-plans" [attr.aria-label]="'Planes de ' + service.name">
-              <li *ngFor="let plan of service.plans" class="services-plan">
-                <p class="services-plan-head">
-                  <span class="services-plan-name">{{ plan.name }}</span>
-                  <span class="services-plan-price">{{ plan.price }}</span>
+            <ul class="services-card-plans" [attr.aria-label]="'Planes de ' + service.name">
+              <li *ngFor="let plan of service.plans" class="services-card-plan" tabindex="0">
+                <p class="services-card-plan-head">
+                  <span>{{ plan.name }}</span>
+                  <span class="services-card-plan-price">{{ plan.price }}</span>
                 </p>
-                <p class="services-plan-tagline">{{ plan.tagline }}</p>
+                <div class="services-card-plan-more">
+                  <p>{{ plan.tagline }}</p>
+                </div>
               </li>
             </ul>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>

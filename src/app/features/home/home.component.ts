@@ -10,9 +10,8 @@ type HomeService = {
   name: string;
   route: string;
   summary: string;
-  shot: string;
-  shotAlt: string;
-  caption: string;
+  image: string;
+  imageAlt: string;
   plans: { name: string; price: string; tagline: string }[];
 };
 
@@ -21,25 +20,22 @@ const HOME_SERVICES: Omit<HomeService, 'route' | 'plans'>[] = [
     slug: 'pagina-web',
     name: 'Página web',
     summary: 'Una página para que te escriban o un sitio completo con menú. Hecha a medida, con el nombre de tu web y el alojamiento por 6 meses.',
-    shot: '/assets/portfolio/omed-inicio.webp',
-    shotAlt: 'Página de inicio de la web de OMED en laptop y celular',
-    caption: 'OMED, clínica oncológica con sedes en Cusco y Tacna'
+    image: '/assets/services/pagina web.webp',
+    imageAlt: 'Laptop con una página web abierta sobre un escritorio'
   },
   {
     slug: 'rediseno-paginas-web',
     name: 'Rediseño web',
     summary: 'Ya tienes web y no te trae clientes. La pongo al día, cambio el camino para que te escriban o la hago de nuevo sin perder tu dirección.',
-    shot: '/assets/portfolio/hombre-universal-inicio.webp',
-    shotAlt: 'Página de inicio de la revista Hombre Universal en laptop y celular',
-    caption: 'Hombre Universal, revista de ciencia, arte y filosofía'
+    image: '/assets/services/rediseño.webp',
+    imageAlt: 'Navegador mostrando una página web con diseño renovado'
   },
   {
     slug: 'digitalizacion-procesos',
     name: 'Software a medida',
-    summary: 'Un sistema interno para tu equipo: registran el día a día y tú ves ingresos y gastos. Empieza con un diagnóstico de S/ 600.',
-    shot: '/assets/portfolio/gestion-financiera-omed-login.webp',
-    shotAlt: 'Acceso al sistema de gestión financiera de OMED en laptop y celular',
-    caption: 'Sistema de gestión financiera de OMED'
+    summary: 'Un sistema interno para tu equipo: registran el día a día y tú ves ingresos y gastos. Empieza con un diagnóstico de S/ 600.',
+    image: '/assets/services/software a medida.webp',
+    imageAlt: 'Laptop y celular con el panel de control de un sistema a medida'
   }
 ];
 
@@ -80,7 +76,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   scrollY = 0;
-  activeServiceIndex = 0;
   activeDiferencialIndex = 0;
   servicesVisible = false;
   servicesIntroDone = false;
@@ -540,31 +535,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ name: 'description', content: this.metaDescription });
     this.meta.updateTag({ property: 'og:title', content: this.pageTitle });
     this.meta.updateTag({ property: 'og:description', content: this.metaDescription });
-  }
-
-  selectService(index: number) {
-    this.activeServiceIndex = index;
-  }
-
-  onServiceTabKeydown(event: KeyboardEvent, index: number) {
-    const count = this.services.length;
-    const keys: Record<string, number> = {
-      ArrowDown: (index + 1) % count,
-      ArrowRight: (index + 1) % count,
-      ArrowUp: (index - 1 + count) % count,
-      ArrowLeft: (index - 1 + count) % count,
-      Home: 0,
-      End: count - 1
-    };
-    const next = keys[event.key];
-    if (next === undefined) {
-      return;
-    }
-
-    event.preventDefault();
-    this.selectService(next);
-    const tab = this.host.nativeElement.querySelector<HTMLElement>(`#service-tab-${next}`);
-    tab?.focus();
   }
 
   private scrollTimeout: ReturnType<typeof setTimeout> | null = null;

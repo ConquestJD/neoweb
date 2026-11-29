@@ -104,34 +104,90 @@ function setupServices(
   onStart?: () => void,
   onComplete?: () => void
 ) {
-  const section = root.querySelector('#services-section');
+  const section = root.querySelector<HTMLElement>('#services-section');
   if (!section) return;
 
   const header = section.querySelectorAll('.services-header > *');
-  const tabs = section.querySelectorAll('.services-tab');
-  const panel = section.querySelector('.services-panel.is-active') ?? section.querySelector('.services-panel');
-  const shot = panel?.querySelector('.services-shot img');
-  const parts = panel ? panel.querySelectorAll('.services-shot figcaption, .services-detail-intro > *, .services-plan') : [];
+  const cards = Array.from(section.querySelectorAll<HTMLElement>('.services-card'));
+  const isWide = window.matchMedia('(min-width: 1024px)').matches;
 
-  const tl = gsap.timeline({
-    defaults: { ease: EASE, duration: 0.7 },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 78%',
-      once: true
-    },
-    onStart: () => onStart?.()
+  // Título y texto de la sección
+  gsap.from(header, {
+    opacity: 0,
+    y: 28,
+    duration: 0.8,
+    stagger: 0.08,
+    ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 78%', once: true },
+    onStart: () => onStart?.(),
+    onComplete: () => onComplete?.()
   });
 
-  tl.from(header, { opacity: 0, y: 28, stagger: 0.08 }, 0);
-  tl.from(tabs, { opacity: 0, y: 20, stagger: 0.07 }, 0.15);
-  if (shot) {
-    tl.from(shot, { opacity: 0, y: 32, scale: 0.98, duration: 0.9, ease: EASE_EXPO }, 0.2);
-  }
-  tl.from(parts, { opacity: 0, y: 18, stagger: 0.06 }, 0.35);
-  tl.eventCallback('onComplete', () => {
-    gsap.set([header, tabs, shot, parts].filter(Boolean) as gsap.TweenTarget[], { clearProps: 'all' });
-    onComplete?.();
+  cards.forEach((card, index) => {
+    const inner = card.querySelector<HTMLElement>('.services-card-inner');
+    const img = card.querySelector<HTMLElement>('.services-card-media img');
+    const dim = card.querySelector<HTMLElement>('.services-card-dim');
+    const parts = card.querySelectorAll('.services-card-intro > *, .services-card-plan');
+
+    // La tarjeta entra desde abajo y su contenido aparece por partes
+    gsap.from(inner, {
+      y: 80,
+      opacity: 0,
+      duration: 1,
+      ease: EASE_EXPO,
+      scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+    });
+    gsap.from(parts, {
+      opacity: 0,
+      y: 24,
+      duration: 0.7,
+      stagger: 0.07,
+      ease: EASE,
+      scrollTrigger: { trigger: card, start: 'top 60%', once: true }
+    });
+
+    // La imagen se acerca suavemente mientras la tarjeta cruza la pantalla
+    if (img) {
+      gsap.fromTo(
+        img,
+        { scale: 1.18 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top top', scrub: true }
+        }
+      );
+    }
+
+    // Apilado: la tarjeta de atrás se encoge y oscurece cuando llega la siguiente
+    const next = cards[index + 1];
+    if (isWide && next && inner && dim) {
+      const trigger = { trigger: next, start: 'top bottom', end: 'top 120px', scrub: true };
+      gsap.to(inner, { scale: 0.92, ease: 'none', scrollTrigger: trigger });
+      gsap.to(dim, { opacity: 0.55, ease: 'none', scrollTrigger: { ...trigger } });
+    }
+  });
+
+  setupServicesCursor(section);
+}
+
+function setupServicesCursor(section: HTMLElement) {
+  const cursor = section.querySelector<HTMLElement>('.services-cursor');
+  if (!cursor || !window.matchMedia('(hover: hover)').matches) return;
+
+  const moveX = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3.out' });
+  const moveY = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3.out' });
+
+  section.querySelectorAll<HTMLElement>('.services-card-media').forEach((media) => {
+    media.addEventListener('pointerenter', (event) => {
+      gsap.set(cursor, { x: event.clientX + 16, y: event.clientY + 16 });
+      cursor.classList.add('is-visible');
+    });
+    media.addEventListener('pointermove', (event) => {
+      moveX(event.clientX + 16);
+      moveY(event.clientY + 16);
+    });
+    media.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
   });
 }
 
