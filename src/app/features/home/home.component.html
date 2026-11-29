@@ -31,101 +31,71 @@
 <section
   class="services-section"
   id="services-section"
-  [class.is-visible]="servicesVisible"
-  [class.is-intro-done]="servicesIntroDone">
-  <span
-    #carouselCursor
-    class="carousel-cursor-label"
-    [class.is-visible]="carouselCursorShown"
-    [class.is-hidden]="!carouselCursorLabel"
-    aria-hidden="true">
-    {{ carouselCursorLabel }}
-  </span>
+  aria-labelledby="services-title">
   <div class="container">
     <header class="services-header">
-      <h2 class="services-reveal">Lo que hago</h2>
-      <p class="services-reveal services-reveal-delay-1">Soluciones concretas para vender más y crecer online.</p>
-      <nav class="services-nav services-reveal services-reveal-delay-2" aria-label="Servicios">
+      <h2 id="services-title">Lo que hago</h2>
+      <p>Tres servicios, cada uno con sus planes y precios publicados. Elige uno y mira un proyecto que ya entregué.</p>
+    </header>
+
+    <div class="services-body">
+      <div class="services-tabs" role="tablist" aria-label="Servicios" aria-orientation="vertical">
         <button
           *ngFor="let service of services; let i = index"
           type="button"
-          class="services-nav-item"
+          role="tab"
+          class="services-tab"
+          [id]="'service-tab-' + i"
           [class.is-active]="i === activeServiceIndex"
-          [style.--nav-index]="i"
-          (click)="goToService(i, $event)"
-          [attr.aria-current]="i === activeServiceIndex ? 'true' : null">
-          {{ service.name }}
+          [attr.aria-selected]="i === activeServiceIndex"
+          [attr.aria-controls]="'service-panel-' + i"
+          [attr.tabindex]="i === activeServiceIndex ? 0 : -1"
+          (click)="selectService(i)"
+          (keydown)="onServiceTabKeydown($event, i)">
+          <span class="services-tab-name">{{ service.name }}</span>
+          <span class="services-tab-price">Desde {{ service.plans[0].price }}</span>
         </button>
-      </nav>
-    </header>
-  </div>
+      </div>
 
-  <div
-    #servicesCarousel
-    class="services-carousel"
-    tabindex="0"
-    (keydown)="onCarouselKeydown($event)"
-    (mouseleave)="clearCarouselCursor()">
-    <div class="carousel-viewport">
-      <div
-        class="carousel-track"
-        [class.is-transitioning]="carouselTransitioning"
-        [class.no-transition]="!trackTransitionEnabled"
-        [style.transform]="carouselTransform">
-        <div
-          *ngFor="let slide of carouselSlides; let i = index; trackBy: trackCarouselSlide"
-          class="carousel-slide"
-          [class.is-active]="i === trackIndex"
-          [class.is-prev]="i === trackIndex - 1"
-          [class.is-next]="i === trackIndex + 1"
-          role="button"
-          tabindex="0"
-          (click)="onSlideClick(i, $event)"
-          (mouseenter)="onSlideHover(i, $event)"
-          (mouseleave)="clearCarouselCursor()"
-          (keydown)="onSlideKeydown(i, $event)"
-          [attr.aria-label]="
-            i === trackIndex
-              ? 'Ver servicio ' + slide.service.name
-              : i === trackIndex - 1
-                ? 'Anterior: ' + slide.service.name
-                : i === trackIndex + 1
-                  ? 'Siguiente: ' + slide.service.name
-                  : 'Mostrar ' + slide.service.name + ' en el carrusel'
-          ">
-          <img *ngIf="isCarouselImageReady(i)" [src]="slide.service.image" [alt]="slide.service.name" loading="lazy" decoding="async">
-          <div class="carousel-slide-overlay" aria-hidden="true"></div>
-          <div class="carousel-slide-top">
-            <h3>{{ slide.service.name }}</h3>
-            <p>{{ slide.service.description }}</p>
+      <div class="services-panels">
+        <article
+          *ngFor="let service of services; let i = index"
+          class="services-panel"
+          role="tabpanel"
+          [id]="'service-panel-' + i"
+          [attr.aria-labelledby]="'service-tab-' + i"
+          [class.is-active]="i === activeServiceIndex">
+          <figure class="services-shot">
+            <img
+              [src]="service.shot"
+              [alt]="service.shotAlt"
+              width="880"
+              height="586"
+              loading="lazy"
+              decoding="async">
+            <figcaption>{{ service.caption }}</figcaption>
+          </figure>
+
+          <div class="services-detail">
+            <div class="services-detail-intro">
+              <h3 class="services-panel-title">{{ service.name }}</h3>
+              <p class="services-summary">{{ service.summary }}</p>
+              <a class="services-link" [routerLink]="service.route" [attr.aria-label]="'Ver los planes de ' + (service.name | lowercase)">Ver los planes</a>
+            </div>
+
+            <ul class="services-plans" [attr.aria-label]="'Planes de ' + service.name">
+              <li *ngFor="let plan of service.plans" class="services-plan">
+                <p class="services-plan-head">
+                  <span class="services-plan-name">{{ plan.name }}</span>
+                  <span class="services-plan-price">{{ plan.price }}</span>
+                </p>
+                <p class="services-plan-tagline">{{ plan.tagline }}</p>
+              </li>
+            </ul>
           </div>
-          <p class="carousel-slide-audience">{{ slide.service.audience }}</p>
-        </div>
+        </article>
       </div>
     </div>
-  </div>
-
-  <div
-    class="carousel-indicator services-reveal services-reveal-delay-4"
-    aria-live="polite">
-    <div class="carousel-indicator-track" role="presentation">
-      <span
-        *ngFor="let service of services; let i = index"
-        class="carousel-indicator-mark"
-        [class.is-active]="i === activeServiceIndex"
-        aria-hidden="true">
-      </span>
-      <span
-        class="carousel-indicator-thumb"
-        aria-hidden="true"
-        [style.width]="indicatorThumbWidth"
-        [style.left]="indicatorThumbOffset">
-      </span>
-    </div>
-    <p class="carousel-indicator-caption" [class.is-updating]="carouselTransitioning">
-      <span class="carousel-indicator-index">{{ formatServiceIndex(activeServiceIndex) }}</span>
-      <span class="carousel-indicator-name">{{ services[activeServiceIndex].name }}</span>
-    </p>
   </div>
 </section>
 

@@ -3,23 +3,45 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initHomeGsapAnimations } from './home-gsap-animations';
+import { SERVICIOS } from '../servicios/servicios.data';
 
 type HomeService = {
+  slug: string;
   name: string;
   route: string;
-  icon: string;
-  image: string;
-  tag: string;
-  outcome: string;
-  description: string;
-  audience: string;
+  summary: string;
+  shot: string;
+  shotAlt: string;
+  caption: string;
+  plans: { name: string; price: string; tagline: string }[];
 };
 
-type CarouselSlide = {
-  service: HomeService;
-  serviceIndex: number;
-  key: string;
-};
+const HOME_SERVICES: Omit<HomeService, 'route' | 'plans'>[] = [
+  {
+    slug: 'pagina-web',
+    name: 'Página web',
+    summary: 'Una página para que te escriban o un sitio completo con menú. Hecha a medida, con el nombre de tu web y el alojamiento por 6 meses.',
+    shot: '/assets/portfolio/omed-inicio.webp',
+    shotAlt: 'Página de inicio de la web de OMED en laptop y celular',
+    caption: 'OMED, clínica oncológica con sedes en Cusco y Tacna'
+  },
+  {
+    slug: 'rediseno-paginas-web',
+    name: 'Rediseño web',
+    summary: 'Ya tienes web y no te trae clientes. La pongo al día, cambio el camino para que te escriban o la hago de nuevo sin perder tu dirección.',
+    shot: '/assets/portfolio/hombre-universal-inicio.webp',
+    shotAlt: 'Página de inicio de la revista Hombre Universal en laptop y celular',
+    caption: 'Hombre Universal, revista de ciencia, arte y filosofía'
+  },
+  {
+    slug: 'digitalizacion-procesos',
+    name: 'Software a medida',
+    summary: 'Un sistema interno para tu equipo: registran el día a día y tú ves ingresos y gastos. Empieza con un diagnóstico de S/ 600.',
+    shot: '/assets/portfolio/gestion-financiera-omed-login.webp',
+    shotAlt: 'Acceso al sistema de gestión financiera de OMED en laptop y celular',
+    caption: 'Sistema de gestión financiera de OMED'
+  }
+];
 
 type HomePortfolioProject = {
   id: string;
@@ -40,8 +62,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('class.gsap-enabled') gsapEnabled = false;
 
   @ViewChild('heroVideo') heroVideo?: ElementRef<HTMLVideoElement>;
-  @ViewChild('servicesCarousel') servicesCarousel?: ElementRef<HTMLElement>;
-  @ViewChild('carouselCursor') carouselCursor?: ElementRef<HTMLElement>;
   @ViewChild('portfolioGrid') portfolioGrid?: ElementRef<HTMLElement>;
   @ViewChild('whyStory') whyStory?: ElementRef<HTMLElement>;
   @ViewChild('processStory') processStory?: ElementRef<HTMLElement>;
@@ -62,8 +82,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   scrollY = 0;
   activeServiceIndex = 0;
   activeDiferencialIndex = 0;
-  trackIndex = 1;
-  trackTransitionEnabled = true;
   servicesVisible = false;
   servicesIntroDone = false;
   whyShowcaseEntered = false;
@@ -89,11 +107,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ctaMagnetX = 0;
   ctaMagnetY = 0;
   ctaMagnetActive = false;
-  carouselTransitioning = false;
-  carouselCursorLabel = '';
-  carouselCursorShown = false;
-  carouselSlides: CarouselSlide[] = [];
-  carouselTransform = '';
 
   // Portafolio preview - Proyectos reales
   portfolioProjects: HomePortfolioProject[] = [
@@ -292,180 +305,16 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  // Servicios con imágenes locales
-  services = [
-    {
-      name: 'Página Web',
-      route: '/servicios/pagina-web',
-      icon: 'language',
-      image: '/assets/services/pagina web.webp',
-      tag: 'Web',
-      outcome: 'Una página, un sitio, o páginas por servicio',
-      description: 'Landing: una página para que te escriban. Sitio: 5 páginas con menú. Sitio Pro: además, páginas sueltas para tus servicios.',
-      audience: 'Para quien quiere saber exactamente qué va a recibir'
-    },
-    {
-      name: 'Rediseño Web',
-      route: '/servicios/rediseno-paginas-web',
-      icon: 'autorenew',
-      image: '/assets/services/rediseño.webp',
-      tag: 'Renovación',
-      outcome: 'Cara nueva, otro camino o hacerla de nuevo',
-      description: 'Actualiza: se ve nueva. Evoluciona: además te escriben. Transforma: la armo de nuevo y muevo lo que sirve.',
-      audience: 'Para quien ya tiene web y no sabe qué plan le toca'
-    },
-    {
-      name: 'Software a Medida',
-      route: '/servicios/digitalizacion-procesos',
-      icon: 'auto_awesome',
-      image: '/assets/services/software a medida.webp',
-      tag: 'Automatización',
-      outcome: 'El día a día, las finanzas o se cotiza',
-      description: 'Diario: el equipo registra el trabajo. Control: eso y ves ingresos y gastos. Amplía: otra sede, módulo o programa, cotizado.',
-      audience: 'Para quien quiere un sistema interno, no una web'
-    }
-  ];
-
-  formatServiceIndex(index: number): string {
-    return (index + 1).toString().padStart(2, '0');
-  }
-
-  trackCarouselSlide(_index: number, slide: CarouselSlide): string {
-    return slide.key;
-  }
-
-  private readonly indicatorGapPx = 8;
-  private readonly carouselTransitionMs = 900;
-  private readonly carouselCursorOffsetX = 10;
-  private readonly carouselCursorOffsetY = 14;
-
-  get indicatorThumbWidth(): string {
-    const count = this.services.length;
-    return `calc((100% - ${(count - 1) * this.indicatorGapPx}px) / ${count})`;
-  }
-
-  get indicatorThumbOffset(): string {
-    const index = this.activeServiceIndex;
-    const count = this.services.length;
-    const gap = this.indicatorGapPx;
-    const segment = `(100% - ${(count - 1) * gap}px) / ${count}`;
-    return `calc(${index} * (${segment} + ${gap}px))`;
-  }
-
-  onSlideClick(slideTrackIndex: number, event: Event) {
-    this.clearCarouselCursor();
-
-    if (slideTrackIndex === this.trackIndex) {
-      void this.router.navigateByUrl(this.services[this.activeServiceIndex].route);
-      return;
-    }
-
-    event.preventDefault();
-    const slide = this.carouselSlides[slideTrackIndex];
-    this.moveToTrackIndex(slideTrackIndex, slide.serviceIndex);
-  }
-
-  onSlideHover(slideTrackIndex: number, event: MouseEvent) {
-    if (this.carouselCursorHideTimeout) {
-      clearTimeout(this.carouselCursorHideTimeout);
-      this.carouselCursorHideTimeout = null;
-    }
-
-    let label: string;
-    if (slideTrackIndex === this.trackIndex - 1) {
-      label = 'Anterior';
-    } else if (slideTrackIndex === this.trackIndex + 1) {
-      label = 'Siguiente';
-    } else {
-      this.hideCarouselCursor();
-      return;
-    }
-
-    const wasHidden = !this.carouselCursorShown;
-    this.carouselCursorLabel = label;
-    this.updateCarouselCursorPosition(event);
-
-    if (wasHidden) {
-      this.carouselCursorShown = false;
-      requestAnimationFrame(() => {
-        if (!this.destroyed && this.carouselCursorLabel === label) {
-          this.carouselCursorShown = true;
-        }
-      });
-    } else {
-      this.carouselCursorShown = true;
-    }
-  }
-
-  clearCarouselCursor() {
-    this.hideCarouselCursor();
-  }
-
-  private hideCarouselCursor() {
-    if (!this.carouselCursorLabel && !this.carouselCursorShown) {
-      return;
-    }
-
-    this.carouselCursorShown = false;
-
-    if (this.carouselCursorHideTimeout) {
-      clearTimeout(this.carouselCursorHideTimeout);
-    }
-
-    this.carouselCursorHideTimeout = setTimeout(() => {
-      if (!this.carouselCursorShown) {
-        this.carouselCursorLabel = '';
-      }
-      this.carouselCursorHideTimeout = null;
-    }, 220);
-  }
-
-  private updateCarouselCursorPosition(event: MouseEvent) {
-    const cursor = this.carouselCursor?.nativeElement;
-    if (!cursor) {
-      return;
-    }
-
-    cursor.style.left = `${event.clientX + this.carouselCursorOffsetX}px`;
-    cursor.style.top = `${event.clientY + this.carouselCursorOffsetY}px`;
-  }
-
-  private readonly onCarouselMouseMove = (event: MouseEvent) => {
-    if (!this.carouselCursorLabel) {
-      return;
-    }
-
-    this.updateCarouselCursorPosition(event);
-  };
-
-  private setupCarouselCursorListeners() {
-    const carousel = this.servicesCarousel?.nativeElement;
-    if (!carousel) {
-      return;
-    }
-
-    this.ngZone.runOutsideAngular(() => {
-      carousel.addEventListener('mousemove', this.onCarouselMouseMove, { passive: true });
-    });
-  }
-
-  private teardownCarouselCursorListeners() {
-    const carousel = this.servicesCarousel?.nativeElement;
-    carousel?.removeEventListener('mousemove', this.onCarouselMouseMove);
-  }
-
-  private syncCarouselTransform() {
-    const isCompact = typeof window !== 'undefined'
-      && window.matchMedia('(max-width: 768px)').matches;
-    const slideShare = isCompact ? 84 : 62;
-    const gap = 1.25;
-    const centerOffset = (100 - slideShare) / 2;
-    this.carouselTransform = `translateX(calc(-${this.trackIndex} * (${slideShare}% + ${gap}rem) + ${centerOffset}%))`;
-  }
-
-  isCarouselImageReady(index: number): boolean {
-    return Math.abs(index - this.trackIndex) <= 2;
-  }
+  // Servicios: cada uno con un proyecto real entregado y sus planes publicados
+  readonly services: HomeService[] = HOME_SERVICES.map((service) => ({
+    ...service,
+    route: `/servicios/${service.slug}`,
+    plans: SERVICIOS[service.slug].plans.map((plan) => ({
+      name: plan.name.charAt(0) + plan.name.slice(1).toLowerCase(),
+      price: plan.price,
+      tagline: plan.tagline ?? ''
+    }))
+  }));
 
   isStoryLayerReady(index: number, active: number): boolean {
     return Math.abs(index - active) <= 1;
@@ -686,175 +535,40 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.unbindPortfolioCards();
   }
 
-  onSlideKeydown(slideTrackIndex: number, event: KeyboardEvent) {
-    if (event.key !== 'Enter' && event.key !== ' ') {
-      return;
-    }
-
-    event.preventDefault();
-    this.onSlideClick(slideTrackIndex, event);
-  }
-
-  private moveToTrackIndex(trackIndex: number, serviceIndex: number) {
-    if (trackIndex === this.trackIndex && serviceIndex === this.activeServiceIndex) {
-      return;
-    }
-
-    this.trackIndex = trackIndex;
-    this.activeServiceIndex = serviceIndex;
-    this.syncCarouselTransform();
-    this.triggerCarouselTransition();
-    this.scheduleCloneReset();
-  }
-
-  private scheduleCloneReset() {
-    if (this.carouselResetTimeout) {
-      clearTimeout(this.carouselResetTimeout);
-    }
-
-    this.carouselResetTimeout = setTimeout(() => {
-      if (!this.destroyed) {
-        this.realignCarouselTrack();
-      }
-    }, this.carouselTransitionMs);
-  }
-
-  private realignCarouselTrack() {
-    const count = this.services.length;
-    if (count === 0) {
-      return;
-    }
-
-    if (this.trackIndex >= count * 2) {
-      this.jumpTrackWithoutTransition(this.trackIndex - count);
-    } else if (this.trackIndex < count) {
-      this.jumpTrackWithoutTransition(this.trackIndex + count);
-    }
-  }
-
-  private jumpTrackWithoutTransition(trackIndex: number) {
-    this.trackTransitionEnabled = false;
-    this.trackIndex = trackIndex;
-    this.syncCarouselTransform();
-
-    requestAnimationFrame(() => {
-      if (this.destroyed) {
-        return;
-      }
-
-      requestAnimationFrame(() => {
-        if (!this.destroyed) {
-          this.trackTransitionEnabled = true;
-        }
-      });
-    });
-  }
-
-  private buildCarouselSlides() {
-    const count = this.services.length;
-    if (count === 0) {
-      this.carouselSlides = [];
-      this.trackIndex = 0;
-      return;
-    }
-
-    const buildSet = (prefix: string): CarouselSlide[] =>
-      this.services.map((service, index) => ({
-        service,
-        serviceIndex: index,
-        key: `${prefix}-${index}`
-      }));
-
-    this.carouselSlides = [
-      ...buildSet('set-a'),
-      ...buildSet('set-b'),
-      ...buildSet('set-c')
-    ];
-    this.trackIndex = count;
-    this.activeServiceIndex = 0;
-    this.syncCarouselTransform();
-  }
-
-  private triggerCarouselTransition() {
-    if (this.carouselTransitionTimeout) {
-      clearTimeout(this.carouselTransitionTimeout);
-    }
-
-    this.carouselTransitioning = true;
-    this.carouselTransitionTimeout = setTimeout(() => {
-      if (!this.destroyed) {
-        this.carouselTransitioning = false;
-      }
-    }, this.carouselTransitionMs);
-  }
-
   ngOnInit() {
     this.title.setTitle(this.pageTitle);
     this.meta.updateTag({ name: 'description', content: this.metaDescription });
     this.meta.updateTag({ property: 'og:title', content: this.pageTitle });
     this.meta.updateTag({ property: 'og:description', content: this.metaDescription });
-    this.buildCarouselSlides();
   }
 
-  nextService(event?: Event) {
-    event?.preventDefault();
-    event?.stopPropagation();
+  selectService(index: number) {
+    this.activeServiceIndex = index;
+  }
+
+  onServiceTabKeydown(event: KeyboardEvent, index: number) {
     const count = this.services.length;
-    if (count === 0) {
+    const keys: Record<string, number> = {
+      ArrowDown: (index + 1) % count,
+      ArrowRight: (index + 1) % count,
+      ArrowUp: (index - 1 + count) % count,
+      ArrowLeft: (index - 1 + count) % count,
+      Home: 0,
+      End: count - 1
+    };
+    const next = keys[event.key];
+    if (next === undefined) {
       return;
     }
 
-    const nextActive = (this.activeServiceIndex + 1) % count;
-    this.moveToTrackIndex(this.trackIndex + 1, nextActive);
-  }
-
-  prevService(event?: Event) {
-    event?.preventDefault();
-    event?.stopPropagation();
-    const count = this.services.length;
-    if (count === 0) {
-      return;
-    }
-
-    const nextActive = (this.activeServiceIndex - 1 + count) % count;
-    this.moveToTrackIndex(this.trackIndex - 1, nextActive);
-  }
-
-  goToService(index: number, event?: Event) {
-    event?.preventDefault();
-    event?.stopPropagation();
-
-    const count = this.services.length;
-    if (count === 0 || index === this.activeServiceIndex) {
-      return;
-    }
-
-    const current = this.activeServiceIndex;
-    const forwardSteps = (index - current + count) % count;
-    const backwardSteps = (current - index + count) % count;
-
-    if (forwardSteps <= backwardSteps) {
-      this.moveToTrackIndex(this.trackIndex + forwardSteps, index);
-    } else {
-      this.moveToTrackIndex(this.trackIndex - backwardSteps, index);
-    }
-  }
-
-  onCarouselKeydown(event: KeyboardEvent) {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      this.nextService();
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      this.prevService();
-    }
+    event.preventDefault();
+    this.selectService(next);
+    const tab = this.host.nativeElement.querySelector<HTMLElement>(`#service-tab-${next}`);
+    tab?.focus();
   }
 
   private scrollTimeout: ReturnType<typeof setTimeout> | null = null;
   private initTimeout: ReturnType<typeof setTimeout> | null = null;
-  private carouselTransitionTimeout: ReturnType<typeof setTimeout> | null = null;
-  private carouselResetTimeout: ReturnType<typeof setTimeout> | null = null;
-  private carouselCursorHideTimeout: ReturnType<typeof setTimeout> | null = null;
   private servicesIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private portfolioIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private faqIntroTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -871,7 +585,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     this.initHeroVideo();
-    this.setupCarouselCursorListeners();
     this.setupPortfolioScrollImages();
 
     if (!this.prefersReducedMotion()) {
@@ -1237,7 +950,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     this.storyRangeByEl = new WeakMap();
     this.ctaMagnetRect = null;
-    this.syncCarouselTransform();
     this.bindHomeStoryScroll();
   }
 
@@ -1371,7 +1083,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.destroyed = true;
-    this.teardownCarouselCursorListeners();
     this.teardownPortfolioScrollListeners();
     this.clearWhyIntroTimeouts();
     this.unbindHomeStoryScroll();
@@ -1404,21 +1115,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.initTimeout) {
       clearTimeout(this.initTimeout);
       this.initTimeout = null;
-    }
-
-    if (this.carouselTransitionTimeout) {
-      clearTimeout(this.carouselTransitionTimeout);
-      this.carouselTransitionTimeout = null;
-    }
-
-    if (this.carouselResetTimeout) {
-      clearTimeout(this.carouselResetTimeout);
-      this.carouselResetTimeout = null;
-    }
-
-    if (this.carouselCursorHideTimeout) {
-      clearTimeout(this.carouselCursorHideTimeout);
-      this.carouselCursorHideTimeout = null;
     }
 
     this.stopHeroVideo();

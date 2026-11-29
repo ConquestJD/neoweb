@@ -107,166 +107,32 @@ function setupServices(
   const section = root.querySelector('#services-section');
   if (!section) return;
 
-  const title = section.querySelector('.services-header h2');
-  const intro = section.querySelector('.services-header p');
-  const navItems = section.querySelectorAll('.services-nav-item');
-  const viewport = section.querySelector('.carousel-viewport');
-  const active = section.querySelector('.carousel-slide.is-active');
-  const sides = section.querySelectorAll('.carousel-slide.is-prev, .carousel-slide.is-next');
-  const indicator = section.querySelector('.carousel-indicator');
-  const marks = section.querySelectorAll('.carousel-indicator-mark');
-  const thumb = section.querySelector('.carousel-indicator-thumb');
-  const captionIndex = section.querySelector('.carousel-indicator-index');
-  const captionName = section.querySelector('.carousel-indicator-name');
-
-  const activeImg = active?.querySelector('img');
-  const activeOverlay = active?.querySelector('.carousel-slide-overlay');
-  const activeTitle = active?.querySelector('.carousel-slide-top h3');
-  const activeDesc = active?.querySelector('.carousel-slide-top p');
-  const activeTop = active?.querySelector('.carousel-slide-top');
-
-  gsap.set([title, intro].filter(Boolean), { opacity: 0 });
-  gsap.set(navItems, { opacity: 0, scale: 0.88, y: 10 });
-  if (viewport) gsap.set(viewport, { clipPath: 'inset(10% 14% 10% 14% round 8px)' });
-  gsap.set([activeImg, activeOverlay, activeTop].filter(Boolean), { opacity: 0 });
-  gsap.set(sides, { opacity: 0 });
-  gsap.set(indicator, { opacity: 0 });
-  gsap.set(marks, { scaleY: 0, transformOrigin: 'center bottom' });
-  gsap.set(thumb, { scaleX: 0, transformOrigin: 'left center' });
-  gsap.set([captionIndex, captionName].filter(Boolean), { opacity: 0, y: 8 });
+  const header = section.querySelectorAll('.services-header > *');
+  const tabs = section.querySelectorAll('.services-tab');
+  const panel = section.querySelector('.services-panel.is-active') ?? section.querySelector('.services-panel');
+  const shot = panel?.querySelector('.services-shot img');
+  const parts = panel ? panel.querySelectorAll('.services-shot figcaption, .services-detail-intro > *, .services-plan') : [];
 
   const tl = gsap.timeline({
-    defaults: { ease: EASE },
+    defaults: { ease: EASE, duration: 0.7 },
     scrollTrigger: {
       trigger: section,
       start: 'top 78%',
       once: true
     },
-    onStart: () => onStart?.(),
-    onComplete: () => onComplete?.()
+    onStart: () => onStart?.()
   });
 
-  // Header editorial
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 28, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 0.7,
-        ease: EASE_EXPO
-      },
-      0
-    );
+  tl.from(header, { opacity: 0, y: 28, stagger: 0.08 }, 0);
+  tl.from(tabs, { opacity: 0, y: 20, stagger: 0.07 }, 0.15);
+  if (shot) {
+    tl.from(shot, { opacity: 0, y: 32, scale: 0.98, duration: 0.9, ease: EASE_EXPO }, 0.2);
   }
-  if (intro) {
-    tl.fromTo(
-      intro,
-      { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.45 },
-      0.12
-    );
-  }
-
-  // Nav: ensambla desde el centro, como un selector
-  if (navItems.length) {
-    tl.to(
-      navItems,
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: { each: 0.045, from: 'center' },
-        ease: 'back.out(1.35)'
-      },
-      0.22
-    );
-  }
-
-  // Carrusel: reveal por clip del viewport (no mueve slides)
-  if (viewport) {
-    tl.to(
-      viewport,
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 8px)',
-        duration: 0.85,
-        ease: EASE_EXPO
-      },
-      0.28
-    );
-  }
-
-  // Laterales solo opacity — sin tocar transform del track
-  if (sides.length) {
-    tl.to(sides, { opacity: 1, duration: 0.55, ease: EASE_SOFT }, 0.38);
-  }
-
-  // Slide activo: imagen + copy, elemento por elemento
-  if (activeImg) {
-    tl.fromTo(
-      activeImg,
-      { opacity: 0, scale: 1.1 },
-      { opacity: 1, scale: 1, duration: 0.9, ease: EASE_SOFT },
-      0.32
-    );
-  }
-  if (activeOverlay) {
-    tl.fromTo(
-      activeOverlay,
-      { opacity: 0 },
-      { opacity: 1, duration: 0.55 },
-      0.42
-    );
-  }
-  if (activeTop) {
-    tl.to(activeTop, { opacity: 1, duration: 0.35 }, 0.48);
-  }
-  if (activeTitle) {
-    tl.fromTo(
-      activeTitle,
-      { opacity: 0, y: 18, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 0.55,
-        ease: EASE_EXPO
-      },
-      0.5
-    );
-  }
-  if (activeDesc) {
-    tl.fromTo(
-      activeDesc,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.45 },
-      0.6
-    );
-  }
-
-  // Indicador
-  if (indicator) {
-    tl.to(indicator, { opacity: 1, duration: 0.3 }, 0.72);
-  }
-  if (marks.length) {
-    tl.to(
-      marks,
-      { scaleY: 1, duration: 0.35, stagger: 0.04, ease: EASE_SOFT },
-      0.75
-    );
-  }
-  if (thumb) {
-    tl.to(thumb, { scaleX: 1, duration: 0.45, ease: EASE_EXPO }, 0.82);
-  }
-  if (captionIndex) {
-    tl.to(captionIndex, { opacity: 1, y: 0, duration: 0.35 }, 0.85);
-  }
-  if (captionName) {
-    tl.to(captionName, { opacity: 1, y: 0, duration: 0.4 }, 0.9);
-  }
+  tl.from(parts, { opacity: 0, y: 18, stagger: 0.06 }, 0.35);
+  tl.eventCallback('onComplete', () => {
+    gsap.set([header, tabs, shot, parts].filter(Boolean) as gsap.TweenTarget[], { clearProps: 'all' });
+    onComplete?.();
+  });
 }
 
 function setupCompactStory(
