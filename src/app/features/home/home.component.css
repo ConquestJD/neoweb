@@ -230,7 +230,7 @@ section {
   }
 }
 
-/* Servicios — tarjetas apiladas con proyectos reales */
+/* Servicios — tarjetas apiladas con la web real de cada proyecto */
 .services-section {
   position: relative;
   padding: 160px 0 120px;
@@ -269,7 +269,7 @@ section {
   color: #27272a;
 }
 
-/* Cursor que sigue al mouse sobre las capturas */
+/* Cursor que sigue al mouse sobre la web */
 .services-cursor {
   position: fixed;
   top: 0;
@@ -303,7 +303,7 @@ section {
 .services-stack {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 40vh;
 }
 
 .services-card {
@@ -315,12 +315,10 @@ section {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 32px;
   height: clamp(560px, calc(100vh - 160px), 760px);
-  padding: clamp(32px, 4vw, 64px);
   overflow: hidden;
   border-radius: 8px;
-  background: var(--card-color, #0b0b0d);
+  background: #0b0b0d;
   color: #ffffff;
   transform-origin: center top;
 }
@@ -332,12 +330,13 @@ section {
   flex-direction: column;
   justify-content: flex-end;
   align-items: flex-start;
+  padding: clamp(32px, 4vw, 64px);
 }
 
 .services-card-text h3 {
   margin: 0 0 20px;
   font-family: inherit;
-  font-size: clamp(3rem, 6vw, 5.75rem);
+  font-size: clamp(3rem, 5.6vw, 5.5rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
@@ -352,11 +351,12 @@ section {
   color: #ffffff;
 }
 
-.services-card-projects {
+.services-card-project {
   margin: 20px 0 0;
+  max-width: 30rem;
   font-size: 1rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
+  color: #a1a1aa;
 }
 
 .services-card-link {
@@ -397,43 +397,37 @@ section {
   outline-offset: 3px;
 }
 
-/* Capturas reales: una al frente y otra detrás */
-.services-card-visual {
+/* La web real, sin marco: ocupa todo el alto de la tarjeta */
+.services-card-screen {
   position: relative;
   display: block;
-  min-height: 0;
+  overflow: hidden;
+  background: #18181b;
   cursor: none;
 }
 
-.services-shot-wrap {
-  position: absolute;
-  display: block;
+.services-card-screen picture {
+  display: contents;
 }
 
-.services-shot-wrap-main {
-  z-index: 2;
-  right: -2%;
-  bottom: 0;
-  width: 92%;
-}
-
-.services-shot-wrap-back {
-  z-index: 1;
-  top: -2%;
-  left: 0;
-  width: 56%;
-  opacity: 0.6;
-}
-
-.services-shot {
+.services-card-screen img {
   display: block;
   width: 100%;
-  height: auto;
-  transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.services-card-visual:hover .services-shot-wrap-main .services-shot {
-  scale: 1.03;
+.services-card-screen.is-tall img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+}
+
+.services-card-screen:hover img {
+  scale: 1.025;
 }
 
 .services-card-dim {
@@ -450,7 +444,7 @@ section {
     display: none;
   }
 
-  .services-card-visual {
+  .services-card-screen {
     cursor: pointer;
   }
 }
@@ -477,23 +471,23 @@ section {
   .services-card-inner {
     display: flex;
     flex-direction: column;
-    gap: 40px;
     height: auto;
-    padding: 40px 28px 32px;
   }
 
-  .services-card-visual {
-    order: 2;
-    aspect-ratio: 5 / 4;
+  .services-card-text {
+    padding: 40px 28px 36px;
   }
 
-  .services-shot-wrap-main {
-    right: -4%;
-    width: 96%;
+  .services-card-screen {
+    aspect-ratio: 4 / 5;
+    max-height: 640px;
   }
 
-  .services-shot-wrap-back {
-    width: 60%;
+  .services-card-screen img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: auto;
   }
 }
 
@@ -502,8 +496,8 @@ section {
     padding: 88px 0 72px;
   }
 
-  .services-card-inner {
-    padding: 32px 20px 24px;
+  .services-card-text {
+    padding: 32px 20px 28px;
   }
 
   .services-card-text h3 {
@@ -516,7 +510,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-shot,
+  .services-card-screen img,
   .services-card-link,
   .services-card-link .material-icons,
   .services-cursor,

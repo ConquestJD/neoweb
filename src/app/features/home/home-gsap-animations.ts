@@ -110,7 +110,6 @@ function setupServices(
   const header = section.querySelectorAll('.services-header > *');
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.services-card'));
   const isWide = window.matchMedia('(min-width: 1024px)').matches;
-  const canHover = window.matchMedia('(hover: hover)').matches;
 
   // Título y texto de la sección
   gsap.from(header, {
@@ -128,8 +127,8 @@ function setupServices(
     const inner = card.querySelector<HTMLElement>('.services-card-inner');
     const dim = card.querySelector<HTMLElement>('.services-card-dim');
     const text = card.querySelectorAll('.services-card-text > *');
-    const main = card.querySelector<HTMLElement>('.services-shot-wrap-main');
-    const back = card.querySelector<HTMLElement>('.services-shot-wrap-back');
+    const screen = card.querySelector<HTMLElement>('.services-card-screen');
+    const shot = screen?.querySelector<HTMLImageElement>('img');
 
     // La tarjeta sube y su contenido aparece por partes
     gsap.from(inner, {
@@ -148,35 +147,29 @@ function setupServices(
       scrollTrigger: { trigger: card, start: 'top 65%', once: true }
     });
 
-    // Parallax: las dos capturas se mueven a distinta velocidad con el scroll
-    const parallax = { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true };
-    if (main) gsap.fromTo(main, { yPercent: 14 }, { yPercent: -8, ease: 'none', scrollTrigger: parallax });
-    if (back) gsap.fromTo(back, { yPercent: 40 }, { yPercent: -12, ease: 'none', scrollTrigger: { ...parallax } });
-
-    // Las capturas siguen un poco al mouse, cada una en sentido contrario
-    if (canHover && inner && main && back) {
-      const mainImg = main.querySelector('img');
-      const backImg = back.querySelector('img');
-      const mainX = gsap.quickTo(mainImg, 'x', { duration: 0.8, ease: 'power3.out' });
-      const mainY = gsap.quickTo(mainImg, 'y', { duration: 0.8, ease: 'power3.out' });
-      const backX = gsap.quickTo(backImg, 'x', { duration: 1, ease: 'power3.out' });
-      const backY = gsap.quickTo(backImg, 'y', { duration: 1, ease: 'power3.out' });
-
-      inner.addEventListener('pointermove', (event) => {
-        const rect = inner.getBoundingClientRect();
-        const dx = (event.clientX - rect.left) / rect.width - 0.5;
-        const dy = (event.clientY - rect.top) / rect.height - 0.5;
-        mainX(dx * 28);
-        mainY(dy * 20);
-        backX(dx * -18);
-        backY(dy * -14);
+    // La web real se recorre de arriba abajo mientras la tarjeta cruza la pantalla
+    if (screen && shot) {
+      gsap.to(shot, {
+        y: () => Math.min(0, screen.clientHeight - shot.offsetHeight),
+        ease: 'none',
+        // En escritorio empieza cuando la tarjeta se fija; en celular, cuando la captura entra
+        scrollTrigger: isWide
+          ? {
+              trigger: card,
+              start: 'top 140px',
+              end: () => '+=' + Math.max(window.innerHeight * 0.9, 640),
+              scrub: 0.6,
+              invalidateOnRefresh: true
+            }
+          : {
+              trigger: screen,
+              start: 'top 55%',
+              end: 'bottom 15%',
+              scrub: 0.6,
+              invalidateOnRefresh: true
+            }
       });
-      inner.addEventListener('pointerleave', () => {
-        mainX(0);
-        mainY(0);
-        backX(0);
-        backY(0);
-      });
+      if (!shot.complete) shot.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
     }
 
     // Apilado: la tarjeta de atrás se encoge y oscurece cuando llega la siguiente
@@ -206,7 +199,7 @@ function setupServicesCursor(section: HTMLElement) {
     onUpdate: () => cursor.classList.remove('is-visible')
   });
 
-  section.querySelectorAll<HTMLElement>('.services-card-visual').forEach((visual) => {
+  section.querySelectorAll<HTMLElement>('.services-card-screen').forEach((visual) => {
     visual.addEventListener('pointerenter', (event) => {
       gsap.set(cursor, { x: event.clientX + 16, y: event.clientY + 16 });
       cursor.classList.add('is-visible');

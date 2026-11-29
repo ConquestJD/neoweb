@@ -4,19 +4,16 @@ import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initHomeGsapAnimations } from './home-gsap-animations';
 
-type HomeServiceShot = {
-  src: string;
-  alt: string;
-};
-
 type HomeService = {
   slug: string;
   name: string;
   route: string;
   summary: string;
-  color: string;
-  projects: string;
-  shots: [HomeServiceShot, HomeServiceShot];
+  project: string;
+  image: string;
+  imageAlt: string;
+  imageHeight: number;
+  imageMobile: string;
 };
 
 const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
@@ -24,34 +21,31 @@ const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
     slug: 'pagina-web',
     name: 'Página web',
     summary: 'Tu página o tu sitio hecho desde cero, rápido y pensado para que te escriban. Incluye el nombre de tu web y el alojamiento por 6 meses.',
-    color: '#0c3a3d',
-    projects: 'OMED y LICEUM',
-    shots: [
-      { src: '/assets/portfolio/omed-inicio.webp', alt: 'Web de la clínica OMED en laptop y celular' },
-      { src: '/assets/portfolio/liceum-inicio.webp', alt: 'Web de cursos médicos LICEUM en laptop y celular' }
-    ]
+    project: 'LICEUM, cursos de cirugía en Cusco',
+    image: '/assets/home/servicios/liceum.webp',
+    imageAlt: 'Página de inicio de liceum.pe: cursos de cirugía laparoscópica, endoscópica y robótica en Cusco',
+    imageHeight: 3600,
+    imageMobile: '/assets/home/servicios/liceum-movil.webp'
   },
   {
     slug: 'rediseno-paginas-web',
     name: 'Rediseño web',
     summary: 'Ya tienes web y no te trae clientes. La pongo al día, cambio el camino para que te escriban o la hago de nuevo sin perder tu dirección.',
-    color: '#191a3d',
-    projects: 'Hombre Universal y Santa María Laura',
-    shots: [
-      { src: '/assets/portfolio/hombre-universal-inicio.webp', alt: 'Web de la revista Hombre Universal en laptop y celular' },
-      { src: '/assets/portfolio/sml-inicio.webp', alt: 'Web del colegio Santa María Laura en laptop y celular' }
-    ]
+    project: 'Hombre Universal, revista de ciencia, arte y filosofía',
+    image: '/assets/home/servicios/hombre-universal.webp',
+    imageAlt: 'Página de inicio de hombreuniversal.com con su portada, el autor y los escritos destacados',
+    imageHeight: 3600,
+    imageMobile: '/assets/home/servicios/hombre-universal-movil.webp'
   },
   {
     slug: 'digitalizacion-procesos',
     name: 'Software a medida',
     summary: 'Un sistema interno para tu equipo: registran el día a día desde cualquier sede y tú ves cómo va el negocio, sin hojas de Excel sueltas.',
-    color: '#0f2350',
-    projects: 'Gestión financiera OMED y Portal SML',
-    shots: [
-      { src: '/assets/portfolio/gestion-financiera-omed-login.webp', alt: 'Sistema de gestión financiera de OMED en laptop y celular' },
-      { src: '/assets/portfolio/sml-portal-login.webp', alt: 'Portal académico del colegio Santa María Laura en laptop y celular' }
-    ]
+    project: 'Gestión OMED, sistema clínico y financiero de las sedes Cusco y Tacna',
+    image: '/assets/home/servicios/gestion-omed.webp',
+    imageAlt: 'Pantalla de acceso del sistema Gestión OMED',
+    imageHeight: 900,
+    imageMobile: '/assets/home/servicios/gestion-omed-movil.webp'
   }
 ];
 
@@ -316,7 +310,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  // Servicios: cada uno con dos proyectos reales entregados
+  // Servicios: cada uno con un proyecto real entregado
   readonly services: HomeService[] = HOME_SERVICES.map((service) => ({
     ...service,
     route: `/servicios/${service.slug}`

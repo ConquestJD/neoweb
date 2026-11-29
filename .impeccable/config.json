@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/features/home/home.component.html"
+        ],
+        "createdAt": "2026-11-29T01:40:36.911Z",
+        "reason": "Claude: false positive, Angular [src] binding filled from service.image at runtime"
+      }
+    ]
+  }
+}
