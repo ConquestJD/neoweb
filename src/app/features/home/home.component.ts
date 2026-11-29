@@ -3,39 +3,55 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initHomeGsapAnimations } from './home-gsap-animations';
-import { SERVICIOS } from '../servicios/servicios.data';
+
+type HomeServiceShot = {
+  src: string;
+  alt: string;
+};
 
 type HomeService = {
   slug: string;
   name: string;
   route: string;
   summary: string;
-  image: string;
-  imageAlt: string;
-  plans: { name: string; price: string; tagline: string }[];
+  color: string;
+  projects: string;
+  shots: [HomeServiceShot, HomeServiceShot];
 };
 
-const HOME_SERVICES: Omit<HomeService, 'route' | 'plans'>[] = [
+const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
   {
     slug: 'pagina-web',
     name: 'Página web',
-    summary: 'Una página para que te escriban o un sitio completo con menú. Hecha a medida, con el nombre de tu web y el alojamiento por 6 meses.',
-    image: '/assets/services/pagina web.webp',
-    imageAlt: 'Laptop con una página web abierta sobre un escritorio'
+    summary: 'Tu página o tu sitio hecho desde cero, rápido y pensado para que te escriban. Incluye el nombre de tu web y el alojamiento por 6 meses.',
+    color: '#0c3a3d',
+    projects: 'OMED y LICEUM',
+    shots: [
+      { src: '/assets/portfolio/omed-inicio.webp', alt: 'Web de la clínica OMED en laptop y celular' },
+      { src: '/assets/portfolio/liceum-inicio.webp', alt: 'Web de cursos médicos LICEUM en laptop y celular' }
+    ]
   },
   {
     slug: 'rediseno-paginas-web',
     name: 'Rediseño web',
     summary: 'Ya tienes web y no te trae clientes. La pongo al día, cambio el camino para que te escriban o la hago de nuevo sin perder tu dirección.',
-    image: '/assets/services/rediseño.webp',
-    imageAlt: 'Navegador mostrando una página web con diseño renovado'
+    color: '#191a3d',
+    projects: 'Hombre Universal y Santa María Laura',
+    shots: [
+      { src: '/assets/portfolio/hombre-universal-inicio.webp', alt: 'Web de la revista Hombre Universal en laptop y celular' },
+      { src: '/assets/portfolio/sml-inicio.webp', alt: 'Web del colegio Santa María Laura en laptop y celular' }
+    ]
   },
   {
     slug: 'digitalizacion-procesos',
     name: 'Software a medida',
-    summary: 'Un sistema interno para tu equipo: registran el día a día y tú ves ingresos y gastos. Empieza con un diagnóstico de S/ 600.',
-    image: '/assets/services/software a medida.webp',
-    imageAlt: 'Laptop y celular con el panel de control de un sistema a medida'
+    summary: 'Un sistema interno para tu equipo: registran el día a día desde cualquier sede y tú ves cómo va el negocio, sin hojas de Excel sueltas.',
+    color: '#0f2350',
+    projects: 'Gestión financiera OMED y Portal SML',
+    shots: [
+      { src: '/assets/portfolio/gestion-financiera-omed-login.webp', alt: 'Sistema de gestión financiera de OMED en laptop y celular' },
+      { src: '/assets/portfolio/sml-portal-login.webp', alt: 'Portal académico del colegio Santa María Laura en laptop y celular' }
+    ]
   }
 ];
 
@@ -300,15 +316,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  // Servicios: cada uno con un proyecto real entregado y sus planes publicados
+  // Servicios: cada uno con dos proyectos reales entregados
   readonly services: HomeService[] = HOME_SERVICES.map((service) => ({
     ...service,
-    route: `/servicios/${service.slug}`,
-    plans: SERVICIOS[service.slug].plans.map((plan) => ({
-      name: plan.name.charAt(0) + plan.name.slice(1).toLowerCase(),
-      price: plan.price,
-      tagline: plan.tagline ?? ''
-    }))
+    route: `/servicios/${service.slug}`
   }));
 
   isStoryLayerReady(index: number, active: number): boolean {

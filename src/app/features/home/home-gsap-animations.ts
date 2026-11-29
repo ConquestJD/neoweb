@@ -110,6 +110,7 @@ function setupServices(
   const header = section.querySelectorAll('.services-header > *');
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.services-card'));
   const isWide = window.matchMedia('(min-width: 1024px)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
 
   // Título y texto de la sección
   gsap.from(header, {
@@ -125,11 +126,12 @@ function setupServices(
 
   cards.forEach((card, index) => {
     const inner = card.querySelector<HTMLElement>('.services-card-inner');
-    const img = card.querySelector<HTMLElement>('.services-card-media img');
     const dim = card.querySelector<HTMLElement>('.services-card-dim');
-    const parts = card.querySelectorAll('.services-card-intro > *, .services-card-plan');
+    const text = card.querySelectorAll('.services-card-text > *');
+    const main = card.querySelector<HTMLElement>('.services-shot-wrap-main');
+    const back = card.querySelector<HTMLElement>('.services-shot-wrap-back');
 
-    // La tarjeta entra desde abajo y su contenido aparece por partes
+    // La tarjeta sube y su contenido aparece por partes
     gsap.from(inner, {
       y: 80,
       opacity: 0,
@@ -137,26 +139,44 @@ function setupServices(
       ease: EASE_EXPO,
       scrollTrigger: { trigger: card, start: 'top 90%', once: true }
     });
-    gsap.from(parts, {
+    gsap.from(text, {
       opacity: 0,
       y: 24,
       duration: 0.7,
-      stagger: 0.07,
+      stagger: 0.08,
       ease: EASE,
-      scrollTrigger: { trigger: card, start: 'top 60%', once: true }
+      scrollTrigger: { trigger: card, start: 'top 65%', once: true }
     });
 
-    // La imagen se acerca suavemente mientras la tarjeta cruza la pantalla
-    if (img) {
-      gsap.fromTo(
-        img,
-        { scale: 1.18 },
-        {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top bottom', end: 'top top', scrub: true }
-        }
-      );
+    // Parallax: las dos capturas se mueven a distinta velocidad con el scroll
+    const parallax = { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true };
+    if (main) gsap.fromTo(main, { yPercent: 14 }, { yPercent: -8, ease: 'none', scrollTrigger: parallax });
+    if (back) gsap.fromTo(back, { yPercent: 40 }, { yPercent: -12, ease: 'none', scrollTrigger: { ...parallax } });
+
+    // Las capturas siguen un poco al mouse, cada una en sentido contrario
+    if (canHover && inner && main && back) {
+      const mainImg = main.querySelector('img');
+      const backImg = back.querySelector('img');
+      const mainX = gsap.quickTo(mainImg, 'x', { duration: 0.8, ease: 'power3.out' });
+      const mainY = gsap.quickTo(mainImg, 'y', { duration: 0.8, ease: 'power3.out' });
+      const backX = gsap.quickTo(backImg, 'x', { duration: 1, ease: 'power3.out' });
+      const backY = gsap.quickTo(backImg, 'y', { duration: 1, ease: 'power3.out' });
+
+      inner.addEventListener('pointermove', (event) => {
+        const rect = inner.getBoundingClientRect();
+        const dx = (event.clientX - rect.left) / rect.width - 0.5;
+        const dy = (event.clientY - rect.top) / rect.height - 0.5;
+        mainX(dx * 28);
+        mainY(dy * 20);
+        backX(dx * -18);
+        backY(dy * -14);
+      });
+      inner.addEventListener('pointerleave', () => {
+        mainX(0);
+        mainY(0);
+        backX(0);
+        backY(0);
+      });
     }
 
     // Apilado: la tarjeta de atrás se encoge y oscurece cuando llega la siguiente
@@ -164,7 +184,7 @@ function setupServices(
     if (isWide && next && inner && dim) {
       const trigger = { trigger: next, start: 'top bottom', end: 'top 120px', scrub: true };
       gsap.to(inner, { scale: 0.92, ease: 'none', scrollTrigger: trigger });
-      gsap.to(dim, { opacity: 0.55, ease: 'none', scrollTrigger: { ...trigger } });
+      gsap.to(dim, { opacity: 0.5, ease: 'none', scrollTrigger: { ...trigger } });
     }
   });
 
@@ -178,16 +198,25 @@ function setupServicesCursor(section: HTMLElement) {
   const moveX = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3.out' });
   const moveY = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3.out' });
 
-  section.querySelectorAll<HTMLElement>('.services-card-media').forEach((media) => {
-    media.addEventListener('pointerenter', (event) => {
+  // Si la página se mueve bajo un mouse quieto, el cursor se esconde
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top bottom',
+    end: 'bottom top',
+    onUpdate: () => cursor.classList.remove('is-visible')
+  });
+
+  section.querySelectorAll<HTMLElement>('.services-card-visual').forEach((visual) => {
+    visual.addEventListener('pointerenter', (event) => {
       gsap.set(cursor, { x: event.clientX + 16, y: event.clientY + 16 });
       cursor.classList.add('is-visible');
     });
-    media.addEventListener('pointermove', (event) => {
+    visual.addEventListener('pointermove', (event) => {
+      cursor.classList.add('is-visible');
       moveX(event.clientX + 16);
       moveY(event.clientY + 16);
     });
-    media.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+    visual.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
   });
 }
 
