@@ -1,31 +1,51 @@
 <!-- Home NeoWeb - Optimizado para SEO -->
 
 <!-- Hero -->
-<section class="hero-section-enhanced">
-  <div class="hero-video-background" aria-hidden="true">
-    <video
-      #heroVideo
-      class="hero-video"
-      muted
-      loop
-      playsinline
-      preload="none">
-    </video>
-    <div class="hero-video-overlay" aria-hidden="true"></div>
-  </div>
-  <div class="container">
-    <div class="hero-content">
-      <h1 class="hero-title-enhanced">
-        Agencia digital en Perú<br>para hacer crecer tu negocio
-      </h1>
-      <a routerLink="/contacto" class="hero-cta">Contactar</a>
-      <p class="hero-description-enhanced">
-        Páginas web y software a medida para que más clientes te encuentren, te escriban y tu negocio funcione ordenado. Hechos desde cero, rápidos y pensados para vender.
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title">Páginas web y<br>software a medida</h1>
+      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Hago webs y sistemas desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
+      <div class="hero-actions">
+        <a routerLink="/contacto" class="hero-button">
+          <span>Cotizar mi proyecto</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
+      </div>
+      <p class="hero-proof">
+        <span class="hero-proof-dot" aria-hidden="true"></span>
+        {{ heroProjectCount }} proyectos entregados y funcionando
       </p>
     </div>
   </div>
-</section>
 
+  <!-- Las webs reales pasan solas, como si alguien las recorriera -->
+  <div class="hero-wall" aria-label="Webs hechas por NeoWeb">
+    <div *ngFor="let column of heroColumns; let c = index" class="hero-col" [class.is-reverse]="c === 1">
+      <div class="hero-track">
+        <ng-container *ngFor="let copy of [0, 1]">
+          <a
+            *ngFor="let shot of column"
+            class="hero-shot"
+            [routerLink]="['/portafolio', shot.id]"
+            [attr.tabindex]="copy === 1 ? -1 : null"
+            [attr.aria-hidden]="copy === 1 ? true : null"
+            [attr.aria-label]="copy === 1 ? null : 'Ver el proyecto ' + shot.title">
+            <img
+              [src]="shot.image"
+              [alt]="copy === 1 ? '' : 'Captura de la web de ' + shot.title"
+              width="720"
+              [attr.height]="shot.height"
+              [attr.loading]="c === 0 && copy === 0 ? 'eager' : 'lazy'"
+              decoding="async">
+            <span class="hero-shot-label" aria-hidden="true">{{ shot.title }} <span class="material-icons">arrow_outward</span></span>
+          </a>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Servicios -->
 <section

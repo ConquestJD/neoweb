@@ -48,57 +48,92 @@ export function initHomeGsapAnimations(
 }
 
 function setupHero(root: HTMLElement) {
-  const section = root.querySelector('.hero-section-enhanced');
+  const section = root.querySelector<HTMLElement>('#hero');
   if (!section) return;
 
-  const video = section.querySelector('.hero-video');
-  const overlay = section.querySelector('.hero-video-overlay');
-  const title = section.querySelector('.hero-title-enhanced');
-  const cta = section.querySelector('.hero-cta');
-  const desc = section.querySelector('.hero-description-enhanced');
+  const title = section.querySelector('.hero-title');
+  const rest = section.querySelectorAll('.hero-lead, .hero-actions, .hero-proof');
+  const cols = Array.from(section.querySelectorAll<HTMLElement>('.hero-col'));
 
-  gsap.set([title, cta, desc].filter(Boolean), { opacity: 0, y: 36 });
-  if (video) gsap.set(video, { scale: 1.12, opacity: 0.35 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-
+  // Entrada: el título se descubre, luego el texto y las columnas suben una tras otra
   const tl = gsap.timeline({ defaults: { ease: EASE } });
-
-  if (video) {
-    tl.to(video, { scale: 1, opacity: 1, duration: 1.8, ease: EASE_SOFT }, 0);
-  }
-  if (overlay) {
-    tl.to(overlay, { opacity: 1, duration: 1.2 }, 0.15);
-  }
   if (title) {
     tl.fromTo(
       title,
-      { opacity: 0, y: 56, clipPath: 'inset(0 0 100% 0)' },
+      { opacity: 0, y: 48, clipPath: 'inset(0 0 100% 0)' },
       {
         opacity: 1,
         y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.15,
+        clipPath: 'inset(0% 0% -0.3em 0%)',
+        duration: 1.1,
         ease: EASE_EXPO,
         onComplete: () => gsap.set(title, { clipPath: 'none' })
       },
-      0.35
+      0.15
     );
   }
-  if (cta) {
-    tl.fromTo(
-      cta,
-      { opacity: 0, scale: 0.82, y: 24 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.75, ease: 'back.out(1.6)' },
-      0.75
-    );
+  tl.from(rest, { opacity: 0, y: 24, duration: 0.7, stagger: 0.08 }, 0.5)
+    .from(cols, { yPercent: 18, opacity: 0, duration: 1.3, stagger: 0.12, ease: EASE_EXPO }, 0.2);
+
+  // Cada columna pasa sola; la del medio va al revés
+  const loops = cols.map((col, i) => {
+    const track = col.querySelector<HTMLElement>('.hero-track');
+    if (!track) return null;
+    const reverse = col.classList.contains('is-reverse');
+    const duration = 46 + i * 8;
+    return reverse
+      ? gsap.fromTo(track, { yPercent: -50 }, { yPercent: 0, duration, ease: 'none', repeat: -1 })
+      : gsap.fromTo(track, { yPercent: 0 }, { yPercent: -50, duration, ease: 'none', repeat: -1 });
+  }).filter((tween): tween is gsap.core.Tween => tween !== null);
+
+  const setSpeed = (speed: number, duration = 0.8) => {
+    loops.forEach((loop) => gsap.to(loop, { timeScale: speed, duration, ease: 'power2.out', overwrite: true }));
+  };
+
+  // Al pasar el mouse por las webs van más lento para poder mirarlas
+  const wall = section.querySelector<HTMLElement>('.hero-wall');
+  wall?.addEventListener('pointerenter', () => setSpeed(0.15));
+  wall?.addEventListener('pointerleave', () => setSpeed(1));
+
+  // Al hacer scroll se aceleran un momento y vuelven a su ritmo
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'top top',
+    end: 'bottom top',
+    onUpdate: (self) => {
+      if (wall?.matches(':hover')) return;
+      const boost = 1 + Math.min(6, Math.abs(self.getVelocity()) / 300);
+      loops.forEach((loop) => {
+        loop.timeScale(boost);
+        gsap.to(loop, { timeScale: 1, duration: 1.2, ease: 'power2.out', overwrite: true });
+      });
+    }
+  });
+
+  // El muro se aleja un poco al bajar
+  if (wall) {
+    gsap.to(wall, {
+      yPercent: -8,
+      opacity: 0.6,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
+    });
   }
-  if (desc) {
-    tl.fromTo(
-      desc,
-      { opacity: 0, y: 20, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.85 },
-      0.95
-    );
+
+  // El botón principal se acerca al cursor
+  const button = section.querySelector<HTMLElement>('.hero-button');
+  if (button && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const moveX = gsap.quickTo(button, 'x', { duration: 0.5, ease: 'power3.out' });
+    const moveY = gsap.quickTo(button, 'y', { duration: 0.5, ease: 'power3.out' });
+    button.addEventListener('pointermove', (event) => {
+      const box = button.getBoundingClientRect();
+      moveX((event.clientX - (box.left + box.width / 2)) * 0.2);
+      moveY((event.clientY - (box.top + box.height / 2)) * 0.3);
+    });
+    button.addEventListener('pointerleave', () => {
+      moveX(0);
+      moveY(0);
+    });
   }
 }
 

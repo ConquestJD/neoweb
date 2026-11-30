@@ -71,7 +71,6 @@ type HomePortfolioProject = {
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('class.gsap-enabled') gsapEnabled = false;
 
-  @ViewChild('heroVideo') heroVideo?: ElementRef<HTMLVideoElement>;
 
   private readonly pageTitle =
     'Agencia Digital en Perú | Desarrollo Web y Software a Medida | NeoWeb';
@@ -93,6 +92,23 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   faqVisible = false;
   faqIntroDone = false;
   activeFaqIndex = 0;
+
+  // Hero: webs reales que pasan solas en tres columnas
+  readonly heroProjectCount = 7;
+  readonly heroColumns: { id: string; title: string; image: string; height: number }[][] = [
+    [
+      { id: 'liceum', title: 'LICEUM', image: '/assets/portfolio/scrolls/liceum-scroll.webp', height: 1606 },
+      { id: 'omed', title: 'OMED', image: '/assets/portfolio/scrolls/omed-scroll.webp', height: 1835 }
+    ],
+    [
+      { id: 'yachaytambo', title: 'Yachay Tambo', image: '/assets/portfolio/scrolls/yachaytambo-scroll.webp', height: 2483 },
+      { id: 'omed-financial', title: 'Gestión OMED', image: '/assets/home/servicios/gestion-omed.webp', height: 450 }
+    ],
+    [
+      { id: 'hombre-universal', title: 'Hombre Universal', image: '/assets/portfolio/scrolls/hombreuniversal-scroll.webp', height: 1353 },
+      { id: 'sml-web', title: 'Santa María Laura', image: '/assets/portfolio/scrolls/sml-scroll.webp', height: 3556 }
+    ]
+  ];
 
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [
@@ -266,7 +282,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private gsapCleanup: (() => void) | null = null;
 
   ngAfterViewInit() {
-    this.initHeroVideo();
 
     if (!this.prefersReducedMotion()) {
       // Desactiva keyframes CSS antes de montar timelines GSAP
@@ -327,65 +342,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private markFaqIntroDone() {
     this.faqVisible = true;
     this.faqIntroDone = true;
-  }
-
-  private initHeroVideo() {
-    const video = this.heroVideo?.nativeElement;
-    if (!video || !this.shouldLoadHeroVideo()) {
-      return;
-    }
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-    video.src = '/assets/home/hero.mp4';
-
-    const tryPlay = () => {
-      if (this.destroyed) {
-        return;
-      }
-      video.play().catch(() => {});
-    };
-
-    if (video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-      tryPlay();
-      return;
-    }
-
-    video.addEventListener('canplay', tryPlay, { once: true });
-    video.load();
-  }
-
-  private shouldLoadHeroVideo(): boolean {
-    if (typeof window === 'undefined' || this.prefersReducedMotion()) {
-      return false;
-    }
-
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      return false;
-    }
-
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-
-    if (connection?.saveData) {
-      return false;
-    }
-
-    return true;
-  }
-
-  private stopHeroVideo() {
-    const video = this.heroVideo?.nativeElement;
-    if (!video) {
-      return;
-    }
-
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
   }
 
   @HostListener('window:scroll', [])
@@ -553,6 +509,5 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this.initTimeout = null;
     }
 
-    this.stopHeroVideo();
   }
 }
