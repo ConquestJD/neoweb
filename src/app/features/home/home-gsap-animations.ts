@@ -225,73 +225,101 @@ function setupCompactStory(
 }
 
 function setupWhy(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.why-neoweb-section');
-  const showcase = root.querySelector('#why-showcase');
-  if (!section || !showcase) return;
+  const section = root.querySelector<HTMLElement>('#reasons-section');
+  if (!section) return;
 
-  const compact = window.matchMedia('(max-width: 768px)').matches;
-  if (compact) {
-    setupCompactStory(showcase, '.why-showcase-bg-layer', onComplete);
-    return;
-  }
-
-  const bg = showcase.querySelector('.why-showcase-bg');
-  const mask = showcase.querySelector('.why-showcase-mask');
-  const title = showcase.querySelector('.why-neoweb-label');
-  const items = showcase.querySelectorAll('.why-list-item');
-  const detail = showcase.querySelector('.why-showcase-detail');
-  const points = showcase.querySelectorAll('.why-showcase-points li');
-
-  gsap.set(title, { opacity: 0, y: 30 });
-  gsap.set(items, { opacity: 0, x: -36 });
-  gsap.set(detail, { opacity: 0, x: 40 });
-  gsap.set(points, { opacity: 0, y: 12 });
-  if (bg) gsap.set(bg, { scale: 1.14, opacity: 0 });
-  if (mask) gsap.set(mask, { opacity: 0 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: showcase,
-      start: 'top 68%',
-      once: true
-    },
+  gsap.from(section.querySelectorAll('.reasons-header > *'), {
+    opacity: 0,
+    y: 28,
+    duration: 0.8,
+    stagger: 0.08,
+    ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 78%', once: true },
     onComplete: () => onComplete?.()
   });
 
-  if (bg) {
-    tl.to(bg, { scale: 1, opacity: 1, duration: 1.4, ease: EASE_SOFT }, 0);
-  }
-  if (mask) {
-    tl.to(mask, { opacity: 1, duration: 0.8 }, 0.2);
-  }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 40, letterSpacing: '0.2em' },
-      { opacity: 1, y: 0, letterSpacing: '0.08em', duration: 0.9 },
-      0.25
-    );
-  }
-  if (items.length) {
-    tl.to(
-      items,
+  section.querySelectorAll<HTMLElement>('.reason').forEach((reason) => {
+    const visual = reason.querySelector<HTMLElement>('.reason-visual');
+    const text = reason.querySelectorAll('.reason-text > *');
+    if (!visual) return;
+
+    // El escenario se abre desde el centro y el texto entra por partes
+    gsap.fromTo(
+      visual,
+      { clipPath: 'inset(8% 8% round 8px)', opacity: 0 },
       {
+        clipPath: 'inset(0% 0% round 8px)',
         opacity: 1,
-        x: 0,
-        duration: 0.65,
-        stagger: 0.09,
-        ease: EASE_EXPO
-      },
-      0.4
+        duration: 1.1,
+        ease: EASE_EXPO,
+        scrollTrigger: { trigger: reason, start: 'top 80%', once: true }
+      }
     );
-  }
-  if (detail) {
-    tl.to(detail, { opacity: 1, x: 0, duration: 0.8 }, 0.65);
-  }
-  if (points.length) {
-    tl.to(points, { opacity: 1, y: 0, duration: 0.45, stagger: 0.07 }, 0.85);
-  }
+    gsap.from(text, {
+      opacity: 0,
+      y: 28,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: EASE,
+      scrollTrigger: { trigger: reason, start: 'top 72%', once: true }
+    });
+
+    // Cada escena se representa cuando llega a la mitad de la pantalla
+    const tl = gsap.timeline({
+      defaults: { ease: EASE },
+      scrollTrigger: { trigger: visual, start: 'top 60%', once: true }
+    });
+
+    switch (reason.dataset['visual']) {
+      case 'chat': {
+        const msgs = visual.querySelectorAll<HTMLElement>('.rv-msg');
+        const typing = visual.querySelector<HTMLElement>('.rv-typing');
+        const last = msgs[msgs.length - 1];
+        gsap.set(msgs, { opacity: 0, y: 16, scale: 0.96 });
+        tl.to(msgs[0], { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 0.3)
+          .to(msgs[1], { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 1.1);
+        if (typing) {
+          tl.set(typing, { display: 'inline-flex' }, 1.8).set(typing, { display: 'none' }, 3.1);
+        }
+        tl.to(last, { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 3.1);
+        break;
+      }
+      case 'code': {
+        const lines = visual.querySelectorAll('.rv-line');
+        gsap.set(lines, { opacity: 0, x: -10 });
+        tl.to(lines, { opacity: 1, x: 0, duration: 0.35, stagger: 0.14 }, 0.2);
+        break;
+      }
+      case 'search': {
+        const query = visual.querySelector<HTMLElement>('.rv-search-query');
+        const results = visual.querySelectorAll('.rv-result');
+        const full = query?.dataset['query'] ?? '';
+        gsap.set(results, { opacity: 0, y: 20 });
+        if (query) {
+          query.textContent = '';
+          const typed = { n: 0 };
+          tl.to(typed, {
+            n: full.length,
+            duration: full.length * 0.06,
+            ease: 'none',
+            onUpdate: () => { query.textContent = full.slice(0, Math.round(typed.n)); }
+          }, 0.3);
+        }
+        tl.to(results, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15 }, '+=0.3');
+        break;
+      }
+      case 'mail': {
+        const rows = visual.querySelectorAll('.rv-mail-row, .rv-mail-body');
+        const mark = visual.querySelector<HTMLElement>('mark');
+        gsap.set(rows, { opacity: 0, y: 12 });
+        tl.to(rows, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12 }, 0.2);
+        if (mark) {
+          tl.fromTo(mark, { '--mark': '0%' }, { '--mark': '100%', duration: 0.7, ease: 'power2.inOut' }, '+=0.1');
+        }
+        break;
+      }
+    }
+  });
 }
 
 function setupPortfolio(root: HTMLElement, onComplete?: () => void) {

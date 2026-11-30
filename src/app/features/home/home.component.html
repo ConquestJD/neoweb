@@ -87,86 +87,89 @@
 </section>
 
 <!-- Por qué NeoWeb -->
-<section class="why-neoweb-section">
-  <div
-    class="why-story"
-    #whyStory
-    [style.--steps]="diferenciales.length">
-    <div
-      class="why-showcase why-sticky"
-      id="why-showcase"
-      [class.why-entered]="whyShowcaseEntered"
-      [class.why-bg-revealed]="whyBgRevealed">
-      <div class="why-showcase-bg" aria-hidden="true">
-        <div
-          *ngFor="let diferencial of diferenciales; let i = index"
-          class="why-showcase-bg-layer"
-          [class.is-active]="i === activeDiferencialIndex"
-          [class.is-past]="i < activeDiferencialIndex"
-          [style.background-image]="isStoryLayerReady(i, activeDiferencialIndex) ? storyImage(diferencial.image) : null">
-        </div>
-      </div>
-      <div class="why-showcase-mask" aria-hidden="true"></div>
+<section class="reasons-section" id="reasons-section" aria-labelledby="reasons-title">
+  <div class="container">
+    <header class="reasons-header">
+      <h2 id="reasons-title">Por qué trabajar conmigo</h2>
+      <p>Trabajo solo, así que cada proyecto pasa por mis manos de principio a fin.</p>
+    </header>
 
-      <div class="why-showcase-inner">
-        <div class="why-neoweb-header">
-          <h2 class="why-neoweb-label" [class.is-revealed]="whyTitleRevealed">Por qué NeoWeb</h2>
-        </div>
-
-        <div class="why-showcase-body">
-          <ul class="why-list">
-            <li *ngFor="let diferencial of diferenciales; let i = index">
-              <button
-                type="button"
-                class="why-list-item"
-                [class.is-revealed]="i < whyRevealedListCount"
-                [class.is-active]="i === activeDiferencialIndex"
-                (mouseenter)="setActiveDiferencial(i)"
-                (focus)="setActiveDiferencial(i)"
-                (click)="setActiveDiferencial(i)">
-                <span class="why-list-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-                <span class="why-list-title">{{ diferencial.title }}</span>
-              </button>
+    <div class="reasons-list">
+      <article
+        *ngFor="let reason of reasons; let i = index"
+        class="reason"
+        [class.is-flipped]="i % 2 === 1"
+        [attr.data-visual]="reason.visual">
+        <div class="reason-text">
+          <span class="reason-number" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ reason.title }}</h3>
+          <p class="reason-description">{{ reason.description }}</p>
+          <ul class="reason-points">
+            <li *ngFor="let point of reason.points">
+              <span class="material-icons" aria-hidden="true">check</span>
+              {{ point }}
             </li>
           </ul>
+        </div>
 
-          <div class="why-showcase-detail" [class.is-revealed]="whyDetailRevealed">
-            <p class="why-showcase-description">{{ diferenciales[activeDiferencialIndex].description }}</p>
-            <ul class="why-showcase-points">
-              <li *ngFor="let point of diferenciales[activeDiferencialIndex].points">
-                <span class="material-icons">check</span>
-                {{ point }}
-              </li>
-            </ul>
+        <div class="reason-visual" [ngSwitch]="reason.visual" aria-hidden="true">
+          <!-- Conversación directa -->
+          <div *ngSwitchCase="'chat'" class="rv-chat">
+            <div class="rv-chat-head">
+              <span class="rv-avatar">JD</span>
+              <div>
+                <strong>Juan Diego</strong>
+                <span>Desarrollador de tu web</span>
+              </div>
+            </div>
+            <div class="rv-chat-body">
+              <p class="rv-msg rv-msg-in">Hola, ¿puedes cambiar el horario de atención en la web? Ahora abrimos los sábados.<time>10:12</time></p>
+              <p class="rv-msg rv-msg-out">Claro, dame unos minutos.<time>10:14</time></p>
+              <span class="rv-typing"><i></i><i></i><i></i></span>
+              <p class="rv-msg rv-msg-out">Listo, ya está publicado. Revísalo desde tu celular.<time>10:31</time></p>
+            </div>
+          </div>
+
+          <!-- Código propio -->
+          <div *ngSwitchCase="'code'" class="rv-code">
+            <div class="rv-code-tab">inicio.component.ts</div>
+            <pre class="rv-code-body"><code><span class="rv-line"><b class="k">&#64;Component</b>({{ '{' }}</span>
+<span class="rv-line">  selector: <b class="s">'app-inicio'</b>,</span>
+<span class="rv-line">  templateUrl: <b class="s">'./inicio.html'</b></span>
+<span class="rv-line">{{ '}' }})</span>
+<span class="rv-line"><b class="k">export class</b> <b class="t">Inicio</b> {{ '{' }}</span>
+<span class="rv-line">  titulo = <b class="s">'Tu negocio, en línea'</b>;</span>
+<span class="rv-line">  horario = <b class="s">'Lun a sáb, 9 a 18 h'</b>;</span>
+<span class="rv-line">  escribeme = <b class="s">'WhatsApp'</b>;</span>
+<span class="rv-line">{{ '}' }}<span class="rv-caret"></span></span></code></pre>
+          </div>
+
+          <!-- Que te encuentren -->
+          <div *ngSwitchCase="'search'" class="rv-search">
+            <div class="rv-search-box">
+              <span class="material-icons">search</span>
+              <span class="rv-search-query" data-query="cursos de cirugía en cusco">cursos de cirugía en cusco</span>
+            </div>
+            <div class="rv-result">
+              <span class="rv-result-url">liceum.pe › cursos</span>
+              <span class="rv-result-title">Cursos de Cirugía Laparoscópica, Endoscópica y Robótica en Cusco</span>
+              <span class="rv-result-desc">Formación especializada con cirugías en vivo, endotraining avanzado y certificación internacional.</span>
+            </div>
+            <div class="rv-result rv-result-ghost"><i></i><i></i><i></i></div>
+          </div>
+
+          <!-- Correo con tu dominio -->
+          <div *ngSwitchCase="'mail'" class="rv-mail">
+            <div class="rv-mail-row"><span>De</span><strong>contacto<mark>&#64;tunegocio.pe</mark></strong></div>
+            <div class="rv-mail-row"><span>Para</span>cliente&#64;gmail.com</div>
+            <div class="rv-mail-row"><span>Asunto</span>Tu cotización está lista</div>
+            <div class="rv-mail-body">
+              <p>Hola, te envío el detalle de lo que conversamos.</p>
+              <p>Quedo atento a tus comentarios.</p>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="why-story-ui" aria-live="polite">
-        <div class="home-story-progress" aria-hidden="true">
-          <span
-            *ngFor="let diferencial of diferenciales; let i = index"
-            [class.is-active]="i === activeDiferencialIndex"
-            [class.is-done]="i < activeDiferencialIndex"></span>
-        </div>
-        <div class="home-story-copy">
-          <div *ngFor="let n of [whyCopyNonce]" class="home-story-copy-inner">
-            <p class="home-story-kicker">Por qué NeoWeb</p>
-            <p class="home-story-index">
-              {{ (activeDiferencialIndex + 1).toString().padStart(2, '0') }}
-              <span>/ {{ diferenciales.length.toString().padStart(2, '0') }}</span>
-            </p>
-            <h3 class="home-story-title">{{ diferenciales[activeDiferencialIndex].title }}</h3>
-            <p class="home-story-desc">{{ diferenciales[activeDiferencialIndex].description }}</p>
-            <ul class="home-story-points">
-              <li *ngFor="let point of diferenciales[activeDiferencialIndex].points">
-                <span class="material-icons" aria-hidden="true">check</span>
-                {{ point }}
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>

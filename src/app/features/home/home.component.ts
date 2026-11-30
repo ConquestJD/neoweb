@@ -69,7 +69,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('heroVideo') heroVideo?: ElementRef<HTMLVideoElement>;
   @ViewChild('portfolioGrid') portfolioGrid?: ElementRef<HTMLElement>;
-  @ViewChild('whyStory') whyStory?: ElementRef<HTMLElement>;
   @ViewChild('processStory') processStory?: ElementRef<HTMLElement>;
 
   private readonly pageTitle =
@@ -86,15 +85,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   scrollY = 0;
-  activeDiferencialIndex = 0;
   servicesVisible = false;
   servicesIntroDone = false;
-  whyShowcaseEntered = false;
-  whyTitleRevealed = false;
-  whyRevealedListCount = 0;
-  whyBgRevealed = false;
-  whyDetailRevealed = false;
-  whyCopyNonce = 0;
   processCopyNonce = 0;
   ctaVisible = false;
   portfolioVisible = false;
@@ -146,48 +138,31 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   // Diferenciales para showcase interactivo
-  diferenciales = [
+  // Por qué trabajar conmigo: cada razón tiene su propia escena
+  readonly reasons: { title: string; description: string; points: string[]; visual: 'chat' | 'code' | 'search' | 'mail' }[] = [
     {
-      title: 'Diseño web a tu medida',
-      description: 'Cada sección, color y estructura está pensada estratégicamente para tu marca: identidad visual propia y una experiencia que guía al usuario hacia la conversión.',
-      icon: 'palette',
-      points: ['Identidad visual propia', 'UX pensado para convertir'],
-      image: '/assets/home/por que neoweb/diseño web.webp'
+      title: 'Hablas directo conmigo',
+      description: 'Sin vendedores ni intermediarios. Me escribes por WhatsApp o correo y te responde quien hace tu web. Los primeros 30 días después de publicar, los ajustes chicos van sin costo.',
+      points: ['Te responde quien programa tu web', '30 días de ajustes incluidos'],
+      visual: 'chat'
     },
     {
-      title: 'Código real, no plantillas',
-      description: 'Construyo tu página desde cero con código personalizado, sin plantillas, sin Wix, sin WordPress. Esto garantiza rendimiento, seguridad y un diseño único para tu negocio.',
-      icon: 'code',
-      points: ['Sin Wix ni WordPress', 'Mejor rendimiento y seguridad'],
-      image: '/assets/home/por que neoweb/codigo real.webp'
+      title: 'Código propio, sin plantillas',
+      description: 'Hago tu web desde cero, sin Wix ni WordPress. Así carga rápido en el celular, no depende de plugins y se ve como tu marca, no como una plantilla más.',
+      points: ['Sin Wix ni WordPress', 'Rápida en el celular'],
+      visual: 'code'
     },
     {
-      title: 'Correo empresarial profesional',
-      description: 'Configuro tu correo corporativo con el dominio de tu negocio, para que tu marca se vea más seria y confiable en cada comunicación.',
-      icon: 'alternate_email',
-      points: ['nombre@tuempresa.com', 'Mayor credibilidad'],
-      image: '/assets/home/por que neoweb/correo empresarial.webp'
+      title: 'Hecha para que te encuentren',
+      description: 'Desde el inicio la armo para que Google la entienda: títulos, descripciones, velocidad y textos que responden lo que tu cliente busca.',
+      points: ['Estructura que los buscadores entienden', 'Textos pensados en lo que buscan tus clientes'],
+      visual: 'search'
     },
     {
-      title: 'Optimización SEO desde la base',
-      description: 'Estructuro el sitio para que los buscadores lo entiendan desde el día uno: metadatos, velocidad y contenido pensado para posicionar.',
-      icon: 'travel_explore',
-      points: ['Estructura indexable', 'Mejor posicionamiento'],
-      image: '/assets/home/por que neoweb/seo.webp'
-    },
-    {
-      title: 'Velocidad y rendimiento',
-      description: 'Optimizo cada recurso para que tu página cargue rápido en cualquier dispositivo, mejorando la experiencia y el posicionamiento.',
-      icon: 'speed',
-      points: ['Carga rápida', 'Optimizado para móvil'],
-      image: '/assets/home/por que neoweb/velocidad.webp'
-    },
-    {
-      title: 'Soporte y acompañamiento',
-      description: 'Te acompaño en todo el proceso: mejoras, recomendaciones, actualizaciones y soporte técnico rápido cuando lo necesites.',
-      icon: 'support_agent',
-      points: ['Comunicación directa', 'Mejoras continuas'],
-      image: '/assets/home/por que neoweb/soporte.webp'
+      title: 'Tu correo con tu nombre',
+      description: 'Configuro tu correo con el dominio de tu negocio, para que tus clientes reciban mensajes de contacto@tunegocio.pe y no de una cuenta gratuita.',
+      points: ['contacto@tunegocio.pe', 'Más confianza en cada mensaje'],
+      visual: 'mail'
     }
   ];
 
@@ -547,7 +522,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private servicesIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private portfolioIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private faqIntroTimeout: ReturnType<typeof setTimeout> | null = null;
-  private whyIntroTimeouts: ReturnType<typeof setTimeout>[] = [];
   private destroyed = false;
   private lastScrollTime = 0;
   private readonly scrollThrottle = 100;
@@ -597,7 +571,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         onServicesComplete: () => this.ngZone.run(() => {
           this.servicesIntroDone = true;
         }),
-        onWhyComplete: () => this.ngZone.run(() => this.markWhyIntroDone()),
         onPortfolioComplete: () => this.ngZone.run(() => this.markPortfolioIntroDone()),
         onFaqComplete: () => this.ngZone.run(() => this.markFaqIntroDone()),
         onCtaComplete: () => this.ngZone.run(() => {
@@ -607,19 +580,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.bindHomeStoryScroll();
-    if (this.isCompactHome()) {
-      this.markWhyIntroDone();
-    }
   }
 
   private revealAllSectionsInstant() {
     this.servicesVisible = true;
     this.servicesIntroDone = true;
-    this.whyShowcaseEntered = true;
-    this.whyTitleRevealed = true;
-    this.whyRevealedListCount = this.diferenciales.length;
-    this.whyBgRevealed = true;
-    this.whyDetailRevealed = true;
     this.portfolioVisible = true;
     this.portfolioIntroDone = true;
     this.faqVisible = true;
@@ -631,14 +596,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private markServicesIntroDone() {
     this.servicesVisible = true;
     this.servicesIntroDone = true;
-  }
-
-  private markWhyIntroDone() {
-    this.whyShowcaseEntered = true;
-    this.whyTitleRevealed = true;
-    this.whyRevealedListCount = this.diferenciales.length;
-    this.whyBgRevealed = true;
-    this.whyDetailRevealed = true;
   }
 
   private markPortfolioIntroDone() {
@@ -735,12 +692,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   checkScroll() {
     if (this.destroyed || this.gsapEnabled) {
       return;
-    }
-
-    if (!this.whyShowcaseEntered) {
-      this.animateOnScroll('why-showcase', () => {
-        this.playWhyShowcaseIntro();
-      });
     }
 
     if (!this.servicesVisible) {
@@ -865,59 +816,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }, 1300);
   }
 
-  private playWhyShowcaseIntro() {
-    if (this.whyShowcaseEntered || this.destroyed) {
-      return;
-    }
-
-    this.whyShowcaseEntered = true;
-
-    const prefersReducedMotion = typeof window !== 'undefined'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      this.whyTitleRevealed = true;
-      this.whyRevealedListCount = this.diferenciales.length;
-      this.whyBgRevealed = true;
-      this.whyDetailRevealed = true;
-      return;
-    }
-
-    this.scheduleWhyIntro(120, () => {
-      this.whyTitleRevealed = true;
-    });
-
-    const listStart = 520;
-    const listStagger = 110;
-
-    this.diferenciales.forEach((_, index) => {
-      this.scheduleWhyIntro(listStart + index * listStagger, () => {
-        this.whyRevealedListCount = index + 1;
-      });
-    });
-
-    const bgDelay = listStart + this.diferenciales.length * listStagger + 320;
-    this.scheduleWhyIntro(bgDelay, () => {
-      this.whyBgRevealed = true;
-      this.whyDetailRevealed = true;
-    });
-  }
-
-  private scheduleWhyIntro(delayMs: number, callback: () => void) {
-    const timeoutId = setTimeout(() => {
-      if (!this.destroyed) {
-        callback();
-      }
-    }, delayMs);
-
-    this.whyIntroTimeouts.push(timeoutId);
-  }
-
-  private clearWhyIntroTimeouts() {
-    this.whyIntroTimeouts.forEach(clearTimeout);
-    this.whyIntroTimeouts = [];
-  }
-
   @HostListener('window:resize')
   onResize() {
     if (this.destroyed) {
@@ -951,12 +849,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         this.storyScrollRaf = requestAnimationFrame(() => {
           this.storyScrollRaf = 0;
           this.syncStoryIndex(
-            this.whyStory?.nativeElement,
-            this.diferenciales.length,
-            'activeDiferencialIndex',
-            'whyCopyNonce'
-          );
-          this.syncStoryIndex(
             this.processStory?.nativeElement,
             this.processSteps.length,
             'activeProcessIndex',
@@ -986,8 +878,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private syncStoryIndex(
     el: HTMLElement | undefined,
     steps: number,
-    indexKey: 'activeDiferencialIndex' | 'activeProcessIndex',
-    nonceKey: 'whyCopyNonce' | 'processCopyNonce'
+    indexKey: 'activeProcessIndex',
+    nonceKey: 'processCopyNonce'
   ) {
     if (!el || steps < 1) {
       return;
@@ -1018,10 +910,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this[indexKey] = next;
       this[nonceKey] += 1;
     });
-  }
-
-  setActiveDiferencial(index: number) {
-    this.activeDiferencialIndex = index;
   }
 
   setActiveProcess(index: number) {
@@ -1059,7 +947,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy() {
     this.destroyed = true;
     this.teardownPortfolioScrollListeners();
-    this.clearWhyIntroTimeouts();
     this.unbindHomeStoryScroll();
 
     if (this.gsapCleanup) {
