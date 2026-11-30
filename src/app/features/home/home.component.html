@@ -113,20 +113,21 @@
         </div>
 
         <div class="reason-visual" [ngSwitch]="reason.visual" aria-hidden="true">
+          <span class="rv-glow"></span>
           <!-- Conversación directa -->
           <div *ngSwitchCase="'chat'" class="rv-chat">
             <div class="rv-chat-head">
               <span class="rv-avatar">JD</span>
               <div>
                 <strong>Juan Diego</strong>
-                <span>Desarrollador de tu web</span>
+                <span class="rv-status"><i></i>En línea</span>
               </div>
             </div>
             <div class="rv-chat-body">
               <p class="rv-msg rv-msg-in">Hola, ¿puedes cambiar el horario de atención en la web? Ahora abrimos los sábados.<time>10:12</time></p>
-              <p class="rv-msg rv-msg-out">Claro, dame unos minutos.<time>10:14</time></p>
+              <p class="rv-msg rv-msg-out">Claro, dame unos minutos.<time>10:14 <span class="material-icons rv-tick">done_all</span></time></p>
               <span class="rv-typing"><i></i><i></i><i></i></span>
-              <p class="rv-msg rv-msg-out">Listo, ya está publicado. Revísalo desde tu celular.<time>10:31</time></p>
+              <p class="rv-msg rv-msg-out">Listo, ya está publicado. Revísalo desde tu celular.<time>10:31 <span class="material-icons rv-tick">done_all</span></time></p>
             </div>
           </div>
 
@@ -166,6 +167,9 @@
             <div class="rv-mail-body">
               <p>Hola, te envío el detalle de lo que conversamos.</p>
               <p>Quedo atento a tus comentarios.</p>
+            </div>
+            <div class="rv-mail-foot">
+              <span class="rv-mail-send"><span class="rv-send-label">Enviar</span><span class="material-icons">send</span></span>
             </div>
           </div>
         </div>

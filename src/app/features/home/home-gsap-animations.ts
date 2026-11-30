@@ -263,6 +263,17 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
       ease: EASE,
       scrollTrigger: { trigger: reason, start: 'top 72%', once: true }
     });
+    // Los checks se marcan uno tras otro
+    gsap.from(reason.querySelectorAll('.reason-points .material-icons'), {
+      scale: 0,
+      rotate: -45,
+      duration: 0.5,
+      stagger: 0.12,
+      ease: 'back.out(2)',
+      scrollTrigger: { trigger: reason, start: 'top 60%', once: true }
+    });
+
+    setupReasonTilt(visual);
 
     // Cada escena se representa cuando llega a la mitad de la pantalla
     const tl = gsap.timeline({
@@ -282,6 +293,10 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
           tl.set(typing, { display: 'inline-flex' }, 1.8).set(typing, { display: 'none' }, 3.1);
         }
         tl.to(last, { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 3.1);
+        // El cliente lee los mensajes: los checks se vuelven azules
+        tl.call(() => {
+          visual.querySelectorAll('.rv-tick').forEach((tick) => tick.classList.add('is-read'));
+        }, [], 4);
         break;
       }
       case 'code': {
@@ -316,9 +331,54 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
         if (mark) {
           tl.fromTo(mark, { '--mark': '0%' }, { '--mark': '100%', duration: 0.7, ease: 'power2.inOut' }, '+=0.1');
         }
+        const send = visual.querySelector<HTMLElement>('.rv-mail-send');
+        if (send) {
+          gsap.set(send, { opacity: 0, y: 12 });
+          tl.to(send, { opacity: 1, y: 0, duration: 0.45 }, '+=0.1')
+            .to(send, { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '+=0.4')
+            .call(() => markMailSent(send, true));
+          // También se puede enviar a mano: vuelve a "Enviar" y se envía de nuevo
+          send.addEventListener('click', () => {
+            markMailSent(send, false);
+            gsap.delayedCall(0.35, () => markMailSent(send, true));
+          });
+        }
         break;
       }
     }
+  });
+}
+
+function markMailSent(send: HTMLElement, sent: boolean) {
+  const label = send.querySelector('.rv-send-label');
+  const icon = send.querySelector('.material-icons');
+  send.classList.toggle('is-sent', sent);
+  if (label) label.textContent = sent ? 'Enviado' : 'Enviar';
+  if (icon) icon.textContent = sent ? 'check' : 'send';
+}
+
+/** El contenido del escenario se inclina hacia el cursor y una luz lo sigue */
+function setupReasonTilt(visual: HTMLElement) {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const content = visual.querySelector<HTMLElement>(':scope > :not(.rv-glow)');
+  if (!content) return;
+
+  gsap.set(content, { transformPerspective: 1000 });
+  const rotateX = gsap.quickTo(content, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+  const rotateY = gsap.quickTo(content, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+
+  visual.addEventListener('pointermove', (event) => {
+    const box = visual.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width;
+    const y = (event.clientY - box.top) / box.height;
+    visual.style.setProperty('--mx', `${x * 100}%`);
+    visual.style.setProperty('--my', `${y * 100}%`);
+    rotateY((x - 0.5) * 8);
+    rotateX((0.5 - y) * 6);
+  });
+  visual.addEventListener('pointerleave', () => {
+    rotateX(0);
+    rotateY(0);
   });
 }
 
