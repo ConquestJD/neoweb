@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, HostBinding } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, HostBinding, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -93,22 +93,26 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   faqIntroDone = false;
   activeFaqIndex = 0;
 
-  // Hero: webs reales que pasan solas en tres columnas
-  readonly heroProjectCount = 7;
-  readonly heroColumns: { id: string; title: string; image: string; height: number }[][] = [
-    [
-      { id: 'liceum', title: 'LICEUM', image: '/assets/portfolio/scrolls/liceum-scroll.webp', height: 1606 },
-      { id: 'omed', title: 'OMED', image: '/assets/portfolio/scrolls/omed-scroll.webp', height: 1835 }
-    ],
-    [
-      { id: 'yachaytambo', title: 'Yachay Tambo', image: '/assets/portfolio/scrolls/yachaytambo-scroll.webp', height: 2483 },
-      { id: 'omed-financial', title: 'Gestión OMED', image: '/assets/home/servicios/gestion-omed.webp', height: 450 }
-    ],
-    [
-      { id: 'hombre-universal', title: 'Hombre Universal', image: '/assets/portfolio/scrolls/hombreuniversal-scroll.webp', height: 1353 },
-      { id: 'sml-web', title: 'Santa María Laura', image: '/assets/portfolio/scrolls/sml-scroll.webp', height: 3556 }
-    ]
+  // Hero: una web real de fondo que cambia sola
+  readonly heroSlides: { id: string; title: string; category: string; image: string; imageMobile?: string; height: number }[] = [
+    { id: 'liceum', title: 'LICEUM', category: 'Cursos de cirugía en Cusco', image: '/assets/home/hero/liceum.webp', imageMobile: '/assets/home/servicios/liceum-movil.webp', height: 900 },
+    { id: 'yachaytambo', title: 'Yachay Tambo', category: 'Retiros vivenciales', image: '/assets/home/hero/yachaytambo.webp', imageMobile: '/assets/home/servicios/yachaytambo-movil.webp', height: 900 },
+    { id: 'sml-web', title: 'Santa María Laura', category: 'Colegio en Abancay', image: '/assets/home/proyectos/santa-maria-laura.webp', height: 900 },
+    { id: 'hombre-universal', title: 'Hombre Universal', category: 'Revista digital', image: '/assets/home/hero/hombre-universal.webp', height: 900 },
+    { id: 'omed-financial', title: 'Gestión OMED', category: 'Sistema clínico y financiero', image: '/assets/home/servicios/gestion-omed.webp', imageMobile: '/assets/home/servicios/gestion-omed-movil.webp', height: 900 }
   ];
+  readonly heroIndex = signal(0);
+  readonly heroPrev = signal(-1);
+
+  showHeroSlide(index: number) {
+    if (index === this.heroIndex()) return;
+    this.heroPrev.set(this.heroIndex());
+    this.heroIndex.set(index);
+  }
+
+  nextHeroSlide() {
+    this.showHeroSlide((this.heroIndex() + 1) % this.heroSlides.length);
+  }
 
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [

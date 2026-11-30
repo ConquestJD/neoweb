@@ -2,47 +2,55 @@
 
 <!-- Hero -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">Páginas web y<br>software a medida</h1>
-      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Hago webs y sistemas desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
-      <div class="hero-actions">
-        <a routerLink="/contacto" class="hero-button">
-          <span>Cotizar mi proyecto</span>
-          <span class="material-icons" aria-hidden="true">arrow_forward</span>
-        </a>
-        <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
-      </div>
-      <p class="hero-proof">
-        <span class="hero-proof-dot" aria-hidden="true"></span>
-        {{ heroProjectCount }} proyectos entregados y funcionando
-      </p>
+  <!-- Una web real de fondo que cambia sola -->
+  <div class="hero-slides" aria-hidden="true">
+    <div
+      *ngFor="let slide of heroSlides; let i = index"
+      class="hero-slide"
+      [class.is-active]="i === heroIndex()"
+      [class.is-prev]="i === heroPrev()">
+      <picture>
+        <source *ngIf="slide.imageMobile" media="(max-width: 767px)" [attr.srcset]="slide.imageMobile">
+        <img [src]="slide.image" alt="" width="1440" [attr.height]="slide.height" [attr.loading]="i === 0 ? 'eager' : 'lazy'" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="container hero-content">
+    <h1 id="hero-title" class="hero-title">Páginas web y<br>software a medida</h1>
+    <p class="hero-lead">NeoWeb es una agencia digital en Perú. Hago webs y sistemas desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
+    <div class="hero-actions">
+      <a routerLink="/contacto" class="hero-button">
+        <span>Cotizar mi proyecto</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
     </div>
   </div>
 
-  <!-- Las webs reales pasan solas, como si alguien las recorriera -->
-  <div class="hero-wall" aria-label="Webs hechas por NeoWeb">
-    <div *ngFor="let column of heroColumns; let c = index" class="hero-col" [class.is-reverse]="c === 1">
-      <div class="hero-track">
-        <ng-container *ngFor="let copy of [0, 1]">
-          <a
-            *ngFor="let shot of column"
-            class="hero-shot"
-            [routerLink]="['/portafolio', shot.id]"
-            [attr.tabindex]="copy === 1 ? -1 : null"
-            [attr.aria-hidden]="copy === 1 ? true : null"
-            [attr.aria-label]="copy === 1 ? null : 'Ver el proyecto ' + shot.title">
-            <img
-              [src]="shot.image"
-              [alt]="copy === 1 ? '' : 'Captura de la web de ' + shot.title"
-              width="720"
-              [attr.height]="shot.height"
-              [attr.loading]="c === 0 && copy === 0 ? 'eager' : 'lazy'"
-              decoding="async">
-            <span class="hero-shot-label" aria-hidden="true">{{ shot.title }} <span class="material-icons">arrow_outward</span></span>
-          </a>
-        </ng-container>
-      </div>
+  <!-- Proyecto que se ve ahora y control para cambiarlo -->
+  <div class="container hero-now">
+    <a class="hero-now-project" [routerLink]="['/portafolio', heroSlides[heroIndex()].id]">
+      <span class="hero-now-label">En pantalla</span>
+      <span class="hero-now-name">
+        <span *ngFor="let n of [heroIndex()]" class="hero-now-title">{{ heroSlides[n].title }}</span>
+        <span class="material-icons" aria-hidden="true">arrow_outward</span>
+      </span>
+      <span class="hero-now-meta">{{ heroSlides[heroIndex()].category }}</span>
+    </a>
+    <div class="hero-dots" role="group" aria-label="Elegir el proyecto de fondo">
+      <button
+        *ngFor="let slide of heroSlides; let i = index"
+        type="button"
+        class="hero-dot"
+        [class.is-active]="i === heroIndex()"
+        [class.is-done]="i < heroIndex()"
+        [attr.aria-label]="'Mostrar ' + slide.title"
+        [attr.aria-pressed]="i === heroIndex()"
+        (click)="showHeroSlide(i)">
+        <span class="hero-dot-fill" (animationend)="nextHeroSlide()"></span>
+      </button>
     </div>
   </div>
 </section>
