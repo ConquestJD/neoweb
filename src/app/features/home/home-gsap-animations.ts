@@ -148,7 +148,7 @@ function setupServices(
 
     tl.fromTo(
       media,
-      { clipPath: isWide ? 'inset(18% 26% round 10px)' : 'inset(22% 9% round 10px)' },
+      { clipPath: isWide ? 'inset(10% 38% round 12px)' : 'inset(16% 20% round 12px)' },
       // Mismo formato al inicio y al final para que el navegador no lo simplifique
       { clipPath: 'inset(0.01% 0.01% round 0.1px)', duration: 1, ease: 'power2.inOut' }
     )

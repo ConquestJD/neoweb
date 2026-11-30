@@ -353,6 +353,11 @@ section {
     rgba(9, 9, 11, 0.45) 68%,
     rgba(9, 9, 11, 0.05) 100%
   );
+  /* Difumina la web solo detrás del texto para que no compita con él */
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 52%, transparent 82%);
+  mask-image: linear-gradient(to top, #000 0%, #000 52%, transparent 82%);
   pointer-events: none;
 }
 
