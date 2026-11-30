@@ -31,11 +31,11 @@ const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
     slug: 'rediseno-paginas-web',
     name: 'Rediseño web',
     summary: 'Ya tienes web y no te trae clientes. La pongo al día, cambio el camino para que te escriban o la hago de nuevo sin perder tu dirección.',
-    project: 'Hombre Universal, revista de ciencia, arte y filosofía',
-    image: '/assets/home/servicios/hombre-universal.webp',
-    imageAlt: 'Página de inicio de hombreuniversal.com con su portada, el autor y los escritos destacados',
+    project: 'Yachay Tambo, retiros vivenciales en el Valle Sagrado y Tacna',
+    image: '/assets/home/servicios/yachaytambo.webp',
+    imageAlt: 'Página de inicio de yachaytambo.pe con el retiro, las montañas del Valle Sagrado y el botón para reservar',
     imageHeight: 3600,
-    imageMobile: '/assets/home/servicios/hombre-universal-movil.webp'
+    imageMobile: '/assets/home/servicios/yachaytambo-movil.webp'
   },
   {
     slug: 'digitalizacion-procesos',
