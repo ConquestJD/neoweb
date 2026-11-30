@@ -383,127 +383,102 @@ function setupReasonTilt(visual: HTMLElement) {
 }
 
 function setupPortfolio(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('#portfolio-section');
+  const section = root.querySelector<HTMLElement>('#portfolio-section');
   if (!section) return;
 
-  const marquee = section.querySelector('.portfolio-marquee');
-  const label = section.querySelector('.portfolio-label');
-  const intro = section.querySelector('.portfolio-intro');
-  const link = section.querySelector('.portfolio-view-all-link');
-  const cards = section.querySelectorAll('.portfolio-card');
+  const items = Array.from(section.querySelectorAll<HTMLElement>('.work-item'));
+  const shots = Array.from(section.querySelectorAll<HTMLElement>('.work-shot'));
+  const stage = section.querySelector<HTMLElement>('.work-stage');
+  const labelName = section.querySelector<HTMLElement>('.work-stage-name');
+  const isWide = window.matchMedia('(min-width: 1024px)').matches;
 
-  gsap.set([marquee, label, intro, link].filter(Boolean), { opacity: 0 });
-  gsap.set(cards, { opacity: 0, y: 64, rotateX: 8 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 70%',
-      once: true
-    },
+  gsap.from(section.querySelectorAll('.work-header h2, .work-header-side > *'), {
+    opacity: 0,
+    y: 28,
+    duration: 0.8,
+    stagger: 0.08,
+    ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 78%', once: true },
     onComplete: () => onComplete?.()
   });
 
-  if (marquee) {
-    tl.fromTo(
-      marquee,
-      { opacity: 0, y: -24 },
-      { opacity: 1, y: 0, duration: 0.8 },
-      0
-    );
-  }
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: EASE_EXPO },
-      0.1
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7 }, 0.25);
-  }
-  if (link) {
-    tl.fromTo(
-      link,
-      { opacity: 0, x: -16 },
-      { opacity: 1, x: 0, duration: 0.55 },
-      0.35
-    );
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.85,
-        stagger: { each: 0.12, from: 'start' },
-        ease: EASE_SOFT
-      },
-      0.4
-    );
+  gsap.from(items, {
+    opacity: 0,
+    y: 40,
+    duration: 0.8,
+    stagger: 0.1,
+    ease: EASE_EXPO,
+    scrollTrigger: { trigger: section.querySelector('.work-list'), start: 'top 80%', once: true }
+  });
 
-    cards.forEach((card, i) => {
-      const media = card.querySelector('.portfolio-card-media');
-      const info = card.querySelector('.portfolio-card-info');
-      const arrow = card.querySelector('.portfolio-card-arrow');
-      if (media) {
-        gsap.fromTo(
-          media,
-          { scale: 1.18 },
-          {
-            scale: 1,
-            duration: 1.2,
-            ease: EASE_SOFT,
-            delay: 0.45 + i * 0.12,
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 70%',
-              once: true
-            }
-          }
-        );
-      }
-      if (info) {
-        gsap.fromTo(
-          info,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            delay: 0.55 + i * 0.12,
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 70%',
-              once: true
-            }
-          }
-        );
-      }
-      if (arrow) {
-        gsap.fromTo(
-          arrow,
-          { opacity: 0, rotate: -25, scale: 0.6 },
-          {
-            opacity: 1,
-            rotate: 0,
-            scale: 1,
-            duration: 0.55,
-            delay: 0.7 + i * 0.12,
-            ease: 'back.out(1.8)',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 70%',
-              once: true
-            }
-          }
-        );
-      }
+  if (!isWide || !stage) return;
+
+  gsap.fromTo(
+    stage,
+    { clipPath: 'inset(12% 12% round 8px)', opacity: 0 },
+    {
+      clipPath: 'inset(0% 0% round 8px)',
+      opacity: 1,
+      duration: 1.2,
+      ease: EASE_EXPO,
+      scrollTrigger: { trigger: stage, start: 'top 85%', once: true }
+    }
+  );
+
+  // La web del proyecto activo se recorre despacio de arriba abajo
+  let pan: gsap.core.Tween | null = null;
+  const startPan = (shot: HTMLElement) => {
+    pan?.kill();
+    const img = shot.querySelector<HTMLImageElement>('img');
+    if (!img || !shot.classList.contains('is-tall')) return;
+    if (!img.complete) {
+      img.addEventListener('load', () => { if (shot.classList.contains('is-active')) startPan(shot); }, { once: true });
+      return;
+    }
+    const distance = Math.min(0, stage.clientHeight - img.offsetHeight);
+    pan = gsap.fromTo(
+      img,
+      { y: 0 },
+      { y: distance, duration: Math.max(6, -distance / 120), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.9 }
+    );
+  };
+
+  let active = 0;
+  const setActive = (index: number) => {
+    if (index === active) return;
+    const previous = shots[active]?.querySelector('img');
+    active = index;
+    items.forEach((item, i) => item.classList.toggle('is-active', i === index));
+    shots.forEach((shot, i) => shot.classList.toggle('is-active', i === index));
+    if (previous) gsap.delayedCall(0.9, () => { if (shots[active]?.querySelector('img') !== previous) gsap.set(previous, { y: 0 }); });
+    startPan(shots[index]);
+
+    // El nombre del botón cambia con un pequeño salto
+    if (labelName) {
+      const title = items[index].querySelector('.work-title')?.textContent ?? '';
+      gsap.timeline()
+        .to(labelName, { yPercent: -100, opacity: 0, duration: 0.18, ease: 'power2.in' })
+        .set(labelName, { textContent: title, yPercent: 100 })
+        .to(labelName, { yPercent: 0, opacity: 1, duration: 0.3, ease: EASE });
+    }
+  };
+
+  items.forEach((item, i) => {
+    item.querySelector('.work-row')?.addEventListener('pointerenter', () => setActive(i));
+    ScrollTrigger.create({
+      trigger: item,
+      start: 'top 60%',
+      end: 'bottom 60%',
+      onEnter: () => setActive(i),
+      onEnterBack: () => setActive(i)
     });
+  });
+
+  const first = shots[0]?.querySelector<HTMLImageElement>('img');
+  if (first && !first.complete) {
+    first.addEventListener('load', () => startPan(shots[0]), { once: true });
+  } else if (shots[0]) {
+    startPan(shots[0]);
   }
 }
 

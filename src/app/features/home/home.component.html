@@ -179,50 +179,52 @@
 </section>
 
 <!-- Portafolio -->
-<section
-  class="portfolio-section"
-  id="portfolio-section"
-  [class.is-visible]="portfolioVisible"
-  [class.is-intro-done]="portfolioIntroDone">
-  <div class="portfolio-marquee" aria-hidden="true" [class.is-revealed]="portfolioVisible">
-    <div class="portfolio-marquee-track">
-      <span *ngFor="let copy of portfolioMarqueeCopies">{{ copy }}</span>
-    </div>
-  </div>
-
-  <div class="portfolio-inner">
-    <div class="portfolio-header">
-      <h2 class="portfolio-label">Portafolio</h2>
-      <div class="portfolio-header-side">
-        <p class="portfolio-intro">Proyectos reales que demuestran experiencia en desarrollo web y soluciones digitales para empresas peruanas.</p>
-        <div class="portfolio-header-actions">
-          <a routerLink="/portafolio" class="portfolio-view-all-link">Ver todo</a>
-        </div>
+<section class="work-section" id="portfolio-section" aria-labelledby="work-title">
+  <div class="container">
+    <header class="work-header">
+      <h2 id="work-title">Proyectos</h2>
+      <div class="work-header-side">
+        <p>Webs que ya están publicadas y funcionando. Elige una para ver cómo la hice.</p>
+        <a routerLink="/portafolio" class="work-all-link">
+          <span>Ver todos los proyectos</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
       </div>
-    </div>
+    </header>
 
-    <div class="portfolio-grid" #portfolioGrid>
-      <a *ngFor="let project of portfolioProjects; let i = index"
-         [routerLink]="['/portafolio', project.id]"
-         class="portfolio-card portfolio-card--scroll"
-         [style.--card-index]="i">
-        <span class="material-icons portfolio-card-arrow">arrow_outward</span>
-        <div class="portfolio-card-media">
-          <img
-            [src]="project.scrollUrl"
-            [alt]="project.title + ' - Proyecto Agencia Digital NeoWeb'"
-            class="portfolio-card-image portfolio-card-image--scroll"
-            loading="eager"
-            decoding="async"
-            fetchpriority="low">
-        </div>
-        <div class="portfolio-card-scrim"></div>
-        <div class="portfolio-card-info">
-          <span class="portfolio-card-category">{{ project.category }}</span>
-          <h3 class="portfolio-card-title">{{ project.title }}</h3>
-          <p class="portfolio-card-result">{{ project.result }}</p>
-        </div>
-      </a>
+    <div class="work-layout">
+      <ol class="work-list">
+        <li *ngFor="let project of portfolioProjects; let i = index" class="work-item" [class.is-active]="i === 0">
+          <a class="work-row" [routerLink]="['/portafolio', project.id]" [attr.data-index]="i">
+            <span class="work-index" aria-hidden="true">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="work-main">
+              <span class="work-title">{{ project.title }}</span>
+              <span class="work-meta">{{ project.category }} · {{ project.place }}</span>
+              <span class="work-result"><span>{{ project.result }}</span></span>
+            </span>
+            <span class="material-icons work-arrow" aria-hidden="true">arrow_outward</span>
+          </a>
+          <span class="work-thumb" aria-hidden="true">
+            <img [src]="project.image" alt="" width="1440" [attr.height]="project.imageHeight" loading="lazy" decoding="async">
+          </span>
+        </li>
+      </ol>
+
+      <div class="work-stage" aria-hidden="true">
+        <a
+          *ngFor="let project of portfolioProjects; let i = index"
+          class="work-shot"
+          [class.is-active]="i === 0"
+          [class.is-tall]="project.imageHeight > 1200"
+          [routerLink]="['/portafolio', project.id]"
+          tabindex="-1">
+          <img [src]="project.image" [alt]="project.imageAlt" width="1440" [attr.height]="project.imageHeight" loading="lazy" decoding="async">
+        </a>
+        <span class="work-stage-label">
+          <span class="work-stage-name">{{ portfolioProjects[0].title }}</span>
+          <span class="material-icons">arrow_outward</span>
+        </span>
+      </div>
     </div>
   </div>
 </section>
