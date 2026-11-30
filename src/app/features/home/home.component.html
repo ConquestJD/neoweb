@@ -339,7 +339,8 @@
             [id]="'faq-q-' + i"
             [attr.aria-controls]="'faq-a-' + i"
             [attr.aria-expanded]="i === activeFaqIndex"
-            (click)="toggleFaq(i)">
+            (click)="toggleFaq(i)"
+            (keydown)="onFaqKeydown($event, i)">
             <span class="faq-question">{{ faq.question }}</span>
             <span class="faq-icon" aria-hidden="true"><span class="material-icons">add</span></span>
           </button>
@@ -353,7 +354,7 @@
           <div class="faq-panel-inner">
             <p class="faq-answer">{{ faq.answer }}</p>
             <div *ngIf="faq.links?.length" class="faq-links">
-              <a *ngFor="let link of faq.links" [routerLink]="link.route" [attr.tabindex]="i === activeFaqIndex ? null : -1">
+              <a *ngFor="let link of faq.links; let k = index" [style.--k]="k" [routerLink]="link.route" [attr.tabindex]="i === activeFaqIndex ? null : -1">
                 <span>{{ link.label }}</span>
                 <span class="material-icons" aria-hidden="true">arrow_forward</span>
               </a>
@@ -366,23 +367,30 @@
 </section>
 
 <!-- CTA Final -->
-<section class="cta-section" id="cta-section" [class.is-visible]="ctaVisible">
+<section class="cta-section" id="cta-section" [class.is-visible]="ctaVisible" aria-labelledby="cta-title">
+  <h2 id="cta-title" class="cta-sr-only">Hablemos de tu proyecto</h2>
   <p class="cta-headline-outline" aria-hidden="true">Impulsa tu negocio<br>en el mercado peruano</p>
+  <p class="cta-headline-fill" aria-hidden="true">Impulsa tu negocio<br>en el mercado peruano</p>
   <div class="cta-container">
-    <div class="cta-magnet-wrap"
-         (mousemove)="onCtaMouseMove($event)"
-         (mouseleave)="onCtaMouseLeave()">
-      <div class="cta-magnet-inner"
-           [class.is-active]="ctaMagnetActive"
-           [style.transform]="'translate(' + ctaMagnetX + 'px, ' + ctaMagnetY + 'px)'">
-        <a routerLink="/contacto" class="cta-magnet-btn">
-          <span>Hablemos</span>
+    <div class="cta-magnet-wrap">
+      <div class="cta-magnet-inner">
+        <a routerLink="/contacto" class="cta-magnet-btn" aria-label="Hablemos: ir a contacto">
+          <span class="cta-label" aria-hidden="true">
+            <span class="cta-label-a">Hablemos</span>
+            <span class="cta-label-b">Escríbeme <span class="material-icons">arrow_outward</span></span>
+          </span>
         </a>
       </div>
     </div>
-    <a routerLink="/portafolio" class="cta-link-secondary">
-      <span>Ver portafolio</span>
-      <span class="material-icons">arrow_forward</span>
-    </a>
+    <div class="cta-links">
+      <a [href]="whatsappUrl" target="_blank" rel="noopener" class="cta-link-secondary">
+        <span>Escribir por WhatsApp</span>
+        <span class="material-icons" aria-hidden="true">arrow_outward</span>
+      </a>
+      <a routerLink="/portafolio" class="cta-link-secondary">
+        <span>Ver proyectos</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
   </div>
 </section>

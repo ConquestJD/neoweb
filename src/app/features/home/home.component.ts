@@ -93,9 +93,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   faqVisible = false;
   faqIntroDone = false;
   activeFaqIndex = 0;
-  ctaMagnetX = 0;
-  ctaMagnetY = 0;
-  ctaMagnetActive = false;
 
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [
@@ -267,7 +264,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private lastScrollTime = 0;
   private readonly scrollThrottle = 100;
   private gsapCleanup: (() => void) | null = null;
-  private ctaMagnetRect: DOMRect | null = null;
 
   ngAfterViewInit() {
     this.initHeroVideo();
@@ -513,35 +509,20 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.destroyed) {
       return;
     }
-    this.ctaMagnetRect = null;
   }
 
   toggleFaq(index: number) {
     this.activeFaqIndex = this.activeFaqIndex === index ? -1 : index;
   }
 
-  onCtaMouseMove(event: MouseEvent) {
-    const wrap = event.currentTarget as HTMLElement;
-    if (!this.ctaMagnetRect) {
-      this.ctaMagnetRect = wrap.getBoundingClientRect();
-    }
-    const rect = this.ctaMagnetRect;
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const maxOffset = window.innerWidth <= 768 ? 12 : 24;
-    const deltaX = (event.clientX - centerX) * 0.18;
-    const deltaY = (event.clientY - centerY) * 0.18;
-
-    this.ctaMagnetX = Math.max(-maxOffset, Math.min(maxOffset, deltaX));
-    this.ctaMagnetY = Math.max(-maxOffset, Math.min(maxOffset, deltaY));
-    this.ctaMagnetActive = true;
-  }
-
-  onCtaMouseLeave() {
-    this.ctaMagnetRect = null;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
+  /** Flechas, Inicio y Fin para pasar de una pregunta a otra */
+  onFaqKeydown(event: KeyboardEvent, index: number) {
+    const last = this.homeFaqs.length - 1;
+    const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = Math.min(last, Math.max(0, next));
+    (this.host.nativeElement.querySelector('#faq-q-' + target) as HTMLElement | null)?.focus();
   }
 
   ngOnDestroy() {
