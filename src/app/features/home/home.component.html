@@ -42,49 +42,47 @@
       <h2 id="services-title">Lo que hago</h2>
       <p>Webs y sistemas hechos desde cero. Estos son los tres servicios, con proyectos que ya están funcionando.</p>
     </header>
+  </div>
 
-    <div class="services-stack">
-      <article
-        *ngFor="let service of services; let i = index"
-        class="services-card"
-        [style.--i]="i"
-        [attr.aria-labelledby]="'service-title-' + i">
-        <div class="services-card-inner">
-          <div class="services-card-text">
-            <h3 [id]="'service-title-' + i">{{ service.name }}</h3>
-            <p class="services-card-summary">{{ service.summary }}</p>
-            <p class="services-card-project">Proyecto: {{ service.project }}</p>
-            <a
-              class="services-card-link"
-              [routerLink]="service.route"
-              [attr.aria-label]="'Ver el servicio de ' + (service.name | lowercase)">
-              <span>Ver el servicio</span>
-              <span class="material-icons" aria-hidden="true">arrow_forward</span>
-            </a>
-          </div>
+  <div class="services-scenes">
+    <article
+      *ngFor="let service of services; let i = index"
+      class="services-scene"
+      [attr.aria-labelledby]="'service-title-' + i">
+      <div class="services-scene-pin">
+        <a
+          class="services-scene-media"
+          [routerLink]="service.route"
+          tabindex="-1"
+          aria-hidden="true">
+          <picture>
+            <source media="(max-width: 1023px)" [attr.srcset]="service.imageMobile">
+            <img
+              [src]="service.image"
+              [alt]="service.imageAlt"
+              width="1440"
+              [attr.height]="service.imageHeight"
+              loading="lazy"
+              decoding="async">
+          </picture>
+        </a>
+        <div class="services-scene-scrim" aria-hidden="true"></div>
 
+        <div class="services-scene-text">
+          <span class="services-scene-count" aria-hidden="true">{{ i + 1 }}/{{ services.length }}</span>
+          <h3 [id]="'service-title-' + i">{{ service.name }}</h3>
+          <p class="services-scene-summary">{{ service.summary }}</p>
+          <p class="services-scene-project">Proyecto: {{ service.project }}</p>
           <a
-            class="services-card-screen"
-            [class.is-tall]="service.imageHeight > 900"
+            class="services-scene-link"
             [routerLink]="service.route"
-            tabindex="-1"
-            aria-hidden="true">
-            <picture>
-              <source media="(max-width: 1023px)" [attr.srcset]="service.imageMobile">
-              <img
-                [src]="service.image"
-                [alt]="service.imageAlt"
-                width="1440"
-                [attr.height]="service.imageHeight"
-                loading="lazy"
-                decoding="async">
-            </picture>
+            [attr.aria-label]="'Ver el servicio de ' + (service.name | lowercase)">
+            <span>Ver el servicio</span>
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
           </a>
-
-          <div class="services-card-dim" aria-hidden="true"></div>
         </div>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 

@@ -29,6 +29,9 @@ export function initHomeGsapAnimations(
     autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load'
   });
 
+  // La clase cambia el alto de las escenas; debe estar puesta antes de medirlas
+  root.classList.add('gsap-enabled');
+
   const ctx = gsap.context(() => {
     setupHero(root);
     setupServices(root, callbacks.onServicesStart, callbacks.onServicesComplete);
@@ -108,7 +111,7 @@ function setupServices(
   if (!section) return;
 
   const header = section.querySelectorAll('.services-header > *');
-  const cards = Array.from(section.querySelectorAll<HTMLElement>('.services-card'));
+  const scenes = Array.from(section.querySelectorAll<HTMLElement>('.services-scene'));
   const isWide = window.matchMedia('(min-width: 1024px)').matches;
 
   // Título y texto de la sección
@@ -123,62 +126,41 @@ function setupServices(
     onComplete: () => onComplete?.()
   });
 
-  cards.forEach((card, index) => {
-    const inner = card.querySelector<HTMLElement>('.services-card-inner');
-    const dim = card.querySelector<HTMLElement>('.services-card-dim');
-    const text = card.querySelectorAll('.services-card-text > *');
-    const screen = card.querySelector<HTMLElement>('.services-card-screen');
-    const shot = screen?.querySelector<HTMLImageElement>('img');
+  scenes.forEach((scene) => {
+    const media = scene.querySelector<HTMLElement>('.services-scene-media');
+    const shot = media?.querySelector<HTMLImageElement>('img');
+    const scrim = scene.querySelector<HTMLElement>('.services-scene-scrim');
+    const text = scene.querySelectorAll('.services-scene-text > *');
+    if (!media || !shot || !scrim) return;
 
-    // La tarjeta sube y su contenido aparece por partes
-    gsap.from(inner, {
-      y: 80,
-      opacity: 0,
-      duration: 1,
-      ease: EASE_EXPO,
-      scrollTrigger: { trigger: card, start: 'top 90%', once: true }
-    });
-    gsap.from(text, {
-      opacity: 0,
-      y: 24,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: EASE,
-      scrollTrigger: { trigger: card, start: 'top 65%', once: true }
+    // Empieza como una ventana al centro y se abre hasta ocupar toda la pantalla;
+    // luego aparece el texto y la web sigue bajando un poco mientras se lee
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: scene,
+        start: 'top 35%',
+        end: 'bottom bottom',
+        scrub: 0.6,
+        invalidateOnRefresh: true
+      }
     });
 
-    // La web real se recorre de arriba abajo mientras la tarjeta cruza la pantalla
-    if (screen && shot) {
-      gsap.to(shot, {
-        y: () => Math.min(0, screen.clientHeight - shot.offsetHeight),
-        ease: 'none',
-        // En escritorio empieza cuando la tarjeta se fija; en celular, cuando la captura entra
-        scrollTrigger: isWide
-          ? {
-              trigger: card,
-              start: 'top 140px',
-              end: () => '+=' + Math.max(window.innerHeight * 0.9, 640),
-              scrub: 0.6,
-              invalidateOnRefresh: true
-            }
-          : {
-              trigger: screen,
-              start: 'top 55%',
-              end: 'bottom 15%',
-              scrub: 0.6,
-              invalidateOnRefresh: true
-            }
-      });
-      if (!shot.complete) shot.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    }
-
-    // Apilado: la tarjeta de atrás se encoge y oscurece cuando llega la siguiente
-    const next = cards[index + 1];
-    if (isWide && next && inner && dim) {
-      const trigger = { trigger: next, start: 'top bottom', end: 'top 120px', scrub: true };
-      gsap.to(inner, { scale: 0.92, ease: 'none', scrollTrigger: trigger });
-      gsap.to(dim, { opacity: 0.5, ease: 'none', scrollTrigger: { ...trigger } });
-    }
+    tl.fromTo(
+      media,
+      { clipPath: isWide ? 'inset(18% 26% round 10px)' : 'inset(22% 9% round 10px)' },
+      // Mismo formato al inicio y al final para que el navegador no lo simplifique
+      { clipPath: 'inset(0.01% 0.01% round 0.1px)', duration: 1, ease: 'power2.inOut' }
+    )
+      .fromTo(shot, { scale: 1.2 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(scrim, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.85)
+      .fromTo(
+        text,
+        { opacity: 0, y: 48 },
+        { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: EASE },
+        1
+      )
+      .to(shot, { objectPosition: '50% 30%', duration: 0.9 }, 1);
   });
 
   setupServicesCursor(section);
@@ -199,7 +181,7 @@ function setupServicesCursor(section: HTMLElement) {
     onUpdate: () => cursor.classList.remove('is-visible')
   });
 
-  section.querySelectorAll<HTMLElement>('.services-card-screen').forEach((visual) => {
+  section.querySelectorAll<HTMLElement>('.services-scene-media').forEach((visual) => {
     visual.addEventListener('pointerenter', (event) => {
       gsap.set(cursor, { x: event.clientX + 16, y: event.clientY + 16 });
       cursor.classList.add('is-visible');
