@@ -195,35 +195,6 @@ function setupServicesCursor(section: HTMLElement) {
   });
 }
 
-function setupCompactStory(
-  stage: Element,
-  layerSelector: string,
-  onComplete?: () => void
-) {
-  const layers = stage.querySelectorAll(layerSelector);
-  const steps = Math.max(1, layers.length);
-  const stageEl = stage as HTMLElement;
-
-  const fitStage = () => {
-    const h = window.innerHeight;
-    gsap.set(stageEl, { height: h, maxHeight: h });
-  };
-
-  fitStage();
-  onComplete?.();
-
-  ScrollTrigger.create({
-    trigger: stage,
-    start: 'top top',
-    end: () => `+=${Math.max(1, steps - 1) * window.innerHeight}`,
-    pin: true,
-    pinSpacing: true,
-    anticipatePin: 1,
-    invalidateOnRefresh: true,
-    onRefresh: fitStage
-  });
-}
-
 function setupWhy(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector<HTMLElement>('#reasons-section');
   if (!section) return;
@@ -483,91 +454,134 @@ function setupPortfolio(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupProcess(root: HTMLElement) {
-  const section = root.querySelector('.process-section');
+  const section = root.querySelector<HTMLElement>('#process-section');
   if (!section) return;
 
-  const compactProcess = window.matchMedia('(max-width: 768px)').matches;
-  const wrap = section.querySelector('.process-accordion-wrap');
+  const pinEl = section.querySelector<HTMLElement>('.steps-pin');
+  const viewport = section.querySelector<HTMLElement>('.steps-viewport');
+  const track = section.querySelector<HTMLElement>('.steps-track');
+  const steps = Array.from(section.querySelectorAll<HTMLElement>('.step'));
+  const bar = section.querySelector<HTMLElement>('.steps-bar i');
+  const names = Array.from(section.querySelectorAll<HTMLElement>('.steps-names span'));
+  const isWide = window.matchMedia('(min-width: 1024px)').matches;
 
-  if (compactProcess && wrap) {
-    setupCompactStory(wrap, '.process-accordion-bg-layer');
+  gsap.from(section.querySelectorAll('.steps-head > *'), {
+    opacity: 0,
+    y: 28,
+    duration: 0.8,
+    stagger: 0.08,
+    ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 78%', once: true }
+  });
+
+  if (!isWide || !pinEl || !viewport || !track) {
+    // En celular cada etapa entra al llegar y su pieza se representa
+    steps.forEach((step) => {
+      gsap.from(step, {
+        opacity: 0,
+        y: 48,
+        duration: 0.8,
+        ease: EASE_EXPO,
+        scrollTrigger: { trigger: step, start: 'top 85%', once: true }
+      });
+      playStepArt(step, { trigger: step, start: 'top 55%', once: true });
+    });
     return;
   }
 
-  const label = section.querySelector('.process-label');
-  const intro = section.querySelector('.process-intro');
-  const panels = section.querySelectorAll('.process-panel');
-  const numbers = section.querySelectorAll('.process-panel-number');
-
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  if (wrap) gsap.set(wrap, { opacity: 0, y: 56 });
-  gsap.set(panels, { opacity: 0.35 });
-  gsap.set(numbers, { opacity: 0, y: 16 });
-
-  const headerTl = gsap.timeline({
-    defaults: { ease: EASE },
+  // La sección se fija y la fila de etapas avanza de lado
+  const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+  const slide = gsap.to(track, {
+    x: () => -distance(),
+    ease: 'none',
     scrollTrigger: {
-      trigger: section,
-      start: 'top 75%',
-      once: true
-    }
-  });
-
-  if (label) {
-    headerTl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    headerTl.to(intro, { opacity: 1, y: 0, duration: 0.7 }, 0.15);
-  }
-
-  const accordionTl = gsap.timeline({
-    defaults: { ease: EASE_SOFT },
-    scrollTrigger: {
-      trigger: wrap || section,
-      start: 'top 78%',
-      once: true
-    }
-  });
-
-  if (wrap) {
-    accordionTl.to(wrap, { opacity: 1, y: 0, duration: 0.9 }, 0);
-  }
-  if (panels.length) {
-    accordionTl.to(
-      panels,
-      { opacity: 1, duration: 0.7, stagger: 0.08 },
-      0.15
-    );
-  }
-  if (numbers.length) {
-    accordionTl.to(
-      numbers,
-      { opacity: 1, y: 0, duration: 0.55, stagger: 0.07 },
-      0.25
-    );
-  }
-
-  const bgLayers = section.querySelectorAll('.process-accordion-bg-layer');
-  if (bgLayers.length && wrap) {
-    gsap.fromTo(
-      bgLayers,
-      { scale: 1.08 },
-      {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.2
-        }
+      trigger: pinEl,
+      start: 'top top',
+      end: () => '+=' + distance(),
+      pin: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        if (bar) gsap.set(bar, { scaleX: 0.25 + self.progress * 0.75 });
+        const active = Math.min(steps.length - 1, Math.round(self.progress * (steps.length - 1)));
+        names.forEach((name, i) => name.classList.toggle('is-active', i === active));
       }
+    }
+  });
+
+  gsap.from(steps, {
+    opacity: 0,
+    y: 60,
+    duration: 0.9,
+    stagger: 0.1,
+    ease: EASE_EXPO,
+    scrollTrigger: { trigger: pinEl, start: 'top 75%', once: true }
+  });
+
+  steps.forEach((step, i) => {
+    // La primera etapa se representa al fijarse; las demás, al entrar desde la derecha
+    playStepArt(
+      step,
+      i === 0
+        ? { trigger: pinEl, start: 'top 40%', once: true }
+        : { trigger: step, containerAnimation: slide, start: 'left 70%', once: true }
     );
+  });
+
+  section.querySelectorAll('img').forEach((img) => {
+    if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  });
+}
+
+/** Cada etapa representa lo que recibes en ella */
+function playStepArt(step: HTMLElement, scrollTrigger: ScrollTrigger.Vars) {
+  const art = step.querySelector<HTMLElement>('.step-art');
+  if (!art) return;
+  const tl = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger });
+
+  switch (step.dataset['art']) {
+    case 'doc': {
+      const rows = art.querySelectorAll('.art-doc-rows > div');
+      const stamp = art.querySelector('.art-stamp');
+      tl.from(art.querySelector('.art-doc'), { y: 40, rotate: -2, opacity: 0, duration: 0.7 })
+        .from(rows, { opacity: 0, x: -16, duration: 0.4, stagger: 0.12 }, '-=0.3');
+      if (stamp) tl.from(stamp, { scale: 2.2, opacity: 0, rotate: -24, duration: 0.45, ease: 'back.out(2.5)' }, '+=0.2');
+      break;
+    }
+    case 'design': {
+      tl.from(art.querySelector('img'), { scale: 1.12, opacity: 0, duration: 0.9, ease: EASE_EXPO })
+        .from(art.querySelector('.art-note-a'), { opacity: 0, y: 16, scale: 0.9, duration: 0.45, ease: 'back.out(2)' }, '-=0.2')
+        .from(art.querySelector('.art-note-b'), { opacity: 0, y: 16, scale: 0.9, duration: 0.45, ease: 'back.out(2)' }, '+=0.6');
+      break;
+    }
+    case 'dev': {
+      const items = art.querySelectorAll('.art-dev-list li');
+      tl.from(art.querySelector('.art-dev'), { y: 40, opacity: 0, duration: 0.6 })
+        .from(items, { opacity: 0, x: -16, duration: 0.35, stagger: 0.12 }, '-=0.2')
+        .from(art.querySelector('.art-dev-meter i'), { scaleX: 0, duration: 1.4, ease: 'power2.inOut' });
+      break;
+    }
+    case 'launch': {
+      const count = art.querySelector<HTMLElement>('.art-days-count');
+      const img = art.querySelector('img');
+      tl.from(img, { scale: 1.12, opacity: 0, duration: 0.9, ease: EASE_EXPO })
+        .from(art.querySelector('.art-live'), { opacity: 0, y: -12, duration: 0.4 }, '-=0.3')
+        .from(art.querySelector('.art-days'), { opacity: 0, y: 16, duration: 0.45 }, '-=0.1');
+      if (count) {
+        const days = { n: 0 };
+        tl.to(days, {
+          n: 30,
+          duration: 1,
+          ease: 'power2.out',
+          onUpdate: () => { count.textContent = String(Math.round(days.n)); }
+        }, '<');
+      }
+      // La web publicada se recorre despacio
+      if (img) {
+        tl.to(img, { yPercent: -45, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 }, '+=0.4');
+      }
+      break;
+    }
   }
 }
 

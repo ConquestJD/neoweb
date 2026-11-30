@@ -230,75 +230,84 @@
 </section>
 
 <!-- Proceso -->
-<section class="process-section">
-  <div class="process-inner">
-    <div class="process-header">
-      <h2 class="process-label">Proceso</h2>
-      <p class="process-intro">Metodología clara, entregables medibles y acompañamiento en cada etapa de tu proyecto. Un proceso estructurado que garantiza resultados.</p>
+<section class="steps-section" id="process-section" aria-labelledby="steps-title">
+  <div class="steps-pin">
+    <div class="container steps-head">
+      <h2 id="steps-title">Cómo trabajamos</h2>
+      <p>De la primera conversación a tu web publicada en 1 a 3 semanas. En cada etapa recibes algo concreto y por escrito.</p>
     </div>
-  </div>
 
-  <div
-    class="process-story"
-    #processStory
-    [style.--steps]="processSteps.length">
-    <div class="process-accordion-wrap process-sticky">
-      <div class="process-accordion-bg" aria-hidden="true">
-        <div
-          *ngFor="let step of processSteps; let i = index"
-          class="process-accordion-bg-layer"
-          [class.is-active]="i === activeProcessIndex"
-          [class.is-past]="i < activeProcessIndex"
-          [style.background-image]="isStoryLayerReady(i, activeProcessIndex) ? storyImage(step.image) : null">
-        </div>
-      </div>
-      <div class="process-accordion-scrim" aria-hidden="true"></div>
-
-      <div class="process-accordion" role="tablist">
-        <button
-          *ngFor="let step of processSteps; let i = index"
-          type="button"
-          class="process-panel"
-          role="tab"
-          [class.is-expanded]="i === activeProcessIndex"
-          [attr.aria-selected]="i === activeProcessIndex"
-          (mouseenter)="setActiveProcess(i)"
-          (focus)="setActiveProcess(i)"
-          (click)="setActiveProcess(i)">
-          <span class="process-panel-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <span class="process-panel-label">{{ step.title }}</span>
-          <div class="process-panel-detail">
-            <h3 class="process-panel-detail-title">{{ step.title }}</h3>
-            <p>{{ step.description }}</p>
-            <ul>
-              <li *ngFor="let item of step.deliverables">{{ item }}</li>
-            </ul>
+    <div class="steps-viewport">
+      <ol class="steps-track">
+        <li *ngFor="let step of processSteps; let i = index" class="step" [attr.data-art]="step.art">
+          <div class="step-text">
+            <h3>{{ step.title }}</h3>
+            <p class="step-desc">{{ step.description }}</p>
+            <dl class="step-facts">
+              <div>
+                <dt>Recibes</dt>
+                <dd>{{ step.receive }}</dd>
+              </div>
+              <div *ngIf="step.payment">
+                <dt>Pagas</dt>
+                <dd>{{ step.payment }}</dd>
+              </div>
+            </dl>
           </div>
-        </button>
-      </div>
 
-      <div class="process-story-ui" aria-live="polite">
-        <div class="home-story-progress" aria-hidden="true">
-          <span
-            *ngFor="let step of processSteps; let i = index"
-            [class.is-active]="i === activeProcessIndex"
-            [class.is-done]="i < activeProcessIndex"></span>
-        </div>
-        <div class="home-story-copy">
-          <div *ngFor="let n of [processCopyNonce]" class="home-story-copy-inner">
-            <p class="home-story-kicker">Proceso</p>
-            <p class="home-story-index">
-              {{ (activeProcessIndex + 1).toString().padStart(2, '0') }}
-              <span>/ {{ processSteps.length.toString().padStart(2, '0') }}</span>
-            </p>
-            <h3 class="home-story-title">{{ processSteps[activeProcessIndex].title }}</h3>
-            <p class="home-story-desc">{{ processSteps[activeProcessIndex].description }}</p>
-            <ul class="home-story-points">
-              <li *ngFor="let item of processSteps[activeProcessIndex].deliverables">{{ item }}</li>
-            </ul>
+          <div class="step-art" [ngSwitch]="step.art" aria-hidden="true">
+            <!-- Propuesta por escrito -->
+            <div *ngSwitchCase="'doc'" class="art-doc">
+              <div class="art-doc-head">
+                <strong>Propuesta</strong>
+                <span>Página web para tu negocio</span>
+              </div>
+              <dl class="art-doc-rows">
+                <div><dt>Páginas</dt><dd>Inicio, Servicios, Nosotros y Contacto</dd></div>
+                <div><dt>Plazo</dt><dd>2 semanas</dd></div>
+                <div><dt>Pago</dt><dd>50% al empezar y 50% al publicar</dd></div>
+                <div><dt>Incluye</dt><dd>Dominio, alojamiento y 30 días de ajustes</dd></div>
+              </dl>
+              <span class="art-stamp"><span class="material-icons">check</span>Aprobada</span>
+            </div>
+
+            <!-- Diseño con comentarios -->
+            <div *ngSwitchCase="'design'" class="art-design">
+              <img src="/assets/home/proyectos/santa-maria-laura.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
+              <span class="art-note art-note-a"><b>Tú</b>¿Probamos otra foto principal?</span>
+              <span class="art-note art-note-b"><b>Juan Diego</b>Te dejo dos opciones para elegir.</span>
+            </div>
+
+            <!-- Avance en un enlace -->
+            <div *ngSwitchCase="'dev'" class="art-dev">
+              <div class="art-dev-bar">
+                <span class="material-icons">lock</span>
+                <span>avance.tunegocio.pe</span>
+              </div>
+              <ul class="art-dev-list">
+                <li class="is-done"><span class="material-icons">check_circle</span>Inicio</li>
+                <li class="is-done"><span class="material-icons">check_circle</span>Servicios</li>
+                <li class="is-doing"><span class="material-icons">autorenew</span>Nosotros<span class="art-dev-meter"><i></i></span></li>
+                <li><span class="material-icons">radio_button_unchecked</span>Contacto</li>
+              </ul>
+            </div>
+
+            <!-- Publicada -->
+            <div *ngSwitchCase="'launch'" class="art-launch">
+              <img src="/assets/home/servicios/yachaytambo.webp" alt="" width="1440" height="3600" loading="lazy" decoding="async">
+              <span class="art-live"><i></i>Publicada en yachaytambo.pe</span>
+              <span class="art-days"><strong class="art-days-count">30</strong>días de ajustes sin costo</span>
+            </div>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="container steps-progress" aria-hidden="true">
+      <span class="steps-bar"><i></i></span>
+      <span class="steps-names">
+        <span *ngFor="let step of processSteps; let i = index" [class.is-active]="i === 0">{{ step.title }}</span>
+      </span>
     </div>
   </div>
 </section>

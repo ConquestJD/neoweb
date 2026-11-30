@@ -71,7 +71,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('class.gsap-enabled') gsapEnabled = false;
 
   @ViewChild('heroVideo') heroVideo?: ElementRef<HTMLVideoElement>;
-  @ViewChild('processStory') processStory?: ElementRef<HTMLElement>;
 
   private readonly pageTitle =
     'Agencia Digital en Perú | Desarrollo Web y Software a Medida | NeoWeb';
@@ -89,9 +88,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   scrollY = 0;
   servicesVisible = false;
   servicesIntroDone = false;
-  processCopyNonce = 0;
   ctaVisible = false;
-  activeProcessIndex = 0;
   faqVisible = false;
   faqIntroDone = false;
   activeFaqIndex = -1;
@@ -182,30 +179,33 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  processSteps = [
+  // Cómo trabajamos: en cada etapa recibes algo concreto
+  readonly processSteps: { title: string; description: string; receive: string; payment?: string; art: 'doc' | 'design' | 'dev' | 'launch' }[] = [
     {
-      title: 'Discovery',
-      description: 'Objetivos, alcance y priorización para entender el reto de negocio. Analizo tu mercado y competencia.',
-      deliverables: ['Kickoff meeting', 'Brief completo'],
-      image: '/assets/home/proceso/discovery.webp'
+      title: 'Conversamos',
+      description: 'Me cuentas qué vendes y a quién quieres llegar, por videollamada o WhatsApp. Con eso te preparo la propuesta.',
+      receive: 'Una propuesta por escrito con páginas, plazo y precio',
+      payment: '50% para empezar',
+      art: 'doc'
     },
     {
-      title: 'UX & UI',
-      description: 'Wireframes, diseño visual y microcopys orientados a conversión. Cada elemento pensado para generar resultados.',
-      deliverables: ['Prototipo navegable', 'Design system'],
-      image: '/assets/home/proceso/uxui.webp'
+      title: 'Diseño',
+      description: 'Te muestro cómo se verá tu web antes de programarla. Me dices qué cambiar y lo ajusto hasta que te guste.',
+      receive: 'El diseño de tus páginas principales para revisarlo',
+      art: 'design'
     },
     {
       title: 'Desarrollo',
-      description: 'Código a medida, performance optimizado, SEO técnico y QA continuo. Desarrollo limpio y escalable.',
-      deliverables: ['Entregables parciales', 'Code review'],
-      image: '/assets/home/proceso/desarrollo.webp'
+      description: 'Programo tu web desde cero. No esperas al final: te paso un enlace para ver el avance desde tu celular.',
+      receive: 'Un enlace para revisar cada página mientras la hago',
+      art: 'dev'
     },
     {
-      title: 'Lanzamiento',
-      description: 'Go-live, optimización, analítica configurada y handoff con soporte cercano. Tu proyecto listo para crecer.',
-      deliverables: ['Checklist completo', 'Métricas y reportes'],
-      image: '/assets/home/proceso/lanzamiento.webp'
+      title: 'Publicación',
+      description: 'Conecto tu dominio, publico la web y la revisamos juntos. Los 30 días siguientes, los ajustes chicos van sin costo.',
+      receive: 'Tu web en línea y 30 días de ajustes incluidos',
+      payment: '50% antes de publicar',
+      art: 'launch'
     }
   ];
 
@@ -307,10 +307,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     route: `/servicios/${service.slug}`
   }));
 
-  isStoryLayerReady(index: number, active: number): boolean {
-    return Math.abs(index - active) <= 1;
-  }
-
   ngOnInit() {
     this.title.setTitle(this.pageTitle);
     this.meta.updateTag({ name: 'description', content: this.metaDescription });
@@ -326,11 +322,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private lastScrollTime = 0;
   private readonly scrollThrottle = 100;
   private gsapCleanup: (() => void) | null = null;
-  private whyScrollUnbind: (() => void) | null = null;
-  private processScrollUnbind: (() => void) | null = null;
   private ctaMagnetRect: DOMRect | null = null;
-  private storyRangeByEl = new WeakMap<HTMLElement, number>();
-  private storyScrollRaf = 0;
 
   ngAfterViewInit() {
     this.initHeroVideo();
@@ -376,8 +368,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         })
       });
     });
-
-    this.bindHomeStoryScroll();
   }
 
   private revealAllSectionsInstant() {
@@ -386,7 +376,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.faqVisible = true;
     this.faqIntroDone = true;
     this.ctaVisible = true;
-    this.bindHomeStoryScroll();
   }
 
   private markServicesIntroDone() {
@@ -579,99 +568,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.destroyed) {
       return;
     }
-    this.storyRangeByEl = new WeakMap();
     this.ctaMagnetRect = null;
-    this.bindHomeStoryScroll();
-  }
-
-  private isCompactHome(): boolean {
-    return typeof window !== 'undefined'
-      && window.matchMedia('(max-width: 768px)').matches;
-  }
-
-  storyImage(path: string): string {
-    return `url("${encodeURI(path)}")`;
-  }
-
-  private bindHomeStoryScroll() {
-    this.unbindHomeStoryScroll();
-    if (this.destroyed || !this.isCompactHome()) {
-      return;
-    }
-
-    this.ngZone.runOutsideAngular(() => {
-      const onScroll = () => {
-        if (this.storyScrollRaf) {
-          return;
-        }
-        this.storyScrollRaf = requestAnimationFrame(() => {
-          this.storyScrollRaf = 0;
-          this.syncStoryIndex(
-            this.processStory?.nativeElement,
-            this.processSteps.length,
-            'activeProcessIndex',
-            'processCopyNonce'
-          );
-        });
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      this.whyScrollUnbind = () => {
-        window.removeEventListener('scroll', onScroll);
-        if (this.storyScrollRaf) {
-          cancelAnimationFrame(this.storyScrollRaf);
-          this.storyScrollRaf = 0;
-        }
-      };
-      onScroll();
-    });
-  }
-
-  private unbindHomeStoryScroll() {
-    this.whyScrollUnbind?.();
-    this.whyScrollUnbind = null;
-    this.processScrollUnbind?.();
-    this.processScrollUnbind = null;
-  }
-
-  private syncStoryIndex(
-    el: HTMLElement | undefined,
-    steps: number,
-    indexKey: 'activeProcessIndex',
-    nonceKey: 'processCopyNonce'
-  ) {
-    if (!el || steps < 1) {
-      return;
-    }
-
-    const spacer = el.querySelector('.pin-spacer') as HTMLElement | null;
-    const track = spacer ?? el;
-    let range = this.storyRangeByEl.get(track);
-    if (range == null) {
-      range = track.offsetHeight - window.innerHeight;
-      this.storyRangeByEl.set(track, range);
-    }
-    if (range <= 0) {
-      return;
-    }
-
-    const t = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / range));
-    const raw = t * steps;
-    const next = Math.min(steps - 1, Math.floor(raw + 1e-4));
-    const stepProgress = Math.min(1, Math.max(0, raw - next));
-    el.style.setProperty('--story-step-p', stepProgress.toFixed(4));
-
-    if (next === this[indexKey]) {
-      return;
-    }
-
-    this.ngZone.run(() => {
-      this[indexKey] = next;
-      this[nonceKey] += 1;
-    });
-  }
-
-  setActiveProcess(index: number) {
-    this.activeProcessIndex = index;
   }
 
   toggleFaq(index: number) {
@@ -704,7 +601,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.destroyed = true;
-    this.unbindHomeStoryScroll();
 
     if (this.gsapCleanup) {
       this.gsapCleanup();
