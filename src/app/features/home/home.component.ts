@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initHomeGsapAnimations } from './home-gsap-animations';
+import { SITE_PHONE } from '../../core/seo/site.config';
 
 type HomeService = {
   slug: string;
@@ -91,7 +92,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   ctaVisible = false;
   faqVisible = false;
   faqIntroDone = false;
-  activeFaqIndex = -1;
+  activeFaqIndex = 0;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
   ctaMagnetActive = false;
@@ -209,95 +210,39 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  homeFaqs = [
+  // WhatsApp con un saludo ya escrito
+  readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, tengo una duda sobre mi web.')}`;
+
+  // Solo las dudas que deciden si alguien te escribe; precios y planes están en cada servicio
+  readonly homeFaqs: { question: string; answer: string; links?: { label: string; route: string }[] }[] = [
     {
-      question: '¿Cuánto cuesta un proyecto?',
-      answer: 'Depende de qué te entrego, no de “más grande”. Referencias:',
-      details: [
-        'Página web: desde S/ 900 (Landing)',
-        'Rediseño web: desde S/ 900 (Actualiza)',
-        'Software a medida: desde S/ 6,000 (Diario), con diagnóstico previo de S/ 600',
-        'Mantenimiento mensual: desde S/ 150'
+      question: '¿Cuánto cuesta?',
+      answer: 'Depende del servicio y del plan. Cada servicio tiene sus planes con precio cerrado y lo que incluye cada uno, para que sepas cuánto pagas antes de escribirme.',
+      links: [
+        { label: 'Página web', route: '/servicios/pagina-web' },
+        { label: 'Rediseño web', route: '/servicios/rediseno-paginas-web' },
+        { label: 'Software a medida', route: '/servicios/digitalizacion-procesos' }
       ]
     },
     {
-      question: '¿Qué diferencia hay entre los planes de páginas web?',
-      answer: 'Cada uno te entrega una web distinta. No es la misma un poco más grande:',
-      details: [
-        'Landing (S/ 900): una sola página. Quien abre el link baja y te escribe. Para un anuncio o WhatsApp.',
-        'Sitio (S/ 1,800): 5 páginas con menú (Inicio, Nosotros, Servicios, Preguntas, Contacto).',
-        'Sitio Pro (S/ 2,800): el Sitio más hasta 4 páginas extra (un servicio, el equipo, una sede…) y ves cuánta gente entra.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de rediseño web?',
-      answer: 'Cada uno hace un trabajo distinto con la web que ya tienes. Si no tienes web, el servicio es Páginas web:',
-      details: [
-        'Actualiza (S/ 900): misma web, cara nueva. Conservas páginas y textos.',
-        'Evoluciona (S/ 1,500): eso, y además cambio qué ven primero para que te escriban.',
-        'Transforma (S/ 2,500): la armo de nuevo, paso textos y fotos, y conservo tu dirección.'
-      ]
-    },
-    {
-      question: '¿Qué diferencia hay entre los planes de software a medida?',
-      answer: 'Es el mismo sistema, en tres fases. No es “más pantallas”:',
-      details: [
-        'Diario (S/ 6,000): el equipo registra el trabajo del día y lo consulta. Sin ingresos ni gastos.',
-        'Control (S/ 9,000): eso, más ingresos, gastos y un reporte de las finanzas.',
-        'Amplía (desde S/ 12,000): una extra cotizada: otra sede, otro módulo, o copiar datos a otro programa.'
-      ]
-    },
-    {
-      question: '¿Cómo empieza un software a medida?',
-      answer: 'Con un diagnóstico de S/ 600. Reviso cómo trabajan hoy y te entrego por escrito el alcance, la fase que te toca, el precio y el tiempo. Si contratas el sistema, esos S/ 600 se descuentan.'
-    },
-    {
-      question: '¿Cuánto cuesta el mantenimiento mensual?',
-      answer: 'Los primeros 30 días después de publicar corrijo fallas sin costo. Después puedes elegir un plan:',
-      details: [
-        'Básico (S/ 150/mes): alojamiento y nombre de tu web, copias de seguridad, actualizaciones de seguridad y corrección de fallas.',
-        'Estándar (S/ 300/mes): lo de Básico más hasta 2 horas de cambios al mes y respuesta en 48 horas hábiles.',
-        'Prioritario (S/ 450/mes): lo de Estándar más hasta 5 horas de cambios al mes, respuesta en 24 horas hábiles y un reporte mensual.'
-      ]
+      question: '¿Cuánto tarda?',
+      answer: 'Una página web o un rediseño, de 1 a 3 semanas según el plan. Un software a medida, de 4 semanas a 3 meses según la fase. Te doy la fecha por escrito antes de empezar.'
     },
     {
       question: '¿Cómo se paga?',
-      answer: 'Por partes, según avanza el proyecto:',
-      details: [
-        'Página web y rediseño: 50% para empezar y 50% antes de publicar.',
-        'Software a medida: el diagnóstico por adelantado; luego 40% al empezar, 30% cuando ves el sistema funcionando y 30% al entregar.',
-        'Mantenimiento: cada mes por adelantado.'
-      ]
+      answer: 'Por partes. En una web o un rediseño, 50% para empezar y 50% antes de publicar. En un software, primero el diagnóstico y luego en tres partes: al empezar, cuando ves el sistema funcionando y al entregar.'
     },
     {
-      question: '¿Cuánto tarda un proyecto?',
-      answer: 'Los tiempos varían según el plan:',
-      details: [
-        'Landing o Actualiza: 1 semana',
-        'Sitio, Sitio Pro, Evoluciona o Transforma: 1 a 3 semanas',
-        'Software Diario: 4 a 6 semanas',
-        'Software Control o Amplía: 2 a 3 meses'
-      ]
-    },
-    {
-      question: '¿Quién hace el trabajo?',
-      answer: 'Yo. NeoWeb es mi agencia y, por ahora, trabajo sin equipo: el diseño, el código y el soporte los hago yo, y hablas directo conmigo. Si algún proyecto necesita a alguien más, te lo digo antes de empezar.'
+      question: '¿Qué pasa después de publicar?',
+      answer: 'Tu web incluye el nombre de dominio y el alojamiento por 6 meses, y 30 días de ajustes sin costo. Después puedes seguir con un mantenimiento mensual o llevarla a tu propio proveedor: la web es tuya.'
     },
     {
       question: '¿Usas WordPress, Wix o plantillas?',
-      answer: 'No. Lo programo desde cero, a la medida de tu negocio. No uso plantillas de Wix ni WordPress.'
+      answer: 'No. La programo desde cero, a la medida de tu negocio. Por eso carga rápido, no depende de plugins y se ve como tu marca.'
     },
     {
-      question: '¿El nombre de la web y el alojamiento van incluidos?',
-      answer: 'En página o rediseño va el nombre de tu web y el alojamiento los primeros 6 meses. Después puedes seguir con un mantenimiento mensual (desde S/ 150) o pasarlo a tu propio proveedor.'
-    },
-    {
-      question: '¿Incluye soporte?',
-      answer: 'Sí. Los primeros 30 días después de publicar corrijo fallas y ajustes chicos sin costo. Para cambios y prioridad después, está el mantenimiento mensual desde S/ 150.'
-    },
-    {
-      question: '¿Trabajas remoto?',
-      answer: 'Sí. Trabajo remoto con clientes en todo el Perú. Nos vemos por videollamada y te voy entregando cada etapa por escrito.'
+      question: '¿Trabajas con clientes de otras ciudades?',
+      answer: 'Sí. Trabajo remoto con clientes de todo el Perú. Nos vemos por videollamada o WhatsApp y te entrego cada etapa por escrito.'
     }
   ];
 

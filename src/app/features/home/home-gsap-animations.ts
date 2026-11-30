@@ -586,76 +586,37 @@ function playStepArt(step: HTMLElement, scrollTrigger: ScrollTrigger.Vars) {
 }
 
 function setupFaq(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('#faq-section');
+  const section = root.querySelector<HTMLElement>('#faq-section');
   if (!section) return;
 
-  const label = section.querySelector('.faq-label');
-  const intro = section.querySelector('.faq-intro');
-  const items = section.querySelectorAll('.faq-item');
-  const contact = section.querySelector('.faq-contact-link');
+  const trigger = { trigger: section, start: 'top 75%', once: true };
 
-  gsap.set([label, intro, contact].filter(Boolean), { opacity: 0 });
-  gsap.set(items, { opacity: 0, y: 32 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  gsap.from(section.querySelectorAll('.faq-side > h2, .faq-lead'), {
+    opacity: 0,
+    y: 28,
+    duration: 0.8,
+    stagger: 0.08,
+    ease: EASE,
+    scrollTrigger: trigger
+  });
+  gsap.from(section.querySelectorAll('.faq-item'), {
+    opacity: 0,
+    y: 32,
+    duration: 0.7,
+    stagger: 0.07,
+    ease: EASE_EXPO,
+    delay: 0.15,
+    scrollTrigger: { ...trigger },
     onComplete: () => onComplete?.()
   });
-
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 30, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.85, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (items.length) {
-    tl.to(
-      items,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: EASE_SOFT
-      },
-      0.25
-    );
-
-    const numbers = section.querySelectorAll('.faq-number');
-    const chevrons = section.querySelectorAll('.faq-chevron');
-    if (numbers.length) {
-      tl.from(
-        numbers,
-        { opacity: 0, rotate: -12, duration: 0.45, stagger: 0.08 },
-        0.3
-      );
-    }
-    if (chevrons.length) {
-      tl.from(
-        chevrons,
-        { opacity: 0, scale: 0.5, duration: 0.4, stagger: 0.08, ease: 'back.out(2)' },
-        0.4
-      );
-    }
-  }
-  if (contact) {
-    tl.fromTo(
-      contact,
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.55 },
-      0.55
-    );
-  }
+  gsap.from(section.querySelector('.faq-ask'), {
+    opacity: 0,
+    y: 32,
+    duration: 0.8,
+    ease: EASE,
+    delay: 0.35,
+    scrollTrigger: { ...trigger }
+  });
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {

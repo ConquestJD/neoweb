@@ -313,44 +313,55 @@
 </section>
 
 <!-- FAQ -->
-<section
-  class="faq-section"
-  id="faq-section"
-  [class.is-visible]="faqVisible"
-  [class.is-intro-done]="faqIntroDone">
-  <div class="faq-inner">
-    <div class="faq-header">
-      <h2 class="faq-label">Preguntas frecuentes</h2>
-      <p class="faq-intro">Precios, qué entra en cada plan, tiempos y cómo trabajo. Lo concreto, antes de escribirme.</p>
-    </div>
+<section class="faq-section" id="faq-section" aria-labelledby="faq-title">
+  <div class="container faq-layout">
+    <div class="faq-side">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <p class="faq-lead">Lo que más me preguntan antes de empezar un proyecto.</p>
 
-    <div class="faq-list">
-      <div
-        *ngFor="let faq of homeFaqs; let i = index"
-        class="faq-item"
-        [class.is-open]="i === activeFaqIndex"
-        [style.--faq-index]="i">
-        <button
-          type="button"
-          class="faq-trigger"
-          (click)="toggleFaq(i)"
-          [attr.aria-expanded]="i === activeFaqIndex">
-          <span class="faq-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <span class="faq-question">{{ faq.question }}</span>
-          <span class="material-icons faq-chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="faq-panel" [attr.aria-hidden]="i !== activeFaqIndex">
-          <div class="faq-panel-inner">
-            <p class="faq-answer">{{ faq.answer }}</p>
-            <ul *ngIf="faq.details?.length" class="faq-details">
-              <li *ngFor="let detail of faq.details">{{ detail }}</li>
-            </ul>
-          </div>
-        </div>
+      <div class="faq-ask">
+        <strong>¿Tienes otra duda?</strong>
+        <p>Escríbeme por WhatsApp y te respondo yo, sin intermediarios.</p>
+        <a class="faq-ask-button" [href]="whatsappUrl" target="_blank" rel="noopener">
+          <span>Escribir por WhatsApp</span>
+          <span class="material-icons" aria-hidden="true">arrow_outward</span>
+        </a>
+        <a class="faq-ask-link" routerLink="/contacto">o usa el formulario de contacto</a>
       </div>
     </div>
 
-    <a routerLink="/contacto" class="faq-contact-link">¿Otra duda? Escríbeme</a>
+    <ul class="faq-list">
+      <li *ngFor="let faq of homeFaqs; let i = index" class="faq-item" [class.is-open]="i === activeFaqIndex">
+        <h3 class="faq-q">
+          <button
+            type="button"
+            class="faq-trigger"
+            [id]="'faq-q-' + i"
+            [attr.aria-controls]="'faq-a-' + i"
+            [attr.aria-expanded]="i === activeFaqIndex"
+            (click)="toggleFaq(i)">
+            <span class="faq-question">{{ faq.question }}</span>
+            <span class="faq-icon" aria-hidden="true"><span class="material-icons">add</span></span>
+          </button>
+        </h3>
+        <div
+          class="faq-panel"
+          role="region"
+          [id]="'faq-a-' + i"
+          [attr.aria-labelledby]="'faq-q-' + i"
+          [attr.aria-hidden]="i !== activeFaqIndex">
+          <div class="faq-panel-inner">
+            <p class="faq-answer">{{ faq.answer }}</p>
+            <div *ngIf="faq.links?.length" class="faq-links">
+              <a *ngFor="let link of faq.links" [routerLink]="link.route" [attr.tabindex]="i === activeFaqIndex ? null : -1">
+                <span>{{ link.label }}</span>
+                <span class="material-icons" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
