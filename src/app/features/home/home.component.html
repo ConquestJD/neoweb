@@ -2,55 +2,94 @@
 
 <!-- Hero -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <!-- Una web real de fondo que cambia sola -->
-  <div class="hero-slides" aria-hidden="true">
-    <div
-      *ngFor="let slide of heroSlides; let i = index"
-      class="hero-slide"
-      [class.is-active]="i === heroIndex()"
-      [class.is-prev]="i === heroPrev()">
-      <picture>
-        <source *ngIf="slide.imageMobile" media="(max-width: 767px)" [attr.srcset]="slide.imageMobile">
-        <img [src]="slide.image" alt="" width="1440" [attr.height]="slide.height" [attr.loading]="i === 0 ? 'eager' : 'lazy'" decoding="async">
-      </picture>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title">Páginas web y<br>software a medida</h1>
+      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Hago webs y sistemas desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
+      <div class="hero-actions">
+        <a routerLink="/contacto" class="hero-button">
+          <span>Cotizar mi proyecto</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
+      </div>
     </div>
-    <div class="hero-scrim"></div>
-  </div>
 
-  <div class="container hero-content">
-    <h1 id="hero-title" class="hero-title">Páginas web y<br>software a medida</h1>
-    <p class="hero-lead">NeoWeb es una agencia digital en Perú. Hago webs y sistemas desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
-    <div class="hero-actions">
-      <a routerLink="/contacto" class="hero-button">
-        <span>Cotizar mi proyecto</span>
-        <span class="material-icons" aria-hidden="true">arrow_forward</span>
-      </a>
-      <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
-    </div>
-  </div>
+    <!-- Una web de ejemplo que se arma por etapas -->
+    <div class="hero-build">
+      <div class="hero-window" aria-hidden="true">
+        <div class="hero-window-bar">
+          <span class="material-icons">{{ heroIndex() === 2 ? 'lock' : 'edit' }}</span>
+          <span *ngFor="let n of [heroIndex()]" class="hero-window-url">{{ heroStages[n].url }}</span>
+        </div>
 
-  <!-- Proyecto que se ve ahora y control para cambiarlo -->
-  <div class="container hero-now">
-    <a class="hero-now-project" [routerLink]="['/portafolio', heroSlides[heroIndex()].id]">
-      <span class="hero-now-label">En pantalla</span>
-      <span class="hero-now-name">
-        <span *ngFor="let n of [heroIndex()]" class="hero-now-title">{{ heroSlides[n].title }}</span>
-        <span class="material-icons" aria-hidden="true">arrow_outward</span>
-      </span>
-      <span class="hero-now-meta">{{ heroSlides[heroIndex()].category }}</span>
-    </a>
-    <div class="hero-dots" role="group" aria-label="Elegir el proyecto de fondo">
-      <button
-        *ngFor="let slide of heroSlides; let i = index"
-        type="button"
-        class="hero-dot"
-        [class.is-active]="i === heroIndex()"
-        [class.is-done]="i < heroIndex()"
-        [attr.aria-label]="'Mostrar ' + slide.title"
-        [attr.aria-pressed]="i === heroIndex()"
-        (click)="showHeroSlide(i)">
-        <span class="hero-dot-fill" (animationend)="nextHeroSlide()"></span>
-      </button>
+        <div class="hero-window-view">
+          <!-- Boceto -->
+          <div class="hero-stage hero-stage-sketch" [class.is-active]="heroIndex() === 0" [class.is-prev]="heroPrev() === 0">
+            <div class="sk-nav"><span class="sk-box sk-logo">Logo</span><span class="sk-line"></span><span class="sk-line"></span><span class="sk-line"></span></div>
+            <div class="sk-hero">
+              <div class="sk-copy">
+                <span class="sk-box sk-title">Título grande</span>
+                <span class="sk-line sk-long"></span>
+                <span class="sk-line sk-mid"></span>
+                <span class="sk-buttons"><span class="sk-box">Botón</span><span class="sk-box">WhatsApp</span></span>
+              </div>
+              <span class="sk-box sk-image">Foto</span>
+            </div>
+            <div class="sk-cards"><span class="sk-box">Servicio</span><span class="sk-box">Servicio</span><span class="sk-box">Servicio</span></div>
+          </div>
+
+          <!-- Diseño y publicada comparten la misma web -->
+          <div
+            *ngFor="let stage of [1, 2]"
+            class="hero-stage hero-stage-site"
+            [class.is-live]="stage === 2"
+            [class.is-active]="heroIndex() === stage"
+            [class.is-prev]="heroPrev() === stage">
+            <div class="ds-nav">
+              <strong>Inti</strong>
+              <span>Carta</span><span>Nosotros</span><span>Contacto</span>
+            </div>
+            <div class="ds-hero">
+              <div class="ds-copy">
+                <span class="ds-title">Pan de masa madre en Cusco</span>
+                <span class="ds-text">Horneado cada mañana en horno de leña. Pide hoy y recógelo mañana.</span>
+                <span class="ds-buttons">
+                  <span class="ds-btn">Ver la carta</span>
+                  <span class="ds-btn ds-btn-alt">Pedir por WhatsApp</span>
+                </span>
+              </div>
+              <svg class="ds-art" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice">
+                <rect width="200" height="160" fill="#fed7aa" />
+                <circle cx="132" cy="70" r="34" fill="#ea580c" />
+                <path d="M0 124 L46 78 L80 108 L118 64 L164 112 L200 88 L200 160 L0 160 Z" fill="#7c2d12" />
+                <path d="M0 140 L60 112 L110 136 L160 118 L200 132 L200 160 L0 160 Z" fill="#431407" />
+              </svg>
+            </div>
+            <div class="ds-cards">
+              <span><b>Masa madre</b>Fermentada 24 horas</span>
+              <span><b>Horno de leña</b>Corteza crujiente</span>
+              <span><b>Delivery</b>En todo Cusco</span>
+            </div>
+            <span *ngIf="stage === 2" class="ds-badge"><i></i>Publicada</span>
+            <span *ngIf="stage === 2" class="ds-toast"><span class="material-icons">chat</span>Nuevo pedido por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-steps" role="group" aria-label="Etapas de la web de ejemplo">
+        <button
+          *ngFor="let stage of heroStages; let i = index"
+          type="button"
+          class="hero-step"
+          [class.is-active]="i === heroIndex()"
+          [class.is-done]="i < heroIndex()"
+          [attr.aria-pressed]="i === heroIndex()"
+          (click)="showHeroSlide(i)">
+          <span class="hero-step-bar"><span class="hero-step-fill" (animationend)="nextHeroSlide()"></span></span>
+          <span class="hero-step-label">{{ stage.label }}</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>

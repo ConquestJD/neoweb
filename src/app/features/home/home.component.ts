@@ -93,13 +93,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   faqIntroDone = false;
   activeFaqIndex = 0;
 
-  // Hero: una web real de fondo que cambia sola
-  readonly heroSlides: { id: string; title: string; category: string; image: string; imageMobile?: string; height: number }[] = [
-    { id: 'liceum', title: 'LICEUM', category: 'Cursos de cirugía en Cusco', image: '/assets/home/hero/liceum.webp', imageMobile: '/assets/home/servicios/liceum-movil.webp', height: 900 },
-    { id: 'yachaytambo', title: 'Yachay Tambo', category: 'Retiros vivenciales', image: '/assets/home/hero/yachaytambo.webp', imageMobile: '/assets/home/servicios/yachaytambo-movil.webp', height: 900 },
-    { id: 'sml-web', title: 'Santa María Laura', category: 'Colegio en Abancay', image: '/assets/home/proyectos/santa-maria-laura.webp', height: 900 },
-    { id: 'hombre-universal', title: 'Hombre Universal', category: 'Revista digital', image: '/assets/home/hero/hombre-universal.webp', height: 900 },
-    { id: 'omed-financial', title: 'Gestión OMED', category: 'Sistema clínico y financiero', image: '/assets/home/servicios/gestion-omed.webp', imageMobile: '/assets/home/servicios/gestion-omed-movil.webp', height: 900 }
+  // Hero: una web de ejemplo que se arma por etapas
+  readonly heroStages = [
+    { label: 'Boceto', url: 'borrador de tu web' },
+    { label: 'Diseño', url: 'vista-previa.panaderiainti.pe' },
+    { label: 'Publicada', url: 'panaderiainti.pe' }
   ];
   readonly heroIndex = signal(0);
   readonly heroPrev = signal(-1);
@@ -111,7 +109,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   nextHeroSlide() {
-    this.showHeroSlide((this.heroIndex() + 1) % this.heroSlides.length);
+    this.showHeroSlide((this.heroIndex() + 1) % this.heroStages.length);
   }
 
   // Proyectos publicados, cada uno con la captura de su web real

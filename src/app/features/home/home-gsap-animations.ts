@@ -52,11 +52,11 @@ function setupHero(root: HTMLElement) {
   if (!section) return;
 
   const title = section.querySelector('.hero-title');
-  const slides = section.querySelector('.hero-slides');
+  const slides = section.querySelector('.hero-build');
 
   // Entrada: el fondo se acerca, el título se descubre y luego el resto
   const tl = gsap.timeline({ defaults: { ease: EASE } });
-  if (slides) tl.from(slides, { scale: 1.08, opacity: 0, duration: 1.6, ease: EASE_EXPO }, 0);
+  if (slides) tl.from(slides, { y: 60, opacity: 0, duration: 1.3, ease: EASE_EXPO }, 0.35);
   if (title) {
     tl.fromTo(
       title,
@@ -73,12 +73,12 @@ function setupHero(root: HTMLElement) {
     );
   }
   tl.from(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24, duration: 0.7, stagger: 0.08 }, 0.6)
-    .from(section.querySelector('.hero-now'), { opacity: 0, y: 16, duration: 0.6 }, 0.9);
+;
 
-  // Al bajar, el fondo se queda un poco atrás
+  // Al bajar, la ventana se queda un poco atrás
   if (slides) {
     gsap.to(slides, {
-      yPercent: 12,
+      yPercent: 8,
       ease: 'none',
       scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
     });
