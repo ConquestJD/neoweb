@@ -1,50 +1,81 @@
-<footer class="site-footer">
-  <div class="site-footer-inner">
+<footer class="site-footer" aria-labelledby="footer-title">
+  <div class="footer-inner">
 
-    <div class="site-footer-top">
-      <a routerLink="/contacto" class="site-footer-cta">Iniciemos tu proyecto</a>
-      <div class="site-footer-contact">
-        <a *ngFor="let link of contactLinks"
-           [href]="link.url"
-           class="site-footer-contact-link"
-           [attr.target]="link.url.startsWith('mailto:') ? null : '_blank'"
-           [attr.rel]="link.url.startsWith('mailto:') ? null : 'noopener noreferrer'">
-          {{ link.label }}
+    <!-- Contacto directo -->
+    <div class="footer-top">
+      <h2 id="footer-title" class="footer-title">¿Tienes un proyecto en mente?</h2>
+
+      <div class="footer-reach">
+        <button type="button" class="footer-mail" [class.is-copied]="copied()" (click)="copyEmail()" [attr.aria-label]="'Copiar el correo ' + email">
+          <span class="footer-mail-address">{{ email }}</span>
+          <span class="footer-mail-action" aria-live="polite">
+            <span class="material-icons" aria-hidden="true">{{ copied() ? 'check' : 'content_copy' }}</span>
+            <span>{{ copied() ? 'Copiado' : 'Copiar' }}</span>
+          </span>
+        </button>
+        <a class="footer-whatsapp" [href]="whatsappUrl" target="_blank" rel="noopener">
+          <span>Escribir por WhatsApp</span>
+          <span class="material-icons" aria-hidden="true">arrow_outward</span>
         </a>
       </div>
     </div>
 
-    <nav class="site-footer-nav" aria-label="Navegación del sitio">
-      <a *ngFor="let link of navLinks"
-         [routerLink]="link.route"
-         class="site-footer-nav-item">
-        <span class="site-footer-nav-index">{{ link.index }}</span>
-        <span class="site-footer-nav-label">{{ link.label }}</span>
-        <span class="material-icons site-footer-nav-arrow" aria-hidden="true">arrow_outward</span>
-      </a>
-    </nav>
+    <!-- Columnas -->
+    <div class="footer-columns">
+      <nav class="footer-col" aria-labelledby="footer-nav-title">
+        <h3 id="footer-nav-title">Sitio</h3>
+        <ul>
+          <li *ngFor="let link of navLinks">
+            <a [routerLink]="link.route" class="footer-link"><span>{{ link.label }}</span></a>
+          </li>
+        </ul>
+      </nav>
 
-    <div class="site-footer-services">
-      <p class="site-footer-eyebrow">Servicios</p>
-      <ul class="site-footer-services-list">
-        <li *ngFor="let service of serviceLinks">
-          <a [routerLink]="service.route" class="site-footer-service-link">
-            <span>{{ service.label }}</span>
-            <span class="material-icons site-footer-service-arrow" aria-hidden="true">arrow_outward</span>
-          </a>
-        </li>
-      </ul>
+      <nav class="footer-col" aria-labelledby="footer-services-title">
+        <h3 id="footer-services-title">Servicios</h3>
+        <ul>
+          <li *ngFor="let service of serviceLinks">
+            <a [routerLink]="service.route" class="footer-link"><span>{{ service.label }}</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Redes</h3>
+        <ul>
+          <li *ngFor="let link of socialLinks">
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <span>{{ link.label }}</span>
+              <span class="material-icons" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-place">
+        <h3>Dónde estoy</h3>
+        <p>Lima, Perú. Trabajo con clientes de todo el país.</p>
+        <p class="footer-clock" *ngIf="limaTime()">
+          <span class="footer-clock-dot" aria-hidden="true"></span>
+          Son las <strong>{{ limaTime() }}</strong> en Lima
+        </p>
+      </div>
     </div>
 
-    <div class="site-footer-wordmark-wrap">
-      <p class="site-footer-wordmark" aria-hidden="true">NEOWEB</p>
-    </div>
+    <!-- El nombre a todo el ancho -->
+    <p class="footer-wordmark" aria-hidden="true">
+      <span *ngFor="let letter of wordmark" class="footer-letter">{{ letter }}</span>
+    </p>
 
-    <div class="site-footer-meta">
-      <p class="site-footer-copy">&copy; {{ currentYear }} NeoWeb · Lima, Perú</p>
-      <div class="site-footer-legal">
-        <a href="/politica-privacidad" class="site-footer-legal-link">Política de Privacidad</a>
-        <a href="/terminos-condiciones" class="site-footer-legal-link">Términos y Condiciones</a>
+    <div class="footer-meta">
+      <p>&copy; {{ currentYear }} NeoWeb. Hecho por {{ ownerName }}.</p>
+      <div class="footer-legal">
+        <a routerLink="/politica-privacidad" class="footer-link"><span>Política de privacidad</span></a>
+        <a routerLink="/terminos-condiciones" class="footer-link"><span>Términos y condiciones</span></a>
+        <button type="button" class="footer-top-button" (click)="scrollToTop()">
+          <span>Volver arriba</span>
+          <span class="material-icons" aria-hidden="true">arrow_upward</span>
+        </button>
       </div>
     </div>
   </div>
