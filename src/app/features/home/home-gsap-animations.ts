@@ -56,17 +56,14 @@ function setupHero(root: HTMLElement): () => void {
   if (!section) return () => {};
 
   const lines = section.querySelectorAll('.hero-line-text');
-  const clients = section.querySelectorAll('.hero-clients-title, .hero-clients-list li');
 
   // Entrada: las líneas suben desde su máscara y luego el resto
   const tl = gsap.timeline({ defaults: { ease: EASE } });
   tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.12, ease: EASE_EXPO }, 0.15)
-    .fromTo(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.6)
-    .fromTo(section.querySelector('.hero-clients'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.8)
-    .fromTo(clients, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06 }, 0.9);
+    .fromTo(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.6);
 
   // Al bajar, el titular se aleja un poco
-  gsap.to(section.querySelector('.hero-inner'), {
+  gsap.to(section.querySelector('.hero-copy'), {
     yPercent: -12,
     opacity: 0.25,
     ease: 'none',
@@ -80,8 +77,8 @@ function setupHero(root: HTMLElement): () => void {
     const moveY = gsap.quickTo(button, 'y', { duration: 0.5, ease: 'power3.out' });
     button.addEventListener('pointermove', (event) => {
       const box = button.getBoundingClientRect();
-      moveX((event.clientX - (box.left + box.width / 2)) * 0.12);
-      moveY((event.clientY - (box.top + box.height / 2)) * 0.18);
+      moveX((event.clientX - (box.left + box.width / 2)) * 0.15);
+      moveY((event.clientY - (box.top + box.height / 2)) * 0.25);
     });
     button.addEventListener('pointerleave', () => {
       moveX(0);
@@ -91,11 +88,174 @@ function setupHero(root: HTMLElement): () => void {
 
   const stopRotator = setupHeroRotator(section);
   const stopField = setupHeroField(section);
+  const stopCards = setupHeroCards(section);
   return () => {
     stopRotator();
     stopField();
+    stopCards();
   };
 }
+
+/**
+ * Tarjetas de proyectos en 3D: forman una pila que rota sola,
+ * se abren en abanico con el cursor y se inclinan hacia él.
+ */
+function setupHeroCards(section: HTMLElement): () => void {
+  const stack = section.querySelector<HTMLElement>('.hero-cards');
+  const cards = Array.from(section.querySelectorAll<HTMLElement>('.hero-card'));
+  if (!stack || cards.length < 2) return () => {};
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const total = cards.length;
+  let order = cards.map((_, i) => i);
+  let fanned = false;
+  let pending: gsap.core.Tween | null = null;
+  let leaving: gsap.core.Tween | null = null;
+
+  // Posición de cada tarjeta según su lugar en la pila (0 = la de adelante)
+  const stacked = (depth: number) => ({
+    x: depth * 22,
+    y: depth * -20,
+    rotation: depth * 3,
+    scale: 1 - depth * 0.06,
+    opacity: depth > 2 ? 0 : 1,
+    '--shade': Math.min(0.6, depth * 0.25)
+  });
+
+  // En abanico: la de adelante al centro y las demás a los lados
+  const spread = [0, 1, -1, 2, -2];
+  const fan = (depth: number) => {
+    const side = spread[depth] ?? 0;
+    const step = stack.offsetWidth * 0.22;
+    return {
+      x: side * step,
+      y: Math.abs(side) * 18,
+      rotation: side * 6,
+      scale: 1 - Math.abs(side) * 0.06,
+      opacity: 1,
+      '--shade': Math.abs(side) * 0.18
+    };
+  };
+
+  const layout = (duration = 0.9) => {
+    order.forEach((cardIndex, depth) => {
+      const card = cards[cardIndex];
+      card.style.zIndex = String(total - (fanned ? Math.abs(spread[depth] ?? 0) : depth));
+      gsap.to(card, {
+        ...(fanned ? fan(depth) : stacked(depth)),
+        duration,
+        ease: EASE_EXPO,
+        overwrite: 'auto'
+      });
+    });
+  };
+
+  // La de adelante sale volando hacia un lado y pasa al fondo
+  const next = () => {
+    if (fanned) return schedule();
+    const front = cards[order[0]];
+    leaving = gsap.to(front, {
+      x: -stack.offsetWidth * 0.9,
+      y: 40,
+      rotation: -16,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power3.in',
+      onComplete: () => {
+        order = [...order.slice(1), order[0]];
+        gsap.set(front, { ...stacked(total - 1), opacity: 0 });
+        layout();
+        schedule();
+      }
+    });
+  };
+
+  const schedule = () => {
+    pending?.kill();
+    pending = gsap.delayedCall(3.2, next);
+  };
+
+  gsap.set(cards, { transformPerspective: 1400 });
+  order.forEach((cardIndex, depth) => {
+    cards[cardIndex].style.zIndex = String(total - depth);
+    gsap.set(cards[cardIndex], stacked(depth));
+  });
+
+  // Entrada: la pila sube y se arma
+  const intro = gsap.fromTo(
+    cards,
+    { y: 120, opacity: 0, rotation: -6 },
+    {
+      y: (i: number) => stacked(order.indexOf(i)).y,
+      rotation: (i: number) => stacked(order.indexOf(i)).rotation,
+      opacity: (i: number) => stacked(order.indexOf(i)).opacity,
+      duration: 1.4,
+      stagger: { each: 0.08, from: 'end' },
+      ease: EASE_EXPO,
+      delay: 0.5,
+      onComplete: schedule
+    }
+  );
+  gsap.fromTo(section.querySelector('.hero-stage-note'), { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 1.2 });
+
+  if (!finePointer) {
+    return () => {
+      intro.kill();
+      pending?.kill();
+      leaving?.kill();
+    };
+  }
+
+  // Toda la pila se inclina hacia el cursor
+  const tiltX = gsap.quickTo(stack, 'rotationY', { duration: 0.8, ease: 'power3.out' });
+  const tiltY = gsap.quickTo(stack, 'rotationX', { duration: 0.8, ease: 'power3.out' });
+  gsap.set(stack, { transformPerspective: 1400, transformStyle: 'preserve-3d' });
+
+  const onMove = (event: PointerEvent) => {
+    const box = stack.getBoundingClientRect();
+    const px = (event.clientX - box.left) / box.width;
+    const py = (event.clientY - box.top) / box.height;
+    tiltX((px - 0.5) * 14);
+    tiltY((0.5 - py) * 10);
+
+    // Brillo en la tarjeta de adelante
+    const front = cards[order[0]];
+    const card = front.getBoundingClientRect();
+    front.style.setProperty('--mx', `${((event.clientX - card.left) / card.width) * 100}%`);
+    front.style.setProperty('--my', `${((event.clientY - card.top) / card.height) * 100}%`);
+  };
+
+  const onEnter = () => {
+    if (leaving?.isActive()) return;
+    // Si la entrada no terminó, se completa para que no pise el abanico
+    if (intro.progress() < 1) intro.progress(1);
+    fanned = true;
+    pending?.kill();
+    layout(1);
+  };
+
+  const onLeave = () => {
+    fanned = false;
+    tiltX(0);
+    tiltY(0);
+    layout(1);
+    schedule();
+  };
+
+  const stage = section.querySelector<HTMLElement>('.hero-stage') ?? stack;
+  stage.addEventListener('pointermove', onMove);
+  stack.addEventListener('pointerenter', onEnter);
+  stage.addEventListener('pointerleave', onLeave);
+
+  return () => {
+    pending?.kill();
+    leaving?.kill();
+    stage.removeEventListener('pointermove', onMove);
+    stack.removeEventListener('pointerenter', onEnter);
+    stage.removeEventListener('pointerleave', onLeave);
+  };
+}
+
 
 /** La palabra final cambia: sus letras salen hacia arriba y entran las de la siguiente */
 function setupHeroRotator(section: HTMLElement): () => void {
@@ -148,14 +308,6 @@ function setupHeroField(section: HTMLElement): () => void {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, power: 0, target: 0 };
   let dots: { x: number; y: number }[] = [];
-  // Globo de puntos con Lima marcada
-  const globe = { x: 0, y: 0, r: 0, fade: 1, spin: 0, tilt: 0, points: [] as { x: number; y: number; z: number }[] };
-  const toSphere = (lat: number, lon: number) => {
-    const phi = (lat * Math.PI) / 180;
-    const lambda = (lon * Math.PI) / 180;
-    return { x: Math.cos(phi) * Math.sin(lambda), y: -Math.sin(phi), z: Math.cos(phi) * Math.cos(lambda) };
-  };
-  const lima = toSphere(-12.05, -77.04);
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -178,23 +330,6 @@ function setupHeroField(section: HTMLElement): () => void {
     for (let y = offsetY; y <= height; y += gap) {
       for (let x = offsetX; x <= width; x += gap) dots.push({ x, y });
     }
-
-    // En escritorio el globo ocupa la derecha; en móvil queda tenue arriba a la derecha
-    const wide = width >= 1024;
-    globe.r = wide ? Math.min(height * 0.31, width * 0.2) : width * 0.58;
-    globe.x = wide ? width * 0.77 : width * 0.96;
-    globe.y = wide ? height * 0.46 : height * 0.28;
-    globe.fade = wide ? 1 : 0.45;
-
-    // Puntos repartidos por igual sobre la esfera
-    const count = wide ? 1800 : 800;
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    globe.points = [];
-    for (let i = 0; i < count; i++) {
-      const y = 1 - (i / (count - 1)) * 2;
-      const ring = Math.sqrt(1 - y * y);
-      globe.points.push({ x: Math.cos(golden * i) * ring, y, z: Math.sin(golden * i) * ring });
-    }
   };
 
   const draw = (now: number) => {
@@ -216,8 +351,6 @@ function setupHeroField(section: HTMLElement): () => void {
     const waveLife = Math.max(0, 1 - t / 2.2);
 
     const reach = 200;
-    const intro = 1 - Math.pow(1 - Math.min(1, t / 1.8), 3);
-    const radius = globe.r * (0.82 + 0.18 * intro);
     context.clearRect(0, 0, width, height);
     context.fillStyle = '#ffffff';
 
@@ -230,11 +363,6 @@ function setupHeroField(section: HTMLElement): () => void {
       const light = Math.max(0, 1 - Math.sqrt(lx * lx + ly * ly) / lightRadius);
       let alpha = 0.13 + light * light * 0.32;
       let size = 1.4;
-
-      // Debajo del globo la rejilla casi desaparece
-      const gx = x - globe.x;
-      const gy = y - globe.y;
-      if (gx * gx + gy * gy < radius * radius * 1.1) alpha *= 0.15;
 
       if (waveLife > 0) {
         const wx = x - waveX;
@@ -264,64 +392,7 @@ function setupHeroField(section: HTMLElement): () => void {
       context.globalAlpha = Math.min(1, alpha);
       context.fillRect(x - size / 2, y - size / 2, size, size);
     }
-
-    drawGlobe(t, radius, intro);
     context.globalAlpha = 1;
-  };
-
-  const drawGlobe = (t: number, radius: number, intro: number) => {
-    // El cursor inclina y gira un poco el globo
-    const aimX = pointer.power > 0.01 ? ((pointer.x - globe.x) / width) * 0.9 * pointer.power : 0;
-    const aimY = pointer.power > 0.01 ? ((pointer.y - globe.y) / height) * 0.6 * pointer.power : 0;
-    globe.spin += (aimX - globe.spin) * 0.05;
-    globe.tilt += (aimY - globe.tilt) * 0.05;
-
-    // Empieza con Lima casi de frente y gira despacio
-    const a = 0.75 + t * 0.12 + globe.spin;
-    const b = 0.32 - globe.tilt;
-    const cosA = Math.cos(a);
-    const sinA = Math.sin(a);
-    const cosB = Math.cos(b);
-    const sinB = Math.sin(b);
-    const project = (p: { x: number; y: number; z: number }) => {
-      const x1 = p.x * cosA + p.z * sinA;
-      const z1 = -p.x * sinA + p.z * cosA;
-      const y2 = p.y * cosB - z1 * sinB;
-      const z2 = p.y * sinB + z1 * cosB;
-      return { x: globe.x + x1 * radius, y: globe.y + y2 * radius, z: z2 };
-    };
-
-    const strength = intro * globe.fade;
-    for (const point of globe.points) {
-      const p = project(point);
-      const depth = (p.z + 1) / 2;
-      const size = 1 + depth * 1.8;
-      context.globalAlpha = (0.06 + depth * depth * depth * 0.9) * strength;
-      context.fillRect(p.x - size / 2, p.y - size / 2, size, size);
-    }
-
-    // Lima: un punto con una onda que late y su nombre
-    const city = project(lima);
-    if (city.z > 0) {
-      const front = Math.min(1, city.z * 3) * strength;
-      const phase = (t % 2.2) / 2.2;
-      context.globalAlpha = (1 - phase) * 0.9 * front;
-      context.strokeStyle = '#ffffff';
-      context.lineWidth = 1.5;
-      context.beginPath();
-      context.arc(city.x, city.y, 4 + phase * 26, 0, Math.PI * 2);
-      context.stroke();
-
-      context.globalAlpha = front;
-      context.beginPath();
-      context.arc(city.x, city.y, 4, 0, Math.PI * 2);
-      context.fill();
-
-      if (globe.fade === 1) {
-        context.font = "600 14px 'Instrument Sans', system-ui, sans-serif";
-        context.fillText('Lima, Perú', city.x + 14, city.y + 5);
-      }
-    }
   };
 
   const loop = (now: number) => {

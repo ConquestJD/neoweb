@@ -97,6 +97,15 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly heroWords = ['clínicas', 'colegios', 'academias', 'tu negocio']
     .map((word) => Array.from(word).map((char) => (char === ' ' ? ' ' : char)));
 
+  // Tarjetas del hero: proyectos publicados con el color de su marca
+  readonly heroProjects = [
+    { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea para alumnos de todo el país.', bg: '#0e2a3f', accent: '#8ccbec', serif: false },
+    { name: 'OMED', type: 'Clínica oncológica', place: 'Cusco y Tacna', result: 'Especialidades, médicos y citas por WhatsApp para sus dos sedes.', bg: '#0d5c57', accent: '#8be3d6', serif: false },
+    { name: 'Santa María Laura', type: 'Colegio privado', place: 'Abancay', result: 'Niveles, blog y la admisión 2026 siempre a la vista.', bg: '#9b1534', accent: '#ffc9d4', serif: true },
+    { name: 'Hombre Universal', type: 'Revista digital', place: 'Ciencia, arte y filosofía', result: 'Artículos, ensayos y acceso para sus lectores.', bg: '#1d1b47', accent: '#c7bdff', serif: true },
+    { name: 'Yachay Tambo', type: 'Retiros vivenciales', place: 'Valle Sagrado y Tacna', result: 'Experiencia, sedes, calendario y tarifas para reservar.', bg: '#283b1d', accent: '#b5e08a', serif: true }
+  ];
+
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [
     {

@@ -2,54 +2,62 @@
 
 <!-- Hero -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <!-- Campo de puntos que reacciona al cursor -->
+  <!-- Rejilla de puntos que reacciona al cursor -->
   <canvas class="hero-field" aria-hidden="true"></canvas>
-  <!-- Telón de entrada -->
-  <div class="hero-curtain" aria-hidden="true"></div>
 
   <div class="container hero-inner">
-    <h1 id="hero-title" class="hero-title">
-      <span class="hero-line"><span class="hero-line-text">Páginas web y software</span></span>
-      <span class="hero-line">
-        <span class="hero-line-text">
-          a medida para
-          <span class="sr-only">negocios</span>
-          <span class="hero-rotator" aria-hidden="true">
-            <span class="hero-word-box">
-              <span *ngFor="let word of heroWords; let first = first" class="hero-word" [class.is-current]="first"><span *ngFor="let char of word" class="hero-char">{{ char }}</span></span>
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-line"><span class="hero-line-text">Páginas web y</span></span>
+        <span class="hero-line"><span class="hero-line-text">software a medida</span></span>
+        <span class="hero-line">
+          <span class="hero-line-text">
+            para
+            <span class="sr-only">negocios</span>
+            <span class="hero-rotator" aria-hidden="true">
+              <span class="hero-word-box">
+                <span *ngFor="let word of heroWords; let first = first" class="hero-word" [class.is-current]="first"><span *ngFor="let char of word" class="hero-char">{{ char }}</span></span>
+              </span>
             </span>
           </span>
         </span>
-      </span>
-    </h1>
+      </h1>
 
-    <div class="hero-row">
       <p class="hero-lead">NeoWeb es una agencia digital en Perú. Diseño y programo cada proyecto desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
       <div class="hero-actions">
         <a routerLink="/contacto" class="hero-button">
-          <span>Cotizar mi proyecto</span>
-          <span class="hero-button-icon" aria-hidden="true">
-            <span class="material-icons">arrow_forward</span>
-            <span class="material-icons">arrow_forward</span>
-          </span>
+          <span class="hero-button-fill" aria-hidden="true"></span>
+          <span class="hero-button-text">Cotizar mi proyecto</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
         </a>
         <a routerLink="/portafolio" class="hero-link"><span>Ver proyectos</span></a>
       </div>
     </div>
-  </div>
 
-  <!-- Proyectos publicados -->
-  <div class="hero-clients">
-    <div class="container hero-clients-inner">
-      <p class="hero-clients-title">Webs publicadas</p>
-      <ul class="hero-clients-list">
-        <li *ngFor="let project of portfolioProjects">
-          <a routerLink="/portafolio" class="hero-client">
-            <span class="hero-client-name">{{ project.title }}</span>
-            <span class="hero-client-meta">{{ project.category }}</span>
-          </a>
-        </li>
-      </ul>
+    <!-- Proyectos publicados en tarjetas 3D -->
+    <div class="hero-stage">
+      <div class="hero-cards">
+        <a
+          *ngFor="let project of heroProjects"
+          routerLink="/portafolio"
+          class="hero-card"
+          [class.is-serif]="project.serif"
+          [style.--card-bg]="project.bg"
+          [style.--card-accent]="project.accent"
+          [attr.aria-label]="project.name + ', ' + project.type">
+          <span class="hero-card-mark" aria-hidden="true">{{ project.name.charAt(0) }}</span>
+          <span class="hero-card-top">
+            <span>{{ project.type }}</span>
+            <span class="material-icons" aria-hidden="true">arrow_outward</span>
+          </span>
+          <span class="hero-card-name">{{ project.name }}</span>
+          <span class="hero-card-bottom">
+            <span class="hero-card-result">{{ project.result }}</span>
+            <span class="hero-card-place">{{ project.place }}</span>
+          </span>
+        </a>
+      </div>
+      <p class="hero-stage-note">Webs publicadas<span class="hero-stage-hint"> · pasa el cursor para verlas</span></p>
     </div>
   </div>
 </section>
