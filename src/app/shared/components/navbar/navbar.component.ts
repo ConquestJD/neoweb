@@ -50,12 +50,12 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
 
   // Cada enlace muestra la web de un proyecto real
   readonly menu: MenuItem[] = [
-    { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/pagina-web.webp', project: 'LICEUM.' },
-    { name: 'Rediseño web', note: 'Tu web actual, renovada para que traiga clientes.', route: '/servicios/rediseno-paginas-web', image: '/assets/nav/rediseno-web.webp', project: 'Yachay Tambo.' },
-    { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/software-a-medida.webp', project: 'Gestión OMED.' },
-    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true, image: '/assets/nav/portafolio.webp', project: 'Santa María Laura.' },
-    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true, image: '/assets/nav/sobre-mi.webp', project: 'Hombre Universal.' },
-    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', page: true, image: '/assets/nav/contacto.webp', project: 'OMED.' }
+    { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/pagina-web.webp', project: 'LICEUM' },
+    { name: 'Rediseño web', note: 'Tu web actual, renovada para que traiga clientes.', route: '/servicios/rediseno-paginas-web', image: '/assets/nav/rediseno-web.webp', project: 'Yachay Tambo' },
+    { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/software-a-medida.webp', project: 'Gestión OMED' },
+    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true, image: '/assets/nav/portafolio.webp', project: 'Santa María Laura' },
+    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true, image: '/assets/nav/sobre-mi.webp', project: 'Hombre Universal' },
+    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', page: true, image: '/assets/nav/contacto.webp', project: 'OMED' }
   ];
 
   private gsapCleanup: (() => void) | null = null;
@@ -65,6 +65,8 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   private readonly isBrowser: boolean;
   private finePointer = false;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastScrollAt = 0;
+  private openedAtY = 0;
 
   constructor(
     private router: Router,
@@ -117,7 +119,6 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
       window.removeEventListener('scroll', this.onScroll);
       window.removeEventListener('keydown', this.onKey);
       window.removeEventListener('resize', this.onResize);
-      this.lockScroll(false);
     }
   }
 
@@ -126,7 +127,13 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     const y = window.scrollY;
     const delta = y - this.lastY;
     this.lastY = y;
-    if (Math.abs(delta) < 6 || this.isMenuOpen) return;
+    this.lastScrollAt = performance.now();
+    // Con el menú abierto, mover la página lo cierra
+    if (this.isMenuOpen) {
+      if (Math.abs(y - this.openedAtY) > 40) this.ngZone.run(() => this.closeMenu());
+      return;
+    }
+    if (Math.abs(delta) < 6) return;
     const hide = delta > 0 && y > 320;
     if (hide !== this.isHidden) {
       this.isHidden = hide;
@@ -168,6 +175,8 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   /* Franja de servicios en escritorio: se abre al señalar «Servicios» y se cierra al salir de la barra */
   openServices() {
     this.cancelClose();
+    // Si la barra llegó bajo el cursor por el scroll, no es una intención de abrir
+    if (performance.now() - this.lastScrollAt < 400) return;
     if (!this.isMenuOpen) this.openMenu();
   }
 
@@ -258,7 +267,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     this.isMenuOpen = true;
     this.isHidden = false;
     const desktop = this.isDesktop();
-    if (!desktop) this.lockScroll(true);
+    this.openedAtY = window.scrollY;
     this.refresh();
     this.restMenuPill();
     this.restBarPill();
@@ -277,7 +286,6 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     this.menuAnim?.kill();
     const finish = () => {
       this.isMenuOpen = false;
-      this.lockScroll(false);
       this.refresh();
       this.restBarPill();
     };
@@ -296,8 +304,4 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     this.cdr.detectChanges();
   }
 
-  private lockScroll(lock: boolean) {
-    if (!this.isBrowser) return;
-    document.documentElement.style.overflow = lock ? 'hidden' : '';
-  }
 }

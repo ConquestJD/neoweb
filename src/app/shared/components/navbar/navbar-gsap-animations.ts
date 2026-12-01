@@ -32,12 +32,12 @@ export function playMenuOpen(root: HTMLElement): PanelAnimationHandle | null {
     const pill = menu.querySelector('.nav-menu-pill');
 
     gsap.timeline()
-      .fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: 'expo.inOut', clearProps: 'clipPath' })
-      .fromTo(names, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.05, ease: EASE_EXPO, clearProps: 'transform' }, 0.4)
-      .fromTo(notes, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.05, clearProps: 'opacity' }, 0.6)
-      .fromTo(pill, { opacity: 0 }, { opacity: 1, duration: 0.5, clearProps: 'opacity' }, 0.8)
-      .fromTo(preview, { clipPath: 'inset(100% 0 0 0)', scale: 1.08 }, { clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath,transform' }, 0.45)
-      .fromTo(foot, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: EASE_EXPO, clearProps: 'transform,opacity' }, 0.75);
+      .fromTo(menu, { clipPath: 'inset(0 0 100% 0 round 18px)' }, { clipPath: 'inset(0 0 0% 0 round 18px)', duration: 0.7, ease: 'expo.inOut', clearProps: 'clipPath' })
+      .fromTo(names, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.04, ease: EASE_EXPO, clearProps: 'transform' }, 0.2)
+      .fromTo(notes, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.04, clearProps: 'opacity' }, 0.35)
+      .fromTo(pill, { opacity: 0 }, { opacity: 1, duration: 0.4, clearProps: 'opacity' }, 0.4)
+      .fromTo(preview, { clipPath: 'inset(100% 0 0 0)', scale: 1.08 }, { clipPath: 'inset(0% 0 0 0)', scale: 1, duration: 0.9, ease: 'expo.inOut', clearProps: 'clipPath,transform' }, 0.2)
+      .fromTo(foot, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: EASE_EXPO, clearProps: 'transform,opacity' }, 0.45);
   }, menu);
 
   return { kill: () => ctx.revert() };
@@ -59,8 +59,8 @@ export function playMenuClose(root: HTMLElement, done: () => void): PanelAnimati
         gsap.set(menu.querySelectorAll('.nav-menu-name'), { clearProps: 'transform' });
       }
     })
-      .to(menu.querySelectorAll('.nav-menu-name'), { yPercent: -110, duration: 0.45, stagger: 0.025, ease: 'power3.in' }, 0)
-      .to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'expo.inOut' }, 0.15);
+      .to(menu.querySelectorAll('.nav-menu-name'), { yPercent: -110, duration: 0.3, stagger: 0.02, ease: 'power3.in' }, 0)
+      .to(menu, { clipPath: 'inset(0 0 100% 0 round 18px)', duration: 0.5, ease: 'expo.inOut' }, 0.05);
   }, menu);
 
   return { kill: () => ctx.revert() };
