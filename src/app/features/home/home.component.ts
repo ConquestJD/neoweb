@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, HostBinding, signal } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, HostBinding } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -93,24 +93,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   faqIntroDone = false;
   activeFaqIndex = 0;
 
-  // Hero: una web de ejemplo que se arma por etapas
-  readonly heroStages = [
-    { label: 'Boceto', url: 'borrador de tu web' },
-    { label: 'Diseño', url: 'vista-previa.panaderiainti.pe' },
-    { label: 'Publicada', url: 'panaderiainti.pe' }
-  ];
-  readonly heroIndex = signal(0);
-  readonly heroPrev = signal(-1);
-
-  showHeroSlide(index: number) {
-    if (index === this.heroIndex()) return;
-    this.heroPrev.set(this.heroIndex());
-    this.heroIndex.set(index);
-  }
-
-  nextHeroSlide() {
-    this.showHeroSlide((this.heroIndex() + 1) % this.heroStages.length);
-  }
+  // Hero: la palabra final del titular va cambiando
+  readonly heroWords = ['clínicas', 'colegios', 'academias', 'tu negocio'];
 
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [

@@ -32,8 +32,9 @@ export function initHomeGsapAnimations(
   // La clase cambia el alto de las escenas; debe estar puesta antes de medirlas
   root.classList.add('gsap-enabled');
 
+  let stopHero = () => {};
   const ctx = gsap.context(() => {
-    setupHero(root);
+    stopHero = setupHero(root);
     setupServices(root, callbacks.onServicesStart, callbacks.onServicesComplete);
     setupWhy(root, callbacks.onWhyComplete);
     setupPortfolio(root, callbacks.onPortfolioComplete);
@@ -44,45 +45,33 @@ export function initHomeGsapAnimations(
 
   requestAnimationFrame(() => ScrollTrigger.refresh());
 
-  return () => ctx.revert();
+  return () => {
+    stopHero();
+    ctx.revert();
+  };
 }
 
-function setupHero(root: HTMLElement) {
+function setupHero(root: HTMLElement): () => void {
   const section = root.querySelector<HTMLElement>('#hero');
-  if (!section) return;
+  if (!section) return () => {};
 
-  const title = section.querySelector('.hero-title');
-  const slides = section.querySelector('.hero-build');
+  const lines = section.querySelectorAll('.hero-line-text');
+  const clients = section.querySelectorAll('.hero-clients-title, .hero-clients-list li');
 
-  // Entrada: el fondo se acerca, el título se descubre y luego el resto
+  // Entrada: las líneas suben desde su máscara y luego el resto
   const tl = gsap.timeline({ defaults: { ease: EASE } });
-  if (slides) tl.from(slides, { y: 60, opacity: 0, duration: 1.3, ease: EASE_EXPO }, 0.35);
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 48, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.3em 0%)',
-        duration: 1.1,
-        ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
-      },
-      0.25
-    );
-  }
-  tl.from(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24, duration: 0.7, stagger: 0.08 }, 0.6)
-;
+  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.12, ease: EASE_EXPO }, 0.15)
+    .fromTo(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.6)
+    .fromTo(section.querySelector('.hero-clients'), { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.8)
+    .fromTo(clients, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06 }, 0.9);
 
-  // Al bajar, la ventana se queda un poco atrás
-  if (slides) {
-    gsap.to(slides, {
-      yPercent: 8,
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
-    });
-  }
+  // Al bajar, el titular se aleja un poco
+  gsap.to(section.querySelector('.hero-inner'), {
+    yPercent: -12,
+    opacity: 0.25,
+    ease: 'none',
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
+  });
 
   // El botón principal se acerca al cursor
   const button = section.querySelector<HTMLElement>('.hero-button');
@@ -99,6 +88,218 @@ function setupHero(root: HTMLElement) {
       moveY(0);
     });
   }
+
+  const stopRotator = setupHeroRotator(section);
+  const stopField = setupHeroField(section);
+  return () => {
+    stopRotator();
+    stopField();
+  };
+}
+
+/** La palabra final cambia: una cortina la cubre, cambia debajo y se retira */
+function setupHeroRotator(section: HTMLElement): () => void {
+  const words = Array.from(section.querySelectorAll<HTMLElement>('.hero-word'));
+  const wipe = section.querySelector<HTMLElement>('.hero-word-wipe');
+  if (!wipe || words.length < 2) return () => {};
+
+  let index = 0;
+  let timeline: gsap.core.Timeline | null = null;
+  let pending: gsap.core.Tween | null = null;
+
+  const cycle = () => {
+    const current = words[index];
+    const nextIndex = (index + 1) % words.length;
+    const next = words[nextIndex];
+
+    timeline = gsap.timeline({
+      onComplete: () => {
+        index = nextIndex;
+        pending = gsap.delayedCall(2.4, cycle);
+      }
+    });
+    timeline
+      .set(wipe, { width: current.offsetWidth, scaleX: 0, transformOrigin: 'left center' })
+      .to(wipe, { scaleX: 1, duration: 0.55, ease: 'power3.inOut' })
+      .add(() => {
+        current.classList.remove('is-current');
+        next.classList.add('is-current');
+      })
+      .to(wipe, { width: () => next.offsetWidth, duration: 0.35, ease: 'power2.inOut' })
+      .set(wipe, { transformOrigin: 'right center' })
+      .to(wipe, { scaleX: 0, duration: 0.6, ease: 'power3.inOut' });
+  };
+
+  pending = gsap.delayedCall(2.6, cycle);
+
+  return () => {
+    pending?.kill();
+    timeline?.kill();
+  };
+}
+
+/**
+ * Rejilla de puntos en un canvas: una luz lenta la recorre,
+ * al cargar sale una onda y cerca del cursor los puntos se encienden y se apartan.
+ */
+function setupHeroField(section: HTMLElement): () => void {
+  const canvas = section.querySelector<HTMLCanvasElement>('.hero-field');
+  const context = canvas?.getContext('2d');
+  if (!canvas || !context) return () => {};
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, power: 0, target: 0 };
+  let dots: { x: number; y: number }[] = [];
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let running = false;
+  let visible = true;
+  const start = performance.now();
+
+  const build = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = section.clientWidth;
+    height = section.clientHeight;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const gap = width < 640 ? 22 : 26;
+    const offsetX = (width % gap) / 2;
+    const offsetY = (height % gap) / 2;
+    dots = [];
+    for (let y = offsetY; y <= height; y += gap) {
+      for (let x = offsetX; x <= width; x += gap) dots.push({ x, y });
+    }
+  };
+
+  const draw = (now: number) => {
+    const t = (now - start) / 1000;
+
+    pointer.x += (pointer.tx - pointer.x) * 0.12;
+    pointer.y += (pointer.ty - pointer.y) * 0.12;
+    pointer.power += (pointer.target - pointer.power) * 0.08;
+
+    // Luz que se pasea despacio por la rejilla
+    const lightX = width * (0.62 + Math.sin(t * 0.21) * 0.28);
+    const lightY = height * (0.45 + Math.cos(t * 0.17) * 0.3);
+    const lightRadius = Math.max(width, height) * 0.42;
+
+    // Onda de entrada desde el centro derecho
+    const waveX = width * 0.7;
+    const waveY = height * 0.45;
+    const waveRadius = t * 900;
+    const waveLife = Math.max(0, 1 - t / 2.2);
+
+    const reach = 200;
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = '#ffffff';
+
+    for (const dot of dots) {
+      let x = dot.x;
+      let y = dot.y;
+
+      const lx = x - lightX;
+      const ly = y - lightY;
+      const light = Math.max(0, 1 - Math.sqrt(lx * lx + ly * ly) / lightRadius);
+      let alpha = 0.13 + light * light * 0.32;
+      let size = 1.4;
+
+      if (waveLife > 0) {
+        const wx = x - waveX;
+        const wy = y - waveY;
+        const band = 1 - Math.min(1, Math.abs(Math.sqrt(wx * wx + wy * wy) - waveRadius) / 90);
+        alpha += band * 0.6 * waveLife;
+        size += band * 1.2 * waveLife;
+      }
+
+      if (pointer.power > 0.01) {
+        const px = x - pointer.x;
+        const py = y - pointer.y;
+        const distance = Math.sqrt(px * px + py * py);
+        if (distance < reach) {
+          const near = (1 - distance / reach) * pointer.power;
+          const ease = near * near;
+          alpha += ease * 0.75;
+          size += ease * 1.6;
+          // Se apartan un poco del cursor
+          if (distance > 0.1) {
+            x += (px / distance) * ease * 10;
+            y += (py / distance) * ease * 10;
+          }
+        }
+      }
+
+      context.globalAlpha = Math.min(1, alpha);
+      context.fillRect(x - size / 2, y - size / 2, size, size);
+    }
+    context.globalAlpha = 1;
+  };
+
+  const loop = (now: number) => {
+    draw(now);
+    frame = requestAnimationFrame(loop);
+  };
+
+  const play = () => {
+    if (running || !visible || document.hidden) return;
+    running = true;
+    frame = requestAnimationFrame(loop);
+  };
+
+  const pause = () => {
+    running = false;
+    cancelAnimationFrame(frame);
+  };
+
+  const onMove = (event: PointerEvent) => {
+    const box = section.getBoundingClientRect();
+    pointer.tx = event.clientX - box.left;
+    pointer.ty = event.clientY - box.top;
+    if (pointer.x < -999) {
+      pointer.x = pointer.tx;
+      pointer.y = pointer.ty;
+    }
+    pointer.target = 1;
+  };
+  const onLeave = () => {
+    pointer.target = 0;
+  };
+  const onVisibility = () => (document.hidden ? pause() : play());
+
+  build();
+  draw(start);
+
+  const resizer = new ResizeObserver(() => {
+    build();
+    if (!running) draw(performance.now());
+  });
+  resizer.observe(section);
+
+  // Solo se anima mientras el hero está a la vista
+  const watcher = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) play();
+    else pause();
+  });
+  watcher.observe(section);
+
+  if (finePointer) {
+    section.addEventListener('pointermove', onMove);
+    section.addEventListener('pointerleave', onLeave);
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  play();
+
+  return () => {
+    pause();
+    resizer.disconnect();
+    watcher.disconnect();
+    section.removeEventListener('pointermove', onMove);
+    section.removeEventListener('pointerleave', onLeave);
+    document.removeEventListener('visibilitychange', onVisibility);
+  };
 }
 
 function setupServices(
