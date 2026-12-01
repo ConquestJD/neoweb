@@ -1,185 +1,100 @@
-<!-- Navbar profesional NeoWeb -->
-<nav
-  class="navbar-fixed"
-  [class.navbar-scrolled]="isScrolled"
->
-  <div class="navbar-container">
-    <div class="navbar-content">
+<!-- Navbar NeoWeb: transparente sobre el hero, sólido al bajar y se esconde mientras bajas -->
+<header
+  class="nav"
+  [class.is-solid]="isScrolled || isMenuOpen"
+  [class.is-hidden]="isHidden && !isMenuOpen && !isServicesOpen"
+  [class.is-open]="isMenuOpen">
+  <div class="nav-inner">
+    <a routerLink="/inicio" class="nav-brand" aria-label="NeoWeb, ir al inicio" (click)="closeMenu()">
+      <img src="/brand/neoweb-wordmark-white.svg" width="300" height="65" alt="NeoWeb">
+    </a>
 
-      <!-- Logo -->
-      <a routerLink="/inicio" class="navbar-logo" aria-label="NeoWeb - Ir al inicio">
-        <img src="/nuevo-logo-texto-blanco.webp" width="148" height="148" alt="NeoWeb Agencia Digital" decoding="async">
-      </a>
+    <!-- Escritorio -->
+    <nav class="nav-links" aria-label="Principal">
+      <div class="nav-services" (mouseenter)="openServices()" (mouseleave)="closeServices()" (focusout)="onServicesFocusOut($event)">
+        <button
+          type="button"
+          class="nav-link"
+          [class.is-current]="isServicesRoute"
+          [attr.aria-expanded]="isServicesOpen"
+          aria-controls="nav-services-panel"
+          (click)="toggleServices()">
+          <span class="nav-roll"><span data-text="Servicios">Servicios</span></span>
+          <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
 
-      <!-- Desktop Menu -->
-      <div class="navbar-desktop-menu">
-        <a routerLink="/inicio"
-           routerLinkActive="nav-link-active"
-           [routerLinkActiveOptions]="{exact: false}"
-           class="nav-link">
-          Inicio
-        </a>
-
-        <!-- Servicios con megamenú -->
-        <div class="navbar-dropdown-wrapper"
-             (mouseenter)="openServicesDropdown()"
-             (mouseleave)="closeServicesDropdown()">
-          <button
-             class="nav-link nav-link-with-icon"
-             [class.nav-link-active]="isServicesDropdownOpen"
-             type="button">
-            Servicios
-            <span class="material-icons dropdown-icon"
-                  [class.rotate-180]="isServicesDropdownOpen">expand_more</span>
-          </button>
-
-          <!-- Megamenú -->
-          <div *ngIf="isServicesDropdownOpen"
-               class="services-megamenu">
-            <div class="megamenu-inner">
-              <div class="megamenu-list" role="list">
-                <p class="megamenu-eyebrow">Servicios</p>
-                <a *ngFor="let service of services; let i = index"
-                   [routerLink]="service.route"
-                   (click)="navigateTo(service.route)"
-                   (mouseenter)="setMegamenuPreview(i)"
-                   (focus)="setMegamenuPreview(i)"
-                   class="megamenu-row"
-                   role="listitem"
-                   [class.is-active]="i === megamenuPreviewIndex"
-                   [style.--row-index]="i"
-                   [attr.aria-label]="'Ver servicio ' + service.name">
-                  <span class="megamenu-row-index">{{ (i + 1) | number: '2.0-0' }}</span>
-                  <span class="megamenu-row-name">{{ service.name }}</span>
-                  <span class="material-icons megamenu-row-arrow" aria-hidden="true">arrow_outward</span>
-                </a>
-                <a routerLink="/contacto"
-                   (click)="closeServicesDropdown()"
-                   class="megamenu-cta">
-                  <span>Primera llamada gratis</span>
-                  <span class="material-icons" aria-hidden="true">arrow_outward</span>
-                </a>
-              </div>
-
-              <div class="megamenu-preview" aria-hidden="true">
-                <div
-                  *ngFor="let service of services; let i = index"
-                  class="megamenu-preview-bg"
-                  [class.is-active]="i === megamenuPreviewIndex"
-                  [style.backgroundImage]="megamenuBg(service.image)">
-                </div>
-                <div class="megamenu-preview-veil"></div>
-                <div class="megamenu-preview-meta">
-                  <p class="megamenu-preview-index">{{ (megamenuPreviewIndex + 1) | number: '2.0-0' }}</p>
-                  <p class="megamenu-preview-name">{{ services[megamenuPreviewIndex].name }}</p>
-                  <p class="megamenu-preview-short">{{ services[megamenuPreviewIndex].short }}</p>
-                </div>
-              </div>
-            </div>
+        <div id="nav-services-panel" class="nav-panel" [class.is-open]="isServicesOpen">
+          <div class="nav-panel-inner">
+            <a
+              *ngFor="let service of services"
+              [routerLink]="service.route"
+              routerLinkActive="is-current"
+              class="nav-service"
+              [attr.tabindex]="isServicesOpen ? null : -1"
+              (click)="closeServices(true)">
+              <img [src]="service.image" alt="" width="480" height="360" loading="lazy" decoding="async">
+              <span class="nav-service-text">
+                <span class="nav-service-name">{{ service.name }}</span>
+                <span class="nav-service-short">{{ service.short }}</span>
+              </span>
+              <svg class="nav-service-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+            <p class="nav-panel-note">
+              ¿No sabes cuál necesitas?
+              <a routerLink="/contacto" [attr.tabindex]="isServicesOpen ? null : -1" (click)="closeServices(true)">Cuéntame tu caso</a>
+            </p>
           </div>
         </div>
-
-        <a routerLink="/portafolio"
-           routerLinkActive="nav-link-active"
-           [routerLinkActiveOptions]="{exact: false}"
-           class="nav-link">
-          Portafolio
-        </a>
-        <a routerLink="/nosotros"
-           routerLinkActive="nav-link-active"
-           [routerLinkActiveOptions]="{exact: false}"
-           class="nav-link">
-          Sobre mí
-        </a>
-        <button
-          (click)="navigateTo('/contacto')"
-          class="btn-primary btn-navbar">
-          Contactar
-          <span class="material-icons">arrow_forward</span>
-        </button>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <div class="navbar-mobile-toggle">
-        <button
-          (click)="toggleMenu()"
-          class="mobile-menu-button"
-          [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'">
-          <span class="material-icons">
-            {{ isMenuOpen ? 'close' : 'menu' }}
-          </span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div
-    *ngIf="isMenuOpen"
-    class="mobile-menu-glass"
-  >
-    <div class="mobile-menu-content">
-      <a routerLink="/inicio"
-         (click)="closeMenu()"
-         routerLinkActive="nav-link-mobile-active"
-         [routerLinkActiveOptions]="{exact: false}"
-         class="nav-link-mobile">
-        <span class="material-icons">home</span>
-        <span>Inicio</span>
+      <a routerLink="/portafolio" routerLinkActive="is-current" class="nav-link">
+        <span class="nav-roll"><span data-text="Portafolio">Portafolio</span></span>
+      </a>
+      <a routerLink="/nosotros" routerLinkActive="is-current" class="nav-link">
+        <span class="nav-roll"><span data-text="Sobre mí">Sobre mí</span></span>
       </a>
 
-      <!-- Servicios con submenú en móvil -->
-      <div>
-        <button
-          (click)="toggleServicesDropdown()"
-          [class.nav-link-mobile-active]="isServicesDropdownOpen"
-          class="nav-link-mobile nav-link-mobile-toggle"
-          type="button">
-          <span>
-            <span class="material-icons">design_services</span>
-            Servicios
-          </span>
-          <span class="material-icons dropdown-icon"
-                [class.rotate-180]="isServicesDropdownOpen">expand_more</span>
-        </button>
+      <a routerLink="/contacto" class="nav-cta">
+        <span class="nav-cta-fill" aria-hidden="true"></span>
+        <span class="nav-cta-text">Cotizar proyecto</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </a>
+    </nav>
 
-        <div *ngIf="isServicesDropdownOpen"
-             class="mobile-services-submenu">
-          <a *ngFor="let service of services; let i = index"
-             [routerLink]="service.route"
-             (click)="navigateTo(service.route)"
-             class="mobile-submenu-item">
-            <span class="mobile-submenu-index">{{ (i + 1) | number: '2.0-0' }}</span>
-            <span class="mobile-submenu-text">
-              <span class="mobile-submenu-name">{{ service.name }}</span>
-              <span class="mobile-submenu-short">{{ service.short }}</span>
-            </span>
-            <span class="material-icons mobile-submenu-arrow" aria-hidden="true">arrow_outward</span>
+    <!-- Móvil -->
+    <button
+      type="button"
+      class="nav-burger"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="nav-sheet"
+      [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+      (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-sheet" class="nav-sheet" [class.is-open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen" [attr.inert]="isMenuOpen ? null : ''">
+    <nav class="nav-sheet-inner" aria-label="Menú">
+      <ul class="nav-sheet-group">
+        <li *ngFor="let service of services">
+          <a [routerLink]="service.route" class="nav-sheet-service" (click)="closeMenu()">
+            <span class="nav-sheet-name">{{ service.name }}</span>
+            <span class="nav-sheet-short">{{ service.short }}</span>
           </a>
-        </div>
-      </div>
+        </li>
+      </ul>
 
-      <a routerLink="/portafolio"
-         (click)="closeMenu()"
-         routerLinkActive="nav-link-mobile-active"
-         [routerLinkActiveOptions]="{exact: false}"
-         class="nav-link-mobile">
-        <span class="material-icons">work</span>
-        <span>Portafolio</span>
+      <ul class="nav-sheet-group nav-sheet-pages">
+        <li><a routerLink="/portafolio" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Portafolio</a></li>
+        <li><a routerLink="/nosotros" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Sobre mí</a></li>
+        <li><a routerLink="/contacto" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Contacto</a></li>
+      </ul>
+
+      <a routerLink="/contacto" class="nav-sheet-cta" (click)="closeMenu()">
+        Cotizar mi proyecto
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
-      <a routerLink="/nosotros"
-         (click)="closeMenu()"
-         routerLinkActive="nav-link-mobile-active"
-         [routerLinkActiveOptions]="{exact: false}"
-         class="nav-link-mobile">
-        <span class="material-icons">person</span>
-        <span>Sobre mí</span>
-      </a>
-      <button
-        (click)="navigateTo('/contacto')"
-        class="btn-primary btn-mobile-full">
-        Contactar
-      </button>
-    </div>
+    </nav>
   </div>
-</nav>
+</header>

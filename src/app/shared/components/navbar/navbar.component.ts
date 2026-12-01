@@ -11,12 +11,12 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
 import {
   initNavbarIntro,
-  playMegamenuOpen,
-  playMobileMenuOpen,
-  playMobileSubmenuOpen,
+  playServicesOpen,
+  playSheetOpen,
   PanelAnimationHandle
 } from './navbar-gsap-animations';
 
@@ -24,7 +24,6 @@ interface ServiceMenuItem {
   name: string;
   short: string;
   route: string;
-  icon: string;
   image: string;
 }
 
@@ -38,105 +37,147 @@ interface ServiceMenuItem {
 export class NavbarComponent implements AfterViewInit, OnDestroy {
   @HostBinding('class.gsap-enabled') gsapEnabled = false;
 
-  isMenuOpen = false;
+  /** true cuando la página bajó (viene de App): la barra toma fondo sólido */
   @Input() isScrolled = false;
-  isServicesDropdownOpen = false;
-  megamenuPreviewIndex = 0;
 
-  services: ServiceMenuItem[] = [
+  isMenuOpen = false;
+  isServicesOpen = false;
+  isHidden = false;
+  isServicesRoute = false;
+
+  readonly services: ServiceMenuItem[] = [
     {
-      name: 'Página Web',
-      short: 'Una página o un sitio con menú',
+      name: 'Página web',
+      short: 'Hecha desde cero para que te encuentren y te escriban.',
       route: '/servicios/pagina-web',
-      icon: 'language',
-      image: '/assets/services/pagina web.webp',
+      image: '/assets/nav/pagina-web.webp'
     },
     {
-      name: 'Rediseño Web',
-      short: 'Cara nueva, otro camino o de nuevo',
+      name: 'Rediseño web',
+      short: 'Tu web actual, renovada para que traiga clientes.',
       route: '/servicios/rediseno-paginas-web',
-      icon: 'autorenew',
-      image: '/assets/services/rediseño.webp',
+      image: '/assets/nav/rediseno-web.webp'
     },
     {
       name: 'Software a medida',
-      short: 'El día a día, las finanzas o se cotiza',
+      short: 'Un sistema para ordenar citas, ventas o finanzas.',
       route: '/servicios/digitalizacion-procesos',
-      icon: 'auto_awesome',
-      image: '/assets/services/software a medida.webp',
+      image: '/assets/nav/software-a-medida.webp'
     }
   ];
 
   private gsapCleanup: (() => void) | null = null;
-  private activePanelAnim: PanelAnimationHandle | null = null;
-  private animFrame: number | null = null;
-  private panelGeneration = 0;
+  private panelAnim: PanelAnimationHandle | null = null;
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastY = 0;
+  private routerSub: Subscription | null = null;
+  private readonly isBrowser: boolean;
 
   constructor(
     private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(PLATFORM_ID) platformId: object,
     private ngZone: NgZone,
     private host: ElementRef<HTMLElement>,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    this.isBrowser = isPlatformBrowser(platformId);
+    this.isServicesRoute = this.router.url.startsWith('/servicios');
+    this.routerSub = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        this.isServicesRoute = event.urlAfterRedirects.startsWith('/servicios');
+        this.isHidden = false;
+        this.closeServices(true);
+        this.closeMenu();
+      });
+  }
 
   ngAfterViewInit() {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+    if (!this.isBrowser) return;
 
-    if (this.prefersReducedMotion()) {
-      return;
-    }
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      window.addEventListener('keydown', this.onKey);
+    });
 
+    if (this.prefersReducedMotion()) return;
     this.gsapEnabled = true;
+    this.cdr.detectChanges();
     this.ngZone.runOutsideAngular(() => {
       this.gsapCleanup = initNavbarIntro(this.host.nativeElement);
     });
   }
 
   ngOnDestroy() {
-    this.teardownPanelMotion();
-    if (this.gsapCleanup) {
-      this.gsapCleanup();
-      this.gsapCleanup = null;
+    this.routerSub?.unsubscribe();
+    this.panelAnim?.kill();
+    this.gsapCleanup?.();
+    if (this.closeTimer) clearTimeout(this.closeTimer);
+    if (this.isBrowser) {
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('keydown', this.onKey);
+      this.lockScroll(false);
     }
   }
 
-  openServicesDropdown() {
-    if (this.isServicesDropdownOpen) {
-      return;
+  // Al bajar la barra se esconde; al subir vuelve
+  private onScroll = () => {
+    const y = window.scrollY;
+    const delta = y - this.lastY;
+    this.lastY = y;
+    if (Math.abs(delta) < 6) return;
+    const hide = delta > 0 && y > 320;
+    if (hide !== this.isHidden) {
+      this.ngZone.run(() => {
+        this.isHidden = hide;
+        if (hide) this.closeServices(true);
+      });
     }
+  };
 
-    this.teardownPanelMotion();
-    this.megamenuPreviewIndex = 0;
-    this.isServicesDropdownOpen = true;
-    this.cdr.detectChanges();
-
-    this.playAfterPaint(() => {
-      if (!this.isServicesDropdownOpen) {
-        return null;
+  private onKey = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return;
+    this.ngZone.run(() => {
+      if (this.isServicesOpen) {
+        this.closeServices(true);
+        this.host.nativeElement.querySelector<HTMLElement>('.nav-services .nav-link')?.focus();
       }
-      return playMegamenuOpen(this.host.nativeElement);
+      if (this.isMenuOpen) this.closeMenu();
     });
-  }
+  };
 
-  closeServicesDropdown() {
-    this.teardownPanelMotion();
-    this.isServicesDropdownOpen = false;
-    this.megamenuPreviewIndex = 0;
-    this.cdr.detectChanges();
-  }
-
-  setMegamenuPreview(index: number) {
-    if (index === this.megamenuPreviewIndex) {
-      return;
+  openServices() {
+    if (this.closeTimer) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
     }
-    this.megamenuPreviewIndex = index;
+    if (this.isServicesOpen) return;
+    this.isServicesOpen = true;
+    this.cdr.detectChanges();
+    this.play(() => playServicesOpen(this.host.nativeElement));
   }
 
-  megamenuBg(image: string): string {
-    return `url("${encodeURI(image)}")`;
+  /** Con un pequeño margen para que el cursor llegue al panel sin cerrarlo */
+  closeServices(now = false) {
+    if (!this.isServicesOpen) return;
+    if (this.closeTimer) clearTimeout(this.closeTimer);
+    const close = () => {
+      this.closeTimer = null;
+      this.isServicesOpen = false;
+      this.cdr.detectChanges();
+    };
+    if (now) close();
+    else this.closeTimer = setTimeout(close, 140);
+  }
+
+  toggleServices() {
+    if (this.isServicesOpen) this.closeServices(true);
+    else this.openServices();
+  }
+
+  onServicesFocusOut(event: FocusEvent) {
+    const wrapper = event.currentTarget as HTMLElement;
+    if (!wrapper.contains(event.relatedTarget as Node | null)) this.closeServices(true);
   }
 
   toggleMenu() {
@@ -144,99 +185,33 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
       this.closeMenu();
       return;
     }
-
-    this.teardownPanelMotion();
     this.isMenuOpen = true;
+    this.lockScroll(true);
     this.cdr.detectChanges();
-    this.playAfterPaint(() => {
-      if (!this.isMenuOpen) {
-        return null;
-      }
-      return playMobileMenuOpen(this.host.nativeElement);
-    });
+    this.play(() => playSheetOpen(this.host.nativeElement));
   }
 
   closeMenu() {
-    this.teardownPanelMotion();
+    if (!this.isMenuOpen) return;
     this.isMenuOpen = false;
-    this.isServicesDropdownOpen = false;
-    this.megamenuPreviewIndex = 0;
+    this.lockScroll(false);
     this.cdr.detectChanges();
   }
 
-  navigateTo(route: string) {
-    this.router.navigate([route]);
-    this.closeMenu();
-  }
-
-  toggleServicesDropdown() {
-    if (this.isServicesDropdownOpen) {
-      this.teardownPanelMotion();
-      this.isServicesDropdownOpen = false;
-      this.megamenuPreviewIndex = 0;
-      this.cdr.detectChanges();
-      return;
-    }
-
-    this.teardownPanelMotion();
-    this.megamenuPreviewIndex = 0;
-    this.isServicesDropdownOpen = true;
-    this.cdr.detectChanges();
-
-    this.playAfterPaint(() => {
-      if (!this.isServicesDropdownOpen) {
-        return null;
-      }
-      if (this.isMenuOpen) {
-        return playMobileSubmenuOpen(this.host.nativeElement);
-      }
-      return playMegamenuOpen(this.host.nativeElement);
+  private play(factory: () => PanelAnimationHandle | null) {
+    if (!this.gsapEnabled) return;
+    this.panelAnim?.kill();
+    this.ngZone.runOutsideAngular(() => {
+      this.panelAnim = factory();
     });
   }
 
-  private teardownPanelMotion() {
-    this.panelGeneration += 1;
-
-    if (this.animFrame !== null) {
-      cancelAnimationFrame(this.animFrame);
-      this.animFrame = null;
-    }
-
-    if (this.activePanelAnim) {
-      this.activePanelAnim.kill();
-      this.activePanelAnim = null;
-    }
-  }
-
-  private playAfterPaint(factory: () => PanelAnimationHandle | null) {
-    if (!this.gsapEnabled || this.prefersReducedMotion()) {
-      return;
-    }
-
-    const generation = this.panelGeneration;
-
-    // Doble rAF: espera a que *ngIf monte el DOM
-    this.animFrame = requestAnimationFrame(() => {
-      this.animFrame = requestAnimationFrame(() => {
-        this.animFrame = null;
-
-        if (generation !== this.panelGeneration) {
-          return;
-        }
-
-        this.ngZone.runOutsideAngular(() => {
-          if (generation !== this.panelGeneration) {
-            return;
-          }
-          this.activePanelAnim?.kill();
-          this.activePanelAnim = factory();
-        });
-      });
-    });
+  private lockScroll(lock: boolean) {
+    if (!this.isBrowser) return;
+    document.documentElement.style.overflow = lock ? 'hidden' : '';
   }
 
   private prefersReducedMotion(): boolean {
-    return typeof window !== 'undefined'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 }
