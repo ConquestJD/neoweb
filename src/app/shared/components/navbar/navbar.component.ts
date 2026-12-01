@@ -18,6 +18,8 @@ import { initNavbarIntro, playMenuOpen, playMenuClose, PanelAnimationHandle } fr
 
 interface MenuItem {
   name: string;
+  /** true en las páginas; en escritorio la franja muestra solo los servicios */
+  page?: boolean;
   note: string;
   route: string;
   image: string;
@@ -40,6 +42,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   isMenuOpen = false;
   isHidden = false;
   activeItem = 0;
+  isServicesRoute = false;
 
   readonly email = SITE_EMAIL;
   readonly phone = SITE_PHONE_DISPLAY;
@@ -50,9 +53,9 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/pagina-web.webp', project: 'LICEUM.' },
     { name: 'Rediseño web', note: 'Tu web actual, renovada para que traiga clientes.', route: '/servicios/rediseno-paginas-web', image: '/assets/nav/rediseno-web.webp', project: 'Yachay Tambo.' },
     { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/software-a-medida.webp', project: 'Gestión OMED.' },
-    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', image: '/assets/nav/portafolio.webp', project: 'Santa María Laura.' },
-    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', image: '/assets/nav/sobre-mi.webp', project: 'Hombre Universal.' },
-    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', image: '/assets/nav/contacto.webp', project: 'OMED.' }
+    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true, image: '/assets/nav/portafolio.webp', project: 'Santa María Laura.' },
+    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true, image: '/assets/nav/sobre-mi.webp', project: 'Hombre Universal.' },
+    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', page: true, image: '/assets/nav/contacto.webp', project: 'OMED.' }
   ];
 
   private gsapCleanup: (() => void) | null = null;
@@ -61,6 +64,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   private routerSub: Subscription | null = null;
   private readonly isBrowser: boolean;
   private finePointer = false;
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private router: Router,
@@ -70,10 +74,13 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     private cdr: ChangeDetectorRef
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
+    this.isServicesRoute = this.router.url.startsWith('/servicios');
     this.routerSub = this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((event) => {
+        this.isServicesRoute = event.urlAfterRedirects.startsWith('/servicios');
         this.isHidden = false;
+        queueMicrotask(() => this.restBarPill());
         this.closeMenu(true);
         this.cdr.markForCheck();
       });
@@ -131,7 +138,8 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     if (event.key !== 'Escape' || !this.isMenuOpen) return;
     this.ngZone.run(() => {
       this.closeMenu();
-      this.host.nativeElement.querySelector<HTMLElement>('.nav-menu-button')?.focus();
+      const opener = this.isDesktop() ? '.nav-services-button' : '.nav-menu-button';
+      this.host.nativeElement.querySelector<HTMLElement>(opener)?.focus();
     });
   };
 
@@ -140,17 +148,47 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     if (this.isMenuOpen) this.restMenuPill();
   };
 
-  /* Pastilla de la barra: descansa en «Cotizar» y viaja al botón señalado */
+  /* Pastilla de los enlaces: descansa en la página actual y viaja al enlace señalado */
   moveBarPill(event: Event) {
-    this.placePill('.nav-pill', event.currentTarget as HTMLElement, '.nav-action');
+    const link = event.currentTarget as HTMLElement;
+    this.placePill('.nav-pill', link, '.nav-link');
+    // Pasar a otro enlace cierra la franja de servicios
+    if (!link.classList.contains('nav-services-button') && this.isMenuOpen && this.isDesktop()) this.closeMenu();
   }
 
   restBarPill() {
     if (!this.isBrowser) return;
-    const cta = this.host.nativeElement.querySelector<HTMLElement>('.nav-cta');
-    if (cta && document.activeElement !== this.host.nativeElement.querySelector('.nav-menu-button')) {
-      this.placePill('.nav-pill', cta, '.nav-action');
-    }
+    // Con la franja abierta, la pastilla se queda en «Servicios»
+    const current = this.isMenuOpen && this.isDesktop()
+      ? this.host.nativeElement.querySelector<HTMLElement>('.nav-services-button')
+      : this.host.nativeElement.querySelector<HTMLElement>('.nav-link.is-current');
+    this.placePill('.nav-pill', current, '.nav-link');
+  }
+
+  /* Franja de servicios en escritorio: se abre al señalar «Servicios» y se cierra al salir de la barra */
+  openServices() {
+    this.cancelClose();
+    if (!this.isMenuOpen) this.openMenu();
+  }
+
+  toggleServices() {
+    if (this.isMenuOpen) this.closeMenu();
+    else this.openMenu();
+  }
+
+  onHeaderLeave() {
+    if (!this.isMenuOpen || !this.isDesktop()) return;
+    this.cancelClose();
+    this.closeTimer = setTimeout(() => this.closeMenu(), 180);
+  }
+
+  cancelClose() {
+    if (this.closeTimer) clearTimeout(this.closeTimer);
+    this.closeTimer = null;
+  }
+
+  private isDesktop() {
+    return this.isBrowser && window.matchMedia('(min-width: 1024px)').matches;
   }
 
   /* Pastilla del menú: va al enlace señalado y cambia la web de la derecha */
@@ -174,9 +212,12 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   }
 
   restMenuPill() {
-    const current = this.host.nativeElement.querySelector<HTMLElement>('.nav-menu-link.is-current');
+    const links = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.nav-menu-link'));
+    const visible = links.filter((link) => link.offsetParent !== null);
+    // En escritorio siempre hay un servicio señalado para que la franja muestre su web
+    const current = visible.find((link) => link.classList.contains('is-current')) ?? (this.isDesktop() ? visible[0] : undefined);
     if (current) {
-      this.activeItem = Array.from(this.host.nativeElement.querySelectorAll('.nav-menu-link')).indexOf(current);
+      this.activeItem = links.indexOf(current);
       this.placePill('.nav-menu-pill', current, '.nav-menu-link');
       this.followItem(current);
     } else {
@@ -216,20 +257,23 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     this.menuAnim?.kill();
     this.isMenuOpen = true;
     this.isHidden = false;
-    this.lockScroll(true);
+    const desktop = this.isDesktop();
+    if (!desktop) this.lockScroll(true);
     this.refresh();
     this.restMenuPill();
+    this.restBarPill();
     this.refresh();
     if (this.gsapEnabled) {
       this.ngZone.runOutsideAngular(() => (this.menuAnim = playMenuOpen(this.host.nativeElement)));
     }
-    if (!this.finePointer) return;
+    if (desktop || !this.finePointer) return;
     this.host.nativeElement.querySelector<HTMLElement>('.nav-menu-link')?.focus({ preventScroll: true });
   }
 
   /** La cortina sube y recién entonces el menú se oculta */
   closeMenu(instant = false) {
     if (!this.isMenuOpen) return;
+    this.cancelClose();
     this.menuAnim?.kill();
     const finish = () => {
       this.isMenuOpen = false;

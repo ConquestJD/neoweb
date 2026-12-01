@@ -1,6 +1,8 @@
-<!-- Navbar NeoWeb: barra mínima y menú a pantalla completa con la web real de cada proyecto -->
+<!-- Navbar NeoWeb: enlaces a la vista con una pastilla que se desliza; «Servicios» abre una franja con la web real de cada proyecto -->
 <header
   class="nav"
+  (pointerleave)="onHeaderLeave()"
+  (pointerenter)="cancelClose()"
   [class.is-solid]="isScrolled && !isMenuOpen"
   [class.is-hidden]="isHidden && !isMenuOpen"
   [class.is-open]="isMenuOpen">
@@ -9,30 +11,42 @@
       <img src="/brand/neoweb-wordmark-white.svg" width="300" height="65" alt="NeoWeb">
     </a>
 
-    <!-- La pastilla blanca descansa en «Cotizar» y se desliza al botón que señalas -->
-    <div class="nav-actions" (pointerleave)="restBarPill()">
+    <!-- Escritorio: los enlaces a la vista; una pastilla blanca viaja al que señalas -->
+    <nav class="nav-links" aria-label="Principal" (pointerleave)="restBarPill()">
       <span class="nav-pill" aria-hidden="true"></span>
       <button
         type="button"
-        class="nav-action nav-menu-button"
+        class="nav-link nav-services-button"
+        [class.is-current]="isServicesRoute"
         [attr.aria-expanded]="isMenuOpen"
         aria-controls="nav-menu"
-        (pointerenter)="moveBarPill($event)"
+        (pointerenter)="moveBarPill($event); openServices()"
         (focus)="moveBarPill($event)"
-        (blur)="restBarPill()"
-        (click)="toggleMenu()">
-        <span class="nav-action-label">{{ isMenuOpen ? 'Cerrar' : 'Menú' }}</span>
-        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+        (click)="toggleServices()">
+        Servicios
+        <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
-      <a
-        routerLink="/contacto"
-        class="nav-action nav-cta"
-        (pointerenter)="moveBarPill($event)"
-        (focus)="moveBarPill($event)"
-        (click)="closeMenu()">
-        <span class="nav-action-label">Cotizar<span class="nav-cta-long"> proyecto</span></span>
+      <a routerLink="/portafolio" routerLinkActive="is-current" class="nav-link" (pointerenter)="moveBarPill($event)" (focus)="moveBarPill($event)">Portafolio</a>
+      <a routerLink="/nosotros" routerLinkActive="is-current" class="nav-link" (pointerenter)="moveBarPill($event)" (focus)="moveBarPill($event)">Sobre mí</a>
+      <a routerLink="/contacto" routerLinkActive="is-current" class="nav-link" (pointerenter)="moveBarPill($event)" (focus)="moveBarPill($event)">Contacto</a>
+    </nav>
+
+    <div class="nav-end">
+      <a routerLink="/contacto" class="nav-cta" (click)="closeMenu()">
+        Cotizar<span class="nav-cta-long"> proyecto</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
+
+      <!-- Móvil: el menú a pantalla completa -->
+      <button
+        type="button"
+        class="nav-menu-button"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-controls="nav-menu"
+        [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="toggleMenu()">
+        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
     </div>
   </div>
 
@@ -46,7 +60,7 @@
       <nav class="nav-menu-nav" aria-label="Menú">
         <ul class="nav-menu-list" (pointerleave)="restMenuPill()">
           <li class="nav-menu-pill" aria-hidden="true"></li>
-          <li *ngFor="let item of menu; let i = index" class="nav-menu-item">
+          <li *ngFor="let item of menu; let i = index" class="nav-menu-item" [class.is-page]="item.page">
             <a
               [routerLink]="item.route"
               routerLinkActive="is-current"

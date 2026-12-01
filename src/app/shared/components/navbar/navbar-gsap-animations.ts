@@ -10,7 +10,7 @@ export type PanelAnimationHandle = {
 export function initNavbarIntro(root: HTMLElement): () => void {
   const ctx = gsap.context(() => {
     gsap.fromTo(
-      root.querySelectorAll('.nav-brand, .nav-actions'),
+      root.querySelectorAll('.nav-brand, .nav-links, .nav-end'),
       { y: -24, opacity: 0 },
       { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: EASE_EXPO, delay: 0.15, clearProps: 'transform,opacity' }
     );

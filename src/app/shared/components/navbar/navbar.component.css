@@ -69,12 +69,12 @@
   height: auto;
 }
 
-/* Botones de la barra con su pastilla */
-.nav-actions {
+/* Enlaces con su pastilla */
+.nav-links {
   position: relative;
-  display: flex;
+  display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .nav-pill,
@@ -106,48 +106,113 @@
   transition: opacity 0.3s ease;
 }
 
-.nav-action {
+.nav-link {
   position: relative;
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 22px;
+  gap: 6px;
+  padding: 11px 18px;
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--nav-ink);
   font: inherit;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.35s ease, scale 0.15s ease;
+  transition: color 0.35s ease;
 }
 
-.nav-action.is-lit {
+.nav-link.is-lit {
   color: var(--nav-ground);
 }
 
-.nav-action:active {
-  scale: 0.96;
+.nav-chevron {
+  width: 12px;
+  height: 12px;
+  transition: rotate 0.45s var(--nav-ease);
 }
 
-.nav-action svg {
+.nav-link[aria-expanded='true'] .nav-chevron {
+  rotate: 180deg;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Acción principal: borde blanco que se llena desde la izquierda */
+.nav-cta {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 11px 20px;
+  border: 1.5px solid var(--nav-ink);
+  border-radius: 999px;
+  color: var(--nav-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1), scale 0.15s ease;
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nav-ink);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-cta svg {
   width: 16px;
   height: 16px;
   transition: translate 0.45s var(--nav-ease);
 }
 
-.nav-action.is-lit svg {
+.nav-cta:hover {
+  color: var(--nav-ground);
+}
+
+.nav-cta:hover::before {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+.nav-cta:hover svg {
   translate: 3px 0;
 }
 
-/* Icono de «Menú»: dos líneas que se cruzan al abrir */
+.nav-cta:active {
+  scale: 0.96;
+}
+
+/* Botón de móvil: dos líneas que se cruzan al abrir */
+.nav-menu-button {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nav-ink);
+  cursor: pointer;
+}
+
 .nav-menu-icon {
   display: grid;
-  gap: 5px;
-  width: 18px;
+  gap: 6px;
+  width: 22px;
 }
 
 .nav-menu-icon span {
@@ -159,22 +224,18 @@
 }
 
 .nav-menu-icon span:last-child {
-  width: 12px;
+  width: 14px;
   justify-self: end;
 }
 
-.nav-menu-button:hover .nav-menu-icon span:last-child {
-  width: 18px;
-}
-
 .nav.is-open .nav-menu-icon span:first-child {
-  translate: 0 3.5px;
+  translate: 0 4px;
   rotate: 45deg;
 }
 
 .nav.is-open .nav-menu-icon span:last-child {
-  width: 18px;
-  translate: 0 -3.5px;
+  width: 22px;
+  translate: 0 -4px;
   rotate: -45deg;
 }
 
@@ -346,7 +407,9 @@
 }
 
 .nav-brand:focus-visible,
-.nav-action:focus-visible,
+.nav-link:focus-visible,
+.nav-cta:focus-visible,
+.nav-menu-button:focus-visible,
 .nav-menu-link:focus-visible,
 .nav-menu-foot a:focus-visible {
   outline: 2px solid var(--nav-ink);
@@ -356,6 +419,37 @@
 
 .nav-menu-link.is-lit:focus-visible {
   outline-color: var(--nav-ink);
+}
+
+/* Escritorio: los enlaces a la vista y «Servicios» abre una franja desde la barra */
+@media (min-width: 1024px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .nav-menu-button {
+    display: none;
+  }
+
+  .nav-menu {
+    inset: 0 0 auto;
+    overflow: hidden;
+  }
+
+  .nav-menu-inner {
+    grid-template-rows: auto;
+    min-height: 0;
+    padding: 120px 20px 64px;
+  }
+
+  .nav-menu-item.is-page,
+  .nav-menu-foot {
+    display: none;
+  }
+
+  .nav-menu-name {
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+  }
 }
 
 @media (max-width: 1023px) {
@@ -416,12 +510,8 @@
     width: 108px;
   }
 
-  .nav-actions {
-    gap: 0;
-  }
-
-  .nav-action {
-    padding: 11px 16px;
+  .nav-cta {
+    padding: 9px 16px;
     font-size: 0.875rem;
   }
 
@@ -442,8 +532,11 @@
   .nav-inner,
   .nav-pill,
   .nav-menu-pill,
-  .nav-action,
-  .nav-action svg,
+  .nav-link,
+  .nav-chevron,
+  .nav-cta,
+  .nav-cta::before,
+  .nav-cta svg,
   .nav-menu-icon span,
   .nav-menu-link,
   .nav-menu-preview,
