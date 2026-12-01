@@ -75,21 +75,44 @@
         </ul>
       </nav>
 
-      <!-- La web real del proyecto que acompaña a cada enlace -->
-      <figure class="nav-menu-preview" aria-hidden="true">
-        <div class="nav-menu-shots">
-          <img
-            *ngFor="let item of menu; let i = index"
-            [src]="item.image"
-            [class.is-active]="i === activeItem"
-            alt=""
-            width="900"
-            height="600"
-            loading="lazy"
-            decoding="async">
+      <!-- Una ilustración 3D por servicio, hecha con el navegador -->
+      <div class="nav-menu-preview" aria-hidden="true">
+        <div class="nav-scenes">
+          <!-- Página web: una ventana que flota y sus piezas salen hacia adelante -->
+          <div class="nav-scene scene-web" [class.is-active]="activeScene === 0">
+            <div class="scene-stage">
+              <div class="web-depth"></div>
+              <div class="web-window">
+                <div class="web-bar"><i></i><i></i><i></i></div>
+                <div class="web-hero"><b></b><b></b><s></s></div>
+                <div class="web-cards"><span></span><span></span><span></span></div>
+              </div>
+              <div class="web-float web-float-card"><b></b><b></b></div>
+              <div class="web-float web-float-button"></div>
+              <div class="web-float web-float-photo"></div>
+            </div>
+          </div>
+
+          <!-- Rediseño web: las piezas sueltas se reacomodan -->
+          <div class="nav-scene scene-redo" [class.is-active]="activeScene === 1">
+            <div class="scene-stage">
+              <span *ngFor="let tile of redoTiles" class="redo-tile" [class.is-accent]="tile.accent" [style.--to]="tile.to" [style.--from]="tile.from" [style.--d]="tile.delay"></span>
+            </div>
+          </div>
+
+          <!-- Software a medida: engranajes que giran juntos -->
+          <div class="nav-scene scene-gears" [class.is-active]="activeScene === 2">
+            <div class="scene-stage">
+              <div class="gears-plate"></div>
+              <ng-container *ngFor="let gear of gears">
+                <svg *ngFor="let layer of gearLayers" class="gear" [class.is-accent]="gear.accent" [class.is-reverse]="gear.reverse" [class.is-side]="layer > 0" [style.--x]="gear.x" [style.--y]="gear.y" [style.--z]="gear.z" [style.--layer]="layer" [style.--size]="gear.size" [style.--turn]="gear.turn" viewBox="-100 -100 200 200">
+                  <path [attr.d]="gear.path"/>
+                </svg>
+              </ng-container>
+            </div>
+          </div>
         </div>
-        <figcaption>Proyecto: <strong>{{ menu[activeItem].project }}</strong></figcaption>
-      </figure>
+      </div>
 
       <div class="nav-menu-foot">
         <a [href]="'mailto:' + email">{{ email }}</a>
