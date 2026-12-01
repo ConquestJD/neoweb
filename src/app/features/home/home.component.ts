@@ -99,11 +99,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Tarjetas del hero: proyectos publicados con el color de su marca
   readonly heroProjects = [
-    { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea.', image: '/assets/home/servicios/liceum.webp', imageHeight: 3600, bg: '#0e2a3f', accent: '#8ccbec', serif: false },
-    { name: 'OMED', type: 'Clínica oncológica', place: 'Cusco y Tacna', result: 'Especialidades, médicos y citas por WhatsApp.', image: '/assets/portfolio/scrolls/omed-scroll.webp', imageHeight: 1835, bg: '#0d5c57', accent: '#8be3d6', serif: false },
-    { name: 'Santa María Laura', type: 'Colegio privado', place: 'Abancay', result: 'Niveles, blog y la admisión 2026 a la vista.', image: '/assets/home/proyectos/santa-maria-laura.webp', imageHeight: 900, bg: '#9b1534', accent: '#ffc9d4', serif: true },
-    { name: 'Hombre Universal', type: 'Revista digital', place: 'Ciencia y arte', result: 'Artículos, ensayos y acceso para lectores.', image: '/assets/home/proyectos/hombre-universal.webp', imageHeight: 3600, bg: '#1d1b47', accent: '#c7bdff', serif: true },
-    { name: 'Yachay Tambo', type: 'Retiros vivenciales', place: 'Valle Sagrado', result: 'Sedes, calendario y tarifas para reservar.', image: '/assets/home/servicios/yachaytambo.webp', imageHeight: 3600, bg: '#283b1d', accent: '#b5e08a', serif: true }
+    { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea para alumnos de todo el país.', image: '/assets/home/servicios/liceum.webp', imageHeight: 3600, ground: '#0c2235' },
+    { name: 'OMED', type: 'Clínica oncológica', place: 'Cusco y Tacna', result: 'Especialidades, médicos y citas por WhatsApp para sus dos sedes.', image: '/assets/portfolio/scrolls/omed-scroll.webp', imageHeight: 1835, ground: '#073a37' },
+    { name: 'Santa María Laura', type: 'Colegio privado', place: 'Abancay', result: 'Niveles, blog y la admisión 2026 siempre a la vista.', image: '/assets/home/proyectos/santa-maria-laura.webp', imageHeight: 900, ground: '#540b1d' },
+    { name: 'Hombre Universal', type: 'Revista digital', place: 'Ciencia, arte y filosofía', result: 'Artículos, ensayos y acceso para sus lectores.', image: '/assets/home/proyectos/hombre-universal.webp', imageHeight: 3600, ground: '#16143c' },
+    { name: 'Yachay Tambo', type: 'Retiros vivenciales', place: 'Valle Sagrado y Tacna', result: 'Experiencia, sedes, calendario y tarifas para reservar su lugar.', image: '/assets/home/servicios/yachaytambo.webp', imageHeight: 3600, ground: '#1b2a14' }
   ];
 
   // Proyectos publicados, cada uno con la captura de su web real

@@ -2,18 +2,13 @@
 
 <!-- Hero -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
-  <!-- Rejilla de puntos que reacciona al cursor -->
-  <canvas class="hero-field" aria-hidden="true"></canvas>
-
   <div class="container hero-inner">
     <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">
-        <span class="hero-line"><span class="hero-line-text">Páginas web y</span></span>
-        <span class="hero-line"><span class="hero-line-text">software a medida</span></span>
+      <h1 id="hero-title" class="hero-title" aria-label="Webs y software para negocios">
+        <span class="hero-line"><span class="hero-line-text">Webs y software</span></span>
         <span class="hero-line">
           <span class="hero-line-text">
             para
-            <span class="sr-only">negocios</span>
             <span class="hero-rotator" aria-hidden="true">
               <span class="hero-word-box">
                 <span *ngFor="let word of heroWords; let first = first" class="hero-word" [class.is-current]="first"><span *ngFor="let char of word" class="hero-char">{{ char }}</span></span>
@@ -23,7 +18,7 @@
         </span>
       </h1>
 
-      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Diseño y programo cada proyecto desde cero para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
+      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Diseño y programo páginas web y software a medida para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
       <div class="hero-actions">
         <a routerLink="/contacto" class="hero-button">
           <span class="hero-button-fill" aria-hidden="true"></span>
@@ -34,31 +29,35 @@
       </div>
     </div>
 
-    <!-- Proyectos publicados en tarjetas 3D -->
+    <!-- Proyectos publicados: la web real de cada uno, en una pila 3D -->
     <div class="hero-stage">
       <div class="hero-cards">
         <a
           *ngFor="let project of heroProjects; let first = first"
           routerLink="/portafolio"
           class="hero-card"
-          [class.is-serif]="project.serif"
-          [style.--card-bg]="project.bg"
-          [style.--card-accent]="project.accent"
-          [attr.aria-label]="project.name + ', ' + project.type">
-          <span class="hero-card-shot">
-            <img [src]="project.image" alt="" width="1440" [attr.height]="project.imageHeight" decoding="async" [attr.fetchpriority]="first ? 'high' : 'low'">
-          </span>
-          <span class="hero-card-info">
-            <span class="hero-card-top">
-              <span>{{ project.type }} · {{ project.place }}</span>
-              <span class="material-icons" aria-hidden="true">arrow_outward</span>
-            </span>
-            <span class="hero-card-name">{{ project.name }}</span>
-            <span class="hero-card-result">{{ project.result }}</span>
-          </span>
+          [attr.data-ground]="project.ground"
+          [attr.aria-label]="'Ver ' + project.name + ' en el portafolio'">
+          <img [src]="project.image" alt="" width="1440" [attr.height]="project.imageHeight" decoding="async" [attr.fetchpriority]="first ? 'high' : 'low'">
         </a>
       </div>
-      <p class="hero-stage-note">Webs publicadas<span class="hero-stage-hint"> · pasa el cursor para verlas</span></p>
+
+      <div class="hero-projects">
+        <div class="hero-projects-list" role="group" aria-label="Proyectos publicados">
+          <button
+            *ngFor="let project of heroProjects; let first = first"
+            type="button"
+            class="hero-project"
+            [class.is-active]="first"
+            [attr.aria-pressed]="first"
+            [attr.data-detail]="project.type + ' · ' + project.place"
+            [attr.data-result]="project.result">
+            <span class="hero-project-name">{{ project.name }}</span>
+            <span class="hero-project-bar" aria-hidden="true"><span class="hero-project-fill"></span></span>
+          </button>
+        </div>
+        <p class="hero-project-caption" aria-live="polite"><strong>{{ heroProjects[0].type }} · {{ heroProjects[0].place }}.</strong> {{ heroProjects[0].result }}</p>
+      </div>
     </div>
   </div>
 </section>

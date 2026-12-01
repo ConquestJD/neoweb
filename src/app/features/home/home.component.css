@@ -30,7 +30,7 @@ section {
   box-shadow: none;
 }
 
-/* Hero — titular, rejilla de puntos viva y tarjetas 3D con los proyectos publicados */
+/* Hero — el fondo toma el color de marca del proyecto que está adelante */
 .hero {
   position: relative;
   display: flex;
@@ -38,45 +38,30 @@ section {
   min-height: 100svh;
   padding: 0;
   overflow: hidden;
-  isolation: isolate;
-  background-color: #0b0b0d;
-  /* Respaldo sin JavaScript: la misma rejilla de puntos, quieta */
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px);
-  background-size: 26px 26px;
+  background-color: #0c2235;
   color: #fafafa;
   font-family: 'Instrument Sans', system-ui, sans-serif;
 }
 
-:host.gsap-enabled .hero {
-  background-image: none;
-}
-
-.hero-field {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-}
-
+/* Mismo ancho que la barra de navegación, para que el logo y el titular se alineen */
 .hero .container {
   width: 100%;
-  max-width: 1400px;
+  max-width: 1240px;
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  gap: 48px clamp(40px, 5vw, 96px);
-  padding-top: 132px;
+  gap: 48px clamp(32px, 4vw, 72px);
+  padding-top: 128px;
   padding-bottom: 72px;
 }
 
 .hero-title {
   margin: 0;
   font-family: inherit;
-  font-size: clamp(2.5rem, 4.4vw, 4.75rem);
+  font-size: clamp(2.5rem, 5.4vw, 5rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -84,11 +69,10 @@ section {
 }
 
 /* Cada línea sube desde una máscara */
+/* La máscara se extiende un poco para no cortar acentos ni la g */
 .hero-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.18em;
-  margin-bottom: -0.18em;
+  clip-path: inset(-0.3em -0.2em -0.28em -0.2em);
 }
 
 .hero-line-text {
@@ -103,9 +87,7 @@ section {
 
 .hero-word-box {
   display: inline-grid;
-  overflow: hidden;
-  padding: 0.12em 0 0.2em;
-  margin: -0.12em 0 -0.2em;
+  clip-path: inset(-0.3em -0.2em -0.28em -0.1em);
 }
 
 .hero-word {
@@ -113,7 +95,7 @@ section {
   justify-self: start;
   white-space: nowrap;
   visibility: hidden;
-  color: #a1a1aa;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .hero-word.is-current,
@@ -131,7 +113,7 @@ section {
   max-width: 33rem;
   font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
   line-height: 1.6;
-  color: #e4e4e7;
+  color: #ffffff;
 }
 
 .hero-actions {
@@ -209,77 +191,34 @@ section {
   background-position: right bottom;
 }
 
-/* Tarjetas 3D */
+/* Pila 3D con la web real de cada proyecto */
 .hero-stage {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 28px;
+  gap: 40px;
   min-width: 0;
 }
 
 .hero-cards {
   position: relative;
-  width: clamp(290px, 24vw, 420px);
-  aspect-ratio: 5 / 6;
-  perspective: 1400px;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  margin-top: 64px;
 }
 
 .hero-card {
   --shade: 0;
-  --mx: 50%;
-  --my: 0%;
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
+  display: block;
   overflow: hidden;
-  padding: 10px 10px 12px;
-  border-radius: 20px;
-  background: var(--card-bg);
-  color: #ffffff;
-  text-decoration: none;
+  border-radius: 6px;
+  background: #18181b;
   transform-origin: 50% 100%;
   will-change: transform;
 }
 
-/* Las tarjetas de atrás se oscurecen; la de adelante recibe un brillo que sigue al cursor */
-.hero-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 55%),
-    rgba(11, 11, 13, var(--shade));
-  pointer-events: none;
-}
-
-/* Sin animaciones, la pila queda armada con CSS */
-.hero-card:nth-child(2) { --shade: 0.3; translate: 22px -20px; scale: 0.94; rotate: 3deg; }
-.hero-card:nth-child(3) { --shade: 0.5; translate: 44px -40px; scale: 0.88; rotate: 6deg; }
-.hero-card:nth-child(n + 4) { opacity: 0; }
-.hero-card:nth-child(1) { z-index: 5; }
-.hero-card:nth-child(2) { z-index: 4; }
-.hero-card:nth-child(3) { z-index: 3; }
-
-:host.gsap-enabled .hero-card {
-  translate: none;
-  scale: none;
-  rotate: none;
-}
-
-/* Captura de la web real; la de adelante se recorre de arriba abajo */
-.hero-card-shot {
-  position: relative;
-  display: block;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.hero-card-shot img {
+.hero-card img {
   display: block;
   width: 100%;
   height: 100%;
@@ -287,76 +226,91 @@ section {
   object-position: 50% 0%;
 }
 
-.hero-cards.is-fanned .hero-card-shot img {
-  transition: object-position 4s cubic-bezier(0.45, 0, 0.55, 1);
+/* Las de atrás se oscurecen */
+.hero-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--shade));
+  pointer-events: none;
 }
 
-.hero-cards.is-fanned .hero-card:hover .hero-card-shot img {
-  object-position: 50% 100%;
+/* Sin animaciones la pila queda armada con CSS */
+.hero-card:nth-child(1) { z-index: 5; }
+.hero-card:nth-child(2) { z-index: 4; --shade: 0.3; translate: 0 -32px; scale: 0.94; }
+.hero-card:nth-child(3) { z-index: 3; --shade: 0.6; translate: 0 -64px; scale: 0.88; }
+.hero-card:nth-child(n + 4) { opacity: 0; }
+
+:host.gsap-enabled .hero-card {
+  translate: none;
+  scale: none;
 }
 
-.hero-card-info {
-  position: relative;
+/* Lista de proyectos: elige cuál ver */
+.hero-projects-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.hero-project {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 10px 8px;
-}
-
-.hero-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.8125rem;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--card-accent);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-.hero-card-top .material-icons {
-  font-size: 20px;
+.hero-project:hover,
+.hero-project.is-active {
   color: #ffffff;
-  transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-card:hover .hero-card-top .material-icons {
-  rotate: 45deg;
+.hero-project-bar {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-.hero-card-name {
-  font-size: clamp(1.5rem, 1.8vw, 1.875rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.hero-project-fill {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
-.hero-card.is-serif .hero-card-name {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.hero-project.is-active .hero-project-fill {
+  transform: scaleX(1);
 }
 
-.hero-card-result {
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.85);
+:host.gsap-enabled .hero-project.is-active .hero-project-fill {
+  transform: none;
 }
 
-.hero-stage-note {
-  margin: 0;
-  font-size: 0.875rem;
-  color: #a1a1aa;
-}
-
-@media (hover: none) {
-  .hero-stage-hint {
-    display: none;
-  }
+.hero-project-caption {
+  margin: 18px 0 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #ffffff;
 }
 
 .hero-button:focus-visible,
 .hero-link:focus-visible,
-.hero-card:focus-visible {
+.hero-card:focus-visible,
+.hero-project:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
 }
@@ -368,15 +322,10 @@ section {
     padding-bottom: 64px;
   }
 
-  .hero-stage {
-    padding-top: 24px;
+  .hero-title {
+    font-size: clamp(2.5rem, 8vw, 4rem);
   }
 
-  .hero-cards {
-    width: min(300px, 72vw);
-    /* Deja sitio a la derecha para las tarjetas de atrás */
-    translate: -22px 0;
-  }
 }
 
 @media (max-width: 600px) {
@@ -396,6 +345,29 @@ section {
     margin-top: 28px;
   }
 
+  .hero-stage {
+    gap: 28px;
+  }
+
+  .hero-cards {
+    margin-top: 36px;
+  }
+
+  .hero-projects-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  .hero-projects-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-project {
+    flex-shrink: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,17 +375,9 @@ section {
   .hero-button-fill,
   .hero-button .material-icons,
   .hero-link span,
-  .hero-card-top .material-icons {
+  .hero-project {
     transition: none !important;
   }
-}
-
-:host.gsap-enabled .hero-card {
-  transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:host.gsap-enabled .hero-card:hover {
-  translate: 0 -14px;
 }
 
 /* Servicios — cada proyecto crece hasta llenar la pantalla */

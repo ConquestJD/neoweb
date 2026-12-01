@@ -59,7 +59,7 @@ function setupHero(root: HTMLElement): () => void {
 
   // Entrada: las líneas suben desde su máscara y luego el resto
   const tl = gsap.timeline({ defaults: { ease: EASE } });
-  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.3, stagger: 0.12, ease: EASE_EXPO }, 0.15)
+  tl.fromTo(lines, { yPercent: 140 }, { yPercent: 0, duration: 1.3, stagger: 0.12, ease: EASE_EXPO }, 0.15)
     .fromTo(section.querySelectorAll('.hero-lead, .hero-actions'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.6);
 
   // Al bajar, el titular se aleja un poco
@@ -87,198 +87,206 @@ function setupHero(root: HTMLElement): () => void {
   }
 
   const stopRotator = setupHeroRotator(section);
-  const stopField = setupHeroField(section);
   const stopCards = setupHeroCards(section);
   return () => {
     stopRotator();
-    stopField();
     stopCards();
   };
 }
 
 /**
- * Tarjetas de proyectos en 3D: forman una pila que rota sola,
- * se abren en abanico con el cursor y se inclinan hacia él.
+ * Pila 3D con la web real de cada proyecto. La de adelante se recorre sola,
+ * el fondo del hero toma su color de marca y la lista de nombres permite elegir.
  */
 function setupHeroCards(section: HTMLElement): () => void {
   const stack = section.querySelector<HTMLElement>('.hero-cards');
+  const stage = section.querySelector<HTMLElement>('.hero-stage');
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.hero-card'));
-  if (!stack || cards.length < 2) return () => {};
+  const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('.hero-project'));
+  const fills = buttons.map((button) => button.querySelector<HTMLElement>('.hero-project-fill'));
+  const caption = section.querySelector<HTMLElement>('.hero-project-caption');
+  if (!stack || !stage || cards.length < 2) return () => {};
 
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const HOLD = 5.5;
   const total = cards.length;
+  const shots = cards.map((card) => card.querySelector<HTMLImageElement>('img'));
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   let order = cards.map((_, i) => i);
-  let fanned = false;
-  let pending: gsap.core.Tween | null = null;
-  let leaving: gsap.core.Tween | null = null;
+  let spread = false;
+  let busy = false;
+  let timer: gsap.core.Tween | null = null;
   let pan: gsap.core.Tween | null = null;
-  const shots = cards.map((card) => card.querySelector<HTMLImageElement>('.hero-card-shot img'));
 
-  // La web de la tarjeta de adelante se recorre de arriba abajo
-  const panFront = () => {
-    pan?.kill();
-    const img = shots[order[0]];
-    if (!img) return;
-    pan = gsap.fromTo(img, { objectPosition: '50% 0%' }, { objectPosition: '50% 100%', duration: 4.2, delay: 0.5, ease: 'power1.inOut' });
-  };
-
-  // Posición de cada tarjeta según su lugar en la pila (0 = la de adelante)
-  const stacked = (depth: number) => ({
-    x: depth * 22,
-    y: depth * -20,
-    rotation: depth * 3,
-    scale: 1 - depth * 0.06,
-    opacity: depth > 2 ? 0 : 1,
-    '--shade': Math.min(0.6, depth * 0.25)
-  });
-
-  // En abanico: la de adelante al centro y las demás a los lados
-  const spread = [0, 1, -1, 2, -2];
-  const fan = (depth: number) => {
-    const side = spread[depth] ?? 0;
-    const step = stack.offsetWidth * 0.22;
+  // Lugar de cada tarjeta en la pila (0 = adelante); con el cursor encima se separan más
+  const pose = (depth: number) => {
+    const gap = spread ? 1.6 : 1;
     return {
-      x: side * step,
-      y: Math.abs(side) * 18,
-      rotation: side * 6,
-      scale: 1 - Math.abs(side) * 0.06,
-      opacity: 1,
-      '--shade': Math.abs(side) * 0.18
+      x: 0,
+      y: depth * -32 * gap,
+      rotation: 0,
+      scale: 1 - depth * 0.06,
+      opacity: depth > 2 ? 0 : 1,
+      '--shade': Math.min(0.7, depth * 0.3)
     };
   };
 
   const layout = (duration = 0.9) => {
     order.forEach((cardIndex, depth) => {
-      const card = cards[cardIndex];
-      card.style.zIndex = String(total - (fanned ? Math.abs(spread[depth] ?? 0) : depth));
-      gsap.to(card, {
-        ...(fanned ? fan(depth) : stacked(depth)),
-        duration,
-        ease: EASE_EXPO,
-        overwrite: 'auto'
-      });
+      cards[cardIndex].style.zIndex = String(total - depth);
+      gsap.to(cards[cardIndex], { ...pose(depth), duration, ease: EASE_EXPO, overwrite: 'auto' });
     });
   };
 
-  // La de adelante sale volando hacia un lado y pasa al fondo
-  const next = () => {
-    if (fanned) return schedule();
+  // Marca el proyecto activo, cambia el texto y el color de fondo
+  const mark = (instant = false) => {
+    const active = order[0];
+    buttons.forEach((button, i) => {
+      button.classList.toggle('is-active', i === active);
+      button.setAttribute('aria-pressed', String(i === active));
+    });
+    const button = buttons[active];
+    if (caption && button) {
+      const strong = document.createElement('strong');
+      strong.textContent = `${button.dataset['detail'] ?? ''}.`;
+      caption.replaceChildren(strong, ` ${button.dataset['result'] ?? ''}`);
+    }
+    const ground = cards[active].dataset['ground'];
+    if (ground) gsap.to(section, { backgroundColor: ground, duration: instant ? 0 : 1.2, ease: 'power2.inOut' });
+  };
+
+  // La web de adelante baja despacio de arriba abajo
+  const panFront = () => {
+    pan?.kill();
+    const img = shots[order[0]];
+    if (!img) return;
+    pan = gsap.fromTo(img, { objectPosition: '50% 0%' }, { objectPosition: '50% 100%', duration: HOLD - 0.6, delay: 0.4, ease: 'power1.inOut' });
+    if (spread) pan.pause();
+  };
+
+  // La barra del proyecto activo se llena; al terminar pasa al siguiente
+  const runTimer = () => {
+    timer?.kill();
+    fills.forEach((fill) => fill && gsap.set(fill, { scaleX: 0 }));
+    const fill = fills[order[0]];
+    if (!fill) return;
+    timer = gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: HOLD, ease: 'none', onComplete: () => goTo(order[1]) });
+    if (spread) timer.pause();
+  };
+
+  const goTo = (target: number) => {
+    if (busy || target === order[0]) return;
+    busy = true;
+    timer?.kill();
+    pan?.kill();
+
+    const position = order.indexOf(target);
+    const leaving = order.slice(0, position);
     const front = cards[order[0]];
-    leaving = gsap.to(front, {
-      x: -stack.offsetWidth * 0.9,
-      y: 40,
-      rotation: -16,
+    order = [...order.slice(position), ...leaving];
+    mark();
+
+    // Si se salta varias, las del medio se apagan
+    leaving.slice(1).forEach((cardIndex) => gsap.to(cards[cardIndex], { opacity: 0, duration: 0.3 }));
+
+    // La de adelante sale hacia la izquierda y pasa al fondo
+    gsap.to(front, {
+      x: -stack.offsetWidth * 0.45,
+      y: 24,
+      rotation: -7,
       opacity: 0,
-      duration: 0.55,
+      duration: 0.5,
       ease: 'power3.in',
+      overwrite: 'auto',
       onComplete: () => {
-        order = [...order.slice(1), order[0]];
-        gsap.set(front, { ...stacked(total - 1), opacity: 0 });
-        const shot = shots[order[total - 1]];
-        if (shot) gsap.set(shot, { objectPosition: '50% 0%' });
+        leaving.forEach((cardIndex) => {
+          gsap.set(cards[cardIndex], { ...pose(total - 1), opacity: 0 });
+          const shot = shots[cardIndex];
+          if (shot) gsap.set(shot, { objectPosition: '50% 0%' });
+        });
         layout();
         panFront();
-        schedule();
+        runTimer();
+        busy = false;
       }
     });
   };
 
-  const schedule = () => {
-    pending?.kill();
-    pending = gsap.delayedCall(5.4, next);
-  };
-
+  // Estado inicial y entrada
   gsap.set(cards, { transformPerspective: 1400 });
   order.forEach((cardIndex, depth) => {
     cards[cardIndex].style.zIndex = String(total - depth);
-    gsap.set(cards[cardIndex], stacked(depth));
+    gsap.set(cards[cardIndex], pose(depth));
   });
+  mark(true);
 
-  // Entrada: la pila sube y se arma
   const intro = gsap.fromTo(
     cards,
-    { y: 120, opacity: 0, rotation: -6 },
+    { y: 90, opacity: 0 },
     {
-      y: (i: number) => stacked(order.indexOf(i)).y,
-      rotation: (i: number) => stacked(order.indexOf(i)).rotation,
-      opacity: (i: number) => stacked(order.indexOf(i)).opacity,
+      y: (i: number) => pose(order.indexOf(i)).y,
+      opacity: (i: number) => pose(order.indexOf(i)).opacity,
       duration: 1.4,
       stagger: { each: 0.08, from: 'end' },
       ease: EASE_EXPO,
-      delay: 0.5,
+      delay: 0.45,
       onComplete: () => {
         panFront();
-        schedule();
+        runTimer();
       }
     }
   );
-  gsap.fromTo(section.querySelector('.hero-stage-note'), { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 1.2 });
+  gsap.fromTo(section.querySelector('.hero-projects'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 1, ease: EASE });
 
-  if (!finePointer) {
-    return () => {
-      intro.kill();
-      pan?.kill();
-      pending?.kill();
-      leaving?.kill();
-    };
-  }
+  const onPick = (event: Event) => {
+    const index = buttons.indexOf(event.currentTarget as HTMLButtonElement);
+    if (index < 0) return;
+    if (intro.progress() < 1) intro.progress(1);
+    goTo(index);
+  };
+  buttons.forEach((button) => button.addEventListener('click', onPick));
 
-  // Toda la pila se inclina hacia el cursor
+  // Con el cursor encima: la pila se separa, se inclina hacia él y el tiempo se detiene
   const tiltX = gsap.quickTo(stack, 'rotationY', { duration: 0.8, ease: 'power3.out' });
   const tiltY = gsap.quickTo(stack, 'rotationX', { duration: 0.8, ease: 'power3.out' });
-  gsap.set(stack, { transformPerspective: 1400, transformStyle: 'preserve-3d' });
+  gsap.set(stack, { transformPerspective: 1600 });
 
   const onMove = (event: PointerEvent) => {
     const box = stack.getBoundingClientRect();
-    const px = (event.clientX - box.left) / box.width;
-    const py = (event.clientY - box.top) / box.height;
-    tiltX((px - 0.5) * 14);
-    tiltY((0.5 - py) * 10);
-
-    // Brillo en la tarjeta de adelante
-    const front = cards[order[0]];
-    const card = front.getBoundingClientRect();
-    front.style.setProperty('--mx', `${((event.clientX - card.left) / card.width) * 100}%`);
-    front.style.setProperty('--my', `${((event.clientY - card.top) / card.height) * 100}%`);
+    tiltX(((event.clientX - box.left) / box.width - 0.5) * 10);
+    tiltY((0.5 - (event.clientY - box.top) / box.height) * 8);
   };
-
   const onEnter = () => {
-    if (leaving?.isActive()) return;
-    // Si la entrada no terminó, se completa para que no pise el abanico
     if (intro.progress() < 1) intro.progress(1);
-    fanned = true;
-    pending?.kill();
-    pan?.kill();
-    gsap.set(shots.filter(Boolean), { clearProps: 'objectPosition' });
-    stack.classList.add('is-fanned');
-    layout(1);
+    spread = true;
+    timer?.pause();
+    pan?.pause();
+    if (!busy) layout(0.8);
   };
-
   const onLeave = () => {
-    fanned = false;
-    stack.classList.remove('is-fanned');
+    spread = false;
     tiltX(0);
     tiltY(0);
-    layout(1);
-    panFront();
-    schedule();
+    timer?.resume();
+    pan?.resume();
+    if (!busy) layout(0.8);
   };
 
-  const stage = section.querySelector<HTMLElement>('.hero-stage') ?? stack;
-  stage.addEventListener('pointermove', onMove);
-  stack.addEventListener('pointerenter', onEnter);
-  stage.addEventListener('pointerleave', onLeave);
+  if (finePointer) {
+    stack.addEventListener('pointermove', onMove);
+    stack.addEventListener('pointerenter', onEnter);
+    stack.addEventListener('pointerleave', onLeave);
+  }
 
   return () => {
+    intro.kill();
+    timer?.kill();
     pan?.kill();
-    pending?.kill();
-    leaving?.kill();
-    stage.removeEventListener('pointermove', onMove);
+    buttons.forEach((button) => button.removeEventListener('click', onPick));
+    stack.removeEventListener('pointermove', onMove);
     stack.removeEventListener('pointerenter', onEnter);
-    stage.removeEventListener('pointerleave', onLeave);
+    stack.removeEventListener('pointerleave', onLeave);
   };
 }
-
 
 /** La palabra final cambia: sus letras salen hacia arriba y entran las de la siguiente */
 function setupHeroRotator(section: HTMLElement): () => void {
@@ -287,7 +295,7 @@ function setupHeroRotator(section: HTMLElement): () => void {
   if (!rotator || words.length < 2) return () => {};
 
   const chars = words.map((word) => Array.from(word.querySelectorAll<HTMLElement>('.hero-char')));
-  chars.slice(1).forEach((group) => gsap.set(group, { yPercent: 120 }));
+  chars.slice(1).forEach((group) => gsap.set(group, { yPercent: 170 }));
   rotator.classList.add('is-rolling');
 
   let index = 0;
@@ -306,9 +314,9 @@ function setupHeroRotator(section: HTMLElement): () => void {
       }
     });
     timeline
-      .to(outgoing, { yPercent: -120, duration: 0.55, stagger: 0.03, ease: 'power3.in' })
-      .fromTo(incoming, { yPercent: 120 }, { yPercent: 0, duration: 0.9, stagger: 0.035, ease: EASE_EXPO }, '-=0.3')
-      .set(outgoing, { yPercent: 120 });
+      .to(outgoing, { yPercent: -170, duration: 0.55, stagger: 0.03, ease: 'power3.in' })
+      .fromTo(incoming, { yPercent: 170 }, { yPercent: 0, duration: 0.9, stagger: 0.035, ease: EASE_EXPO }, '-=0.3')
+      .set(outgoing, { yPercent: 170 });
   };
 
   pending = gsap.delayedCall(2.6, cycle);
@@ -316,170 +324,6 @@ function setupHeroRotator(section: HTMLElement): () => void {
   return () => {
     pending?.kill();
     timeline?.kill();
-  };
-}
-
-/**
- * Rejilla de puntos en un canvas: una luz lenta la recorre,
- * al cargar sale una onda y cerca del cursor los puntos se encienden y se apartan.
- */
-function setupHeroField(section: HTMLElement): () => void {
-  const canvas = section.querySelector<HTMLCanvasElement>('.hero-field');
-  const context = canvas?.getContext('2d');
-  if (!canvas || !context) return () => {};
-
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, power: 0, target: 0 };
-  let dots: { x: number; y: number }[] = [];
-  let width = 0;
-  let height = 0;
-  let frame = 0;
-  let running = false;
-  let visible = true;
-  const start = performance.now();
-
-  const build = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = section.clientWidth;
-    height = section.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const gap = width < 640 ? 22 : 26;
-    const offsetX = (width % gap) / 2;
-    const offsetY = (height % gap) / 2;
-    dots = [];
-    for (let y = offsetY; y <= height; y += gap) {
-      for (let x = offsetX; x <= width; x += gap) dots.push({ x, y });
-    }
-  };
-
-  const draw = (now: number) => {
-    const t = (now - start) / 1000;
-
-    pointer.x += (pointer.tx - pointer.x) * 0.12;
-    pointer.y += (pointer.ty - pointer.y) * 0.12;
-    pointer.power += (pointer.target - pointer.power) * 0.08;
-
-    // Luz que se pasea despacio por la rejilla
-    const lightX = width * (0.62 + Math.sin(t * 0.21) * 0.28);
-    const lightY = height * (0.45 + Math.cos(t * 0.17) * 0.3);
-    const lightRadius = Math.max(width, height) * 0.42;
-
-    // Onda de entrada desde el centro derecho
-    const waveX = width * 0.7;
-    const waveY = height * 0.45;
-    const waveRadius = t * 900;
-    const waveLife = Math.max(0, 1 - t / 2.2);
-
-    const reach = 200;
-    context.clearRect(0, 0, width, height);
-    context.fillStyle = '#ffffff';
-
-    for (const dot of dots) {
-      let x = dot.x;
-      let y = dot.y;
-
-      const lx = x - lightX;
-      const ly = y - lightY;
-      const light = Math.max(0, 1 - Math.sqrt(lx * lx + ly * ly) / lightRadius);
-      let alpha = 0.13 + light * light * 0.32;
-      let size = 1.4;
-
-      if (waveLife > 0) {
-        const wx = x - waveX;
-        const wy = y - waveY;
-        const band = 1 - Math.min(1, Math.abs(Math.sqrt(wx * wx + wy * wy) - waveRadius) / 90);
-        alpha += band * 0.6 * waveLife;
-        size += band * 1.2 * waveLife;
-      }
-
-      if (pointer.power > 0.01) {
-        const px = x - pointer.x;
-        const py = y - pointer.y;
-        const distance = Math.sqrt(px * px + py * py);
-        if (distance < reach) {
-          const near = (1 - distance / reach) * pointer.power;
-          const ease = near * near;
-          alpha += ease * 0.75;
-          size += ease * 1.6;
-          // Se apartan un poco del cursor
-          if (distance > 0.1) {
-            x += (px / distance) * ease * 10;
-            y += (py / distance) * ease * 10;
-          }
-        }
-      }
-
-      context.globalAlpha = Math.min(1, alpha);
-      context.fillRect(x - size / 2, y - size / 2, size, size);
-    }
-    context.globalAlpha = 1;
-  };
-
-  const loop = (now: number) => {
-    draw(now);
-    frame = requestAnimationFrame(loop);
-  };
-
-  const play = () => {
-    if (running || !visible || document.hidden) return;
-    running = true;
-    frame = requestAnimationFrame(loop);
-  };
-
-  const pause = () => {
-    running = false;
-    cancelAnimationFrame(frame);
-  };
-
-  const onMove = (event: PointerEvent) => {
-    const box = section.getBoundingClientRect();
-    pointer.tx = event.clientX - box.left;
-    pointer.ty = event.clientY - box.top;
-    if (pointer.x < -999) {
-      pointer.x = pointer.tx;
-      pointer.y = pointer.ty;
-    }
-    pointer.target = 1;
-  };
-  const onLeave = () => {
-    pointer.target = 0;
-  };
-  const onVisibility = () => (document.hidden ? pause() : play());
-
-  build();
-  draw(start);
-
-  const resizer = new ResizeObserver(() => {
-    build();
-    if (!running) draw(performance.now());
-  });
-  resizer.observe(section);
-
-  // Solo se anima mientras el hero está a la vista
-  const watcher = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) play();
-    else pause();
-  });
-  watcher.observe(section);
-
-  if (finePointer) {
-    section.addEventListener('pointermove', onMove);
-    section.addEventListener('pointerleave', onLeave);
-  }
-  document.addEventListener('visibilitychange', onVisibility);
-  play();
-
-  return () => {
-    pause();
-    resizer.disconnect();
-    watcher.disconnect();
-    section.removeEventListener('pointermove', onMove);
-    section.removeEventListener('pointerleave', onLeave);
-    document.removeEventListener('visibilitychange', onVisibility);
   };
 }
 
