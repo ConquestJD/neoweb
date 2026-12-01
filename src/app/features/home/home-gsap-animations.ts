@@ -80,8 +80,8 @@ function setupHero(root: HTMLElement): () => void {
     const moveY = gsap.quickTo(button, 'y', { duration: 0.5, ease: 'power3.out' });
     button.addEventListener('pointermove', (event) => {
       const box = button.getBoundingClientRect();
-      moveX((event.clientX - (box.left + box.width / 2)) * 0.2);
-      moveY((event.clientY - (box.top + box.height / 2)) * 0.3);
+      moveX((event.clientX - (box.left + box.width / 2)) * 0.12);
+      moveY((event.clientY - (box.top + box.height / 2)) * 0.18);
     });
     button.addEventListener('pointerleave', () => {
       moveX(0);
