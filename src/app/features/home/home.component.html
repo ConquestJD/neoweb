@@ -2,6 +2,8 @@
 
 <!-- Hero -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
+  <!-- El color del proyecto siguiente se expande desde la pila -->
+  <span class="hero-flood" aria-hidden="true"></span>
   <div class="container hero-inner">
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title" aria-label="Webs y software para negocios">
@@ -58,6 +60,13 @@
         </div>
         <p class="hero-project-caption" aria-live="polite"><strong>{{ heroProjects[0].type }} · {{ heroProjects[0].place }}.</strong> {{ heroProjects[0].result }}</p>
       </div>
+    </div>
+  </div>
+
+  <!-- El nombre del proyecto activo, enorme, corre por el pie del hero -->
+  <div class="hero-band" aria-hidden="true">
+    <div class="hero-band-track">
+      <span *ngFor="let copy of heroBandCopies" class="hero-band-word">{{ heroProjects[0].name }}</span>
     </div>
   </div>
 </section>

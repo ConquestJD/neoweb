@@ -87,10 +87,12 @@ function setupHero(root: HTMLElement): () => void {
   }
 
   const stopRotator = setupHeroRotator(section);
-  const stopCards = setupHeroCards(section);
+  const ground = setupHeroGround(section);
+  const stopCards = setupHeroCards(section, ground.change);
   return () => {
     stopRotator();
     stopCards();
+    ground.stop();
   };
 }
 
@@ -98,7 +100,7 @@ function setupHero(root: HTMLElement): () => void {
  * Pila 3D con la web real de cada proyecto. La de adelante se recorre sola,
  * el fondo del hero toma su color de marca y la lista de nombres permite elegir.
  */
-function setupHeroCards(section: HTMLElement): () => void {
+function setupHeroCards(section: HTMLElement, onChange: (ground: string, name: string, instant: boolean) => void): () => void {
   const stack = section.querySelector<HTMLElement>('.hero-cards');
   const stage = section.querySelector<HTMLElement>('.hero-stage');
   const cards = Array.from(section.querySelectorAll<HTMLElement>('.hero-card'));
@@ -151,7 +153,8 @@ function setupHeroCards(section: HTMLElement): () => void {
       caption.replaceChildren(strong, ` ${button.dataset['result'] ?? ''}`);
     }
     const ground = cards[active].dataset['ground'];
-    if (ground) gsap.to(section, { backgroundColor: ground, duration: instant ? 0 : 1.2, ease: 'power2.inOut' });
+    const name = button?.querySelector('.hero-project-name')?.textContent?.trim() ?? '';
+    if (ground) onChange(ground, name, instant);
   };
 
   // La web de adelante baja despacio de arriba abajo
@@ -285,6 +288,80 @@ function setupHeroCards(section: HTMLElement): () => void {
     stack.removeEventListener('pointermove', onMove);
     stack.removeEventListener('pointerenter', onEnter);
     stack.removeEventListener('pointerleave', onLeave);
+  };
+}
+
+/**
+ * Fondo del hero: el color del proyecto que llega se abre en círculo desde la pila
+ * y su nombre, enorme, corre por el pie. El nombre se acelera con el scroll.
+ */
+function setupHeroGround(section: HTMLElement) {
+  const flood = section.querySelector<HTMLElement>('.hero-flood');
+  const stack = section.querySelector<HTMLElement>('.hero-cards');
+  const track = section.querySelector<HTMLElement>('.hero-band-track');
+  const words = Array.from(section.querySelectorAll<HTMLElement>('.hero-band-word'));
+  let current = '';
+  let wave: gsap.core.Timeline | null = null;
+
+  // El nombre avanza sin parar: la mitad del carril equivale a tres copias
+  const drift = track ? gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 }) : null;
+  const pace = drift ? gsap.to(drift, { timeScale: 1, duration: 0.6, paused: true }) : null;
+  const watcher = ScrollTrigger.create({
+    trigger: section,
+    start: 'top top',
+    end: 'bottom top',
+    onToggle: (self) => (self.isActive ? drift?.resume() : drift?.pause()),
+    onUpdate: (self) => {
+      if (!drift) return;
+      const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 220, 7);
+      drift.timeScale(boost);
+      pace?.invalidate().restart();
+    }
+  });
+  if (words.length) gsap.fromTo(words, { yPercent: 105 }, { yPercent: 0, duration: 1.4, ease: EASE_EXPO, delay: 0.7 });
+
+  const change = (ground: string, name: string, instant: boolean) => {
+    if (instant || !flood || !stack) {
+      wave?.kill();
+      gsap.set(section, { backgroundColor: ground });
+      words.forEach((word) => (word.textContent = name));
+      current = ground;
+      return;
+    }
+    if (ground === current) return;
+
+    // Si una ola anterior no terminó, su color queda como fondo
+    if (wave) {
+      wave.kill();
+      gsap.set(section, { backgroundColor: current });
+    }
+    current = ground;
+
+    const box = section.getBoundingClientRect();
+    const pile = stack.getBoundingClientRect();
+    const x = pile.left + pile.width / 2 - box.left;
+    const y = pile.top + pile.height / 2 - box.top;
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+
+    wave = gsap.timeline({ onComplete: () => { wave = null; } })
+      .set(flood, { backgroundColor: ground, clipPath: `circle(0px at ${x}px ${y}px)` })
+      .to(flood, { clipPath: `circle(${reach}px at ${x}px ${y}px)`, duration: 1.3, ease: 'expo.inOut' })
+      .set(section, { backgroundColor: ground })
+      .set(flood, { clipPath: 'circle(0px at 50% 50%)' })
+      // El nombre baja y sube el del proyecto nuevo
+      .to(words, { yPercent: 105, duration: 0.45, ease: 'power3.in' }, 0)
+      .add(() => words.forEach((word) => (word.textContent = name)), 0.45)
+      .fromTo(words, { yPercent: -105 }, { yPercent: 0, duration: 1, ease: EASE_EXPO }, 0.5);
+  };
+
+  return {
+    change,
+    stop: () => {
+      wave?.kill();
+      drift?.kill();
+      pace?.kill();
+      watcher.kill();
+    }
   };
 }
 

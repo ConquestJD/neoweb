@@ -34,10 +34,12 @@ section {
 .hero {
   position: relative;
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
   padding: 0;
   overflow: hidden;
+  isolation: isolate;
   background-color: #0c2235;
   color: #fafafa;
   font-family: 'Instrument Sans', system-ui, sans-serif;
@@ -50,12 +52,50 @@ section {
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
   gap: 48px clamp(32px, 4vw, 72px);
-  padding-top: 128px;
-  padding-bottom: 72px;
+  padding-top: 120px;
+  padding-bottom: 40px;
+}
+
+/* Capa plana con el color del proyecto que llega; se abre en círculo desde la pila */
+.hero-flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: circle(0 at 70% 50%);
+  pointer-events: none;
+}
+
+/* Franja con el nombre del proyecto, un tono más claro que el fondo */
+.hero-band {
+  position: relative;
+  z-index: 0;
+  height: 0.74em;
+  overflow: hidden;
+  font-size: clamp(6rem, 15vw, 15rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-band-track {
+  display: flex;
+  width: max-content;
+}
+
+.hero-band-word {
+  display: block;
+  padding-right: 0.45em;
 }
 
 .hero-title {
@@ -331,6 +371,10 @@ section {
 @media (max-width: 600px) {
   .hero-inner {
     padding-top: 120px;
+  }
+
+  .hero-band {
+    font-size: 6.5rem;
   }
 
   .hero-title {

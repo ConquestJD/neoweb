@@ -97,6 +97,9 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly heroWords = ['clínicas', 'colegios', 'academias', 'tu negocio']
     .map((word) => Array.from(word).map((char) => (char === ' ' ? ' ' : char)));
 
+  // Copias del nombre en la franja de abajo (dos mitades iguales para que el bucle no se note)
+  readonly heroBandCopies = [0, 1, 2, 3, 4, 5];
+
   // Tarjetas del hero: proyectos publicados con el color de su marca
   readonly heroProjects = [
     { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea para alumnos de todo el país.', image: '/assets/home/servicios/liceum.webp', imageHeight: 3600, ground: '#0c2235' },
