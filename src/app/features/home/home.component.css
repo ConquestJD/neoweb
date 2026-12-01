@@ -88,23 +88,25 @@ section {
 .hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 .hero-line-text {
   display: inline-block;
 }
 
-/* Palabra que cambia con una cortina */
+/* Palabra que cambia: sus letras ruedan hacia arriba */
 .hero-rotator {
-  position: relative;
   display: inline-block;
   vertical-align: top;
 }
 
 .hero-word-box {
   display: inline-grid;
+  overflow: hidden;
+  padding: 0.12em 0 0.2em;
+  margin: -0.12em 0 -0.2em;
 }
 
 .hero-word {
@@ -115,28 +117,21 @@ section {
   color: #a1a1aa;
 }
 
-.hero-word.is-current {
+.hero-word.is-current,
+.hero-rotator.is-rolling .hero-word {
   visibility: visible;
 }
 
-.hero-word-wipe {
-  position: absolute;
-  top: 0.06em;
-  bottom: 0.02em;
-  left: 0;
-  width: 100%;
-  background: #ffffff;
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
+.hero-char {
+  display: inline-block;
+  will-change: transform;
 }
 
 .hero-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px 64px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
   margin-top: clamp(32px, 4vw, 56px);
 }
 

@@ -94,7 +94,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   activeFaqIndex = 0;
 
   // Hero: la palabra final del titular va cambiando
-  readonly heroWords = ['clínicas', 'colegios', 'academias', 'tu negocio'];
+  readonly heroWords = ['clínicas', 'colegios', 'academias', 'tu negocio']
+    .map((word) => Array.from(word).map((char) => (char === ' ' ? ' ' : char)));
 
   // Proyectos publicados, cada uno con la captura de su web real
   portfolioProjects: HomePortfolioProject[] = [

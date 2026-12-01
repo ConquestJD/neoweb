@@ -16,9 +16,8 @@
           <span class="sr-only">negocios</span>
           <span class="hero-rotator" aria-hidden="true">
             <span class="hero-word-box">
-              <span *ngFor="let word of heroWords; let first = first" class="hero-word" [class.is-current]="first">{{ word }}</span>
+              <span *ngFor="let word of heroWords; let first = first" class="hero-word" [class.is-current]="first"><span *ngFor="let char of word" class="hero-char">{{ char }}</span></span>
             </span>
-            <span class="hero-word-wipe"></span>
           </span>
         </span>
       </span>

@@ -97,20 +97,24 @@ function setupHero(root: HTMLElement): () => void {
   };
 }
 
-/** La palabra final cambia: una cortina la cubre, cambia debajo y se retira */
+/** La palabra final cambia: sus letras salen hacia arriba y entran las de la siguiente */
 function setupHeroRotator(section: HTMLElement): () => void {
+  const rotator = section.querySelector<HTMLElement>('.hero-rotator');
   const words = Array.from(section.querySelectorAll<HTMLElement>('.hero-word'));
-  const wipe = section.querySelector<HTMLElement>('.hero-word-wipe');
-  if (!wipe || words.length < 2) return () => {};
+  if (!rotator || words.length < 2) return () => {};
+
+  const chars = words.map((word) => Array.from(word.querySelectorAll<HTMLElement>('.hero-char')));
+  chars.slice(1).forEach((group) => gsap.set(group, { yPercent: 120 }));
+  rotator.classList.add('is-rolling');
 
   let index = 0;
   let timeline: gsap.core.Timeline | null = null;
   let pending: gsap.core.Tween | null = null;
 
   const cycle = () => {
-    const current = words[index];
     const nextIndex = (index + 1) % words.length;
-    const next = words[nextIndex];
+    const outgoing = chars[index];
+    const incoming = chars[nextIndex];
 
     timeline = gsap.timeline({
       onComplete: () => {
@@ -119,15 +123,9 @@ function setupHeroRotator(section: HTMLElement): () => void {
       }
     });
     timeline
-      .set(wipe, { width: current.offsetWidth, scaleX: 0, transformOrigin: 'left center' })
-      .to(wipe, { scaleX: 1, duration: 0.55, ease: 'power3.inOut' })
-      .add(() => {
-        current.classList.remove('is-current');
-        next.classList.add('is-current');
-      })
-      .to(wipe, { width: () => next.offsetWidth, duration: 0.35, ease: 'power2.inOut' })
-      .set(wipe, { transformOrigin: 'right center' })
-      .to(wipe, { scaleX: 0, duration: 0.6, ease: 'power3.inOut' });
+      .to(outgoing, { yPercent: -120, duration: 0.55, stagger: 0.03, ease: 'power3.in' })
+      .fromTo(incoming, { yPercent: 120 }, { yPercent: 0, duration: 0.9, stagger: 0.035, ease: EASE_EXPO }, '-=0.3')
+      .set(outgoing, { yPercent: 120 });
   };
 
   pending = gsap.delayedCall(2.6, cycle);
@@ -150,6 +148,14 @@ function setupHeroField(section: HTMLElement): () => void {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, power: 0, target: 0 };
   let dots: { x: number; y: number }[] = [];
+  // Globo de puntos con Lima marcada
+  const globe = { x: 0, y: 0, r: 0, fade: 1, spin: 0, tilt: 0, points: [] as { x: number; y: number; z: number }[] };
+  const toSphere = (lat: number, lon: number) => {
+    const phi = (lat * Math.PI) / 180;
+    const lambda = (lon * Math.PI) / 180;
+    return { x: Math.cos(phi) * Math.sin(lambda), y: -Math.sin(phi), z: Math.cos(phi) * Math.cos(lambda) };
+  };
+  const lima = toSphere(-12.05, -77.04);
   let width = 0;
   let height = 0;
   let frame = 0;
@@ -172,6 +178,23 @@ function setupHeroField(section: HTMLElement): () => void {
     for (let y = offsetY; y <= height; y += gap) {
       for (let x = offsetX; x <= width; x += gap) dots.push({ x, y });
     }
+
+    // En escritorio el globo ocupa la derecha; en móvil queda tenue arriba a la derecha
+    const wide = width >= 1024;
+    globe.r = wide ? Math.min(height * 0.31, width * 0.2) : width * 0.58;
+    globe.x = wide ? width * 0.77 : width * 0.96;
+    globe.y = wide ? height * 0.46 : height * 0.28;
+    globe.fade = wide ? 1 : 0.45;
+
+    // Puntos repartidos por igual sobre la esfera
+    const count = wide ? 1800 : 800;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    globe.points = [];
+    for (let i = 0; i < count; i++) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const ring = Math.sqrt(1 - y * y);
+      globe.points.push({ x: Math.cos(golden * i) * ring, y, z: Math.sin(golden * i) * ring });
+    }
   };
 
   const draw = (now: number) => {
@@ -193,6 +216,8 @@ function setupHeroField(section: HTMLElement): () => void {
     const waveLife = Math.max(0, 1 - t / 2.2);
 
     const reach = 200;
+    const intro = 1 - Math.pow(1 - Math.min(1, t / 1.8), 3);
+    const radius = globe.r * (0.82 + 0.18 * intro);
     context.clearRect(0, 0, width, height);
     context.fillStyle = '#ffffff';
 
@@ -205,6 +230,11 @@ function setupHeroField(section: HTMLElement): () => void {
       const light = Math.max(0, 1 - Math.sqrt(lx * lx + ly * ly) / lightRadius);
       let alpha = 0.13 + light * light * 0.32;
       let size = 1.4;
+
+      // Debajo del globo la rejilla casi desaparece
+      const gx = x - globe.x;
+      const gy = y - globe.y;
+      if (gx * gx + gy * gy < radius * radius * 1.1) alpha *= 0.15;
 
       if (waveLife > 0) {
         const wx = x - waveX;
@@ -234,7 +264,64 @@ function setupHeroField(section: HTMLElement): () => void {
       context.globalAlpha = Math.min(1, alpha);
       context.fillRect(x - size / 2, y - size / 2, size, size);
     }
+
+    drawGlobe(t, radius, intro);
     context.globalAlpha = 1;
+  };
+
+  const drawGlobe = (t: number, radius: number, intro: number) => {
+    // El cursor inclina y gira un poco el globo
+    const aimX = pointer.power > 0.01 ? ((pointer.x - globe.x) / width) * 0.9 * pointer.power : 0;
+    const aimY = pointer.power > 0.01 ? ((pointer.y - globe.y) / height) * 0.6 * pointer.power : 0;
+    globe.spin += (aimX - globe.spin) * 0.05;
+    globe.tilt += (aimY - globe.tilt) * 0.05;
+
+    // Empieza con Lima casi de frente y gira despacio
+    const a = 0.75 + t * 0.12 + globe.spin;
+    const b = 0.32 - globe.tilt;
+    const cosA = Math.cos(a);
+    const sinA = Math.sin(a);
+    const cosB = Math.cos(b);
+    const sinB = Math.sin(b);
+    const project = (p: { x: number; y: number; z: number }) => {
+      const x1 = p.x * cosA + p.z * sinA;
+      const z1 = -p.x * sinA + p.z * cosA;
+      const y2 = p.y * cosB - z1 * sinB;
+      const z2 = p.y * sinB + z1 * cosB;
+      return { x: globe.x + x1 * radius, y: globe.y + y2 * radius, z: z2 };
+    };
+
+    const strength = intro * globe.fade;
+    for (const point of globe.points) {
+      const p = project(point);
+      const depth = (p.z + 1) / 2;
+      const size = 1 + depth * 1.8;
+      context.globalAlpha = (0.06 + depth * depth * depth * 0.9) * strength;
+      context.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+    }
+
+    // Lima: un punto con una onda que late y su nombre
+    const city = project(lima);
+    if (city.z > 0) {
+      const front = Math.min(1, city.z * 3) * strength;
+      const phase = (t % 2.2) / 2.2;
+      context.globalAlpha = (1 - phase) * 0.9 * front;
+      context.strokeStyle = '#ffffff';
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.arc(city.x, city.y, 4 + phase * 26, 0, Math.PI * 2);
+      context.stroke();
+
+      context.globalAlpha = front;
+      context.beginPath();
+      context.arc(city.x, city.y, 4, 0, Math.PI * 2);
+      context.fill();
+
+      if (globe.fade === 1) {
+        context.font = "600 14px 'Instrument Sans', system-ui, sans-serif";
+        context.fillText('Lima, Perú', city.x + 14, city.y + 5);
+      }
+    }
   };
 
   const loop = (now: number) => {
