@@ -111,6 +111,16 @@ function setupHeroCards(section: HTMLElement): () => void {
   let fanned = false;
   let pending: gsap.core.Tween | null = null;
   let leaving: gsap.core.Tween | null = null;
+  let pan: gsap.core.Tween | null = null;
+  const shots = cards.map((card) => card.querySelector<HTMLImageElement>('.hero-card-shot img'));
+
+  // La web de la tarjeta de adelante se recorre de arriba abajo
+  const panFront = () => {
+    pan?.kill();
+    const img = shots[order[0]];
+    if (!img) return;
+    pan = gsap.fromTo(img, { objectPosition: '50% 0%' }, { objectPosition: '50% 100%', duration: 4.2, delay: 0.5, ease: 'power1.inOut' });
+  };
 
   // Posición de cada tarjeta según su lugar en la pila (0 = la de adelante)
   const stacked = (depth: number) => ({
@@ -164,7 +174,10 @@ function setupHeroCards(section: HTMLElement): () => void {
       onComplete: () => {
         order = [...order.slice(1), order[0]];
         gsap.set(front, { ...stacked(total - 1), opacity: 0 });
+        const shot = shots[order[total - 1]];
+        if (shot) gsap.set(shot, { objectPosition: '50% 0%' });
         layout();
+        panFront();
         schedule();
       }
     });
@@ -172,7 +185,7 @@ function setupHeroCards(section: HTMLElement): () => void {
 
   const schedule = () => {
     pending?.kill();
-    pending = gsap.delayedCall(3.2, next);
+    pending = gsap.delayedCall(5.4, next);
   };
 
   gsap.set(cards, { transformPerspective: 1400 });
@@ -193,7 +206,10 @@ function setupHeroCards(section: HTMLElement): () => void {
       stagger: { each: 0.08, from: 'end' },
       ease: EASE_EXPO,
       delay: 0.5,
-      onComplete: schedule
+      onComplete: () => {
+        panFront();
+        schedule();
+      }
     }
   );
   gsap.fromTo(section.querySelector('.hero-stage-note'), { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 1.2 });
@@ -201,6 +217,7 @@ function setupHeroCards(section: HTMLElement): () => void {
   if (!finePointer) {
     return () => {
       intro.kill();
+      pan?.kill();
       pending?.kill();
       leaving?.kill();
     };
@@ -231,14 +248,19 @@ function setupHeroCards(section: HTMLElement): () => void {
     if (intro.progress() < 1) intro.progress(1);
     fanned = true;
     pending?.kill();
+    pan?.kill();
+    gsap.set(shots.filter(Boolean), { clearProps: 'objectPosition' });
+    stack.classList.add('is-fanned');
     layout(1);
   };
 
   const onLeave = () => {
     fanned = false;
+    stack.classList.remove('is-fanned');
     tiltX(0);
     tiltY(0);
     layout(1);
+    panFront();
     schedule();
   };
 
@@ -248,6 +270,7 @@ function setupHeroCards(section: HTMLElement): () => void {
   stage.addEventListener('pointerleave', onLeave);
 
   return () => {
+    pan?.kill();
     pending?.kill();
     leaving?.kill();
     stage.removeEventListener('pointermove', onMove);

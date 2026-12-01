@@ -38,22 +38,23 @@
     <div class="hero-stage">
       <div class="hero-cards">
         <a
-          *ngFor="let project of heroProjects"
+          *ngFor="let project of heroProjects; let first = first"
           routerLink="/portafolio"
           class="hero-card"
           [class.is-serif]="project.serif"
           [style.--card-bg]="project.bg"
           [style.--card-accent]="project.accent"
           [attr.aria-label]="project.name + ', ' + project.type">
-          <span class="hero-card-mark" aria-hidden="true">{{ project.name.charAt(0) }}</span>
-          <span class="hero-card-top">
-            <span>{{ project.type }}</span>
-            <span class="material-icons" aria-hidden="true">arrow_outward</span>
+          <span class="hero-card-shot">
+            <img [src]="project.image" alt="" width="1440" [attr.height]="project.imageHeight" decoding="async" [attr.fetchpriority]="first ? 'high' : 'low'">
           </span>
-          <span class="hero-card-name">{{ project.name }}</span>
-          <span class="hero-card-bottom">
+          <span class="hero-card-info">
+            <span class="hero-card-top">
+              <span>{{ project.type }} · {{ project.place }}</span>
+              <span class="material-icons" aria-hidden="true">arrow_outward</span>
+            </span>
+            <span class="hero-card-name">{{ project.name }}</span>
             <span class="hero-card-result">{{ project.result }}</span>
-            <span class="hero-card-place">{{ project.place }}</span>
           </span>
         </a>
       </div>
