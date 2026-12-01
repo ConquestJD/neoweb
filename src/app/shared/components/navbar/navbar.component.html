@@ -1,100 +1,90 @@
-<!-- Navbar NeoWeb: transparente sobre el hero, sólido al bajar y se esconde mientras bajas -->
+<!-- Navbar NeoWeb: barra mínima y menú a pantalla completa con la web real de cada proyecto -->
 <header
   class="nav"
-  [class.is-solid]="isScrolled || isMenuOpen"
-  [class.is-hidden]="isHidden && !isMenuOpen && !isServicesOpen"
+  [class.is-solid]="isScrolled && !isMenuOpen"
+  [class.is-hidden]="isHidden && !isMenuOpen"
   [class.is-open]="isMenuOpen">
   <div class="nav-inner">
     <a routerLink="/inicio" class="nav-brand" aria-label="NeoWeb, ir al inicio" (click)="closeMenu()">
       <img src="/brand/neoweb-wordmark-white.svg" width="300" height="65" alt="NeoWeb">
     </a>
 
-    <!-- Escritorio -->
-    <nav class="nav-links" aria-label="Principal">
-      <div class="nav-services" (mouseenter)="openServices()" (mouseleave)="closeServices()" (focusout)="onServicesFocusOut($event)">
-        <button
-          type="button"
-          class="nav-link"
-          [class.is-current]="isServicesRoute"
-          [attr.aria-expanded]="isServicesOpen"
-          aria-controls="nav-services-panel"
-          (click)="toggleServices()">
-          <span class="nav-roll"><span data-text="Servicios">Servicios</span></span>
-          <svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        </button>
-
-        <div id="nav-services-panel" class="nav-panel" [class.is-open]="isServicesOpen">
-          <div class="nav-panel-inner">
-            <a
-              *ngFor="let service of services"
-              [routerLink]="service.route"
-              routerLinkActive="is-current"
-              class="nav-service"
-              [attr.tabindex]="isServicesOpen ? null : -1"
-              (click)="closeServices(true)">
-              <img [src]="service.image" alt="" width="480" height="360" loading="lazy" decoding="async">
-              <span class="nav-service-text">
-                <span class="nav-service-name">{{ service.name }}</span>
-                <span class="nav-service-short">{{ service.short }}</span>
-              </span>
-              <svg class="nav-service-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </a>
-            <p class="nav-panel-note">
-              ¿No sabes cuál necesitas?
-              <a routerLink="/contacto" [attr.tabindex]="isServicesOpen ? null : -1" (click)="closeServices(true)">Cuéntame tu caso</a>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <a routerLink="/portafolio" routerLinkActive="is-current" class="nav-link">
-        <span class="nav-roll"><span data-text="Portafolio">Portafolio</span></span>
-      </a>
-      <a routerLink="/nosotros" routerLinkActive="is-current" class="nav-link">
-        <span class="nav-roll"><span data-text="Sobre mí">Sobre mí</span></span>
-      </a>
-
-      <a routerLink="/contacto" class="nav-cta">
-        <span class="nav-cta-fill" aria-hidden="true"></span>
-        <span class="nav-cta-text">Cotizar proyecto</span>
+    <!-- La pastilla blanca descansa en «Cotizar» y se desliza al botón que señalas -->
+    <div class="nav-actions" (pointerleave)="restBarPill()">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <button
+        type="button"
+        class="nav-action nav-menu-button"
+        [attr.aria-expanded]="isMenuOpen"
+        aria-controls="nav-menu"
+        (pointerenter)="moveBarPill($event)"
+        (focus)="moveBarPill($event)"
+        (blur)="restBarPill()"
+        (click)="toggleMenu()">
+        <span class="nav-action-label">{{ isMenuOpen ? 'Cerrar' : 'Menú' }}</span>
+        <span class="nav-menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
+      <a
+        routerLink="/contacto"
+        class="nav-action nav-cta"
+        (pointerenter)="moveBarPill($event)"
+        (focus)="moveBarPill($event)"
+        (click)="closeMenu()">
+        <span class="nav-action-label">Cotizar<span class="nav-cta-long"> proyecto</span></span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
-    </nav>
-
-    <!-- Móvil -->
-    <button
-      type="button"
-      class="nav-burger"
-      [attr.aria-expanded]="isMenuOpen"
-      aria-controls="nav-sheet"
-      [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
-      (click)="toggleMenu()">
-      <span></span>
-      <span></span>
-    </button>
+    </div>
   </div>
 
-  <div id="nav-sheet" class="nav-sheet" [class.is-open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen" [attr.inert]="isMenuOpen ? null : ''">
-    <nav class="nav-sheet-inner" aria-label="Menú">
-      <ul class="nav-sheet-group">
-        <li *ngFor="let service of services">
-          <a [routerLink]="service.route" class="nav-sheet-service" (click)="closeMenu()">
-            <span class="nav-sheet-name">{{ service.name }}</span>
-            <span class="nav-sheet-short">{{ service.short }}</span>
-          </a>
-        </li>
-      </ul>
+  <div
+    id="nav-menu"
+    class="nav-menu"
+    [class.is-open]="isMenuOpen"
+    [attr.aria-hidden]="!isMenuOpen"
+    [attr.inert]="isMenuOpen ? null : ''">
+    <div class="nav-menu-inner">
+      <nav class="nav-menu-nav" aria-label="Menú">
+        <ul class="nav-menu-list" (pointerleave)="restMenuPill()">
+          <li class="nav-menu-pill" aria-hidden="true"></li>
+          <li *ngFor="let item of menu; let i = index" class="nav-menu-item">
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="is-current"
+              class="nav-menu-link"
+              (pointerenter)="pickItem(i, $event)"
+              (focus)="pickItem(i, $event)"
+              (click)="closeMenu()">
+              <span class="nav-menu-mask"><span class="nav-menu-name">{{ item.name }}</span></span>
+              <span class="nav-menu-note">{{ item.note }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-      <ul class="nav-sheet-group nav-sheet-pages">
-        <li><a routerLink="/portafolio" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Portafolio</a></li>
-        <li><a routerLink="/nosotros" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Sobre mí</a></li>
-        <li><a routerLink="/contacto" routerLinkActive="is-current" class="nav-sheet-link" (click)="closeMenu()">Contacto</a></li>
-      </ul>
+      <!-- La web real del proyecto que acompaña a cada enlace -->
+      <figure class="nav-menu-preview" aria-hidden="true">
+        <div class="nav-menu-shots">
+          <img
+            *ngFor="let item of menu; let i = index"
+            [src]="item.image"
+            [class.is-active]="i === activeItem"
+            alt=""
+            width="900"
+            height="600"
+            loading="lazy"
+            decoding="async">
+        </div>
+        <figcaption>
+          <strong>{{ menu[activeItem].project }}</strong>
+          {{ menu[activeItem].note }}
+        </figcaption>
+      </figure>
 
-      <a routerLink="/contacto" class="nav-sheet-cta" (click)="closeMenu()">
-        Cotizar mi proyecto
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-    </nav>
+      <div class="nav-menu-foot">
+        <a [href]="'mailto:' + email">{{ email }}</a>
+        <a [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ phone }}</a>
+        <span>Webs y software para negocios de todo el Perú</span>
+      </div>
+    </div>
   </div>
 </header>
