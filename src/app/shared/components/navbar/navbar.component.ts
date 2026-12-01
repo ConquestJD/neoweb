@@ -52,9 +52,9 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   readonly menu: MenuItem[] = [
     { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/pagina-web.webp', project: 'LICEUM' },
     { name: 'Rediseño web', note: 'Tu web actual, renovada para que traiga clientes.', route: '/servicios/rediseno-paginas-web', image: '/assets/nav/rediseno-web.webp', project: 'Yachay Tambo' },
-    { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/software-a-medida.webp', project: 'Gestión OMED' },
-    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true, image: '/assets/nav/portafolio.webp', project: 'Santa María Laura' },
-    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true, image: '/assets/nav/sobre-mi.webp', project: 'Hombre Universal' },
+    { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/software-a-medida.webp', project: 'Portal del colegio Santa María Laura' },
+    { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true, image: '/assets/nav/portafolio.webp', project: 'Hombre Universal' },
+    { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true, image: '/assets/nav/sobre-mi.webp', project: 'Santa María Laura' },
     { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', page: true, image: '/assets/nav/contacto.webp', project: 'OMED' }
   ];
 
