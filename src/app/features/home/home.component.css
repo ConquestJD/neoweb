@@ -246,25 +246,42 @@ section {
   margin-top: 64px;
 }
 
-/* Escritorio: todo el hero (incluida la franja del nombre) entra en la primera pantalla.
-   Las tarjetas, la franja y el aire de arriba se ajustan al alto disponible, no solo al ancho. */
+/* Escritorio: el hero ocupa la primera pantalla y la franja del nombre es fondo pegado abajo.
+   La pila de proyectos toma todo el alto que queda; la lista usa el mismo ancho que la pila. */
 @media (min-width: 1024px) {
   .hero-inner {
-    padding-top: clamp(96px, 12svh, 120px);
-    padding-bottom: clamp(24px, 4svh, 40px);
-  }
-
-  .hero-stage {
-    gap: clamp(24px, 3.5svh, 40px);
-  }
-
-  .hero-cards {
-    width: min(100%, max(380px, calc((88svh - 350px) * 16 / 11)));
-    margin-top: clamp(40px, 6svh, 64px);
+    padding-top: clamp(92px, 12svh, 120px);
+    padding-bottom: clamp(24px, 5svh, 48px);
   }
 
   .hero-band {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
     font-size: clamp(5rem, min(15vw, 18svh), 15rem);
+  }
+
+  .hero-stage {
+    justify-self: end;
+    gap: clamp(20px, 3svh, 36px);
+    /* Alto de la pantalla menos barra, aire, lista y descripción: lo que sobra es para la pila */
+    width: min(100%, max(420px, calc((100svh - 300px) * 16 / 11)));
+  }
+
+  .hero-cards {
+    margin-top: clamp(36px, 5svh, 60px);
+  }
+
+  /* Los cinco nombres siempre en una fila, del ancho de la pila */
+  .hero .hero-projects-list {
+    flex-wrap: nowrap;
+    gap: 12px 16px;
+  }
+
+  .hero .hero-project {
+    font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+    white-space: nowrap;
   }
 }
 
