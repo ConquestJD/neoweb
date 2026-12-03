@@ -246,6 +246,28 @@ section {
   margin-top: 64px;
 }
 
+/* Escritorio: todo el hero (incluida la franja del nombre) entra en la primera pantalla.
+   Las tarjetas, la franja y el aire de arriba se ajustan al alto disponible, no solo al ancho. */
+@media (min-width: 1024px) {
+  .hero-inner {
+    padding-top: clamp(96px, 12svh, 120px);
+    padding-bottom: clamp(24px, 4svh, 40px);
+  }
+
+  .hero-stage {
+    gap: clamp(24px, 3.5svh, 40px);
+  }
+
+  .hero-cards {
+    width: min(100%, max(340px, calc((84svh - 380px) * 16 / 11)));
+    margin-top: clamp(40px, 6svh, 64px);
+  }
+
+  .hero-band {
+    font-size: clamp(5rem, min(15vw, 21svh), 15rem);
+  }
+}
+
 .hero-card {
   --shade: 0;
   position: absolute;
