@@ -2834,10 +2834,13 @@ section {
 }
 
 .faq-trigger {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  border-radius: 8px;
   width: 100%;
   padding: 28px 28px 28px 32px;
   border: 0;
@@ -3032,6 +3035,13 @@ section {
 }
 
 .faq-trigger > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* La onda va debajo del texto y del círculo */
+.faq-question,
+.faq-icon {
   position: relative;
   z-index: 1;
 }

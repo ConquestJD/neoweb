@@ -1028,8 +1028,17 @@ function addFaqRipple(trigger: HTMLElement, event: PointerEvent) {
   const box = trigger.getBoundingClientRect();
   const ripple = document.createElement('i');
   ripple.className = 'faq-ripple';
+  // Creado desde aquí no trae el atributo de estilos del componente: se le copia para que
+  // tome .faq-ripple (posición absoluta y animación). Sin él quedaba como un elemento más
+  // dentro del botón y empujaba el círculo hacia el centro.
+  for (const attr of Array.from(trigger.attributes)) {
+    if (attr.name.startsWith('_ngcontent')) ripple.setAttribute(attr.name, '');
+  }
   ripple.style.left = `${event.clientX - box.left}px`;
   ripple.style.top = `${event.clientY - box.top}px`;
   trigger.appendChild(ripple);
-  ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+  const remove = () => ripple.remove();
+  ripple.addEventListener('animationend', remove, { once: true });
+  // Por si la animación no corre (movimiento reducido), igual se quita
+  window.setTimeout(remove, 900);
 }
