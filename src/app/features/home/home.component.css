@@ -48,7 +48,7 @@ section {
 /* Mismo ancho que la barra de navegación, para que el logo y el titular se alineen */
 .hero .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1400px;
 }
 
 .hero-inner {
@@ -56,7 +56,7 @@ section {
   z-index: 1;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 48px clamp(32px, 4vw, 72px);
   padding-top: 120px;
@@ -259,12 +259,12 @@ section {
   }
 
   .hero-cards {
-    width: min(100%, max(340px, calc((84svh - 380px) * 16 / 11)));
+    width: min(100%, max(380px, calc((88svh - 350px) * 16 / 11)));
     margin-top: clamp(40px, 6svh, 64px);
   }
 
   .hero-band {
-    font-size: clamp(5rem, min(15vw, 21svh), 15rem);
+    font-size: clamp(5rem, min(15vw, 18svh), 15rem);
   }
 }
 
