@@ -41,37 +41,41 @@ export function initServicioGsapAnimations(
   return () => ctx.revert();
 }
 
-/** Hero: el nombre sube desde su máscara; la escena se arma cuando entra al bajar */
+/** Hero: las líneas suben, la web entra desde la derecha y se recorre sola; el celular sube delante */
 function setupHero(root: HTMLElement) {
   const section = root.querySelector<HTMLElement>('.svc-hero');
   if (!section) return;
 
-  const line = section.querySelector('.svc-hero-line-text');
-  const row = section.querySelectorAll('.svc-hero-lead, .svc-hero-side');
-  const stage = section.querySelector<HTMLElement>('.svc-hero-scene');
-  const art = section.querySelector<HTMLElement>('.svc-hero-scene-art');
+  const lines = section.querySelectorAll('.svc-hero-line-text');
+  const copy = section.querySelectorAll('.svc-hero-lead, .svc-hero-actions');
+  const desktop = section.querySelector<HTMLElement>('.svc-hero-desktop');
+  const phone = section.querySelector<HTMLElement>('.svc-hero-phone');
+  const caption = section.querySelector('.svc-hero-caption');
+  const desktopImg = desktop?.querySelector('img') ?? null;
+  const phoneImg = phone?.querySelector('img') ?? null;
 
   gsap.timeline({ defaults: { ease: EASE_EXPO } })
-    .fromTo(line, { yPercent: 110 }, { yPercent: 0, duration: 1.3 }, 0.15)
-    .fromTo(row, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: EASE }, 0.55)
-    .fromTo(stage, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2 }, 0.7);
+    .fromTo(lines, { yPercent: 140 }, { yPercent: 0, duration: 1.3, stagger: 0.12 }, 0.15)
+    .fromTo(copy, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: EASE }, 0.6)
+    .fromTo(desktop, { clipPath: 'inset(0 0 0 100% round 14px 0 0 14px)' }, { clipPath: 'inset(0 0 0 0% round 14px 0 0 14px)', duration: 1.4, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.25)
+    .fromTo(desktopImg, { scale: 1.15 }, { scale: 1, duration: 1.8 }, 0.35)
+    .fromTo(phone, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.3 }, 0.9)
+    .fromTo(caption, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: EASE }, 1.3)
+    .add(() => {
+      // La web y el celular se recorren despacio, de arriba abajo y de vuelta
+      const wide = desktop?.classList.contains('is-wide');
+      if (desktopImg) gsap.to(desktopImg, { objectPosition: wide ? '100% 50%' : '50% 100%', duration: wide ? 10 : 16, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      if (phoneImg) gsap.to(phoneImg, { objectPosition: '50% 100%', duration: 13, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+    }, 1.6);
 
-  if (!stage || !art) return;
-
-  // Se arma cuando la escena ya se ve bien; si vuelves arriba, se desarma
-  ScrollTrigger.create({
-    trigger: stage,
-    start: 'top 62%',
-    onEnter: () => art.classList.add('is-active'),
-    onLeaveBack: () => art.classList.remove('is-active')
-  });
-
-  // Mientras bajas, la escena se acerca un poco
-  gsap.fromTo(art, { scale: 0.92 }, {
-    scale: 1.06,
-    ease: 'none',
-    scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true }
-  });
+  // Al bajar, el celular sube un poco más rápido que la web
+  if (phone) {
+    gsap.to(phone, {
+      yPercent: -18,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
+    });
+  }
 }
 
 function setupPlans(root: HTMLElement, onComplete?: () => void) {

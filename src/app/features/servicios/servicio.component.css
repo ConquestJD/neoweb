@@ -101,82 +101,59 @@
 }
 
 /* ===================== HERO =====================
-   El nombre del servicio enorme, una línea de qué es, el precio de entrada y la acción.
-   Debajo, la escena 3D del servicio en grande: se arma al bajar. */
+   Fondo del color de marca del proyecto. Texto a la izquierda (alineado con la barra);
+   a la derecha la web real llega hasta el borde de la pantalla y su versión móvil va delante. */
 .svc-hero {
   position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
-  padding: clamp(120px, 16svh, 168px) 0 0;
-  background: #0b0b0d;
+  background: var(--ground, #0c2235);
   color: #ffffff;
   font-family: var(--sans);
 }
 
 .svc-hero-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 48px clamp(40px, 5vw, 96px);
+  width: 100%;
+  padding: clamp(108px, 14svh, 132px) 0 clamp(48px, 8svh, 80px) max(20px, calc((100vw - 1400px) / 2 + 20px));
 }
 
 .svc-hero-title {
   margin: 0;
-  font-size: clamp(3.5rem, 11.5vw, 12rem);
+  font-size: clamp(2.75rem, 5vw, 5rem);
   font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
-/* El nombre sube desde su máscara */
+/* Cada línea sube desde su máscara */
 .svc-hero-line {
   display: block;
-  clip-path: inset(-0.2em -0.1em -0.18em -0.1em);
+  clip-path: inset(-0.3em -0.2em -0.28em -0.2em);
 }
 
 .svc-hero-line-text {
   display: inline-block;
 }
 
-.svc-hero-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 32px clamp(40px, 6vw, 120px);
-  margin-top: clamp(32px, 4.5svh, 56px);
-}
-
 .svc-hero-lead {
-  max-width: 38rem;
-  margin: 0;
-  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
-  line-height: 1.55;
-}
-
-.svc-hero-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 18px;
-}
-
-.svc-hero-price {
-  margin: 0;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.64);
-}
-
-.svc-hero-price strong {
-  margin-left: 6px;
-  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #ffffff;
+  max-width: 34rem;
+  margin: clamp(24px, 3svh, 36px) 0 0;
+  font-size: clamp(1.0625rem, 1.15vw, 1.1875rem);
+  line-height: 1.6;
 }
 
 .svc-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 16px 32px;
+  margin-top: clamp(28px, 4svh, 40px);
 }
 
 /* Botón con borde que se llena de blanco (el mismo del inicio) */
@@ -187,7 +164,7 @@
   align-items: center;
   gap: 12px;
   overflow: hidden;
-  padding: 16px 26px;
+  padding: 17px 28px;
   border: 1.5px solid #ffffff;
   border-radius: 999px;
   color: #ffffff;
@@ -252,57 +229,111 @@
   outline-offset: 4px;
 }
 
-/* La escena: un campo un tono más claro, a todo el ancho de la página */
-.svc-hero-stage {
-  max-width: 1400px;
-  margin: clamp(40px, 6svh, 72px) auto 0;
-  padding: 0 20px;
-}
-
-.svc-hero-scene {
+/* La web real: llega hasta el borde derecho de la pantalla */
+.svc-hero-media {
   position: relative;
-  height: clamp(380px, 62svh, 640px);
-  overflow: hidden;
-  border-radius: 14px 14px 0 0;
-  background: #17171b;
+  height: min(70svh, 660px);
+  min-height: 420px;
+  margin: 0;
 }
 
-.svc-hero-scene-art {
-  --scene-scale: 2;
+.svc-hero-desktop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px 0 0 14px;
+  background: #18181b;
+}
+
+/* Una captura ancha (un sistema) empieza por su lado izquierdo y se recorre hacia la derecha */
+.svc-hero-desktop img,
+.svc-hero-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+.svc-hero-desktop.is-wide img {
+  object-position: 0% 50%;
+}
+
+/* La misma web en el celular, delante */
+.svc-hero-phone {
+  position: absolute;
+  left: clamp(-64px, -4vw, -24px);
+  bottom: -28px;
+  width: clamp(150px, 12.5vw, 210px);
+  aspect-ratio: 9 / 19;
+  overflow: hidden;
+  border: 5px solid #0b0b0d;
+  border-radius: 28px;
+  background: #0b0b0d;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.svc-hero-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0b0b0d;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.svc-hero-caption strong {
+  color: #ffffff;
+  font-weight: 600;
 }
 
 @media (max-width: 1023px) {
-  .svc-hero-row {
+  .svc-hero {
+    min-height: 0;
+  }
+
+  .svc-hero-inner {
     grid-template-columns: 1fr;
-    align-items: start;
+    padding: 112px 0 72px 20px;
   }
 
-  .svc-hero-side {
-    align-items: flex-start;
+  .svc-hero-copy {
+    padding-right: 20px;
   }
 
-  .svc-hero-scene-art {
-    --scene-scale: 1.7;
+  .svc-hero-media {
+    height: 440px;
+    min-height: 0;
+    margin-left: 24px;
+  }
+
+  .svc-hero-phone {
+    left: -24px;
+    width: 140px;
   }
 }
 
 @media (max-width: 600px) {
-  .svc-hero {
-    padding-top: 112px;
-  }
-
   .svc-hero-title {
-    font-size: clamp(2.75rem, 13vw, 3.5rem);
-    line-height: 0.98;
+    font-size: clamp(2.25rem, 10.5vw, 2.75rem);
   }
 
-  .svc-hero-scene {
-    height: 340px;
-    border-radius: 10px 10px 0 0;
+  .svc-hero-media {
+    height: 360px;
   }
 
-  .svc-hero-scene-art {
-    --scene-scale: 1.05;
+  .svc-hero-phone {
+    width: 118px;
+    border-radius: 22px;
+  }
+
+  .svc-hero-caption {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 140px);
+    font-size: 0.8125rem;
   }
 }
 

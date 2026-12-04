@@ -18,7 +18,6 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { getServicioBySlug, ServicioConfig } from './servicios.data';
 import { initServicioGsapAnimations } from './servicio-gsap-animations';
-import { ServiceSceneComponent, ServiceSceneKind } from '../../shared/components/service-scene/service-scene.component';
 
 /**
  * ============================================================
@@ -34,7 +33,7 @@ import { ServiceSceneComponent, ServiceSceneKind } from '../../shared/components
 @Component({
   selector: 'app-servicio',
   standalone: true,
-  imports: [CommonModule, RouterModule, ServiceSceneComponent],
+  imports: [CommonModule, RouterModule],
   templateUrl: './servicio.component.html',
   styleUrl: './servicio.component.css'
 })
@@ -228,8 +227,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.prefersReducedMotion()) {
       this.gsapEnabled = false;
       this.revealAllSectionsInstant();
-      // Sin animaciones la escena del hero se muestra ya armada
-      this.host.nativeElement.querySelector('.svc-hero-scene-art')?.classList.add('is-active');
       return;
     }
 
@@ -345,32 +342,42 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.activeProcessIndex = index;
   }
 
-  // Hero: nombre, texto y escena de cada servicio
-  private readonly heroCopies: Record<string, { name: string; lead: string; scene: ServiceSceneKind }> = {
+  // Hero: titular, texto y el proyecto real que muestra cada servicio (con su color de marca)
+  private readonly heroCopies: Record<string, {
+    line1: string; line2: string; lead: string; ground: string; project: string;
+    desktop: string; desktopHeight: number; phone: string; phoneHeight: number;
+  }> = {
     'pagina-web': {
-      name: 'Páginas web',
+      line1: 'Páginas web',
+      line2: 'hechas a medida',
       lead: 'Diseño y programo tu web desde cero, sin plantillas, para que más clientes te encuentren y te escriban. Una página, un sitio con menú o un sitio con una página por servicio.',
-      scene: 'web'
+      ground: '#0c2235',
+      project: 'LICEUM, cursos de cirugía en Cusco',
+      desktop: '/assets/home/servicios/liceum.webp', desktopHeight: 3600,
+      phone: '/assets/home/servicios/liceum-movil.webp', phoneHeight: 3400
     },
     'rediseno-paginas-web': {
-      name: 'Rediseño web',
-      lead: 'Tu web actual, puesta al día: una cara nueva, un camino más claro para que te escriban o hecha de nuevo conservando tu dirección.',
-      scene: 'redo'
+      line1: 'Rediseño de',
+      line2: 'tu web actual',
+      lead: 'Tu web de siempre, puesta al día: una cara nueva, un camino más claro para que te escriban o hecha de nuevo conservando tu dirección.',
+      ground: '#1b2a14',
+      project: 'Yachay Tambo, retiros vivenciales',
+      desktop: '/assets/home/servicios/yachaytambo.webp', desktopHeight: 3600,
+      phone: '/assets/home/servicios/yachaytambo-movil.webp', phoneHeight: 3400
     },
     'digitalizacion-procesos': {
-      name: 'Software a medida',
+      line1: 'Software a medida',
+      line2: 'para tu equipo',
       lead: 'El sistema con el que tu equipo trabaja cada día: registra, consulta y ve ingresos y gastos, hecho para cómo funciona tu negocio.',
-      scene: 'gears'
+      ground: '#073a37',
+      project: 'Gestión OMED, sistema clínico y financiero',
+      desktop: '/assets/home/servicios/gestion-omed.webp', desktopHeight: 900,
+      phone: '/assets/home/servicios/gestion-omed-movil.webp', phoneHeight: 1688
     }
   };
 
   get heroCopy() {
     return this.heroCopies[this.service?.slug ?? ''] ?? this.heroCopies['pagina-web'];
-  }
-
-  /** El precio del primer plan, sin el "Desde" que algunos ya traen */
-  fromPrice(service: ServicioConfig): string {
-    return (service.plans[0]?.price ?? '').replace(/^desdes+/i, '');
   }
 
   scrollToPlans(event: Event) {

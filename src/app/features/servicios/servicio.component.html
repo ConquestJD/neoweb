@@ -1,32 +1,34 @@
 <ng-container *ngIf="showPage && service as s">
 
   <!-- ===================== HERO =====================
-       El nombre del servicio enorme y, debajo, su escena 3D que se arma al bajar -->
-  <section class="svc-hero" aria-labelledby="svc-hero-title">
+       El fondo toma el color de marca del proyecto de este servicio; a la derecha,
+       su web real recorriéndose sola y, delante, la misma web en el celular -->
+  <section class="svc-hero" aria-labelledby="svc-hero-title" [style.--ground]="heroCopy.ground">
     <div class="svc-hero-inner">
-      <h1 id="svc-hero-title" class="svc-hero-title">
-        <span class="svc-hero-line"><span class="svc-hero-line-text">{{ heroCopy.name }}</span></span>
-      </h1>
-
-      <div class="svc-hero-row">
+      <div class="svc-hero-copy">
+        <h1 id="svc-hero-title" class="svc-hero-title">
+          <span class="svc-hero-line"><span class="svc-hero-line-text">{{ heroCopy.line1 }}</span></span>
+          <span class="svc-hero-line"><span class="svc-hero-line-text">{{ heroCopy.line2 }}</span></span>
+        </h1>
         <p class="svc-hero-lead">{{ heroCopy.lead }}</p>
-        <div class="svc-hero-side">
-          <p class="svc-hero-price">Desde <strong>{{ fromPrice(s) }}</strong></p>
-          <div class="svc-hero-actions">
-            <a routerLink="/contacto" class="svc-hero-cta">
-              <span class="svc-hero-cta-text">Cotizar mi proyecto</span>
-              <span class="material-icons" aria-hidden="true">arrow_forward</span>
-            </a>
-            <a href="#planes" class="svc-hero-link" (click)="scrollToPlans($event)"><span>Ver planes</span></a>
-          </div>
+        <div class="svc-hero-actions">
+          <a routerLink="/contacto" class="svc-hero-cta">
+            <span class="svc-hero-cta-text">Cotizar mi proyecto</span>
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#planes" class="svc-hero-link" (click)="scrollToPlans($event)"><span>Ver planes</span></a>
         </div>
       </div>
-    </div>
 
-    <div class="svc-hero-stage" aria-hidden="true">
-      <div class="svc-hero-scene">
-        <app-service-scene [kind]="heroCopy.scene" class="svc-hero-scene-art is-shown"></app-service-scene>
-      </div>
+      <figure class="svc-hero-media">
+        <div class="svc-hero-desktop" [class.is-wide]="heroCopy.desktopHeight < 1600">
+          <img [src]="heroCopy.desktop" [alt]="'Web de ' + heroCopy.project + ' en computadora'" width="1440" [attr.height]="heroCopy.desktopHeight" fetchpriority="high" decoding="async">
+        </div>
+        <div class="svc-hero-phone">
+          <img [src]="heroCopy.phone" [alt]="'Web de ' + heroCopy.project + ' en el celular'" width="780" [attr.height]="heroCopy.phoneHeight" decoding="async">
+        </div>
+        <figcaption class="svc-hero-caption">Proyecto: <strong>{{ heroCopy.project }}</strong></figcaption>
+      </figure>
     </div>
   </section>
 
