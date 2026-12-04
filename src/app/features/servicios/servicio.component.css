@@ -20,14 +20,6 @@
   transition: none;
 }
 
-:host.gsap-enabled .svc-hero-eyebrow,
-:host.gsap-enabled .svc-hero-title,
-:host.gsap-enabled .svc-hero-cta,
-:host.gsap-enabled .svc-hero-desc,
-:host.gsap-enabled .svc-hero-content {
-  animation: none !important;
-}
-
 :host.gsap-enabled .svc-plan-card,
 :host.gsap-enabled .svc-list-item {
   animation: none !important;
@@ -108,180 +100,218 @@
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ===================== HERO ===================== */
+/* ===================== HERO =====================
+   El nombre del servicio enorme, una línea de qué es, el precio de entrada y la acción.
+   Debajo, la escena 3D del servicio en grande: se arma al bajar. */
 .svc-hero {
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  background: #000000;
-overflow: hidden;
-}
-
-.svc-hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
   overflow: hidden;
-  pointer-events: none;
-}
-
-.svc-hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-color: #000000;
-  background-size: cover;
-  background-position: center;
-  transform: scale(1.06);
-  animation: svcHeroDrift 14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform;
-}
-
-.svc-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.58) 0%,
-      rgba(0, 0, 0, 0.22) 38%,
-      rgba(0, 0, 0, 0.18) 62%,
-      rgba(0, 0, 0, 0.52) 100%
-    );
-}
-
-@keyframes svcHeroDrift {
-  to {
-    transform: scale(1);
-  }
+  padding: clamp(120px, 16svh, 168px) 0 0;
+  background: #0b0b0d;
+  color: #ffffff;
+  font-family: var(--sans);
 }
 
 .svc-hero-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: min(900px, 100%);
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 24px;
-}
-
-.svc-hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 20px;
-  font-family: var(--label);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  opacity: 0;
-  animation: svcHeroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.1s;
-}
-
-.svc-hero-eyebrow .material-icons {
-  font-size: 16px;
-  letter-spacing: 0;
+  padding: 0 20px;
 }
 
 .svc-hero-title {
-  margin: 0 0 32px;
-  max-width: 900px;
-  font-family: var(--label);
-  font-size: clamp(2.25rem, 5.5vw, 4rem);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
-  padding-bottom: 0.12em;
-  overflow: visible;
-  opacity: 0;
-  animation: svcHeroReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.2s;
+  margin: 0;
+  font-size: clamp(3.5rem, 11.5vw, 12rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
 }
 
-.svc-hero-highlight {
+/* El nombre sube desde su máscara */
+.svc-hero-line {
   display: block;
-  font-weight: 500;
+  clip-path: inset(-0.2em -0.1em -0.18em -0.1em);
+}
+
+.svc-hero-line-text {
+  display: inline-block;
+}
+
+.svc-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px clamp(40px, 6vw, 120px);
+  margin-top: clamp(32px, 4.5svh, 56px);
+}
+
+.svc-hero-lead {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.svc-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.svc-hero-price {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.svc-hero-price strong {
+  margin-left: 6px;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: #ffffff;
 }
 
-.svc-hero-desc {
-  width: min(100%, 620px);
-  margin: 24px 0 0;
-  color: rgba(255, 255, 255, 0.95);
-  font-family: var(--label);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  animation: svcHeroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.78s;
+.svc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
 }
 
+/* Botón con borde que se llena de blanco (el mismo del inicio) */
 .svc-hero-cta {
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 148px;
-  padding: 14px 40px;
-  border: none;
-  border-radius: 3px;
-  background: #ffffff;
-  color: #000000;
-  font-family: var(--label);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 12px;
+  overflow: hidden;
+  padding: 16px 26px;
+  border: 1.5px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.2s ease;
-  opacity: 0;
-  animation: svcHeroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: 0.55s;
+  transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1), scale 0.15s ease;
+}
+
+.svc-hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.svc-hero-cta .material-icons {
+  font-size: 20px;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svc-hero-cta:hover {
-  opacity: 0.92;
+  color: #0b0b0d;
 }
 
-@keyframes svcHeroReveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
+.svc-hero-cta:hover::before {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+.svc-hero-cta:hover .material-icons {
+  translate: 4px 0;
+}
+
+.svc-hero-cta:active {
+  scale: 0.97;
+}
+
+.svc-hero-link {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.svc-hero-link span {
+  padding-bottom: 4px;
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 100% 1px;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-hero-link:hover span {
+  background-size: 0% 1px;
+  background-position: right bottom;
+}
+
+.svc-hero-cta:focus-visible,
+.svc-hero-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* La escena: un campo un tono más claro, a todo el ancho de la página */
+.svc-hero-stage {
+  max-width: 1400px;
+  margin: clamp(40px, 6svh, 72px) auto 0;
+  padding: 0 20px;
+}
+
+.svc-hero-scene {
+  position: relative;
+  height: clamp(380px, 62svh, 640px);
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: #17171b;
+}
+
+.svc-hero-scene-art {
+  --scene-scale: 2;
+}
+
+@media (max-width: 1023px) {
+  .svc-hero-row {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .svc-hero-side {
+    align-items: flex-start;
+  }
+
+  .svc-hero-scene-art {
+    --scene-scale: 1.7;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-hero {
+    padding-top: 112px;
+  }
+
+  .svc-hero-title {
+    font-size: clamp(2.75rem, 13vw, 3.5rem);
+    line-height: 0.98;
+  }
+
+  .svc-hero-scene {
+    height: 340px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .svc-hero-scene-art {
+    --scene-scale: 1.05;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .svc-hero-bg {
-    animation: none;
-    transform: none;
-  }
-
-  .svc-hero-eyebrow,
-  .svc-hero-title,
   .svc-hero-cta,
-  .svc-hero-desc {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
+  .svc-hero-cta::before,
+  .svc-hero-cta .material-icons,
+  .svc-hero-link span {
+    transition: none !important;
   }
 }
 
@@ -1431,34 +1461,6 @@ overflow: hidden;
     padding: 0 16px;
   }
 
-  .svc-hero {
-    min-height: 0;
-    align-items: flex-end;
-    padding: 108px 0 56px;
-  }
-
-  .svc-hero-inner {
-    align-items: flex-start;
-    text-align: left;
-    padding: 0 16px;
-  }
-
-  .svc-hero-title {
-    font-size: clamp(1.75rem, 8vw, 2.35rem);
-    margin-bottom: 20px;
-  }
-
-  .svc-hero-cta {
-    min-height: 48px;
-    padding: 12px 28px;
-  }
-
-  .svc-hero-desc {
-    font-size: 0.875rem;
-    margin-top: 16px;
-    line-height: 1.55;
-  }
-
   .svc-header {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -1882,12 +1884,9 @@ overflow: hidden;
 
 @media (prefers-reduced-motion: reduce) {
   .svc-reveal,
-  .svc-hero::before,
-  .svc-hero-content,
   .svc-plan-card,
   .svc-list-item,
   .svc-marquee-track,
-  .svc-hero-scroll-line::after,
   .svc-magnet-wrap::before,
   .svc-magnet-btn,
   .svc-magnet-btn::before,

@@ -1,29 +1,37 @@
 <ng-container *ngIf="showPage && service as s">
 
-  <!-- ===================== HERO ===================== -->
-  <section class="svc-hero">
-    <div class="svc-hero-backdrop" aria-hidden="true">
-      <div
-        class="svc-hero-bg"
-        [style.background-image]="getServiceHeroBackground()"></div>
-      <div class="svc-hero-overlay"></div>
-    </div>
+  <!-- ===================== HERO =====================
+       El nombre del servicio enorme y, debajo, su escena 3D que se arma al bajar -->
+  <section class="svc-hero" aria-labelledby="svc-hero-title">
     <div class="svc-hero-inner">
-      <p class="svc-hero-eyebrow">
-        <span class="material-icons" aria-hidden="true">{{ s.hero.badgeIcon }}</span>
-        {{ s.hero.badgeText }}
-      </p>
-      <h1 class="svc-hero-title">
-        {{ s.hero.titleLine1 }}
-        <span class="svc-hero-highlight">{{ s.hero.titleHighlight }}</span>
+      <h1 id="svc-hero-title" class="svc-hero-title">
+        <span class="svc-hero-line"><span class="svc-hero-line-text">{{ heroCopy.name }}</span></span>
       </h1>
-      <a routerLink="/contacto" class="svc-hero-cta">Contactar</a>
-      <p class="svc-hero-desc">{{ s.hero.description }}</p>
+
+      <div class="svc-hero-row">
+        <p class="svc-hero-lead">{{ heroCopy.lead }}</p>
+        <div class="svc-hero-side">
+          <p class="svc-hero-price">Desde <strong>{{ fromPrice(s) }}</strong></p>
+          <div class="svc-hero-actions">
+            <a routerLink="/contacto" class="svc-hero-cta">
+              <span class="svc-hero-cta-text">Cotizar mi proyecto</span>
+              <span class="material-icons" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#planes" class="svc-hero-link" (click)="scrollToPlans($event)"><span>Ver planes</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-hero-stage" aria-hidden="true">
+      <div class="svc-hero-scene">
+        <app-service-scene [kind]="heroCopy.scene" class="svc-hero-scene-art is-shown"></app-service-scene>
+      </div>
     </div>
   </section>
-  
+
   <!-- ===================== PLANES ===================== -->
-  <section class="svc-plans svc-reveal" [class.is-visible]="sectionsVisible['plans']" data-section-id="plans">
+  <section id="planes" class="svc-plans svc-reveal" [class.is-visible]="sectionsVisible['plans']" data-section-id="plans">
     <div class="svc-inner">
       <div class="svc-header">
         <h2 class="svc-label">

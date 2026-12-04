@@ -18,6 +18,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { getServicioBySlug, ServicioConfig } from './servicios.data';
 import { initServicioGsapAnimations } from './servicio-gsap-animations';
+import { ServiceSceneComponent, ServiceSceneKind } from '../../shared/components/service-scene/service-scene.component';
 
 /**
  * ============================================================
@@ -33,7 +34,7 @@ import { initServicioGsapAnimations } from './servicio-gsap-animations';
 @Component({
   selector: 'app-servicio',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ServiceSceneComponent],
   templateUrl: './servicio.component.html',
   styleUrl: './servicio.component.css'
 })
@@ -227,6 +228,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.prefersReducedMotion()) {
       this.gsapEnabled = false;
       this.revealAllSectionsInstant();
+      // Sin animaciones la escena del hero se muestra ya armada
+      this.host.nativeElement.querySelector('.svc-hero-scene-art')?.classList.add('is-active');
       return;
     }
 
@@ -340,6 +343,39 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   setActiveProcess(index: number) {
     this.activeProcessIndex = index;
+  }
+
+  // Hero: nombre, texto y escena de cada servicio
+  private readonly heroCopies: Record<string, { name: string; lead: string; scene: ServiceSceneKind }> = {
+    'pagina-web': {
+      name: 'Páginas web',
+      lead: 'Diseño y programo tu web desde cero, sin plantillas, para que más clientes te encuentren y te escriban. Una página, un sitio con menú o un sitio con una página por servicio.',
+      scene: 'web'
+    },
+    'rediseno-paginas-web': {
+      name: 'Rediseño web',
+      lead: 'Tu web actual, puesta al día: una cara nueva, un camino más claro para que te escriban o hecha de nuevo conservando tu dirección.',
+      scene: 'redo'
+    },
+    'digitalizacion-procesos': {
+      name: 'Software a medida',
+      lead: 'El sistema con el que tu equipo trabaja cada día: registra, consulta y ve ingresos y gastos, hecho para cómo funciona tu negocio.',
+      scene: 'gears'
+    }
+  };
+
+  get heroCopy() {
+    return this.heroCopies[this.service?.slug ?? ''] ?? this.heroCopies['pagina-web'];
+  }
+
+  /** El precio del primer plan, sin el "Desde" que algunos ya traen */
+  fromPrice(service: ServicioConfig): string {
+    return (service.plans[0]?.price ?? '').replace(/^desdes+/i, '');
+  }
+
+  scrollToPlans(event: Event) {
+    event.preventDefault();
+    document.getElementById('planes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   getServiceHeroImage(): string {

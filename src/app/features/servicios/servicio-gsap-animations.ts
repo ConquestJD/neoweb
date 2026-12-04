@@ -41,77 +41,37 @@ export function initServicioGsapAnimations(
   return () => ctx.revert();
 }
 
+/** Hero: el nombre sube desde su máscara; la escena se arma cuando entra al bajar */
 function setupHero(root: HTMLElement) {
-  const section = root.querySelector('.svc-hero');
+  const section = root.querySelector<HTMLElement>('.svc-hero');
   if (!section) return;
 
-  const bg = section.querySelector('.svc-hero-bg');
-  const overlay = section.querySelector('.svc-hero-overlay');
-  const eyebrow = section.querySelector('.svc-hero-eyebrow');
-  const title = section.querySelector('.svc-hero-title');
-  const highlight = section.querySelector('.svc-hero-highlight');
-  const cta = section.querySelector('.svc-hero-cta');
-  const desc = section.querySelector('.svc-hero-desc');
+  const line = section.querySelector('.svc-hero-line-text');
+  const row = section.querySelectorAll('.svc-hero-lead, .svc-hero-side');
+  const stage = section.querySelector<HTMLElement>('.svc-hero-scene');
+  const art = section.querySelector<HTMLElement>('.svc-hero-scene-art');
 
-  if (bg) gsap.set(bg, { scale: 1.14, opacity: 0.25 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-  gsap.set([eyebrow, title, cta, desc].filter(Boolean), { opacity: 0 });
+  gsap.timeline({ defaults: { ease: EASE_EXPO } })
+    .fromTo(line, { yPercent: 110 }, { yPercent: 0, duration: 1.3 }, 0.15)
+    .fromTo(row, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: EASE }, 0.55)
+    .fromTo(stage, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.2 }, 0.7);
 
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  if (!stage || !art) return;
 
-  if (bg) {
-    tl.to(bg, { scale: 1, opacity: 1, duration: 1.7, ease: EASE_SOFT }, 0);
-  }
-  if (overlay) {
-    tl.to(overlay, { opacity: 1, duration: 1.1 }, 0.1);
-  }
-  if (eyebrow) {
-    tl.fromTo(
-      eyebrow,
-      { opacity: 0, y: 18, letterSpacing: '0.28em' },
-      { opacity: 1, y: 0, letterSpacing: '0.14em', duration: 0.7 },
-      0.25
-    );
-  }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 52, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.1,
-        ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
-      },
-      0.4
-    );
-  }
-  if (highlight) {
-    tl.fromTo(
-      highlight,
-      { opacity: 0.35, x: -12 },
-      { opacity: 1, x: 0, duration: 0.65 },
-      0.75
-    );
-  }
-  if (cta) {
-    tl.fromTo(
-      cta,
-      { opacity: 0, scale: 0.84, y: 20 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(1.7)' },
-      0.85
-    );
-  }
-  if (desc) {
-    tl.fromTo(
-      desc,
-      { opacity: 0, y: 18, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 },
-      1.0
-    );
-  }
+  // Se arma cuando la escena ya se ve bien; si vuelves arriba, se desarma
+  ScrollTrigger.create({
+    trigger: stage,
+    start: 'top 62%',
+    onEnter: () => art.classList.add('is-active'),
+    onLeaveBack: () => art.classList.remove('is-active')
+  });
+
+  // Mientras bajas, la escena se acerca un poco
+  gsap.fromTo(art, { scale: 0.92 }, {
+    scale: 1.06,
+    ease: 'none',
+    scrollTrigger: { trigger: stage, start: 'top bottom', end: 'bottom top', scrub: true }
+  });
 }
 
 function setupPlans(root: HTMLElement, onComplete?: () => void) {
