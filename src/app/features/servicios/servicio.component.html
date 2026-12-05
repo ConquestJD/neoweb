@@ -44,114 +44,96 @@
     </div>
   </section>
 
-  <!-- ===================== PLANES ===================== -->
-  <section id="planes" class="svc-plans svc-reveal" [class.is-visible]="sectionsVisible['plans']" data-section-id="plans">
-    <div class="svc-inner">
-      <div class="svc-header">
-        <h2 class="svc-label">
-          Elige tu
-          <span class="svc-label-accent">plan</span>
-        </h2>
-        <p class="svc-intro">{{ s.plansSubtitle }}</p>
-      </div>
+  <!-- ===================== PLANES =====================
+       Tres planes en columnas del mismo alto; el más elegido toma el color del servicio -->
+  <section id="planes" class="svc-pl" [style.--ground]="heroCopy.ground" aria-labelledby="svc-plans-title">
+    <div class="svc-pl-inner">
+      <header class="svc-pl-head">
+        <h2 id="svc-plans-title" class="svc-pl-title">Elige tu plan</h2>
+        <p class="svc-pl-intro">{{ s.plansSubtitle }}</p>
+      </header>
 
-      <div *ngIf="s.plansHighlights?.length" class="svc-plans-highlights-wrap">
-        <p *ngIf="s.plansHighlightsTitle" class="svc-plans-highlights-title">{{ s.plansHighlightsTitle }}</p>
-        <ul class="svc-plans-highlights" aria-label="Incluido en los planes">
-          <li *ngFor="let item of s.plansHighlights">
-            <span class="material-icons" aria-hidden="true">check_circle</span>
-            <span>{{ item }}</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="svc-plans-grid">
+      <div class="svc-pl-grid">
         <article
           *ngFor="let plan of s.plans; let i = index"
-          class="svc-plan-card"
-          [class.svc-plan-card--dark]="plan.featured"
-          [class.svc-plan-card--light]="!plan.featured"
-          [style.--item-index]="i">
-
-          <div class="svc-plan-card-head">
-            <p class="svc-plan-name">{{ plan.name }}</p>
-            <span *ngIf="plan.featured" class="svc-plan-tag">Más elegido</span>
+          class="svc-pl-card"
+          [class.is-featured]="plan.featured"
+          [attr.aria-labelledby]="'svc-plan-' + i">
+          <div class="svc-pl-card-top">
+            <h3 [id]="'svc-plan-' + i" class="svc-pl-name">{{ planName(plan.name) }}</h3>
+            <span *ngIf="plan.featured" class="svc-pl-tag">Más elegido</span>
           </div>
 
-          <p class="svc-plan-price">
-            {{ plan.price }}<span *ngIf="plan.period" class="svc-plan-period">{{ plan.period }}</span>
-          </p>
+          <p class="svc-pl-price">{{ plan.price }}<span *ngIf="plan.period" class="svc-pl-period">{{ plan.period }}</span></p>
+          <p class="svc-pl-tagline">{{ plan.tagline }}</p>
 
-          <p *ngIf="plan.tagline" class="svc-plan-tagline">{{ plan.tagline }}</p>
-          <p *ngIf="plan.benefit" class="svc-plan-benefit">{{ plan.benefit }}</p>
+          <a routerLink="/contacto" class="svc-pl-cta">
+            Elegir {{ planName(plan.name) }}
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+          </a>
 
-          <ul class="svc-plan-features">
-            <li *ngFor="let feature of plan.features">{{ feature }}</li>
+          <p class="svc-pl-benefit">{{ plan.benefit }}</p>
+
+          <ul class="svc-pl-features">
+            <li *ngFor="let feature of plan.features">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{{ feature }}</span>
+            </li>
           </ul>
 
-          <p *ngIf="plan.note" class="svc-plan-note">{{ plan.note }}</p>
-
-          <a routerLink="/contacto" class="svc-plan-cta">
-            Elegir {{ plan.name }}
-          </a>
+          <p class="svc-pl-note">{{ plan.note }}</p>
         </article>
       </div>
 
-      <div *ngIf="s.plansBenefits?.length" class="svc-plans-benefits">
-        <p class="svc-plans-benefits-title">{{ s.plansBenefitsTitle || 'Beneficios' }}</p>
-        <ul class="svc-plans-benefits-list">
-          <li *ngFor="let item of s.plansBenefits">
-            <span class="material-icons" aria-hidden="true">check_circle</span>
-            <span>{{ item }}</span>
-          </li>
-        </ul>
+      <!-- Lo que va en todos y lo que se cotiza aparte, lado a lado -->
+      <div *ngIf="s.plansHighlights?.length || s.plansBenefits?.length" class="svc-pl-extras">
+        <div *ngIf="s.plansHighlights?.length" class="svc-pl-extra">
+          <h3 class="svc-pl-extra-title">{{ s.plansHighlightsTitle || 'Incluido en los tres planes' }}</h3>
+          <ul class="svc-pl-features">
+            <li *ngFor="let item of s.plansHighlights">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+        <div *ngIf="s.plansBenefits?.length" class="svc-pl-extra is-quote">
+          <h3 class="svc-pl-extra-title">{{ s.plansBenefitsTitle || 'Se cotiza aparte' }}</h3>
+          <ul class="svc-pl-features">
+            <li *ngFor="let item of s.plansBenefits">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <aside *ngIf="s.plansGuarantee" class="svc-plans-guarantee" [attr.aria-label]="s.plansGuaranteeLabel || 'Garantía de lanzamiento'">
+      <aside *ngIf="s.plansGuarantee" class="svc-pl-guarantee" [attr.aria-label]="s.plansGuaranteeLabel || 'Después de entregar'">
         <span class="material-icons" aria-hidden="true">verified</span>
-        <div>
-          <p class="svc-plans-guarantee-label">{{ s.plansGuaranteeLabel || 'Garantía de lanzamiento' }}</p>
-          <p class="svc-plans-guarantee-text">{{ s.plansGuarantee }}</p>
-        </div>
+        <p><strong>{{ s.plansGuaranteeLabel || 'Después de entregar' }}.</strong> {{ s.plansGuarantee }}</p>
       </aside>
 
-      <div *ngIf="s.plansComparison?.length" class="svc-plans-compare">
-        <div class="svc-plans-compare-head">
-          <h3 class="svc-plans-compare-title">Compara los planes</h3>
-          <p class="svc-plans-compare-intro">
-            {{ s.plansComparisonIntro || 'Diferencias claras para elegir el nivel de ejecución que tu marca necesita.' }}
-          </p>
+      <div *ngIf="s.plansComparison?.length" class="svc-pl-compare">
+        <div class="svc-pl-compare-head">
+          <h3 class="svc-pl-compare-title">Compara los planes</h3>
+          <p class="svc-pl-compare-intro">{{ s.plansComparisonIntro || 'Las diferencias, fila por fila.' }}</p>
         </div>
-        <div class="svc-plans-compare-scroll">
-          <table class="svc-compare-table">
+        <div class="svc-pl-compare-scroll">
+          <table class="svc-pl-table">
             <thead>
               <tr>
-                <th scope="col" class="svc-compare-feature">Incluye</th>
+                <th scope="col"><span class="sr-only">Detalle</span></th>
                 <th scope="col">{{ s.plansComparisonHeaders?.start || 'Start' }}</th>
-                <th scope="col" class="svc-compare-featured">
-                  {{ s.plansComparisonHeaders?.pro || 'Pro' }}
-                  <span class="svc-compare-featured-tag">Más elegido</span>
-                </th>
+                <th scope="col" class="is-featured">{{ s.plansComparisonHeaders?.pro || 'Pro' }}</th>
                 <th scope="col">{{ s.plansComparisonHeaders?.premium || 'Premium' }}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let row of s.plansComparison">
-                <th scope="row" class="svc-compare-feature">{{ row.label }}</th>
-                <td [attr.data-label]="s.plansComparisonHeaders?.start || 'Start'">
-                  <span *ngIf="row.start === true" class="material-icons svc-compare-check" aria-label="Incluido">check</span>
-                  <span *ngIf="row.start === false" class="svc-compare-dash" aria-label="No incluido">—</span>
-                  <span *ngIf="!isCompareBool(row.start)" class="svc-compare-value">{{ row.start }}</span>
-                </td>
-                <td class="svc-compare-featured" [attr.data-label]="s.plansComparisonHeaders?.pro || 'Pro'">
-                  <span *ngIf="row.pro === true" class="material-icons svc-compare-check" aria-label="Incluido">check</span>
-                  <span *ngIf="row.pro === false" class="svc-compare-dash" aria-label="No incluido">—</span>
-                  <span *ngIf="!isCompareBool(row.pro)" class="svc-compare-value">{{ row.pro }}</span>
-                </td>
-                <td [attr.data-label]="s.plansComparisonHeaders?.premium || 'Premium'">
-                  <span *ngIf="row.premium === true" class="material-icons svc-compare-check" aria-label="Incluido">check</span>
-                  <span *ngIf="row.premium === false" class="svc-compare-dash" aria-label="No incluido">—</span>
-                  <span *ngIf="!isCompareBool(row.premium)" class="svc-compare-value">{{ row.premium }}</span>
+                <th scope="row">{{ row.label }}</th>
+                <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1">
+                  <svg *ngIf="cell === true" class="svc-pl-yes" viewBox="0 0 16 16" role="img" aria-label="Incluido"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span *ngIf="cell === false" class="svc-pl-no" aria-label="No incluido">—</span>
+                  <ng-container *ngIf="!isCompareBool(cell)">{{ cell }}</ng-container>
                 </td>
               </tr>
             </tbody>
@@ -160,7 +142,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- ===================== INCLUYE ===================== -->
   <section class="svc-includes svc-reveal" [class.is-visible]="sectionsVisible['includes']" data-section-id="includes">
     <div class="svc-inner">

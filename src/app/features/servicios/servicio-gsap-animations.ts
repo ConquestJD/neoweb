@@ -144,219 +144,35 @@ function setupHeroBackground(section: HTMLElement) {
   }
 }
 
+/** Planes: título y texto, luego las columnas escalonadas, los extras y la tabla */
 function setupPlans(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.svc-plans');
+  const section = root.querySelector('.svc-pl');
   if (!section) return;
 
-  const label = section.querySelector('.svc-label');
-  const intro = section.querySelector('.svc-intro');
-  const highlightsTitle = section.querySelector('.svc-plans-highlights-title');
-  const highlights = section.querySelectorAll('.svc-plans-highlights li');
-  const cards = section.querySelectorAll('.svc-plan-card');
-  const benefits = section.querySelector('.svc-plans-benefits');
-  const benefitItems = section.querySelectorAll('.svc-plans-benefits-list li');
-  const guarantee = section.querySelector('.svc-plans-guarantee');
-  const compareHead = section.querySelector('.svc-plans-compare-head');
-  const compareTable = section.querySelector('.svc-plans-compare-scroll');
-  const compareRows = section.querySelectorAll('.svc-compare-table tbody tr');
+  const head = section.querySelectorAll('.svc-pl-title, .svc-pl-intro');
+  const cards = section.querySelectorAll('.svc-pl-card');
+  const extras = section.querySelectorAll('.svc-pl-extra, .svc-pl-guarantee');
+  const compare = section.querySelectorAll('.svc-pl-compare-head, .svc-pl-compare-scroll');
 
-  const compactPlans = window.matchMedia('(max-width: 900px)').matches;
-
-  gsap.set([label, intro, highlightsTitle, benefits, guarantee, compareHead, compareTable].filter(Boolean), {
-    opacity: 0
-  });
-  gsap.set(highlights, { opacity: 0, y: 14 });
-  gsap.set(cards, compactPlans ? { opacity: 0, y: 28 } : { opacity: 0, y: 56, rotateX: 10 });
-  gsap.set(benefitItems, { opacity: 0, y: 16 });
-  gsap.set(compareRows, { opacity: 0, x: -12 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  gsap.timeline({
+    defaults: { ease: EASE_EXPO },
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true },
     onComplete: () => onComplete?.()
-  });
+  })
+    .fromTo(head, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0)
+    .fromTo(cards, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.09, clearProps: 'transform' }, 0.15);
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7 }, 0.12);
-  }
-  if (highlightsTitle) {
-    tl.to(highlightsTitle, { opacity: 1, duration: 0.5 }, 0.2);
-  }
-  if (highlights.length) {
-    tl.to(
-      highlights,
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 },
-      0.28
-    );
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      compactPlans
-        ? { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: EASE_SOFT }
-        : {
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            duration: 0.85,
-            stagger: 0.12,
-            ease: EASE_SOFT
-          },
-      0.4
-    );
-
-    cards.forEach((card, i) => {
-      const name = card.querySelector('.svc-plan-name');
-      const price = card.querySelector('.svc-plan-price');
-      const tag = card.querySelector('.svc-plan-tag');
-      const benefit = card.querySelector('.svc-plan-benefit');
-      const features = card.querySelectorAll('.svc-plan-features li');
-      const cta = card.querySelector('.svc-plan-cta');
-      const delay = 0.45 + i * 0.12;
-
-      if (name) {
-        gsap.fromTo(
-          name,
-          { opacity: 0, letterSpacing: '0.28em' },
-          {
-            opacity: 1,
-            letterSpacing: '0.14em',
-            duration: 0.55,
-            delay,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (price) {
-        gsap.fromTo(
-          price,
-          { opacity: 0, y: 20, scale: 0.94 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.65,
-            delay: delay + 0.08,
-            ease: 'back.out(1.4)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (tag) {
-        gsap.fromTo(
-          tag,
-          { opacity: 0, scale: 0.7, y: -8 },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 0.45,
-            delay: delay + 0.05,
-            ease: 'back.out(2)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (benefit) {
-        gsap.fromTo(
-          benefit,
-          { opacity: 0, x: -16 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.55,
-            delay: delay + 0.15,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (features.length) {
-        gsap.fromTo(
-          features,
-          { opacity: 0, x: -10 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.4,
-            stagger: 0.04,
-            delay: delay + 0.2,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (cta) {
-        gsap.fromTo(
-          cta,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: delay + 0.35,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
+  if (extras.length) {
+    gsap.fromTo(extras, { opacity: 0, y: 32 }, {
+      opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_EXPO,
+      scrollTrigger: { trigger: extras[0], start: 'top 85%', once: true }
     });
   }
-
-  if (benefits) {
-    tl.fromTo(
-      benefits,
-      { opacity: 0, y: 28 },
-      { opacity: 1, y: 0, duration: 0.75 },
-      '-=0.2'
-    );
-  }
-  if (benefitItems.length) {
-    tl.to(
-      benefitItems,
-      { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 },
-      '-=0.35'
-    );
-  }
-  if (guarantee) {
-    tl.fromTo(
-      guarantee,
-      { opacity: 0, y: 20, scale: 0.98 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.7 },
-      '-=0.15'
-    );
-  }
-  if (compareHead) {
-    tl.fromTo(
-      compareHead,
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.65 },
-      '-=0.1'
-    );
-  }
-  if (compareTable) {
-    tl.fromTo(
-      compareTable,
-      { opacity: 0, y: 32 },
-      { opacity: 1, y: 0, duration: 0.75 },
-      '-=0.3'
-    );
-  }
-  if (compareRows.length) {
-    tl.to(
-      compareRows,
-      { opacity: 1, x: 0, duration: 0.4, stagger: 0.035 },
-      '-=0.45'
-    );
+  if (compare.length) {
+    gsap.fromTo(compare, { opacity: 0, y: 32 }, {
+      opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_EXPO,
+      scrollTrigger: { trigger: compare[0], start: 'top 85%', once: true }
+    });
   }
 }
 

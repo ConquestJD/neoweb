@@ -429,6 +429,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.heroCopies[this.service?.slug ?? ''] ?? this.heroCopies['pagina-web'];
   }
 
+  /** "SITIO PRO" → "Sitio Pro" */
+  planName(name: string): string {
+    return name.toLowerCase().split(' ').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  }
+
   scrollToPlans(event: Event) {
     event.preventDefault();
     document.getElementById('planes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
