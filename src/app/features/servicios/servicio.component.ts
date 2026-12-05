@@ -429,6 +429,38 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.heroCopies[this.service?.slug ?? ''] ?? this.heroCopies['pagina-web'];
   }
 
+  // Planes en pocas palabras: para qué sirve, qué recibes, tres puntos y el plazo
+  private readonly planCopies: Record<string, { intro: string; plans: { forWho: string; deliver: string; items: string[]; time: string }[] }> = {
+    'pagina-web': {
+      intro: 'Tres tamaños con precio cerrado. En los tres van el diseño a medida, el nombre de tu web y el alojamiento por 6 meses.',
+      plans: [
+        { forWho: 'Que te escriban', deliver: '1 página que se recorre al bajar', items: ['Portada con tu oferta', 'Botón de WhatsApp o formulario', 'Ideal para anuncios'], time: 'Lista en 1 semana' },
+        { forWho: 'Que te conozcan', deliver: '5 páginas con menú', items: ['Inicio, Nosotros, Servicios, Preguntas y Contacto', 'Formulario y WhatsApp', 'Tus servicios en una sola lista'], time: 'Lista en 1 a 2 semanas' },
+        { forWho: 'Que elijan un servicio', deliver: 'Las 5 páginas + hasta 4 más', items: ['Una página por servicio, sede o equipo', 'Ves cuánta gente entra', 'Pensada para aparecer en Google'], time: 'Lista en 2 a 3 semanas' }
+      ]
+    },
+    'rediseno-paginas-web': {
+      intro: 'Elige según lo que le pasa hoy a tu web. En los tres conservas tu dirección y el alojamiento va por 6 meses.',
+      plans: [
+        { forWho: 'Verse profesional', deliver: 'Tu misma web, con cara nueva', items: ['Colores, letras y fotos nuevas', 'Se lee bien en el celular', 'Conservas páginas y textos'], time: 'Lista en 1 semana' },
+        { forWho: 'Que te escriban', deliver: 'Cara nueva y un camino más claro', items: ['Todo lo de Actualiza', 'Cambio qué ven primero', 'Botón para escribirte a la vista'], time: 'Lista en 1 a 2 semanas' },
+        { forWho: 'Cuando la actual ya no sirve', deliver: 'Tu web hecha de nuevo', items: ['Programada desde cero', 'Paso los textos y fotos que sirven', 'Conservas tu dirección'], time: 'Lista en 2 a 3 semanas' }
+      ]
+    },
+    'digitalizacion-procesos': {
+      intro: 'El mismo sistema en tres fases. Todo empieza con un diagnóstico de S/ 600 que se descuenta si contratas.',
+      plans: [
+        { forWho: 'Dejar el Excel del día a día', deliver: 'El sistema del trabajo diario', items: ['El equipo entra con usuario', 'Registran y buscan lo que hacen', 'Un reporte de ese trabajo'], time: 'Listo en 4 a 6 semanas' },
+        { forWho: 'Ver también tus finanzas', deliver: 'Día a día + ingresos y gastos', items: ['Todo lo de Diario', 'Ingresos y gastos registrados', 'Un reporte de cómo va el dinero'], time: 'Listo en 2 a 3 meses' },
+        { forWho: 'Otra sede, módulo o programa', deliver: 'Control + una extra a elegir', items: ['Todo lo de Control', 'Otra sede u otro módulo', 'O tus datos hacia un programa que ya usas'], time: 'El plazo se define al cotizar' }
+      ]
+    }
+  };
+
+  get planCopy() {
+    return this.planCopies[this.service?.slug ?? ''] ?? this.planCopies['pagina-web'];
+  }
+
   /** "SITIO PRO" → "Sitio Pro" */
   planName(name: string): string {
     return name.toLowerCase().split(' ').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');

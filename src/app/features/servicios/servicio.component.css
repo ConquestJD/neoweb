@@ -467,8 +467,33 @@
   font-weight: 600;
 }
 
+/* Para qué sirve: la frase grande de cada plan */
+.svc-pl-for {
+  margin: 24px 0 0;
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.svc-pl-deliver {
+  margin: 8px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.svc-pl-time {
+  margin: 24px 0 0;
+  font-size: 0.875rem;
+  color: #52525b;
+}
+
+.svc-pl-card.is-featured .svc-pl-time {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .svc-pl-price {
-  margin: 28px 0 0;
+  margin: 32px 0 0;
   font-size: clamp(2.5rem, 3.6vw, 3.5rem);
   font-weight: 600;
   line-height: 1;
@@ -491,12 +516,12 @@
 }
 
 .svc-pl-cta {
-  align-self: start;
+  align-self: end;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 24px;
   padding: 16px 24px;
   border-radius: 999px;
   background: #0b0b0d;
@@ -544,7 +569,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -615,17 +640,16 @@
 
 .svc-pl-guarantee {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-top: 16px;
-  padding: 22px clamp(28px, 2.6vw, 40px);
-  border-radius: 20px;
-  background: #0b0b0d;
-  color: #ffffff;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: 1rem;
+  color: #3f3f46;
 }
 
 .svc-pl-guarantee .material-icons {
-  font-size: 24px;
+  font-size: 22px;
+  color: var(--ground, #0c2235);
 }
 
 .svc-pl-guarantee p {
@@ -638,6 +662,61 @@
 .svc-pl-guarantee strong {
   color: #ffffff;
   font-weight: 600;
+}
+
+/* Desplegable con el detalle completo */
+.svc-pl-more {
+  margin-top: 40px;
+}
+
+.svc-pl-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px clamp(24px, 2.6vw, 36px);
+  border-radius: 20px;
+  background: #f4f4f5;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.svc-pl-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.svc-pl-more summary:hover {
+  background: #e4e4e7;
+}
+
+.svc-pl-more summary svg {
+  width: 22px;
+  height: 22px;
+  transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-pl-more[open] summary svg {
+  rotate: 45deg;
+}
+
+.svc-pl-more summary:focus-visible {
+  outline: 2px solid var(--ground, #0c2235);
+  outline-offset: 3px;
+}
+
+.svc-pl-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.svc-pl-more-body .svc-pl-extras {
+  margin-top: 0;
 }
 
 /* Comparación */

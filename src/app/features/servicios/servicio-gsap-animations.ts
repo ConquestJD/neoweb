@@ -151,8 +151,7 @@ function setupPlans(root: HTMLElement, onComplete?: () => void) {
 
   const head = section.querySelectorAll('.svc-pl-title, .svc-pl-intro');
   const cards = section.querySelectorAll('.svc-pl-card');
-  const extras = section.querySelectorAll('.svc-pl-extra, .svc-pl-guarantee');
-  const compare = section.querySelectorAll('.svc-pl-compare-head, .svc-pl-compare-scroll');
+  const extras = section.querySelectorAll('.svc-pl-guarantee, .svc-pl-more');
 
   gsap.timeline({
     defaults: { ease: EASE_EXPO },
@@ -166,12 +165,6 @@ function setupPlans(root: HTMLElement, onComplete?: () => void) {
     gsap.fromTo(extras, { opacity: 0, y: 32 }, {
       opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_EXPO,
       scrollTrigger: { trigger: extras[0], start: 'top 85%', once: true }
-    });
-  }
-  if (compare.length) {
-    gsap.fromTo(compare, { opacity: 0, y: 32 }, {
-      opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_EXPO,
-      scrollTrigger: { trigger: compare[0], start: 'top 85%', once: true }
     });
   }
 }

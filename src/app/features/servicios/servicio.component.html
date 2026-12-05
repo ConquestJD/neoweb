@@ -45,12 +45,12 @@
   </section>
 
   <!-- ===================== PLANES =====================
-       Tres planes en columnas del mismo alto; el más elegido toma el color del servicio -->
+       Cada plan en pocas palabras; el detalle completo queda en un desplegable -->
   <section id="planes" class="svc-pl" [style.--ground]="heroCopy.ground" aria-labelledby="svc-plans-title">
     <div class="svc-pl-inner">
       <header class="svc-pl-head">
         <h2 id="svc-plans-title" class="svc-pl-title">Elige tu plan</h2>
-        <p class="svc-pl-intro">{{ s.plansSubtitle }}</p>
+        <p class="svc-pl-intro">{{ planCopy.intro }}</p>
       </header>
 
       <div class="svc-pl-grid">
@@ -64,82 +64,85 @@
             <span *ngIf="plan.featured" class="svc-pl-tag">Más elegido</span>
           </div>
 
+          <p class="svc-pl-for">{{ planCopy.plans[i]?.forWho }}</p>
+
           <p class="svc-pl-price">{{ plan.price }}<span *ngIf="plan.period" class="svc-pl-period">{{ plan.period }}</span></p>
-          <p class="svc-pl-tagline">{{ plan.tagline }}</p>
+          <p class="svc-pl-deliver">{{ planCopy.plans[i]?.deliver }}</p>
+
+          <ul class="svc-pl-features">
+            <li *ngFor="let item of planCopy.plans[i]?.items">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+
+          <p class="svc-pl-time">{{ planCopy.plans[i]?.time }}</p>
 
           <a routerLink="/contacto" class="svc-pl-cta">
             Elegir {{ planName(plan.name) }}
             <span class="material-icons" aria-hidden="true">arrow_forward</span>
           </a>
-
-          <p class="svc-pl-benefit">{{ plan.benefit }}</p>
-
-          <ul class="svc-pl-features">
-            <li *ngFor="let feature of plan.features">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-
-          <p class="svc-pl-note">{{ plan.note }}</p>
         </article>
       </div>
 
-      <!-- Lo que va en todos y lo que se cotiza aparte, lado a lado -->
-      <div *ngIf="s.plansHighlights?.length || s.plansBenefits?.length" class="svc-pl-extras">
-        <div *ngIf="s.plansHighlights?.length" class="svc-pl-extra">
-          <h3 class="svc-pl-extra-title">{{ s.plansHighlightsTitle || 'Incluido en los tres planes' }}</h3>
-          <ul class="svc-pl-features">
-            <li *ngFor="let item of s.plansHighlights">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-        </div>
-        <div *ngIf="s.plansBenefits?.length" class="svc-pl-extra is-quote">
-          <h3 class="svc-pl-extra-title">{{ s.plansBenefitsTitle || 'Se cotiza aparte' }}</h3>
-          <ul class="svc-pl-features">
-            <li *ngFor="let item of s.plansBenefits">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <aside *ngIf="s.plansGuarantee" class="svc-pl-guarantee" [attr.aria-label]="s.plansGuaranteeLabel || 'Después de entregar'">
+      <p *ngIf="s.plansGuarantee" class="svc-pl-guarantee">
         <span class="material-icons" aria-hidden="true">verified</span>
-        <p><strong>{{ s.plansGuaranteeLabel || 'Después de entregar' }}.</strong> {{ s.plansGuarantee }}</p>
-      </aside>
+        Después de entregar: 30 días de ajustes sin costo. Luego, mantenimiento desde S/ 150 al mes.
+      </p>
 
-      <div *ngIf="s.plansComparison?.length" class="svc-pl-compare">
-        <div class="svc-pl-compare-head">
-          <h3 class="svc-pl-compare-title">Compara los planes</h3>
-          <p class="svc-pl-compare-intro">{{ s.plansComparisonIntro || 'Las diferencias, fila por fila.' }}</p>
+      <!-- El detalle, para quien quiera revisarlo -->
+      <details *ngIf="s.plansComparison?.length" class="svc-pl-more">
+        <summary>
+          <span>Ver la comparación completa</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </summary>
+
+        <div class="svc-pl-more-body">
+          <div class="svc-pl-compare-scroll">
+            <table class="svc-pl-table">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr-only">Detalle</span></th>
+                  <th scope="col">{{ s.plansComparisonHeaders?.start || 'Start' }}</th>
+                  <th scope="col" class="is-featured">{{ s.plansComparisonHeaders?.pro || 'Pro' }}</th>
+                  <th scope="col">{{ s.plansComparisonHeaders?.premium || 'Premium' }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of s.plansComparison">
+                  <th scope="row">{{ row.label }}</th>
+                  <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1">
+                    <svg *ngIf="cell === true" class="svc-pl-yes" viewBox="0 0 16 16" role="img" aria-label="Incluido"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span *ngIf="cell === false" class="svc-pl-no" aria-label="No incluido">—</span>
+                    <ng-container *ngIf="!isCompareBool(cell)">{{ cell }}</ng-container>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="svc-pl-extras">
+            <div *ngIf="s.plansHighlights?.length" class="svc-pl-extra">
+              <h3 class="svc-pl-extra-title">{{ s.plansHighlightsTitle || 'Incluido en los tres planes' }}</h3>
+              <ul class="svc-pl-features">
+                <li *ngFor="let item of s.plansHighlights">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+            <div *ngIf="s.plansBenefits?.length" class="svc-pl-extra is-quote">
+              <h3 class="svc-pl-extra-title">Se cotiza aparte</h3>
+              <ul class="svc-pl-features">
+                <li *ngFor="let item of s.plansBenefits">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="svc-pl-compare-scroll">
-          <table class="svc-pl-table">
-            <thead>
-              <tr>
-                <th scope="col"><span class="sr-only">Detalle</span></th>
-                <th scope="col">{{ s.plansComparisonHeaders?.start || 'Start' }}</th>
-                <th scope="col" class="is-featured">{{ s.plansComparisonHeaders?.pro || 'Pro' }}</th>
-                <th scope="col">{{ s.plansComparisonHeaders?.premium || 'Premium' }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let row of s.plansComparison">
-                <th scope="row">{{ row.label }}</th>
-                <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1">
-                  <svg *ngIf="cell === true" class="svc-pl-yes" viewBox="0 0 16 16" role="img" aria-label="Incluido"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span *ngIf="cell === false" class="svc-pl-no" aria-label="No incluido">—</span>
-                  <ng-container *ngIf="!isCompareBool(cell)">{{ cell }}</ng-container>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 
