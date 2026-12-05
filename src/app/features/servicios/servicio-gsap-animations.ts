@@ -68,6 +68,8 @@ function setupHero(root: HTMLElement) {
       if (phoneImg) gsap.to(phoneImg, { objectPosition: '50% 100%', duration: 13, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
     }, 1.6);
 
+  setupHeroBackground(section);
+
   // Al bajar, el celular sube un poco más rápido que la web
   if (phone) {
     gsap.to(phone, {
@@ -75,6 +77,70 @@ function setupHero(root: HTMLElement) {
       ease: 'none',
       scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: true }
     });
+  }
+}
+
+/** Fondo del hero: los bloques entran, flotan, siguen al cursor por capas y, según el servicio,
+ *  se reordenan (rediseño) o se encienden de a uno (sistema). */
+function setupHeroBackground(section: HTMLElement) {
+  const bg = section.querySelector<HTMLElement>('.svc-hero-bg');
+  if (!bg) return;
+  const blocks = Array.from(bg.querySelectorAll<HTMLElement>('.svc-bg-block'));
+  if (!blocks.length) return;
+  const kind = bg.dataset['kind'];
+
+  gsap.fromTo(blocks, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 1.4, stagger: 0.06, ease: EASE_EXPO, delay: 0.2 });
+
+  // Flotan despacio, cada uno a su ritmo
+  blocks.forEach((block, i) => {
+    gsap.to(block, { yPercent: i % 2 ? 6 : -6, duration: 5 + (i % 4), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.3 });
+  });
+
+  // Con el cursor, los de adelante se mueven más
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const movers = blocks.map((block) => {
+      const depth = Number(block.dataset['depth'] ?? 0.3);
+      return { depth, x: gsap.quickTo(block, 'x', { duration: 1.2, ease: 'power3.out' }), y: gsap.quickTo(block, 'y', { duration: 1.2, ease: 'power3.out' }) };
+    });
+    section.addEventListener('pointermove', (event) => {
+      const box = section.getBoundingClientRect();
+      const px = (event.clientX - box.left) / box.width - 0.5;
+      const py = (event.clientY - box.top) / box.height - 0.5;
+      movers.forEach((m) => {
+        m.x(px * -90 * m.depth);
+        m.y(py * -60 * m.depth);
+      });
+    });
+  }
+
+  // Rediseño: dos piezas cambian de lugar
+  if (kind === 'redo' && blocks.length > 1) {
+    const swap = () => {
+      const a = Math.floor(Math.random() * blocks.length);
+      let b = Math.floor(Math.random() * blocks.length);
+      if (b === a) b = (a + 1) % blocks.length;
+      const A = blocks[a], B = blocks[b];
+      const aPos = { left: A.style.left, top: A.style.top };
+      const bPos = { left: B.style.left, top: B.style.top };
+      gsap.to(A, { left: bPos.left, top: bPos.top, duration: 1.4, ease: 'expo.inOut' });
+      gsap.to(B, { left: aPos.left, top: aPos.top, duration: 1.4, ease: 'expo.inOut' });
+      gsap.delayedCall(3.4, swap);
+    };
+    gsap.delayedCall(2.4, swap);
+  }
+
+  // Sistema: un panel se enciende a la vez
+  if (kind === 'system') {
+    const lit = blocks.filter((block) => !block.classList.contains('is-dark'));
+    let last = -1;
+    const pulse = () => {
+      let next = Math.floor(Math.random() * lit.length);
+      if (next === last) next = (next + 1) % lit.length;
+      lit.forEach((block, i) => block.classList.toggle('is-lit', i === next));
+      last = next;
+      gsap.delayedCall(1.8, pulse);
+    };
+    gsap.delayedCall(1.6, pulse);
   }
 }
 

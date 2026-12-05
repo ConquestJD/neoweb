@@ -376,6 +376,55 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   };
 
+  // Fondo del hero: bloques en % del hero. d = profundidad (cuánto se mueven con el cursor)
+  private readonly heroBlockSets: Record<string, { kind: 'web' | 'redo' | 'system'; items: { x: number; y: number; w: number; h: number; d: number; dark?: boolean }[] }> = {
+    // El esqueleto de una página: barra, portada, tarjetas y pie
+    'pagina-web': {
+      kind: 'web',
+      items: [
+        { x: -4, y: 12, w: 46, h: 5, d: 0.2 },
+        { x: 44, y: 9, w: 62, h: 46, d: 0.5, dark: true },
+        { x: -6, y: 60, w: 20, h: 26, d: 0.35 },
+        { x: 16, y: 64, w: 20, h: 26, d: 0.6 },
+        { x: 38, y: 68, w: 20, h: 26, d: 0.4, dark: true },
+        { x: 62, y: 72, w: 42, h: 8, d: 0.25 },
+        { x: 86, y: 3, w: 12, h: 4, d: 0.15 }
+      ]
+    },
+    // Las mismas piezas, que cambian de lugar
+    'rediseno-paginas-web': {
+      kind: 'redo',
+      items: [
+        { x: -3, y: 14, w: 22, h: 22, d: 0.3 },
+        { x: 21, y: 8, w: 22, h: 22, d: 0.5, dark: true },
+        { x: 45, y: 12, w: 22, h: 22, d: 0.2 },
+        { x: 69, y: 6, w: 22, h: 22, d: 0.45 },
+        { x: 4, y: 62, w: 22, h: 22, d: 0.55, dark: true },
+        { x: 28, y: 68, w: 22, h: 22, d: 0.25 },
+        { x: 52, y: 64, w: 22, h: 22, d: 0.4 },
+        { x: 76, y: 70, w: 22, h: 22, d: 0.35, dark: true }
+      ]
+    },
+    // Paneles de un sistema que se encienden de a uno
+    'digitalizacion-procesos': {
+      kind: 'system',
+      items: [
+        { x: -4, y: 10, w: 14, h: 80, d: 0.2, dark: true },
+        { x: 12, y: 10, w: 30, h: 16, d: 0.35 },
+        { x: 44, y: 10, w: 30, h: 16, d: 0.45 },
+        { x: 76, y: 10, w: 30, h: 16, d: 0.3 },
+        { x: 12, y: 30, w: 46, h: 30, d: 0.5 },
+        { x: 60, y: 30, w: 46, h: 30, d: 0.4, dark: true },
+        { x: 12, y: 64, w: 62, h: 28, d: 0.3 },
+        { x: 76, y: 64, w: 30, h: 28, d: 0.55 }
+      ]
+    }
+  };
+
+  get heroBlocks() {
+    return this.heroBlockSets[this.service?.slug ?? ''] ?? this.heroBlockSets['pagina-web'];
+  }
+
   get heroCopy() {
     return this.heroCopies[this.service?.slug ?? ''] ?? this.heroCopies['pagina-web'];
   }

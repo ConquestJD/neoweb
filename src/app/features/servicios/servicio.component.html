@@ -4,6 +4,18 @@
        El fondo toma el color de marca del proyecto de este servicio; a la derecha,
        su web real recorriéndose sola y, delante, la misma web en el celular -->
   <section class="svc-hero" aria-labelledby="svc-hero-title" [style.--ground]="heroCopy.ground">
+    <!-- Fondo: bloques en tonos del color de marca que dibujan la idea del servicio -->
+    <div class="svc-hero-bg" [attr.data-kind]="heroBlocks.kind" aria-hidden="true">
+      <span
+        *ngFor="let block of heroBlocks.items"
+        class="svc-bg-block"
+        [class.is-dark]="block.dark"
+        [style.left.%]="block.x"
+        [style.top.%]="block.y"
+        [style.width.%]="block.w"
+        [style.height.%]="block.h"
+        [attr.data-depth]="block.d"></span>
+    </div>
     <div class="svc-hero-inner">
       <div class="svc-hero-copy">
         <h1 id="svc-hero-title" class="svc-hero-title">

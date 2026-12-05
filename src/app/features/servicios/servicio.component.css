@@ -114,7 +114,37 @@
   font-family: var(--sans);
 }
 
+/* Fondo: bloques un tono más claro u oscuro que el color de marca */
+.svc-hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svc-bg-block {
+  position: absolute;
+  border-radius: clamp(14px, 1.6vw, 28px);
+  background: color-mix(in srgb, var(--ground, #0c2235), #ffffff 6%);
+  will-change: transform;
+}
+
+.svc-bg-block.is-dark {
+  background: color-mix(in srgb, var(--ground, #0c2235), #000000 22%);
+}
+
+/* En el sistema, un panel encendido */
+.svc-hero-bg[data-kind='system'] .svc-bg-block {
+  transition: background-color 0.9s ease;
+}
+
+.svc-hero-bg[data-kind='system'] .svc-bg-block.is-lit {
+  background: color-mix(in srgb, var(--ground, #0c2235), #ffffff 14%);
+}
+
 .svc-hero-inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
