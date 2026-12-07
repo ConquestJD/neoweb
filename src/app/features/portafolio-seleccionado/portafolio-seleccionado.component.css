@@ -625,6 +625,7 @@
 
 .ps-imp-arrow {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: calc(5 / 12 * 100%);
   display: grid;
