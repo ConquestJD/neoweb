@@ -78,10 +78,6 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     { kind: 'support', title: 'Soporte cercano', line: 'Sigo contigo después de entregar.' }
   ];
 
-  /** Reloj de Cómo trabajo: la hora de Lima y, en el navegador, la del visitante */
-  readonly limaTime = signal(this.readLimaTime());
-  readonly yourTime = signal('Coordinamos reuniones en tu zona horaria, estés donde estés.');
-  private clockTimer?: ReturnType<typeof setInterval>;
 
   /** Tecnologías: cada situación sigue el orden real, preguntar, proponer y recién elegir herramientas */
   readonly needs = [
@@ -146,8 +142,6 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.tickClock();
-    this.clockTimer = setInterval(() => this.tickClock(), 10000);
 
     if (this.prefersReducedMotion()) {
       this.revealAllInstant();
@@ -178,41 +172,10 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.sectionObserver?.disconnect();
-    if (this.clockTimer) clearInterval(this.clockTimer);
     if (this.gsapCleanup) {
       this.gsapCleanup();
       this.gsapCleanup = null;
     }
-  }
-
-  private readLimaTime() {
-    const parts = new Intl.DateTimeFormat('es-PE', {
-      timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).formatToParts(new Date());
-    const get = (type: string) => parts.find(p => p.type === type)?.value ?? '00';
-    return { hh: get('hour'), mm: get('minute') };
-  }
-
-  /** Actualiza la hora de Lima y compara con la zona horaria del visitante (Lima es GMT-5 todo el año) */
-  private tickClock() {
-    this.limaTime.set(this.readLimaTime());
-
-    const now = new Date();
-    const diffMin = -now.getTimezoneOffset() - (-300);
-    if (diffMin === 0) {
-      this.yourTime.set('Estás en mi misma zona horaria: trabajamos a la misma hora.');
-      return;
-    }
-
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const city = zone.includes('/') ? zone.split('/').pop()!.replace(/_/g, ' ') : '';
-    const yours = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-    const abs = Math.abs(diffMin);
-    const h = Math.floor(abs / 60);
-    const m = abs % 60;
-    const gap = (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m ? m + ' min' : '');
-    const where = city ? 'En ' + city : 'Donde estás';
-    this.yourTime.set(where + ' son las ' + yours + ', ' + gap + (diffMin > 0 ? ' más' : ' menos') + ' que en Lima. Coordinamos en tu horario.');
   }
 
   private prefersReducedMotion(): boolean {

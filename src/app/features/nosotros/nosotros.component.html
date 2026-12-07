@@ -154,7 +154,7 @@
   </div>
 </section>
 
-<!-- Cómo trabajo: un bento. La tarjeta grande es la hora de Lima en vivo junto a la del visitante;
+<!-- Cómo trabajo: un bento de cuatro fichas;
      cada principio es una escena pequeña con una sola frase. -->
 <section class="nos-work" data-section="valores" [class.is-visible]="sectionVisible.valores" aria-labelledby="nos-work-title">
   <header class="nos-work-head">
@@ -163,16 +163,6 @@
   </header>
 
   <div class="nos-work-bento">
-    <div class="nos-work-tile nos-work-clock">
-      <div class="nos-work-now">
-        <p class="nos-work-digits" [attr.aria-label]="'En Lima son las ' + limaTime().hh + ':' + limaTime().mm">
-          <span class="nos-work-digit"><span>{{ limaTime().hh }}</span></span><span class="nos-work-colon" aria-hidden="true">:</span><span class="nos-work-digit"><span>{{ limaTime().mm }}</span></span>
-        </p>
-        <p class="nos-work-place">Ahora en Lima, Perú (GMT-5)</p>
-      </div>
-      <p class="nos-work-yours">{{ yourTime() }}</p>
-    </div>
-
     <article *ngFor="let value of values" class="nos-work-tile nos-work-item" [attr.data-kind]="value.kind">
       <div class="nos-work-scene" aria-hidden="true" [ngSwitch]="value.kind">
         <div *ngSwitchCase="'chat'" class="nos-work-chat">
