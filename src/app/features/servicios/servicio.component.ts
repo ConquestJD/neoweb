@@ -45,6 +45,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   showPage = true;
   sectionsVisible: Record<string, boolean> = {};
   activeProcessIndex = 0;
+  /** Plan elegido en «Así se entiende» */
+  activeIncludeIndex = 1;
   processCopyNonce = 0;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
@@ -183,6 +185,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ property: 'og:title', content: service.pageTitle });
     this.meta.updateTag({ property: 'og:description', content: service.metaDescription });
     this.activeProcessIndex = 0;
+    this.activeIncludeIndex = 1;
     this.processCopyNonce = 0;
     this.sectionsVisible = {};
     this.ctaVisible = false;
@@ -459,6 +462,87 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get planCopy() {
     return this.planCopies[this.service?.slug ?? ''] ?? this.planCopies['pagina-web'];
+  }
+
+  /* «Así se entiende»: un dibujo de lo que recibes. Cada bloque tiene un estado por plan:
+     add = lo que suma este plan, on = ya viene incluido, off = no entra */
+  private readonly explainers: Record<string, {
+    legend: { add: string; on: string; off: string };
+    groups: { title: string; tiles: { label: string; states: ('add' | 'on' | 'off')[] }[] }[];
+    plans: { short: string; text: string }[];
+  }> = {
+    'pagina-web': {
+      legend: { add: 'Lo que suma este plan', on: 'Ya viene incluido', off: 'No entra' },
+      groups: [
+        { title: 'Páginas con menú', tiles: [
+          { label: 'Inicio', states: ['add', 'on', 'on'] },
+          { label: 'Nosotros', states: ['off', 'add', 'on'] },
+          { label: 'Servicios', states: ['off', 'add', 'on'] },
+          { label: 'Preguntas', states: ['off', 'add', 'on'] },
+          { label: 'Contacto', states: ['off', 'add', 'on'] }
+        ] },
+        { title: 'Páginas extra que tú eliges', tiles: [
+          { label: 'Un servicio', states: ['off', 'off', 'add'] },
+          { label: 'Otro servicio', states: ['off', 'off', 'add'] },
+          { label: 'El equipo', states: ['off', 'off', 'add'] },
+          { label: 'Una sede', states: ['off', 'off', 'add'] }
+        ] }
+      ],
+      plans: [
+        { short: '1 página', text: 'Todo en una sola página que se recorre al bajar: tu oferta, por qué tú y un botón para escribirte.' },
+        { short: '5 páginas con menú', text: 'Un menú arriba con Inicio, Nosotros, Servicios, Preguntas y Contacto, para que te conozcan.' },
+        { short: '5 páginas + 4 extra', text: 'El Sitio completo y hasta 4 páginas más: un servicio, tu equipo o una sede, cada una con su propia página.' }
+      ]
+    },
+    'rediseno-paginas-web': {
+      legend: { add: 'Lo cambio', on: 'Se queda igual', off: 'No se toca' },
+      groups: [
+        { title: 'Tu web actual', tiles: [
+          { label: 'Colores, letras y fotos', states: ['add', 'add', 'add'] },
+          { label: 'Se ve bien en el celular', states: ['add', 'add', 'add'] },
+          { label: 'Qué se ve primero', states: ['off', 'add', 'add'] },
+          { label: 'Botón para escribirte', states: ['off', 'add', 'add'] },
+          { label: 'El código', states: ['off', 'off', 'add'] },
+          { label: 'Tus textos y fotos', states: ['on', 'on', 'add'] },
+          { label: 'Tu dirección web', states: ['on', 'on', 'on'] }
+        ] }
+      ],
+      plans: [
+        { short: 'Cara nueva', text: 'Tus páginas y textos se quedan. Cambio cómo se ve para que no te dé vergüenza mandar el link.' },
+        { short: 'Cara nueva + otro camino', text: 'Además de la cara nueva, ordeno lo que ven primero y dejo a la vista el botón para escribirte.' },
+        { short: 'Hecha de nuevo', text: 'La programo desde cero, paso los textos y fotos que sirven y conservas tu dirección.' }
+      ]
+    },
+    'digitalizacion-procesos': {
+      legend: { add: 'Lo que suma esta fase', on: 'Ya viene incluido', off: 'No entra' },
+      groups: [
+        { title: 'El día a día', tiles: [
+          { label: 'Usuarios del equipo', states: ['add', 'on', 'on'] },
+          { label: 'Registro del trabajo', states: ['add', 'on', 'on'] },
+          { label: 'Búsqueda', states: ['add', 'on', 'on'] },
+          { label: 'Reporte del trabajo', states: ['add', 'on', 'on'] }
+        ] },
+        { title: 'Las finanzas', tiles: [
+          { label: 'Ingresos', states: ['off', 'add', 'on'] },
+          { label: 'Gastos', states: ['off', 'add', 'on'] },
+          { label: 'Reporte del dinero', states: ['off', 'add', 'on'] }
+        ] },
+        { title: 'Una extra (eliges una)', tiles: [
+          { label: 'Otra sede', states: ['off', 'off', 'add'] },
+          { label: 'Otro módulo', states: ['off', 'off', 'add'] },
+          { label: 'Conexión a otro programa', states: ['off', 'off', 'add'] }
+        ] }
+      ],
+      plans: [
+        { short: 'El día a día', text: 'Tu equipo entra con usuario, registra lo que hace cada día y lo encuentra después.' },
+        { short: 'Día a día + finanzas', text: 'Lo de Diario, y además ingresos, gastos y un reporte para ver cómo va el dinero.' },
+        { short: 'Control + una extra', text: 'Lo de Control y una extra que eliges al cotizar: otra sede, otro módulo o conectar otro programa.' }
+      ]
+    }
+  };
+
+  get explainer() {
+    return this.explainers[this.service?.slug ?? ''] ?? this.explainers['pagina-web'];
   }
 
   /** "SITIO PRO" → "Sitio Pro" */

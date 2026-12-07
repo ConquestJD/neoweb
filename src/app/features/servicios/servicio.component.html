@@ -146,33 +146,60 @@
     </div>
   </section>
 
-  <!-- ===================== INCLUYE ===================== -->
-  <section class="svc-includes svc-reveal" [class.is-visible]="sectionsVisible['includes']" data-section-id="includes">
-    <div class="svc-inner">
-      <div class="svc-header">
-        <h2 class="svc-label svc-label-light">
-          {{ s.includesSection.titleLine1 }}
-          <span class="svc-label-accent">{{ s.includesSection.titleHighlight }}</span>
-        </h2>
-        <p class="svc-intro svc-intro-light">{{ s.includesSection.subtitle }}</p>
-      </div>
-  
-      <ul class="svc-list">
-        <li
-          *ngFor="let item of s.includes; let i = index"
-          class="svc-list-item"
-          [style.--item-index]="i">
-          <span class="svc-list-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <div class="svc-list-copy">
-            <h3 class="svc-list-title">{{ item.title }}</h3>
-            <p class="svc-list-desc">{{ item.description }}</p>
+  <!-- ===================== INCLUYE =====================
+       «Así se entiende»: eliges un plan y el dibujo muestra qué recibes -->
+  <section class="svc-includes svc-ex" [style.--ground]="heroCopy.ground" aria-labelledby="svc-ex-title">
+    <div class="svc-ex-inner">
+      <header class="svc-ex-head">
+        <h2 id="svc-ex-title" class="svc-ex-title">Así se entiende</h2>
+        <p class="svc-ex-intro">{{ s.includesSection.subtitle }}</p>
+      </header>
+
+      <div class="svc-ex-layout">
+        <div class="svc-ex-tabs" role="tablist" aria-label="Planes">
+          <button
+            *ngFor="let plan of s.plans; let i = index"
+            type="button"
+            role="tab"
+            class="svc-ex-tab"
+            [class.is-active]="i === activeIncludeIndex"
+            [attr.aria-selected]="i === activeIncludeIndex"
+            aria-controls="svc-ex-board"
+            (click)="activeIncludeIndex = i">
+            <span class="svc-ex-tab-name">{{ planName(plan.name) }}</span>
+            <span class="svc-ex-tab-short">{{ explainer.plans[i]?.short }}</span>
+          </button>
+        </div>
+
+        <div id="svc-ex-board" class="svc-ex-board" role="tabpanel">
+          <div *ngFor="let group of explainer.groups" class="svc-ex-group">
+            <h3 class="svc-ex-group-title">{{ group.title }}</h3>
+            <ul class="svc-ex-tiles">
+              <li
+                *ngFor="let tile of group.tiles; let t = index"
+                class="svc-ex-tile"
+                [attr.data-state]="tile.states[activeIncludeIndex]"
+                [style.--t]="t">
+                <svg *ngIf="tile.states[activeIncludeIndex] !== 'off'" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ tile.label }}</span>
+                <span class="sr-only">— {{ tile.states[activeIncludeIndex] === 'add' ? explainer.legend.add : tile.states[activeIncludeIndex] === 'on' ? explainer.legend.on : explainer.legend.off }}</span>
+              </li>
+            </ul>
           </div>
-          <span class="material-icons svc-list-arrow" aria-hidden="true">arrow_outward</span>
-        </li>
-      </ul>
+
+          <div class="svc-ex-foot">
+            <p class="svc-ex-text" aria-live="polite"><strong>{{ planName(s.plans[activeIncludeIndex].name) }}.</strong> {{ explainer.plans[activeIncludeIndex]?.text }}</p>
+            <ul class="svc-ex-legend" aria-hidden="true">
+              <li data-state="add">{{ explainer.legend.add }}</li>
+              <li data-state="on">{{ explainer.legend.on }}</li>
+              <li data-state="off">{{ explainer.legend.off }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-  
+
   <!-- ===================== PROCESO ===================== -->
   <section class="svc-process svc-reveal" [class.is-visible]="sectionsVisible['process']" data-section-id="process">
     <div class="svc-process-inner">
