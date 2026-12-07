@@ -230,37 +230,45 @@
   </div>
 </section>
 
-<section class="faq-section" data-section="faq" [class.is-visible]="sectionVisible.faq" [class.is-intro-done]="faqIntroDone">
-  <div class="faq-inner">
-    <div class="faq-header">
-      <h2 class="faq-label">Preguntas frecuentes</h2>
-      <p class="faq-intro">Tiempos, soporte y forma de trabajo: lo esencial antes de iniciar tu proyecto.</p>
-    </div>
+<!-- Preguntas frecuentes: a la izquierda el título y los temas; a la derecha las preguntas.
+     Los planes se leen como filas con nombre, precio o plazo y lo que incluyen. -->
+<section class="con-faq" data-section="faq" aria-labelledby="con-faq-title">
+  <div class="con-faq-grid">
+    <aside class="con-faq-side">
+      <h2 id="con-faq-title" class="con-faq-title">Preguntas frecuentes</h2>
+      <p class="con-faq-intro">Tiempos, precios, pagos y soporte: lo esencial antes de empezar tu proyecto.</p>
+      <div class="con-faq-topics" role="group" aria-label="Filtrar por tema">
+        <button *ngFor="let t of faqTopics" type="button" class="con-faq-topic"
+          [attr.aria-pressed]="faqTopic === t" (click)="setFaqTopic(t)">{{ t }}</button>
+      </div>
+      <a class="con-faq-ask" [href]="faqWhatsappUrl" target="_blank" rel="noopener noreferrer">
+        ¿No está tu pregunta? Escríbeme <span class="material-icons" aria-hidden="true">arrow_outward</span>
+      </a>
+    </aside>
 
-    <div class="faq-list">
-      <div
-        *ngFor="let faq of faqs; let i = index"
-        class="faq-item"
-        [class.is-open]="i === activeFaqIndex"
-        [style.--faq-index]="i">
-        <button
-          type="button"
-          class="faq-trigger"
-          (click)="toggleFaq(i)"
-          [attr.aria-expanded]="i === activeFaqIndex">
-          <span class="faq-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-          <span class="faq-question">{{ faq.question }}</span>
-          <span class="material-icons faq-chevron" aria-hidden="true">expand_more</span>
-        </button>
-        <div class="faq-panel" [attr.aria-hidden]="i !== activeFaqIndex">
-          <div class="faq-panel-inner">
-            <p class="faq-answer">{{ faq.answer }}</p>
-            <ul *ngIf="faq.details?.length" class="faq-details">
-              <li *ngFor="let detail of faq.details">{{ detail }}</li>
+    <ul class="con-faq-list">
+      <li *ngFor="let faq of visibleFaqs; trackBy: trackFaq" class="con-faq-item" [class.is-open]="faq.id === activeFaqId">
+        <h3 class="con-faq-q">
+          <button type="button" [id]="'faq-q-' + faq.id" [attr.aria-expanded]="faq.id === activeFaqId"
+            [attr.aria-controls]="'faq-a-' + faq.id" (click)="toggleFaq(faq.id)">
+            <span>{{ faq.question }}</span>
+            <i class="con-faq-icon" aria-hidden="true"></i>
+          </button>
+        </h3>
+        <div class="con-faq-panel" [id]="'faq-a-' + faq.id" role="region" [attr.aria-labelledby]="'faq-q-' + faq.id"
+          [attr.inert]="faq.id === activeFaqId ? null : ''">
+          <div class="con-faq-panel-inner">
+            <p class="con-faq-answer">{{ faq.answer }}</p>
+            <ul *ngIf="faq.details.length" class="con-faq-details">
+              <li *ngFor="let d of faq.details">
+                <strong>{{ d.name }}</strong>
+                <span *ngIf="d.tag" class="con-faq-tag">{{ d.tag }}</span>
+                <span *ngIf="d.text" class="con-faq-text">{{ d.text }}</span>
+              </li>
             </ul>
           </div>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>

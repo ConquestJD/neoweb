@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { initContactoGsapAnimations } from './contacto-gsap-animations';
 
 type ContactFaq = {
+  topic: string;
   question: string;
   answer: string;
   details?: string[];
@@ -82,8 +83,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     faq: false
   };
 
-  faqIntroDone = false;
-  activeFaqIndex = -1;
 
   /** Horario: la semana sobre una escala de 8:00 a 21:00. Sin end = cerrado. */
   readonly week: { day: string; start: number; end?: number }[] = [
@@ -101,8 +100,9 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     return ((h - 8) / (21 - 8)) * 100;
   }
 
-  faqs: ContactFaq[] = [
+  private readonly faqData: ContactFaq[] = [
     {
+      topic: 'Tiempos',
       question: '¿Cuánto tarda un proyecto?',
       answer: 'Los tiempos varían según el tipo y alcance del proyecto:',
       details: [
@@ -113,6 +113,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Precios',
       question: '¿Qué diferencia hay entre los planes de páginas web?',
       answer: 'Cada uno te entrega una web distinta. No es “la misma un poco más grande”:',
       details: [
@@ -122,6 +123,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Precios',
       question: '¿Qué diferencia hay entre los planes de rediseño web?',
       answer: 'Cada uno hace un trabajo distinto con la web que ya tienes. Si no tienes web, el servicio es Páginas web:',
       details: [
@@ -131,6 +133,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Precios',
       question: '¿Qué diferencia hay entre los planes de software a medida?',
       answer: 'Es el mismo sistema, en tres fases. No es “más pantallas”:',
       details: [
@@ -140,10 +143,12 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Forma de trabajo',
       question: '¿Cómo empieza un software a medida?',
       answer: 'Con un diagnóstico de S/ 600. Reviso cómo trabajan hoy y te entrego por escrito el alcance, la fase que te toca, el precio y el tiempo. Si contratas el sistema, esos S/ 600 se descuentan.'
     },
     {
+      topic: 'Soporte',
       question: '¿Cuánto cuesta el mantenimiento mensual?',
       answer: 'Los primeros 30 días después de publicar corrijo fallas sin costo. Después puedes elegir un plan:',
       details: [
@@ -153,6 +158,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Pagos',
       question: '¿Cómo se paga?',
       answer: 'Por partes, según avanza el proyecto:',
       details: [
@@ -162,17 +168,51 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       ]
     },
     {
+      topic: 'Soporte',
       question: '¿Incluye soporte?',
       answer: 'Sí. Los primeros 30 días después de publicar corrijo fallas y ajustes chicos sin costo. Después puedes seguir con un mantenimiento mensual desde S/ 150.'
     },
     {
+      topic: 'Forma de trabajo',
       question: '¿Trabajas remoto?',
-      answer: 'Sí, trabajo completamente de forma remota con clientes en todo el Perú y Latinoamérica, usando herramientas modernas de comunicación y gestión de proyectos.'
+      answer: 'Sí, 100 % remoto desde Lima, con clientes de todo el Perú y de otros países. Conversamos por WhatsApp o videollamada y te muestro cada avance por escrito.'
     }
   ];
 
+
+  /** Preguntas listas para mostrar: cada detalle separado en nombre, precio o plazo, y texto */
+  readonly faqs = this.faqData.map((f, id) => ({
+    ...f,
+    id,
+    details: (f.details ?? []).map(d => this.parseDetail(d))
+  }));
+  readonly faqTopics = ['Todas', 'Tiempos', 'Precios', 'Pagos', 'Soporte', 'Forma de trabajo'];
+  faqTopic = 'Todas';
+  activeFaqId = 0;
+  readonly faqWhatsappUrl = `https://wa.me/51942820836?text=${encodeURIComponent('Hola Juan Diego, tengo una pregunta sobre tu trabajo.')}`;
+
+  get visibleFaqs() {
+    return this.faqTopic === 'Todas' ? this.faqs : this.faqs.filter(f => f.topic === this.faqTopic);
+  }
+
+  trackFaq = (_: number, f: { id: number }) => f.id;
+
+  setFaqTopic(topic: string) {
+    this.faqTopic = topic;
+    this.activeFaqId = this.visibleFaqs[0]?.id ?? -1;
+  }
+
+  private parseDetail(d: string): { name: string; tag?: string; text?: string } {
+    const priced = d.match(/^(.+?) \(((?:desde )?S\/ [^)]+)\): (.+)$/);
+    if (priced) return { name: priced[1], tag: priced[2], text: priced[3].charAt(0).toUpperCase() + priced[3].slice(1) };
+    const pair = d.match(/^(.+?): (.+)$/);
+    if (!pair) return { name: d };
+    const value = pair[2].replace(/\.$/, '');
+    const cap = value.charAt(0).toUpperCase() + value.slice(1);
+    return value.length <= 28 ? { name: pair[1], tag: cap } : { name: pair[1], text: cap + '.' };
+  }
+
   private sectionObserver?: IntersectionObserver;
-  private faqIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private gsapCleanup: (() => void) | null = null;
 
   constructor(
@@ -206,7 +246,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
         }),
         onFaqComplete: () => this.ngZone.run(() => {
           this.sectionVisible.faq = true;
-          this.faqIntroDone = true;
         })
       });
     });
@@ -218,10 +257,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     if (this.gsapCleanup) {
       this.gsapCleanup();
       this.gsapCleanup = null;
-    }
-
-    if (this.faqIntroTimeout) {
-      clearTimeout(this.faqIntroTimeout);
     }
     if (this.advanceTimer) clearTimeout(this.advanceTimer);
     if (this.copiedTimer) clearTimeout(this.copiedTimer);
@@ -237,7 +272,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     this.sectionVisible.channels = true;
     this.sectionVisible.schedule = true;
     this.sectionVisible.faq = true;
-    this.faqIntroDone = true;
   }
 
   pickTopic(index: number) {
@@ -280,8 +314,8 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  toggleFaq(index: number) {
-    this.activeFaqIndex = this.activeFaqIndex === index ? -1 : index;
+  toggleFaq(id: number) {
+    this.activeFaqId = this.activeFaqId === id ? -1 : id;
   }
 
   /* ----- Formulario por pasos ----- */

@@ -127,60 +127,19 @@ function setupSchedule(root: HTMLElement, onComplete?: () => void) {
     .fromTo(bars, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1, stagger: 0.07, ease: EASE_EXPO, transformOrigin: 'left center' }, 0.15);
 }
 
+/** Preguntas frecuentes: el título, la intro y los temas suben, y la lista entra detrás. */
 function setupFaq(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.faq-section');
+  const section = root.querySelector('.con-faq');
   if (!section) return;
 
-  const label = section.querySelector('.faq-label');
-  const intro = section.querySelector('.faq-intro');
-  const items = section.querySelectorAll('.faq-item');
-
-  gsap.set([label, intro].filter(Boolean), { opacity: 0 });
-  gsap.set(items, { opacity: 0, y: 32 });
+  const side = section.querySelectorAll('.con-faq-title, .con-faq-intro, .con-faq-topics, .con-faq-ask');
+  const list = section.querySelector('.con-faq-list');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+    scrollTrigger: { trigger: section, start: 'top 72%', once: true },
     onComplete: () => onComplete?.()
   });
-
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 30, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.85, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (items.length) {
-    tl.to(
-      items,
-      { opacity: 1, y: 0, duration: 0.65, stagger: 0.09, ease: EASE_SOFT },
-      0.25
-    );
-
-    const numbers = section.querySelectorAll('.faq-number');
-    const chevrons = section.querySelectorAll('.faq-chevron');
-    if (numbers.length) {
-      tl.from(
-        numbers,
-        { opacity: 0, rotate: -12, duration: 0.45, stagger: 0.09 },
-        0.3
-      );
-    }
-    if (chevrons.length) {
-      tl.from(
-        chevrons,
-        { opacity: 0, scale: 0.5, duration: 0.4, stagger: 0.09, ease: 'back.out(2)' },
-        0.4
-      );
-    }
-  }
+  tl.fromTo(side, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
+  if (list) tl.fromTo(list, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1, ease: EASE_EXPO, clearProps: 'transform' }, 0.2);
 }
