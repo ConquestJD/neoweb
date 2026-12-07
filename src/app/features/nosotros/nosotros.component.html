@@ -156,23 +156,31 @@ Application bundle generation complete.
   </div>
 </section>
 
-<section class="nos-section nos-valores" data-section="valores" [class.is-visible]="sectionVisible.valores">
-  <div class="nos-inner">
-    <div class="nos-header">
-      <h2 class="nos-label nos-label--light">Cómo trabajo</h2>
-      <p class="nos-intro nos-intro--light">Principios que guían cada proyecto y cada conversación con mis clientes.</p>
-    </div>
+<!-- Cómo trabajo: trabajo remoto desde Lima con clientes de otros países. Un reloj vivo muestra
+     la hora de Lima junto a la del visitante, y debajo van los cuatro principios. -->
+<section class="nos-work" data-section="valores" [class.is-visible]="sectionVisible.valores" aria-labelledby="nos-work-title">
+  <header class="nos-work-head">
+    <h2 id="nos-work-title" class="nos-work-heading">Cómo trabajo</h2>
+    <p class="nos-work-intro">Trabajo a distancia, pero hablas conmigo de principio a fin, por el canal que prefieras y en tu horario.</p>
+  </header>
 
-    <ul class="nos-valores-list">
-      <li *ngFor="let value of values; let i = index" class="nos-valor-item">
-        <span class="nos-valor-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
-        <div class="nos-valor-body">
-          <h3>{{ value.title }}</h3>
-          <p>{{ value.description }}</p>
-        </div>
-      </li>
-    </ul>
+  <div class="nos-work-clock">
+    <div class="nos-work-now">
+      <p class="nos-work-digits" [attr.aria-label]="'En Lima son las ' + limaTime().hh + ':' + limaTime().mm">
+        <span class="nos-work-digit"><span>{{ limaTime().hh }}</span></span><span class="nos-work-colon" aria-hidden="true">:</span><span class="nos-work-digit"><span>{{ limaTime().mm }}</span></span>
+      </p>
+      <p class="nos-work-place">Ahora en Lima, Perú (GMT-5)</p>
+    </div>
+    <p class="nos-work-yours">{{ yourTime() }}</p>
   </div>
+
+  <ul class="nos-work-list">
+    <li *ngFor="let value of values" class="nos-work-item">
+      <h3>{{ value.title }}</h3>
+      <p>{{ value.description }}</p>
+      <p class="nos-work-practice">{{ value.practice }}</p>
+    </li>
+  </ul>
 </section>
 
 <section class="nos-section nos-tech" data-section="tech" [class.is-visible]="sectionVisible.tech">

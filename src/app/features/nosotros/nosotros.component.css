@@ -5,7 +5,6 @@
 /* GSAP controla las intros */
 :host.gsap-enabled .nos-label,
 :host.gsap-enabled .nos-intro,
-:host.gsap-enabled .nos-valor-item,
 :host.gsap-enabled .nos-tech-card,
 :host.gsap-enabled .cta-headline-outline,
 :host.gsap-enabled .cta-magnet-wrap,
@@ -778,60 +777,185 @@
   color: #ffffff;
 }
 
-/* ----- Valores (sección oscura como FAQ home) ----- */
-.nos-valores {
-  background: #000000;
+/* ----- Cómo trabajo -----
+   Sección oscura. Lo grande es la hora de Lima en vivo; al lado, la hora del visitante.
+   Debajo, los cuatro principios en columnas de texto, sin cajas. */
+.nos-work {
+  --ink: #0a0a0b;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 160px 32px 176px;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.nos-work-head,
+.nos-work-clock,
+.nos-work-list {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nos-work-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: end;
+}
+
+.nos-work-heading {
+  margin: 0;
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.nos-work-intro {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  line-height: 1.55;
   color: #ffffff;
 }
 
-.nos-valores-list {
+.nos-work-clock {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 72px;
+  align-items: end;
+  margin-top: 112px;
+  padding: 56px 56px 64px;
+  border-radius: 24px;
+  background: #17171b;
+}
+
+.nos-work-digits {
+  display: flex;
+  align-items: baseline;
   margin: 0;
+  font-size: clamp(6rem, 17vw, 16rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nos-work-digit {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.nos-work-digit > span {
+  display: inline-block;
+}
+
+.nos-work-colon {
+  margin: 0 0.02em;
+  animation: nos-work-blink 2s steps(1) infinite;
+}
+
+@keyframes nos-work-blink {
+  50% { opacity: 0.2; }
+}
+
+.nos-work-place {
+  margin: 24px 0 0;
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nos-work-yours {
+  margin: 0;
+  max-width: 26rem;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.nos-work-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 96px;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.nos-valor-item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(16px, 2vw, 28px);
-  padding: clamp(22px, 3vw, 30px) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+.nos-work-item h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.nos-section.is-visible .nos-valor-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
-.nos-section.is-visible .nos-valor-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
-.nos-section.is-visible .nos-valor-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
-.nos-section.is-visible .nos-valor-item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.46s; }
-
-.nos-valor-number {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.42);
-  padding-top: 4px;
-}
-
-.nos-valor-body h3 {
-  margin: 0 0 8px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.nos-work-item p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
   color: #ffffff;
 }
 
-.nos-valor-body p {
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.65;
+.nos-work-item .nos-work-practice {
+  margin-top: 20px;
   color: rgba(255, 255, 255, 0.58);
-  max-width: 720px;
+  transition: color 0.3s ease;
+}
+
+.nos-work-item:hover .nos-work-practice {
+  color: #ffffff;
+}
+
+@media (max-width: 1100px) {
+  .nos-work-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 48px;
+  }
+}
+
+@media (max-width: 968px) {
+  .nos-work {
+    padding: 112px 20px 120px;
+  }
+
+  .nos-work-head,
+  .nos-work-clock {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .nos-work-head {
+    align-items: start;
+  }
+
+  .nos-work-clock {
+    margin-top: 72px;
+    padding: 36px 28px 40px;
+    gap: 36px;
+  }
+
+  .nos-work-digits {
+    font-size: clamp(5rem, 26vw, 10rem);
+  }
+
+  .nos-work-list {
+    margin-top: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nos-work-list {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nos-work-colon {
+    animation: none;
+  }
 }
 
 /* ----- Tecnologías ----- */
@@ -1292,7 +1416,6 @@
   .nos-story-photo img,
   .nos-label,
   .nos-intro,
-  .nos-valor-item,
   .nos-tech-card,
   .cta-headline-outline,
   .cta-container,

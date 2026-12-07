@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding, signal } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
@@ -73,28 +73,34 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-  values = [
+  /** Cómo trabajo: los cuatro principios, cada uno con lo que significa en la práctica */
+  readonly values = [
     {
-      icon: 'handshake',
       title: 'Trato directo',
-      description: 'Hablas conmigo, no con un intermediario. Comunicación clara y decisiones rápidas en todo el proyecto.'
+      description: 'Hablas conmigo, no con un intermediario. Quien escucha lo que necesitas es quien lo programa.',
+      practice: 'Por WhatsApp, correo o videollamada, como prefieras.'
     },
     {
-      icon: 'code',
       title: 'Código a medida',
-      description: 'Desarrollo desde cero con código real, sin plantillas ni WordPress. Mejor rendimiento, seguridad y diseño único.'
+      description: 'Desarrollo desde cero, sin plantillas ni WordPress. Mejor rendimiento, más seguridad y un diseño que es solo tuyo.',
+      practice: 'Angular, React o Python, según lo que pida tu proyecto.'
     },
     {
-      icon: 'speed',
       title: 'Rapidez y eficiencia',
-      description: 'Entrego proyectos de calidad en tiempos razonables, manteniendo siempre la atención al detalle.'
+      description: 'Entrego proyectos de calidad en tiempos razonables, sin descuidar los detalles.',
+      practice: 'Una web informativa está lista en 1 a 3 semanas.'
     },
     {
-      icon: 'support',
       title: 'Soporte cercano',
-      description: 'Te acompaño después de la entrega con mejoras, ajustes y soporte técnico cuando lo necesites.'
+      description: 'Te acompaño después de la entrega con mejoras, ajustes y soporte técnico cuando lo necesites.',
+      practice: 'Me escribes al mismo número de siempre.'
     }
   ];
+
+  /** Reloj de Cómo trabajo: la hora de Lima y, en el navegador, la del visitante */
+  readonly limaTime = signal(this.readLimaTime());
+  readonly yourTime = signal('Coordinamos reuniones en tu zona horaria, estés donde estés.');
+  private clockTimer?: ReturnType<typeof setInterval>;
 
   technologies = [
     { name: 'Angular', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg', icon: 'code' },
@@ -128,6 +134,9 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    this.tickClock();
+    this.clockTimer = setInterval(() => this.tickClock(), 10000);
+
     if (this.prefersReducedMotion()) {
       this.revealAllInstant();
       return;
@@ -157,10 +166,41 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.sectionObserver?.disconnect();
+    if (this.clockTimer) clearInterval(this.clockTimer);
     if (this.gsapCleanup) {
       this.gsapCleanup();
       this.gsapCleanup = null;
     }
+  }
+
+  private readLimaTime() {
+    const parts = new Intl.DateTimeFormat('es-PE', {
+      timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    const get = (type: string) => parts.find(p => p.type === type)?.value ?? '00';
+    return { hh: get('hour'), mm: get('minute') };
+  }
+
+  /** Actualiza la hora de Lima y compara con la zona horaria del visitante (Lima es GMT-5 todo el año) */
+  private tickClock() {
+    this.limaTime.set(this.readLimaTime());
+
+    const now = new Date();
+    const diffMin = -now.getTimezoneOffset() - (-300);
+    if (diffMin === 0) {
+      this.yourTime.set('Estás en mi misma zona horaria: trabajamos a la misma hora.');
+      return;
+    }
+
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const city = zone.includes('/') ? zone.split('/').pop()!.replace(/_/g, ' ') : '';
+    const yours = now.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const abs = Math.abs(diffMin);
+    const h = Math.floor(abs / 60);
+    const m = abs % 60;
+    const gap = (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m ? m + ' min' : '');
+    const where = city ? 'En ' + city : 'Donde estás';
+    this.yourTime.set(where + ' son las ' + yours + ', ' + gap + (diffMin > 0 ? ' más' : ' menos') + ' que en Lima. Coordinamos en tu horario.');
   }
 
   private prefersReducedMotion(): boolean {

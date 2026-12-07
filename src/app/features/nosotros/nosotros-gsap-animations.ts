@@ -168,91 +168,35 @@ function setupPurpose(root: HTMLElement, onComplete?: () => void) {
   });
 }
 
+/** Cómo trabajo: el título y la intro suben, los dígitos de la hora salen desde abajo
+ *  de su máscara y los principios entran uno tras otro. */
 function setupValores(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.nos-valores');
+  const section = root.querySelector('.nos-work');
   if (!section) return;
 
-  const label = section.querySelector('.nos-label');
-  const intro = section.querySelector('.nos-intro');
-  const items = section.querySelectorAll('.nos-valor-item');
+  const head = section.querySelectorAll('.nos-work-heading, .nos-work-intro');
+  const clock = section.querySelector('.nos-work-clock');
+  const digits = section.querySelectorAll('.nos-work-digit > span');
+  const clockText = section.querySelectorAll('.nos-work-place, .nos-work-yours');
+  const items = section.querySelectorAll('.nos-work-item');
 
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  gsap.set(items, { opacity: 0, y: 36 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  gsap.fromTo(head, { opacity: 0, y: 32 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true },
     onComplete: () => onComplete?.()
   });
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
+  if (clock) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: clock, start: 'top 80%', once: true } });
+    tl.fromTo(clock, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE })
+      .fromTo(digits, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: EASE_EXPO }, 0.15)
+      .fromTo(clockText, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: EASE_SOFT }, 0.45);
   }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
+
   if (items.length) {
-    tl.to(
-      items,
-      { opacity: 1, y: 0, duration: 0.65, stagger: 0.1, ease: EASE_SOFT },
-      0.28
-    );
-
-    items.forEach((item, i) => {
-      const number = item.querySelector('.nos-valor-number');
-      const title = item.querySelector('h3');
-      const desc = item.querySelector('p');
-      const delay = 0.35 + i * 0.1;
-
-      if (number) {
-        gsap.fromTo(
-          number,
-          { opacity: 0, x: -20, rotate: -8 },
-          {
-            opacity: 1,
-            x: 0,
-            rotate: 0,
-            duration: 0.5,
-            delay,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (title) {
-        gsap.fromTo(
-          title,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: delay + 0.06,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (desc) {
-        gsap.fromTo(
-          desc,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            delay: delay + 0.12,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
+    gsap.fromTo(items, { opacity: 0, y: 28 }, {
+      opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: EASE,
+      scrollTrigger: { trigger: items[0], start: 'top 85%', once: true }
     });
   }
 }
