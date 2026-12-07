@@ -191,90 +191,43 @@ function setupIncludes(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupProcess(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.svc-process');
+  const section = root.querySelector('.svc-steps');
   if (!section) return;
 
-  const label = section.querySelector('.svc-label');
-  const intro = section.querySelector('.svc-intro');
-  const wrap = section.querySelector('.svc-process-accordion-wrap');
-  const panels = section.querySelectorAll('.svc-process-panel');
-  const numbers = section.querySelectorAll('.svc-process-panel-number');
-  const bgLayers = section.querySelectorAll('.svc-process-accordion-bg-layer');
+  // El título, el texto y la lista de pasos suben en cascada
+  const side = section.querySelectorAll('.svc-steps-title, .svc-steps-intro, .svc-steps-total, .svc-steps-nav li');
+  gsap.fromTo(
+    side,
+    { opacity: 0, y: 28 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.9,
+      stagger: 0.07,
+      ease: EASE_EXPO,
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: section, start: 'top 75%', once: true },
+      onComplete: () => onComplete?.()
+    }
+  );
 
-  const compactProcess = window.matchMedia('(max-width: 768px)').matches;
-
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  if (wrap && !compactProcess) {
-    gsap.set(wrap, { opacity: 0, y: 48 });
-  }
-  if (!compactProcess) {
-    gsap.set(panels, { opacity: 0.3 });
-    gsap.set(numbers, { opacity: 0, y: 14 });
-  }
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 74%',
-      once: true
-    },
-    onComplete: () => onComplete?.()
-  });
-
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (wrap && !compactProcess) {
-    tl.to(wrap, { opacity: 1, y: 0, duration: 0.9, ease: EASE_SOFT }, 0.25);
-  }
-  if (panels.length && !compactProcess) {
-    tl.to(panels, { opacity: 1, duration: 0.7, stagger: 0.08 }, 0.4);
-  }
-  if (numbers.length && !compactProcess) {
-    tl.to(numbers, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.5);
-  }
-
-  if (bgLayers.length && wrap && !compactProcess) {
+  // Cada paso entra al llegar: título, texto y luego sus dos bloques
+  section.querySelectorAll('.svc-steps-item').forEach((item) => {
+    const parts = item.querySelectorAll('.svc-steps-item-title, .svc-steps-item-desc, .svc-steps-you, .svc-steps-get');
     gsap.fromTo(
-      bgLayers,
-      { scale: 1.1 },
+      parts,
+      { opacity: 0, y: 32 },
       {
-        scale: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1.15
-        }
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        stagger: 0.08,
+        ease: EASE_EXPO,
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: item, start: 'top 82%', once: true }
       }
     );
-  }
-
-  if (compactProcess && wrap) {
-    const steps = Math.max(
-      1,
-      wrap.querySelectorAll('.svc-process-accordion-bg-layer').length
-    );
-    ScrollTrigger.create({
-      trigger: wrap,
-      start: 'top top',
-      end: () => `+=${Math.max(1, steps - 1) * window.innerHeight}`,
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-      invalidateOnRefresh: true
-    });
-  }
+  });
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {

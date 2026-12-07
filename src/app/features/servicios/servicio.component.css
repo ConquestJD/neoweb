@@ -1432,184 +1432,245 @@
   }
 }
 
-/* ===================== PROCESO (acordeón full-width como home) ===================== */
-.svc-process {
-  padding: 96px 0 0;
-  background: #fafafa;
+/* ===================== CÓMO TRABAJO =====================
+   Dos columnas: a la izquierda, fija, el título y la lista de pasos;
+   a la derecha cada paso con «Tú» (tono gris) y «Te entrego» (color del servicio). */
+.svc-steps {
+  padding: clamp(112px, 13vw, 176px) 0;
+  background: #ffffff;
+  color: #0b0b0d;
+  font-family: var(--sans);
 }
 
-.svc-process-inner {
-  width: min(96vw, 1440px);
-  max-width: none;
-  margin: 0 auto 56px;
-  padding: 0 clamp(12px, 2vw, 24px);
+.svc-steps-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(48px, 6vw, 112px);
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.svc-process-accordion-wrap {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  background: #18181b;
+.svc-steps-side {
+  position: sticky;
+  top: 112px;
 }
 
-.svc-process-story-ui,
-.svc-process-story-wash {
-  display: none;
-}
-
-.svc-process-accordion-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.svc-process-accordion-bg-layer {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.svc-process-accordion-bg-layer.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.svc-process-accordion-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(0, 0, 0, 0.28);
-  pointer-events: none;
-}
-
-.svc-process-accordion {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  width: 100%;
-  height: min(88vh, 900px);
+.svc-steps-title {
   margin: 0;
-  gap: 0;
-}
-
-.svc-process-panel {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  align-items: stretch;
-  gap: 0;
-  padding: 36px clamp(16px, 2vw, 32px);
-  background: rgba(24, 24, 27, 0.62);
-  border: none;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-  text-align: left;
-  color: #ffffff;
-  overflow: hidden;
-  position: relative;
-  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
-}
-
-.svc-process-panel-photo {
-  display: none;
-}
-
-.svc-process-panel:last-child {
-  border-right: none;
-}
-
-.svc-process-panel.is-expanded {
-  flex: 4 1 0;
-  background: linear-gradient(
-    90deg,
-    rgba(250, 250, 250, 0.97) 0%,
-    rgba(250, 250, 250, 0.9) 34%,
-    rgba(250, 250, 250, 0.55) 52%,
-    rgba(250, 250, 250, 0.12) 68%,
-    transparent 100%
-  );
-  color: #18181b;
-}
-
-.svc-process-panel-number {
-  position: absolute;
-  top: 32px;
-  left: clamp(16px, 2vw, 32px);
-  font-family: var(--sans);
-  font-size: 0.82rem;
+  font-size: clamp(3rem, 6vw, 5.75rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.55);
-  z-index: 1;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
-.svc-process-panel.is-expanded .svc-process-panel-number {
-  color: #18181b;
+.svc-steps-intro {
+  max-width: 34ch;
+  margin: 28px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
-.svc-process-panel-label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-family: var(--sans);
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  margin: auto 0;
-  padding-top: 48px;
-  position: relative;
-  z-index: 1;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.svc-steps-total {
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #3f3f46;
 }
 
-.svc-process-panel.is-expanded .svc-process-panel-label {
-  opacity: 0;
-  pointer-events: none;
+.svc-steps-total strong {
+  color: #0b0b0d;
+  font-weight: 600;
 }
 
-.svc-process-panel-detail {
-  flex: 1;
+/* Lista de pasos: el actual se llena con el color del servicio */
+.svc-steps-nav {
+  margin-top: 40px;
+}
+
+.svc-steps-nav ol {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  padding: 48px 0 8px 0;
-  position: relative;
-  z-index: 1;
-  transition: opacity 0.4s ease, max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.svc-process-panel.is-expanded .svc-process-panel-detail {
-  opacity: 1;
-  max-width: min(44vw, 560px);
-  padding-left: clamp(12px, 2vw, 24px);
-}
-
-.svc-process-panel-detail-title {
-  margin: 0 0 16px;
-  font-family: var(--sans);
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: #18181b;
-}
-
-.svc-process-panel-detail p {
+  gap: 4px;
   margin: 0;
-  font-family: var(--sans);
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: #64748b;
-  font-weight: 400;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-steps-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 18px 12px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #a1a1aa;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.svc-steps-nav-btn::before {
+  content: '';
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  transition: background-color 0.4s ease, scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-steps-nav-btn.is-done {
+  color: #52525b;
+}
+
+.svc-steps-nav-btn.is-done::before {
+  background: #a1a1aa;
+}
+
+.svc-steps-nav-btn:hover {
+  color: #0b0b0d;
+  background: #f4f4f5;
+}
+
+.svc-steps-nav-btn.is-active {
+  background: var(--ground, #0c2235);
+  color: #ffffff;
+}
+
+.svc-steps-nav-btn.is-active::before {
+  background: #ffffff;
+  scale: 1.1;
+}
+
+.svc-steps-nav-btn:focus-visible {
+  outline: 2px solid var(--ground, #0c2235);
+  outline-offset: 3px;
+}
+
+/* Cada paso */
+.svc-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(88px, 10vw, 144px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-steps-item {
+  scroll-margin-top: 120px;
+}
+
+.svc-steps-item-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.svc-steps-item-desc {
+  max-width: 54ch;
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.svc-steps-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.svc-steps-you,
+.svc-steps-get {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 184px;
+  padding: clamp(24px, 2.4vw, 32px);
+  border-radius: 24px;
+}
+
+.svc-steps-you {
+  background: #f4f4f5;
+}
+
+.svc-steps-get {
+  background: var(--ground, #0c2235);
+  color: #ffffff;
+}
+
+.svc-steps-tag {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.svc-steps-get .svc-steps-tag {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.svc-steps-text {
+  margin: 0;
+  margin-top: auto;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 1023px) {
+  .svc-steps-inner {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .svc-steps-side {
+    position: static;
+  }
+
+  /* En pantallas angostas los pasos ya se leen en orden; la lista sobra */
+  .svc-steps-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-steps-split {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-steps-you,
+  .svc-steps-get {
+    min-height: 0;
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  .svc-steps-text {
+    font-size: 1.125rem;
+  }
+
+  .svc-steps-list {
+    gap: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-steps-nav-btn,
+  .svc-steps-nav-btn::before {
+    transition: none !important;
+  }
 }
 
 /* ===================== CTA ===================== */
@@ -2124,215 +2185,6 @@
     display: none;
   }
 
-  .svc-process {
-    padding: 56px 0 0;
-    margin: 0;
-    background: #fafafa;
-    transform: none;
-    opacity: 1;
-  }
-
-  .svc-process-inner {
-    margin-bottom: 0;
-    padding: 0 16px 20px;
-  }
-
-  .svc-process-story {
-    width: 100%;
-    margin: 0;
-    background: #000000;
-    height: calc(var(--steps, 4) * 100vh);
-    height: calc(var(--steps, 4) * 100dvh);
-  }
-
-  :host.gsap-enabled .svc-process-story {
-    height: auto;
-  }
-
-  .svc-process-sticky {
-    position: sticky;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-  }
-
-  :host.gsap-enabled .svc-process-sticky {
-    position: relative;
-    top: auto;
-  }
-
-  .svc-process-accordion-wrap {
-    overflow: hidden;
-    background: #000000;
-  }
-
-  .svc-process-accordion {
-    display: none;
-  }
-
-  .svc-process-accordion-scrim {
-    z-index: 1;
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.55) 0%,
-      rgba(0, 0, 0, 0.08) 34%,
-      rgba(0, 0, 0, 0.28) 52%,
-      rgba(0, 0, 0, 0.88) 100%
-    );
-  }
-
-  .svc-process-story-wash {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: hsl(var(--story-hue, 32) 62% 42% / 0.38);
-    mix-blend-mode: soft-light;
-    transition: background 0.8s ease;
-  }
-
-  .svc-process-accordion-bg-layer {
-    opacity: 0;
-    transform: scale(1.18) translate3d(0, 5%, 0);
-    transition:
-      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .svc-process-accordion-bg-layer.is-past {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-
-  .svc-process-accordion-bg-layer.is-active {
-    opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-
-  .svc-process-story-ui {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    padding: calc(90px + env(safe-area-inset-top, 0px)) 22px calc(32px + env(safe-area-inset-bottom, 0px));
-    pointer-events: none;
-  }
-
-  .svc-process-story-progress {
-    display: flex;
-    gap: 6px;
-  }
-
-  .svc-process-story-progress span {
-    flex: 1;
-    height: 3px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.26);
-    overflow: hidden;
-  }
-
-  .svc-process-story-progress span.is-done {
-    background: #ffffff;
-  }
-
-  .svc-process-story-progress span.is-active::after {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: #fbbf24;
-    transform: scaleX(var(--story-step-p, 0));
-    transform-origin: left center;
-  }
-
-  .svc-process-story-copy {
-    position: relative;
-    max-width: 36rem;
-  }
-
-  .svc-process-story-copy-inner {
-    position: relative;
-    animation: svcProcessCopyIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .svc-process-story-mark {
-    position: absolute;
-    right: -4px;
-    top: -0.35em;
-    z-index: 0;
-    font-family: var(--sans);
-    font-size: clamp(6.5rem, 34vw, 10rem);
-    font-weight: 800;
-    line-height: 0.72;
-    letter-spacing: -0.08em;
-    color: rgba(255, 255, 255, 0.1);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .svc-process-story-kicker,
-  .svc-process-story-title,
-  .svc-process-story-desc {
-    position: relative;
-    z-index: 1;
-  }
-
-  .svc-process-story-kicker {
-    margin: 0 0 10px;
-    font-family: var(--label);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #fbbf24;
-  }
-
-  .svc-process-story-kicker span {
-    color: rgba(255, 255, 255, 0.55);
-  }
-
-  .svc-process-story-title {
-    margin: 0 0 12px;
-    font-family: var(--sans);
-    font-size: clamp(2.05rem, 9.4vw, 2.85rem);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    color: #ffffff;
-    text-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
-  }
-
-  .svc-process-story-desc {
-    margin: 0;
-    max-width: 32rem;
-    color: rgba(255, 255, 255, 0.92);
-    font-family: var(--sans);
-    font-size: 1.08rem;
-    font-weight: 500;
-    line-height: 1.5;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
-  }
-
-  @keyframes svcProcessCopyIn {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-      filter: blur(10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
-    }
-  }
-
   .svc-cta {
     min-height: 0;
     margin-top: 0;
@@ -2376,10 +2228,7 @@
   .svc-magnet-btn,
   .svc-magnet-btn::before,
   .svc-magnet-btn::after,
-  .svc-cta-link,
-  .svc-process-story-copy-inner,
-  .svc-process-story-wash,
-  .svc-process-accordion-bg-layer {
+  .svc-cta-link {
     transition: none !important;
     animation: none !important;
     filter: none !important;

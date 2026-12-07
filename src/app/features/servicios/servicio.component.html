@@ -243,79 +243,52 @@
     </div>
   </section>
 
-  <!-- ===================== PROCESO ===================== -->
-  <section class="svc-process svc-reveal" [class.is-visible]="sectionsVisible['process']" data-section-id="process">
-    <div class="svc-process-inner">
-      <div class="svc-header">
-        <h2 class="svc-label">
-          {{ s.processSection.titleLine1 }}
-          <span class="svc-label-accent">{{ s.processSection.titleHighlight }}</span>
-        </h2>
-        <p class="svc-intro">{{ s.processSection.subtitle }}</p>
+  <!-- ===================== CÓMO TRABAJO =====================
+       A la izquierda, fija, la lista de pasos (marca en cuál vas y lleva a cada uno);
+       a la derecha, cada paso con lo que haces tú y lo que te entrego -->
+  <section class="svc-steps" [style.--ground]="heroCopy.ground" aria-labelledby="svc-steps-title" data-section-id="process">
+    <div class="svc-steps-inner" #processStory>
+      <div class="svc-steps-side">
+        <h2 id="svc-steps-title" class="svc-steps-title">Cómo trabajo</h2>
+        <p class="svc-steps-intro">{{ s.processSection.subtitle }}</p>
+        <p class="svc-steps-total"><strong>{{ processInfo.total }}</strong> {{ processInfo.totalNote }}</p>
+
+        <nav class="svc-steps-nav" aria-label="Pasos de cómo trabajo">
+          <ol>
+            <li *ngFor="let step of s.methodology; let i = index">
+              <button
+                type="button"
+                class="svc-steps-nav-btn"
+                [class.is-active]="i === activeProcessIndex"
+                [class.is-done]="i < activeProcessIndex"
+                [attr.aria-current]="i === activeProcessIndex ? 'step' : null"
+                (click)="goToProcessStep(i)">
+                {{ step.title }}
+              </button>
+            </li>
+          </ol>
+        </nav>
       </div>
-    </div>
 
-    <div
-      class="svc-process-story"
-      #processStory
-      [style.--steps]="s.methodology.length">
-      <div class="svc-process-accordion-wrap svc-process-sticky">
-        <div class="svc-process-accordion-bg" aria-hidden="true">
-          <div
-            *ngFor="let step of s.methodology; let i = index"
-            class="svc-process-accordion-bg-layer"
-            [class.is-active]="i === activeProcessIndex"
-            [class.is-past]="i < activeProcessIndex"
-            [style.background-image]="getStepBackground(i)">
-          </div>
-        </div>
-        <div class="svc-process-accordion-scrim" aria-hidden="true"></div>
-        <div class="svc-process-story-wash" aria-hidden="true"></div>
-
-        <div class="svc-process-accordion" role="tablist">
-          <button
-            *ngFor="let step of s.methodology; let i = index"
-            type="button"
-            class="svc-process-panel"
-            role="tab"
-            [class.is-expanded]="i === activeProcessIndex"
-            [attr.aria-selected]="i === activeProcessIndex"
-            (mouseenter)="setActiveProcess(i)"
-            (focus)="setActiveProcess(i)"
-            (click)="setActiveProcess(i)">
-            <span
-              class="svc-process-panel-photo"
-              aria-hidden="true"
-              [style.background-image]="getStepBackground(i)"></span>
-            <span class="svc-process-panel-number">{{ step.step }}</span>
-            <span class="svc-process-panel-label">{{ step.title }}</span>
-            <div class="svc-process-panel-detail">
-              <h3 class="svc-process-panel-detail-title">{{ step.title }}</h3>
-              <p>{{ step.description }}</p>
+      <ol class="svc-steps-list">
+        <li
+          *ngFor="let step of s.methodology; let i = index"
+          class="svc-steps-item"
+          [class.is-active]="i === activeProcessIndex">
+          <h3 class="svc-steps-item-title">{{ step.title }}</h3>
+          <p class="svc-steps-item-desc">{{ step.description }}</p>
+          <div class="svc-steps-split">
+            <div class="svc-steps-you">
+              <p class="svc-steps-tag">Tú</p>
+              <p class="svc-steps-text">{{ processInfo.steps[i]?.you }}</p>
             </div>
-          </button>
-        </div>
-
-        <div class="svc-process-story-ui" aria-live="polite">
-          <div class="svc-process-story-progress" aria-hidden="true">
-            <span
-              *ngFor="let step of s.methodology; let i = index"
-              [class.is-active]="i === activeProcessIndex"
-              [class.is-done]="i < activeProcessIndex"></span>
-          </div>
-          <div class="svc-process-story-copy">
-            <div *ngFor="let n of [processCopyNonce]" class="svc-process-story-copy-inner">
-              <span class="svc-process-story-mark" aria-hidden="true">{{ s.methodology[activeProcessIndex].step }}</span>
-              <p class="svc-process-story-kicker">
-                Paso {{ s.methodology[activeProcessIndex].step }}
-                <span>/ {{ s.methodology.length.toString().padStart(2, '0') }}</span>
-              </p>
-              <h3 class="svc-process-story-title">{{ s.methodology[activeProcessIndex].title }}</h3>
-              <p class="svc-process-story-desc">{{ s.methodology[activeProcessIndex].description }}</p>
+            <div class="svc-steps-get">
+              <p class="svc-steps-tag">Te entrego</p>
+              <p class="svc-steps-text">{{ processInfo.steps[i]?.get }}</p>
             </div>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
   

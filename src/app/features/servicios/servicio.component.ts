@@ -26,7 +26,6 @@ import { initServicioGsapAnimations } from './servicio-gsap-animations';
  * ============================================================
  *  Hero:        heroImage en servicios.data.ts → /assets/services/*.webp
  *  Planes:      /assets/services/planes/{slug}-{n}.webp       n = índice del plan (1, 2, 3...)
- *  Proceso:     imágenes en processStepImages (servicio.component.ts)
  * ============================================================
  */
 
@@ -49,7 +48,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   activeIncludeIndex = 1;
   /** Plan visible en la comparación cuando la pantalla es angosta */
   comparePlan = 1;
-  processCopyNonce = 0;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
   ctaMagnetActive = false;
@@ -62,32 +60,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   private gsapCleanup: (() => void) | null = null;
   private processScrollUnbind: (() => void) | null = null;
   private ctaMagnetRect: DOMRect | null = null;
-  private storyRangeByEl = new WeakMap<HTMLElement, number>();
   private storyScrollRaf = 0;
-
-  private readonly processStepImages: Record<string, string[]> = {
-    'pagina-web': [
-      '/assets/home/proceso/discovery.webp',
-      '/assets/home/proceso/uxui.webp',
-      '/assets/home/proceso/desarrollo.webp',
-      '/assets/home/por que neoweb/velocidad.webp',
-      '/assets/home/proceso/lanzamiento.webp'
-    ],
-    'rediseno-paginas-web': [
-      '/assets/home/proceso/discovery.webp',
-      '/assets/services/rediseño.webp',
-      '/assets/home/proceso/desarrollo.webp',
-      '/assets/home/por que neoweb/codigo real.webp',
-      '/assets/home/proceso/lanzamiento.webp'
-    ],
-    'digitalizacion-procesos': [
-      '/assets/home/proceso/discovery.webp',
-      '/assets/services/software a medida.webp',
-      '/assets/home/proceso/desarrollo.webp',
-      '/assets/portfolio/gestion-financiera-omed-login.webp',
-      '/assets/home/por que neoweb/soporte.webp'
-    ]
-  };
 
   constructor(
     private route: ActivatedRoute,
@@ -189,7 +162,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.activeProcessIndex = 0;
     this.activeIncludeIndex = 1;
     this.comparePlan = 1;
-    this.processCopyNonce = 0;
     this.sectionsVisible = {};
     this.ctaVisible = false;
     this.ctaMagnetX = 0;
@@ -202,7 +174,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId) || this.destroyed) {
       return;
     }
-    this.storyRangeByEl = new WeakMap();
     this.ctaMagnetRect = null;
     this.bindProcessStoryScroll();
   }
@@ -270,13 +241,9 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.bindProcessStoryScroll();
   }
 
-  private isCompactProcess(): boolean {
-    return window.matchMedia('(max-width: 768px)').matches;
-  }
-
   private bindProcessStoryScroll() {
     this.unbindProcessStoryScroll();
-    if (!isPlatformBrowser(this.platformId) || this.destroyed || !this.isCompactProcess()) {
+    if (!isPlatformBrowser(this.platformId) || this.destroyed) {
       return;
     }
 
@@ -287,7 +254,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
         }
         this.storyScrollRaf = requestAnimationFrame(() => {
           this.storyScrollRaf = 0;
-          this.syncProcessStoryIndex();
+          this.syncProcessStep();
         });
       };
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -298,7 +265,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
           this.storyScrollRaf = 0;
         }
       };
-      this.syncProcessStoryIndex();
+      this.syncProcessStep();
     });
   }
 
@@ -307,31 +274,20 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.processScrollUnbind = null;
   }
 
-  private syncProcessStoryIndex() {
-    const el = this.processStory?.nativeElement;
-    const steps = this.service?.methodology.length ?? 0;
-    if (!el || steps < 1) {
+  /** El paso activo es el último cuyo inicio ya pasó la mitad de la pantalla */
+  private syncProcessStep() {
+    const items = this.processStory?.nativeElement.querySelectorAll<HTMLElement>('.svc-steps-item');
+    if (!items?.length) {
       return;
     }
 
-    const spacer = el.querySelector('.pin-spacer') as HTMLElement | null;
-    const track = spacer ?? el;
-    let range = this.storyRangeByEl.get(track);
-    if (range == null) {
-      range = track.offsetHeight - window.innerHeight;
-      this.storyRangeByEl.set(track, range);
-    }
-    if (range <= 0) {
-      return;
-    }
-
-    const t = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / range));
-    const raw = t * steps;
-    const next = Math.min(steps - 1, Math.floor(raw + 1e-4));
-    const stepProgress = Math.min(1, Math.max(0, raw - next));
-
-    el.style.setProperty('--story-step-p', stepProgress.toFixed(4));
-    el.style.setProperty('--story-hue', String(24 + next * 16));
+    const line = window.innerHeight * 0.5;
+    let next = 0;
+    items.forEach((item, i) => {
+      if (item.getBoundingClientRect().top <= line) {
+        next = i;
+      }
+    });
 
     if (next === this.activeProcessIndex) {
       return;
@@ -339,13 +295,65 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.ngZone.run(() => {
       this.activeProcessIndex = next;
-      this.processCopyNonce += 1;
       this.cdr.markForCheck();
+      this.cdr.detectChanges();
     });
+  }
+
+  /** Clic en la lista de pasos: lleva a ese paso */
+  goToProcessStep(index: number) {
+    const item = this.processStory?.nativeElement.querySelectorAll<HTMLElement>('.svc-steps-item')[index];
+    if (!item) {
+      return;
+    }
+    const top = item.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2;
+    window.scrollTo({ top: Math.max(0, top), behavior: this.prefersReducedMotion() ? 'auto' : 'smooth' });
+    this.activeProcessIndex = index;
   }
 
   setActiveProcess(index: number) {
     this.activeProcessIndex = index;
+  }
+
+  /* «Cómo trabajo»: qué haces tú y qué te entrego en cada paso, y cuánto toma todo */
+  private readonly processDetails: Record<string, { total: string; totalNote: string; steps: { you: string; get: string }[] }> = {
+    'pagina-web': {
+      total: 'De 1 a 3 semanas',
+      totalNote: 'en total, según el plan.',
+      steps: [
+        { you: 'Me cuentas de tu negocio por WhatsApp o en una llamada, y eliges el plan.', get: 'Por escrito: el plan, las páginas que entran y la fecha de entrega.' },
+        { you: 'Me pasas tu logo, fotos y textos. Si no tienes textos, te ayudo a escribirlos.', get: 'Cómo se verá tu web, para que la apruebes antes de programarla.' },
+        { you: 'Nada. Te aviso cómo va.', get: 'Tu web programada desde cero, sin plantillas.' },
+        { you: 'La abres en tu celular y me pides los ajustes que quieras.', get: 'La web probada: celular, botón de WhatsApp y velocidad.' },
+        { you: 'Pagas el 50% restante.', get: 'Tu web publicada con tu dominio y 30 días de ajustes sin costo.' }
+      ]
+    },
+    'rediseno-paginas-web': {
+      total: 'De 1 a 3 semanas',
+      totalNote: 'en total, según el plan.',
+      steps: [
+        { you: 'Me pasas el link de tu web y me cuentas qué no te gusta.', get: 'Por escrito: qué plan te toca, por qué y la fecha de entrega.' },
+        { you: 'Apruebas el diseño o me pides cambios.', get: 'Cómo va a quedar, antes de tocar tu web.' },
+        { you: 'Nada. Tu web actual sigue en línea mientras trabajo.', get: 'La web nueva lista para revisar, sin tocar la actual.' },
+        { you: 'Me das acceso a tu dominio. Te guío paso a paso.', get: 'La misma dirección, y tus páginas de siempre llevan a las nuevas.' },
+        { you: 'Pagas el 50% restante.', get: 'Tu web nueva publicada y 30 días de ajustes sin costo.' }
+      ]
+    },
+    'digitalizacion-procesos': {
+      total: 'De 4 semanas a 3 meses',
+      totalNote: 'en total, según la fase.',
+      steps: [
+        { you: 'Me muestras tus Excel, cuadernos o chats donde hoy llevas el trabajo.', get: 'Por escrito: la fase que te toca, el precio y el plazo.' },
+        { you: 'Revisas las pantallas con tu equipo.', get: 'Las pantallas del sistema, antes de programarlo.' },
+        { you: 'Respondes mis dudas cuando aparecen.', get: 'Avances que puedes abrir y probar.' },
+        { you: 'Tu equipo lo usa con datos de prueba.', get: 'Ajustes hasta que el registro, la búsqueda y el reporte salgan bien.' },
+        { you: 'Tu equipo empieza a usarlo de verdad.', get: 'El sistema en línea, una capacitación y 60 días de ajustes sin costo.' }
+      ]
+    }
+  };
+
+  get processInfo() {
+    return this.processDetails[this.service?.slug ?? ''] ?? this.processDetails['pagina-web'];
   }
 
   // Hero: titular, texto y el proyecto real que muestra cada servicio (con su color de marca)
@@ -595,16 +603,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   // ----- Helpers de imágenes por sección -----
   getPlanImage(slug: string, index: number): string {
     return `/assets/services/planes/${slug}-${index + 1}.webp`;
-  }
-
-  getStepImage(index: number): string {
-    const slug = this.service?.slug;
-    const images = slug ? this.processStepImages[slug] : undefined;
-    return images?.[index] ?? '/assets/home/proceso/discovery.webp';
-  }
-
-  getStepBackground(index: number): string {
-    return `url("${encodeURI(this.getStepImage(index))}")`;
   }
 
   /** El precio ya va en la cabecera, así que su fila sobra */
