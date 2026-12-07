@@ -213,7 +213,7 @@ function setupProcess(root: HTMLElement, onComplete?: () => void) {
 
   // Cada paso entra al llegar: título, texto y luego sus dos bloques
   section.querySelectorAll('.svc-steps-item').forEach((item) => {
-    const parts = item.querySelectorAll('.svc-steps-item-title, .svc-steps-item-desc, .svc-steps-you, .svc-steps-get');
+    const parts = item.querySelectorAll('.svc-steps-item-title, .svc-steps-item-desc, .svc-steps-media, .svc-steps-you, .svc-steps-get');
     gsap.fromTo(
       parts,
       { opacity: 0, y: 32 },

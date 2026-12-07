@@ -1,0 +1,88 @@
+<div class="scene" [attr.data-kind]="kind">
+  <div class="stage">
+
+    <!-- Hablamos: la hoja del plan, las páginas que entran y la fecha -->
+    <ng-container *ngIf="kind === 'plan'">
+      <div class="slab paper plan-sheet" style="--z: 0px">
+        <span class="bar is-ink" style="width: 58%"></span>
+        <span class="bar" style="width: 82%"></span>
+        <span class="bar" style="width: 70%"></span>
+        <span class="row"><i class="tick"></i><span class="bar" style="width: 64%"></span></span>
+        <span class="row"><i class="tick"></i><span class="bar" style="width: 52%"></span></span>
+        <span class="row"><i class="tick"></i><span class="bar" style="width: 60%"></span></span>
+      </div>
+      <div class="slab plan-pages" style="--z: 46px; --d: 120ms">
+        <span class="page is-ink"></span><span class="page"></span><span class="page"></span><span class="page"></span><span class="page"></span>
+      </div>
+      <div class="slab ink plan-date" style="--z: 78px; --d: 240ms">
+        <span class="date-head"></span>
+        <span class="date-grid"><i></i><i></i><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i></span>
+      </div>
+    </ng-container>
+
+    <!-- Diseño: la web por capas, cada una sube a su altura -->
+    <ng-container *ngIf="kind === 'design'">
+      <div class="slab paper design-frame" style="--z: 0px">
+        <span class="frame-bar"><i></i><i></i><i></i></span>
+      </div>
+      <div class="slab ink design-hero" style="--z: 34px; --d: 100ms">
+        <span class="bar is-paper" style="width: 60%"></span>
+        <span class="bar is-paper is-soft" style="width: 40%"></span>
+        <span class="pill"></span>
+      </div>
+      <div class="design-cards" style="--z: 64px; --d: 220ms">
+        <span class="slab paper"></span><span class="slab paper"></span><span class="slab paper"></span>
+      </div>
+      <div class="slab grey design-swatch" style="--z: 96px; --d: 340ms">
+        <i class="is-ink"></i><i></i><i class="is-paper"></i>
+      </div>
+    </ng-container>
+
+    <!-- Armado: bloques que se apilan -->
+    <ng-container *ngIf="kind === 'build'">
+      <div class="build-base"></div>
+      <span
+        *ngFor="let b of buildBlocks"
+        class="block"
+        [class.is-top]="b.top"
+        [class.is-accent]="b.accent"
+        [style.--x]="b.x"
+        [style.--y]="b.y"
+        [style.--z]="b.z"
+        [style.--d]="b.d"></span>
+    </ng-container>
+
+    <!-- Revisión: el celular y las pruebas que pasan -->
+    <ng-container *ngIf="kind === 'test'">
+      <div class="slab grey test-pad" style="--z: 0px"></div>
+      <div class="slab ink test-phone" style="--z: 22px; --d: 80ms">
+        <span class="screen">
+          <span class="bar is-ink" style="width: 70%"></span>
+          <span class="bar" style="width: 50%"></span>
+          <span class="shot"></span>
+          <span class="bar" style="width: 80%"></span>
+          <span class="bar" style="width: 60%"></span>
+          <span class="chat"></span>
+        </span>
+      </div>
+      <span class="token" style="--x: 96px; --y: -70px; --z: 70px; --d: 260ms"><i class="tick is-paper"></i></span>
+      <span class="token" style="--x: 118px; --y: 4px; --z: 100px; --d: 380ms"><i class="tick is-paper"></i></span>
+      <span class="token" style="--x: 92px; --y: 78px; --z: 130px; --d: 500ms"><i class="tick is-paper"></i></span>
+    </ng-container>
+
+    <!-- Al aire: la web en línea y la señal que sale -->
+    <ng-container *ngIf="kind === 'live'">
+      <span class="ring" style="--s: 300px; --z: 0px; --d: 0ms"></span>
+      <span class="ring" style="--s: 236px; --z: 0px; --d: 120ms"></span>
+      <div class="slab paper live-window" style="--z: 28px; --d: 120ms">
+        <span class="url"><i class="dot"></i><span class="bar" style="width: 60%"></span></span>
+        <span class="slab-in ink live-hero"><span class="bar is-paper" style="width: 56%"></span><span class="pill"></span></span>
+        <span class="live-cols"><i></i><i></i><i></i></span>
+      </div>
+      <div class="slab ink live-badge" style="--z: 96px; --d: 320ms">
+        <i class="dot is-live"></i><span class="bar is-paper" style="width: 54px"></span>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

@@ -1,0 +1,510 @@
+/* Escenas 3D de «Cómo trabajo», hechas con el navegador.
+   Toman el color del servicio de --ground; el grosor de cada pieza son capas sólidas.
+   --scene-scale agranda la escena sin tocar sus medidas internas. */
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  --ink: var(--ground, #0c2235);
+  --ink-side: color-mix(in srgb, var(--ground, #0c2235) 68%, #000000);
+  --paper: #ffffff;
+  --paper-side: #d4d4d8;
+  --grey: #e4e4e7;
+  --grey-side: #b4b4bb;
+  --cast: rgba(9, 9, 11, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.stage {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-38deg) scale(calc(0.94 * var(--scene-scale, 1)));
+  transition: transform 1.4s var(--ease);
+}
+
+:host(.is-active) .stage {
+  transform: rotateX(52deg) rotateZ(-34deg) scale(var(--scene-scale, 1));
+}
+
+/* Piezas: en reposo casi planas; al activarse suben a su altura (--z) */
+.slab,
+.block,
+.token,
+.ring,
+.design-cards {
+  position: absolute;
+  transform: translateZ(calc(var(--z, 0px) * 0.18));
+  transition: transform 1.1s var(--ease) var(--d, 0ms);
+}
+
+:host(.is-active) .slab,
+:host(.is-active) .block,
+:host(.is-active) .token,
+:host(.is-active) .ring,
+:host(.is-active) .design-cards {
+  transform: translateZ(var(--z, 0px));
+}
+
+.design-cards .slab {
+  position: relative;
+  transform: none;
+}
+
+.slab {
+  border-radius: 10px;
+  --side: var(--paper-side);
+  box-shadow:
+    -2px 2px 0 var(--side),
+    -4px 4px 0 var(--side),
+    -6px 6px 0 var(--side),
+    -26px 30px 0 var(--cast);
+}
+
+.paper {
+  background: var(--paper);
+  --side: var(--paper-side);
+}
+
+.grey {
+  background: var(--grey);
+  --side: var(--grey-side);
+}
+
+.ink {
+  background: var(--ink);
+  --side: var(--ink-side);
+}
+
+/* Trazos de interfaz */
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grey);
+}
+
+.bar.is-ink {
+  background: var(--ink);
+}
+
+.bar.is-paper {
+  background: var(--paper);
+}
+
+.bar.is-soft {
+  opacity: 0.6;
+}
+
+.pill {
+  display: block;
+  width: 52px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tick {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.tick::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 3.5px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.tick.is-paper {
+  background: transparent;
+}
+
+/* Hablamos */
+.plan-sheet {
+  left: -150px;
+  top: -120px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: 200px;
+  height: 250px;
+  padding: 26px 22px;
+}
+
+.plan-sheet .row:first-of-type {
+  margin-top: 10px;
+}
+
+.plan-pages {
+  left: 20px;
+  top: -150px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 160px;
+  padding: 10px;
+  background: var(--paper);
+}
+
+.page {
+  height: 52px;
+  border-radius: 4px;
+  background: var(--grey);
+}
+
+.page.is-ink {
+  background: var(--ink);
+}
+
+.plan-date {
+  left: 46px;
+  top: 34px;
+  display: grid;
+  gap: 8px;
+  width: 104px;
+  padding: 12px;
+}
+
+.date-head {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.date-grid i {
+  height: 16px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+.date-grid i.is-on {
+  background: var(--paper);
+}
+
+/* Diseño */
+.design-frame {
+  left: -160px;
+  top: -118px;
+  width: 320px;
+  height: 236px;
+  border-radius: 14px;
+}
+
+.frame-bar {
+  display: flex;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.frame-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.design-hero {
+  left: -136px;
+  top: -80px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  width: 272px;
+  height: 92px;
+  padding: 0 20px;
+}
+
+.design-hero .pill {
+  margin-top: 4px;
+}
+
+.design-cards {
+  left: -136px;
+  top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 272px;
+  transform-style: preserve-3d;
+}
+
+.design-cards .slab {
+  height: 70px;
+  border-radius: 8px;
+}
+
+.design-swatch {
+  left: 70px;
+  top: -168px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+}
+
+.design-swatch i {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--grey-side);
+}
+
+.design-swatch i.is-ink {
+  background: var(--ink);
+}
+
+.design-swatch i.is-paper {
+  background: var(--paper);
+}
+
+/* Armado */
+.build-base {
+  position: absolute;
+  left: -120px;
+  top: -120px;
+  width: 240px;
+  height: 240px;
+  border-radius: 18px;
+  background: var(--grey);
+  box-shadow: -26px 30px 0 var(--cast);
+}
+
+.block {
+  left: calc(var(--x) - 26px);
+  top: calc(var(--y) - 26px);
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow:
+    -2px 2px 0 var(--paper-side),
+    -4px 4px 0 var(--paper-side),
+    -6px 6px 0 var(--paper-side);
+  transform: translateZ(0);
+}
+
+.block:not(.is-top) {
+  background: var(--grey);
+  box-shadow:
+    -2px 2px 0 var(--grey-side),
+    -4px 4px 0 var(--grey-side),
+    -6px 6px 0 var(--grey-side);
+}
+
+.block.is-accent {
+  background: var(--ink);
+  box-shadow:
+    -2px 2px 0 var(--ink-side),
+    -4px 4px 0 var(--ink-side),
+    -6px 6px 0 var(--ink-side);
+}
+
+/* Revisión */
+.test-pad {
+  left: -130px;
+  top: -130px;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+}
+
+.test-phone {
+  left: -62px;
+  top: -116px;
+  width: 124px;
+  height: 232px;
+  padding: 8px;
+  border-radius: 20px;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  height: 100%;
+  padding: 16px 12px;
+  border-radius: 13px;
+  background: var(--paper);
+}
+
+.shot {
+  height: 62px;
+  border-radius: 6px;
+  background: var(--grey);
+}
+
+.chat {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.token {
+  left: calc(var(--x) - 22px);
+  top: calc(var(--y) - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow:
+    -2px 2px 0 var(--ink-side),
+    -4px 4px 0 var(--ink-side),
+    -22px 26px 0 var(--cast);
+}
+
+.token .tick {
+  scale: 1.3;
+}
+
+/* Al aire */
+.ring {
+  left: calc(var(--s) / -2);
+  top: calc(var(--s) / -2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 9%, #ffffff);
+}
+
+.ring + .ring {
+  background: color-mix(in srgb, var(--ink) 16%, #ffffff);
+}
+
+.live-window {
+  left: -124px;
+  top: -96px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: 248px;
+  height: 180px;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--grey);
+}
+
+.url .bar {
+  height: 6px;
+  background: var(--grey-side);
+}
+
+.dot {
+  display: block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.live-hero {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  height: 70px;
+  padding: 0 14px;
+  border-radius: 8px;
+}
+
+.live-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.live-cols i {
+  height: 34px;
+  border-radius: 6px;
+  background: var(--grey);
+}
+
+.live-badge {
+  left: 34px;
+  top: -160px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+}
+
+.dot.is-live {
+  width: 10px;
+  height: 10px;
+  background: var(--paper);
+}
+
+:host(.is-active) .dot.is-live {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .slab,
+  .block,
+  .token,
+  .ring,
+  .design-cards {
+    transition: none !important;
+  }
+
+  :host(.is-active) .dot.is-live {
+    animation: none;
+  }
+}

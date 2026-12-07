@@ -1554,6 +1554,18 @@
   outline-offset: 3px;
 }
 
+/* Ilustración de cada paso */
+.svc-steps-media {
+  position: relative;
+  margin: 32px 0 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--ground, #0c2235) 6%, #f4f4f5);
+  background: oklch(from var(--ground, #0c2235) 0.955 calc(c * 0.3 + 0.006) h);
+  --scene-scale: 1.45;
+}
+
 /* Cada paso */
 .svc-steps-list {
   display: flex;
@@ -1587,7 +1599,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 12px;
 }
 
 .svc-steps-you,
@@ -1629,6 +1641,12 @@
   letter-spacing: -0.015em;
 }
 
+@media (max-width: 1279px) {
+  .svc-steps-media {
+    --scene-scale: 1.2;
+  }
+}
+
 @media (max-width: 1023px) {
   .svc-steps-inner {
     grid-template-columns: 1fr;
@@ -1648,6 +1666,11 @@
 @media (max-width: 600px) {
   .svc-steps-split {
     grid-template-columns: 1fr;
+  }
+
+  .svc-steps-media {
+    --scene-scale: 0.8;
+    border-radius: 20px;
   }
 
   .svc-steps-you,

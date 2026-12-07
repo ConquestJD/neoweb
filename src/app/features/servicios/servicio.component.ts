@@ -18,6 +18,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { getServicioBySlug, ServicioConfig, ServicioPlanComparisonRow } from './servicios.data';
 import { initServicioGsapAnimations } from './servicio-gsap-animations';
+import { StepSceneComponent, StepSceneKind } from '../../shared/components/step-scene/step-scene.component';
 
 /**
  * ============================================================
@@ -32,7 +33,7 @@ import { initServicioGsapAnimations } from './servicio-gsap-animations';
 @Component({
   selector: 'app-servicio',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, StepSceneComponent],
   templateUrl: './servicio.component.html',
   styleUrl: './servicio.component.css'
 })
@@ -351,6 +352,9 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       ]
     }
   };
+
+  /** Una escena 3D por paso, en orden */
+  readonly stepSceneKinds: StepSceneKind[] = ['plan', 'design', 'build', 'test', 'live'];
 
   get processInfo() {
     return this.processDetails[this.service?.slug ?? ''] ?? this.processDetails['pagina-web'];

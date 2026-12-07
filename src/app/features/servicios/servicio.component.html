@@ -277,6 +277,9 @@
           [class.is-active]="i === activeProcessIndex">
           <h3 class="svc-steps-item-title">{{ step.title }}</h3>
           <p class="svc-steps-item-desc">{{ step.description }}</p>
+          <div class="svc-steps-media" role="img" [attr.aria-label]="'Ilustración del paso: ' + step.title">
+            <app-step-scene [kind]="stepSceneKinds[i] || 'plan'" [class.is-active]="i <= activeProcessIndex"></app-step-scene>
+          </div>
           <div class="svc-steps-split">
             <div class="svc-steps-you">
               <p class="svc-steps-tag">Tú</p>
