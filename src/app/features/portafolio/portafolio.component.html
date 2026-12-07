@@ -1,17 +1,84 @@
 <!-- Portafolio NeoWeb -->
 
-<section class="pf-hero">
-  <div
-    class="pf-hero-bg"
-    style="background-image: url('/assets/portfolio/portafolio-hero.webp')"
-    aria-hidden="true"></div>
-  <div class="pf-hero-overlay" aria-hidden="true"></div>
+<!-- Hero: la lista de proyectos y, al lado, la web real del que está activo.
+     El fondo toma el color de marca de ese proyecto. -->
+<section
+  class="pf-hero"
+  aria-labelledby="pf-hero-title"
+  [style.--pf-ground]="heroItems[activeHero].ground"
+  (pointerenter)="heroPointerInside = true"
+  (pointerleave)="heroPointerInside = false">
   <div class="pf-hero-inner">
-    <h1 class="pf-hero-title">Portafolio de proyectos web<br>y digitales en Perú</h1>
-    <p class="pf-hero-desc">
-      Casos reales de páginas web, plataformas y software a medida desarrollados por NeoWeb para empresas peruanas. Estrategia, diseño y código propio orientados a resultados.
-    </p>
-    <a routerLink="/contacto" class="pf-hero-cta">Iniciar proyecto</a>
+    <div class="pf-hero-copy">
+      <h1 id="pf-hero-title" class="pf-hero-title">
+        <span class="pf-hero-line"><span class="pf-hero-line-text">Proyectos que ya</span></span>
+        <span class="pf-hero-line"><span class="pf-hero-line-text">están en uso</span></span>
+      </h1>
+      <p class="pf-hero-desc">
+        {{ projects.length }} trabajos reales en Perú: clínicas, colegios, cursos de cirugía, una editorial y un retiro. Cada uno lo diseñé y programé yo.
+      </p>
+
+      <ul class="pf-hero-list" aria-label="Proyectos">
+        <li *ngFor="let item of heroItems; let i = index" class="pf-hero-item" [class.is-active]="i === activeHero">
+          <a
+            [routerLink]="['/portafolio', item.id]"
+            class="pf-hero-link"
+            (pointerenter)="setHero(i)"
+            (focus)="setHero(i)">
+            <span class="pf-hero-name">{{ item.title }}</span>
+            <span class="pf-hero-type">{{ item.type }}</span>
+            <span class="material-icons pf-hero-arrow" aria-hidden="true">arrow_forward</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="pf-hero-media">
+      <a class="pf-hero-frame" [routerLink]="['/portafolio', heroItems[activeHero].id]" tabindex="-1" aria-hidden="true">
+        <span
+          *ngFor="let item of heroItems; let i = index"
+          class="pf-hero-shot"
+          [class.is-active]="i === activeHero"
+          [attr.data-kind]="item.kind"
+          [style.--pan]="item.pan">
+          <!-- Portal SML: su pantalla de ingreso, hecha aquí igual que la real -->
+          <span *ngIf="item.kind === 'ui'" class="pf-ui" data-ui>
+            <span class="pf-ui-side">
+              <span class="pf-ui-logo">SML</span>
+              <span class="pf-ui-brand">Portal SML</span>
+              <span class="pf-ui-sub">Tu plataforma educativa integral</span>
+              <span class="pf-ui-feat"><i></i><span><b>Gestión académica</b>Notas, asistencia y cursos en un solo lugar</span></span>
+              <span class="pf-ui-feat"><i></i><span><b>Comunicación directa</b>Profesores y padres al instante</span></span>
+              <span class="pf-ui-feat"><i></i><span><b>Información en tiempo real</b>Datos siempre actualizados</span></span>
+            </span>
+            <span class="pf-ui-main">
+              <span class="pf-ui-card">
+                <b class="pf-ui-h">Inicia sesión</b>
+                <span class="pf-ui-p">Ingresa tus credenciales para continuar</span>
+                <span class="pf-ui-label">Usuario</span>
+                <span class="pf-ui-input">Ej: ana.garcia</span>
+                <span class="pf-ui-label">Contraseña</span>
+                <span class="pf-ui-input">Ingresa tu contraseña</span>
+                <span class="pf-ui-btn">Iniciar sesión →</span>
+              </span>
+            </span>
+          </span>
+          <img
+            *ngIf="item.kind !== 'ui'"
+            [src]="item.src"
+            alt=""
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+            [attr.fetchpriority]="i === 0 ? 'high' : null"
+            decoding="async">
+        </span>
+      </a>
+      <figcaption class="pf-hero-caption">
+        <span><strong>{{ heroItems[activeHero].title }}</strong> · {{ heroItems[activeHero].where }}</span>
+        <a [routerLink]="['/portafolio', heroItems[activeHero].id]" class="pf-hero-case">
+          Ver el caso <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+      </figcaption>
+    </figure>
   </div>
 </section>
 

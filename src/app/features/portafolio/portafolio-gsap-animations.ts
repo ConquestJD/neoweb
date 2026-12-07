@@ -36,54 +36,29 @@ function setupHero(root: HTMLElement) {
   const section = root.querySelector('.pf-hero');
   if (!section) return;
 
-  const bg = section.querySelector('.pf-hero-bg');
-  const overlay = section.querySelector('.pf-hero-overlay');
-  const title = section.querySelector('.pf-hero-title');
+  const lines = section.querySelectorAll('.pf-hero-line-text');
   const desc = section.querySelector('.pf-hero-desc');
-  const cta = section.querySelector('.pf-hero-cta');
-
-  if (bg) gsap.set(bg, { scale: 1.16, opacity: 0.35 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-  gsap.set([title, desc, cta].filter(Boolean), { opacity: 0 });
+  const items = section.querySelectorAll('.pf-hero-item');
+  const frame = section.querySelector('.pf-hero-frame');
+  const caption = section.querySelector('.pf-hero-caption');
 
   const tl = gsap.timeline({ defaults: { ease: EASE } });
 
-  if (bg) {
-    tl.to(bg, { scale: 1, opacity: 1, duration: 1.75, ease: EASE_SOFT }, 0);
-  }
-  if (overlay) {
-    tl.to(overlay, { opacity: 1, duration: 1.15 }, 0.1);
-  }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 56, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.15,
-        ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
-      },
-      0.35
-    );
-  }
+  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.05, stagger: 0.1, ease: EASE_EXPO, clearProps: 'transform' }, 0.1);
   if (desc) {
+    tl.fromTo(desc, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.4);
+  }
+  tl.fromTo(items, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, clearProps: 'transform,opacity' }, 0.55);
+  if (frame) {
     tl.fromTo(
-      desc,
-      { opacity: 0, y: 22, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.85 },
-      0.7
+      frame,
+      { clipPath: 'inset(12% 8% 12% 8% round 16px)', opacity: 0 },
+      { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 1.2, ease: EASE_EXPO, clearProps: 'clipPath,opacity' },
+      0.3
     );
   }
-  if (cta) {
-    tl.fromTo(
-      cta,
-      { opacity: 0, scale: 0.84, y: 18 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(1.7)' },
-      0.95
-    );
+  if (caption) {
+    tl.fromTo(caption, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0.9);
   }
 }
 
