@@ -224,68 +224,91 @@ function setupTech(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.cta-section');
+  const section = root.querySelector<HTMLElement>('.nos-cta');
   if (!section) return;
 
-  const outline = section.querySelector('.cta-headline-outline');
-  const magnet = section.querySelector('.cta-magnet-wrap');
-  const btn = section.querySelector('.cta-magnet-btn');
-  const secondary = section.querySelector('.cta-link-secondary');
+  const outline = section.querySelector<HTMLElement>('.nos-cta-outline');
+  const fill = section.querySelector<HTMLElement>('.nos-cta-fill');
+  const magnet = section.querySelector<HTMLElement>('.nos-magnet-wrap');
+  const inner = section.querySelector<HTMLElement>('.nos-magnet-inner');
+  const label = section.querySelector<HTMLElement>('.nos-cta-label');
+  const desc = section.querySelector<HTMLElement>('.nos-cta-desc');
+  const links = section.querySelectorAll('.nos-cta-link');
 
-  gsap.set([outline, magnet, secondary].filter(Boolean), { opacity: 0 });
+  gsap.set([outline, magnet].filter(Boolean), { opacity: 0 });
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 85%',
-      once: true
-    },
+    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+    // La clase se pone aquí mismo: no depende de que Angular vuelva a pintar
+    onStart: () => section.classList.add('is-visible'),
     onComplete: () => onComplete?.()
   });
 
   if (magnet) {
-    tl.fromTo(
-      magnet,
-      { opacity: 0, scale: 0.78 },
-      { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' },
-      0
-    );
-  }
-  if (btn) {
-    tl.fromTo(
-      btn,
-      { boxShadow: '0 0 0 0 rgba(0,0,0,0)' },
-      {
-        boxShadow: '0 20px 50px rgba(0,0,0,0.25)',
-        duration: 0.45,
-        yoyo: true,
-        repeat: 1
-      },
-      0.15
-    );
+    tl.fromTo(magnet, { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 0);
   }
   if (outline) {
     tl.fromTo(
       outline,
-      { opacity: 0, y: 32, filter: 'blur(6px)', letterSpacing: '0.06em' },
-      {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        letterSpacing: '0.01em',
-        duration: 0.85,
-        ease: EASE_EXPO
-      },
+      { opacity: 0, y: 32, letterSpacing: '0.06em' },
+      { opacity: 1, y: 0, letterSpacing: '-0.02em', duration: 0.85, ease: EASE_EXPO },
       0.05
     );
   }
-  if (secondary) {
-    tl.fromTo(
-      secondary,
-      { opacity: 0, y: 14, x: -6 },
-      { opacity: 1, y: 0, x: 0, duration: 0.45 },
-      0.2
+  if (desc) {
+    tl.fromTo(desc, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
+  }
+  tl.fromTo(links, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 }, 0.28);
+
+  // El texto de fondo se desliza un poco mientras la sección cruza la pantalla
+  if (outline && fill) {
+    gsap.fromTo(
+      [outline, fill],
+      { xPercent: 4 },
+      {
+        xPercent: -4,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+      }
     );
+  }
+
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // Una luz sigue al cursor y va llenando las letras de blanco
+  section.addEventListener('pointermove', (event) => {
+    if (!fill) return;
+    const box = fill.getBoundingClientRect();
+    section.style.setProperty('--sx', `${event.clientX - box.left}px`);
+    section.style.setProperty('--sy', `${event.clientY - box.top}px`);
+    section.classList.add('is-lit');
+  });
+  section.addEventListener('pointerleave', () => section.classList.remove('is-lit'));
+
+  // Botón magnético: el círculo sigue al cursor y la etiqueta un poco más
+  if (magnet && inner) {
+    const moveX = gsap.quickTo(inner, 'x', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const moveY = gsap.quickTo(inner, 'y', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const labelX = label ? gsap.quickTo(label, 'x', { duration: 0.6, ease: 'power3.out' }) : null;
+    const labelY = label ? gsap.quickTo(label, 'y', { duration: 0.6, ease: 'power3.out' }) : null;
+
+    magnet.addEventListener('pointermove', (event) => {
+      const box = magnet.getBoundingClientRect();
+      const dx = event.clientX - (box.left + box.width / 2);
+      const dy = event.clientY - (box.top + box.height / 2);
+      moveX(dx * 0.22);
+      moveY(dy * 0.22);
+      labelX?.(dx * 0.1);
+      labelY?.(dy * 0.1);
+      inner.classList.add('is-active');
+    });
+    magnet.addEventListener('pointerleave', () => {
+      moveX(0);
+      moveY(0);
+      labelX?.(0);
+      labelY?.(0);
+      inner.classList.remove('is-active');
+    });
   }
 }

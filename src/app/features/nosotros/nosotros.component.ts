@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, Eleme
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
-import { SITE_OWNER } from '../../core/seo/site.config';
+import { SITE_OWNER, SITE_PHONE } from '../../core/seo/site.config';
 
 
 @Component({
@@ -23,12 +23,9 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   };
 
   ctaVisible = false;
-  ctaMagnetX = 0;
-  ctaMagnetY = 0;
-  ctaMagnetActive = false;
-  private ctaMagnetRect: DOMRect | null = null;
 
   readonly owner = SITE_OWNER;
+  readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, vi tu página y quiero conversar sobre mi proyecto.')}`;
 
   /** Las tres capas del hero: escucho, propongo y entrego (pos 0 queda arriba de la pila) */
   readonly layers = [
@@ -245,29 +242,5 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     this.sectionVisible.valores = true;
     this.sectionVisible.tech = true;
     this.ctaVisible = true;
-  }
-
-  onCtaMouseMove(event: MouseEvent) {
-    const wrap = event.currentTarget as HTMLElement;
-    if (!this.ctaMagnetRect) {
-      this.ctaMagnetRect = wrap.getBoundingClientRect();
-    }
-    const rect = this.ctaMagnetRect;
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const maxOffset = window.innerWidth <= 768 ? 12 : 24;
-    const deltaX = (event.clientX - centerX) * 0.18;
-    const deltaY = (event.clientY - centerY) * 0.18;
-
-    this.ctaMagnetX = Math.max(-maxOffset, Math.min(maxOffset, deltaX));
-    this.ctaMagnetY = Math.max(-maxOffset, Math.min(maxOffset, deltaY));
-    this.ctaMagnetActive = true;
-  }
-
-  onCtaMouseLeave() {
-    this.ctaMagnetRect = null;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
   }
 }

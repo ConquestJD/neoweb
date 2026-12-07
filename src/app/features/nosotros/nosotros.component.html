@@ -237,23 +237,36 @@
   </div>
 </section>
 
-<section class="cta-section" data-section="cta" id="cta-section" [class.is-visible]="ctaVisible">
-  <p class="cta-headline-outline" aria-hidden="true">Trabajemos<br>juntos</p>
-  <div class="cta-container">
-    <div class="cta-magnet-wrap"
-         (mousemove)="onCtaMouseMove($event)"
-         (mouseleave)="onCtaMouseLeave()">
-      <div class="cta-magnet-inner"
-           [class.is-active]="ctaMagnetActive"
-           [style.transform]="'translate(' + ctaMagnetX + 'px, ' + ctaMagnetY + 'px)'">
-        <a routerLink="/contacto" class="cta-magnet-btn">
-          <span>Hablemos</span>
-        </a>
+<!-- CTA: el mismo cierre que Inicio y Portafolio -->
+<section class="nos-cta" [class.is-visible]="ctaVisible" aria-labelledby="nos-cta-title">
+  <h2 id="nos-cta-title" class="nos-cta-sr">Trabajemos juntos</h2>
+  <div class="nos-cta-stage">
+    <p class="nos-cta-outline" aria-hidden="true">Trabajemos<br>juntos</p>
+    <p class="nos-cta-fill" aria-hidden="true">Trabajemos<br>juntos</p>
+    <div class="nos-cta-inner">
+      <div class="nos-magnet-wrap">
+        <div class="nos-magnet-inner">
+          <a routerLink="/contacto" class="nos-magnet-btn" aria-label="Hablemos: ir a contacto">
+            <span class="nos-cta-label" aria-hidden="true">
+              <span class="nos-cta-label-a">Hablemos</span>
+              <span class="nos-cta-label-b">Escríbeme <span class="material-icons">arrow_outward</span></span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <a routerLink="/portafolio" class="cta-link-secondary">
-      <span>Ver portafolio</span>
-      <span class="material-icons">arrow_forward</span>
-    </a>
+  </div>
+  <div class="nos-cta-foot">
+    <p class="nos-cta-desc">Cuéntame qué necesita tu negocio. Te escucho y te respondo con una propuesta clara, un plazo y un precio.</p>
+    <div class="nos-cta-links">
+      <a [href]="whatsappUrl" target="_blank" rel="noopener" class="nos-cta-link">
+        <span>Escribir por WhatsApp</span>
+        <span class="material-icons" aria-hidden="true">arrow_outward</span>
+      </a>
+      <a routerLink="/portafolio" class="nos-cta-link">
+        <span>Ver mi trabajo</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
   </div>
 </section>
