@@ -112,152 +112,64 @@ function setupHero(root: HTMLElement) {
 }
 
 function setupGrid(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.portfolio-section');
+  const section = root.querySelector<HTMLElement>('.pf-work');
   if (!section) return;
 
-  const marquee = section.querySelector('.portfolio-marquee');
-  const label = section.querySelector('.portfolio-label');
-  const intro = section.querySelector('.portfolio-intro');
-  const cards = section.querySelectorAll('.portfolio-card');
+  const heading = section.querySelector('.pf-work-heading');
+  const intro = section.querySelector('.pf-work-intro');
+  const items = Array.from(section.querySelectorAll<HTMLElement>('.pf-work-item'));
+  const stage = section.querySelector<HTMLElement>('.pf-work-stage');
+  const screens = Array.from(section.querySelectorAll<HTMLElement>('.pf-work-screen[data-index]'));
+  const names = Array.from(section.querySelectorAll<HTMLElement>('.pf-work-name'));
 
-  gsap.set([marquee, label, intro].filter(Boolean), { opacity: 0 });
-  gsap.set(cards, { opacity: 0, y: 64, rotateX: 10 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  // Entrada del título: sube mientras el viaje del hero termina, sin corte entre las dos
+  gsap.timeline({
+    defaults: { ease: EASE_EXPO },
+    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
     onComplete: () => onComplete?.()
+  })
+    .fromTo(heading, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.1 }, 0)
+    .fromTo(intro, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9 }, 0.12)
+    .fromTo(stage, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 1.2 }, 0.2);
+
+  // Cada proyecto sube al entrar: tipo, nombre, texto y botón, uno tras otro
+  items.forEach((item) => {
+    const parts = item.querySelectorAll('.pf-work-media, .pf-work-type, .pf-work-title, .pf-work-desc, .pf-work-more');
+    gsap.fromTo(parts, { y: 28, autoAlpha: 0 }, {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.8,
+      stagger: 0.07,
+      ease: EASE_SOFT,
+      scrollTrigger: { trigger: item, start: 'top 80%', once: true }
+    });
   });
 
-  if (marquee) {
-    tl.fromTo(
-      marquee,
-      { opacity: 0, y: -28 },
-      { opacity: 1, y: 0, duration: 0.85 },
-      0
-    );
-  }
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: EASE_EXPO },
-      0.12
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7 }, 0.28);
-  }
+  // Escritorio: el proyecto que cruza el centro de la pantalla manda en la ventana
+  let current = 0;
+  let turnTimer = 0;
+  const setActive = (index: number) => {
+    if (index === current) return;
+    current = index;
+    const toggle = (list: HTMLElement[]) => list.forEach((el) => el.classList.toggle('is-active', Number(el.dataset['index']) === index));
+    toggle(items);
+    toggle(screens);
+    toggle(names);
+    if (stage) {
+      stage.classList.add('is-turning');
+      window.clearTimeout(turnTimer);
+      turnTimer = window.setTimeout(() => stage.classList.remove('is-turning'), 450);
+    }
+  };
 
-  if (cards.length) {
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.85,
-        stagger: 0.11,
-        ease: EASE_SOFT
-      },
-      0.4
-    );
-
-    cards.forEach((card, i) => {
-      const media = card.querySelector('.portfolio-card-media');
-      const info = card.querySelector('.portfolio-card-info');
-      const category = card.querySelector('.portfolio-card-category');
-      const title = card.querySelector('.portfolio-card-title');
-      const result = card.querySelector('.portfolio-card-result');
-      const arrow = card.querySelector('.portfolio-card-arrow');
-      const delay = 0.45 + i * 0.11;
-
-      if (media) {
-        gsap.fromTo(
-          media,
-          { scale: 1.2 },
-          {
-            scale: 1,
-            duration: 1.25,
-            ease: EASE_SOFT,
-            delay,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (info) {
-        gsap.fromTo(
-          info,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            delay: delay + 0.12,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (category) {
-        gsap.fromTo(
-          category,
-          { opacity: 0, letterSpacing: '0.22em' },
-          {
-            opacity: 1,
-            letterSpacing: '0.1em',
-            duration: 0.5,
-            delay: delay + 0.16,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (title) {
-        gsap.fromTo(
-          title,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            delay: delay + 0.22,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (result) {
-        gsap.fromTo(
-          result,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: delay + 0.28,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (arrow) {
-        gsap.fromTo(
-          arrow,
-          { opacity: 0, rotate: -28, scale: 0.55 },
-          {
-            opacity: 1,
-            rotate: 0,
-            scale: 1,
-            duration: 0.55,
-            delay: delay + 0.2,
-            ease: 'back.out(1.9)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
+  items.forEach((item, index) => {
+    ScrollTrigger.create({
+      trigger: item,
+      start: 'top 55%',
+      end: 'bottom 55%',
+      onToggle: (self) => { if (self.isActive) setActive(index); }
     });
-  }
+  });
 }
 
 function setupStats(root: HTMLElement, onComplete?: () => void) {

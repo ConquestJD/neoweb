@@ -32,7 +32,6 @@ type PortfolioProject = {
 })
 export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('class.gsap-enabled') gsapEnabled = false;
-  @ViewChild('portfolioGrid') portfolioGrid?: ElementRef<HTMLElement>;
 
   private readonly pageTitle =
     'Portafolio de Proyectos Web en Perú | Casos Reales | NeoWeb';
@@ -122,12 +121,16 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   ctaMagnetActive = false;
   private ctaMagnetRect: DOMRect | null = null;
 
-  marqueeCopies = [
-    'PROYECTOS · CASOS REALES · PERÚ · NEO WEB · ',
-    'PROYECTOS · CASOS REALES · PERÚ · NEO WEB · ',
-    'PROYECTOS · CASOS REALES · PERÚ · NEO WEB · ',
-    'PROYECTOS · CASOS REALES · PERÚ · NEO WEB · '
-  ];
+  // El polvo sigue detrás de los proyectos, más disperso, para que el hero no termine en un corte
+  readonly workDust = Array.from({ length: 34 }, (_, i) => ({
+    shape: ['dot', 'plus', 'ring', 'sq', 'dash'][i % 5],
+    color: ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#ffffff'][(i * 5) % 6],
+    left: Number(((i * 61.8) % 100).toFixed(2)),
+    top: Number(((i * 37.3 + 3) % 100).toFixed(2)),
+    size: 5 + ((i * 7) % 8),
+    rot: (i * 47) % 180,
+    f: (i * 0.61) % 5
+  }));
 
   projects: PortfolioProject[] = [
     {
@@ -336,16 +339,6 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   private sectionObserver?: IntersectionObserver;
   private gridIntroTimeout: ReturnType<typeof setTimeout> | null = null;
   private gsapCleanup: (() => void) | null = null;
-  private portfolioActiveCard: HTMLElement | null = null;
-  private portfolioStepTimer: ReturnType<typeof setInterval> | null = null;
-  private portfolioStepTimeout: ReturnType<typeof setTimeout> | null = null;
-  private readonly portfolioCycles = new WeakMap<HTMLElement, { step: number; maxSteps: number; stepPx: number }>();
-  private readonly portfolioCardEnterHandlers = new WeakMap<HTMLElement, () => void>();
-  private readonly portfolioCardLeaveHandlers = new WeakMap<HTMLElement, () => void>();
-  private readonly portfolioSectionStepPx = 1080;
-  private readonly portfolioStepIntervalMs = 3200;
-  private readonly portfolioStepDurationMs = 1100;
-  private readonly portfolioStepEasing = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
@@ -376,8 +369,6 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    this.setupPortfolioScrollImages();
-
     if (this.prefersReducedMotion()) {
       this.revealAllInstant();
       return;
@@ -402,7 +393,6 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.sectionObserver?.disconnect();
-    this.teardownPortfolioScrollListeners();
 
     if (this.gsapCleanup) {
       this.gsapCleanup();
@@ -448,209 +438,5 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.ctaMagnetX = 0;
     this.ctaMagnetY = 0;
     this.ctaMagnetActive = false;
-  }
-
-  private bindPortfolioCard(card: HTMLElement) {
-    if (this.portfolioCardEnterHandlers.has(card)) {
-      return;
-    }
-
-    const onEnter = () => {
-      if (this.portfolioActiveCard && this.portfolioActiveCard !== card) {
-        this.stopPortfolioScroll(true, this.portfolioActiveCard);
-      }
-
-      this.portfolioActiveCard = card;
-      this.startPortfolioScrollCycle(card);
-    };
-
-    const onLeave = () => {
-      if (this.portfolioActiveCard !== card) {
-        return;
-      }
-
-      this.stopPortfolioScroll(true, card);
-      this.portfolioActiveCard = null;
-    };
-
-    this.portfolioCardEnterHandlers.set(card, onEnter);
-    this.portfolioCardLeaveHandlers.set(card, onLeave);
-    card.addEventListener('mouseenter', onEnter);
-    card.addEventListener('mouseleave', onLeave);
-  }
-
-  private unbindPortfolioCards() {
-    const grid = this.portfolioGrid?.nativeElement;
-    if (!grid) {
-      return;
-    }
-
-    grid.querySelectorAll('.portfolio-card--scroll').forEach((node) => {
-      const card = node as HTMLElement;
-      const onEnter = this.portfolioCardEnterHandlers.get(card);
-      const onLeave = this.portfolioCardLeaveHandlers.get(card);
-
-      if (onEnter) {
-        card.removeEventListener('mouseenter', onEnter);
-      }
-
-      if (onLeave) {
-        card.removeEventListener('mouseleave', onLeave);
-      }
-    });
-  }
-
-  private getPortfolioStepPx(img: HTMLImageElement, media: HTMLElement): number {
-    if (!img.naturalWidth) {
-      return this.portfolioSectionStepPx;
-    }
-
-    return this.portfolioSectionStepPx * (media.clientWidth / img.naturalWidth);
-  }
-
-  private getPortfolioMaxSteps(img: HTMLImageElement, media: HTMLElement, stepPx: number): number {
-    const displayedHeight = (img.naturalHeight / img.naturalWidth) * media.clientWidth;
-    const maxScroll = Math.max(0, displayedHeight - media.clientHeight);
-    if (maxScroll <= 0 || stepPx <= 0) {
-      return 0;
-    }
-
-    return Math.max(1, Math.floor(maxScroll / stepPx));
-  }
-
-  private setPortfolioImageY(img: HTMLImageElement, y: number, animate: boolean) {
-    img.style.transition = animate
-      ? `transform ${this.portfolioStepDurationMs}ms ${this.portfolioStepEasing}`
-      : 'none';
-    img.style.transform = `translate3d(0, ${y}px, 0)`;
-  }
-
-  private startPortfolioScrollCycle(card: HTMLElement) {
-    const img = card.querySelector('.portfolio-card-image--scroll') as HTMLImageElement | null;
-    const media = card.querySelector('.portfolio-card-media') as HTMLElement | null;
-    if (!img || !media) {
-      return;
-    }
-
-    const begin = () => {
-      if (this.portfolioActiveCard !== card) {
-        return;
-      }
-
-      if (!img.naturalWidth) {
-        return;
-      }
-
-      const stepPx = this.getPortfolioStepPx(img, media);
-      const maxSteps = this.getPortfolioMaxSteps(img, media, stepPx);
-      if (maxSteps <= 0) {
-        return;
-      }
-
-      this.stopPortfolioScroll(false, card);
-      card.classList.add('is-scrolling');
-      this.portfolioCycles.set(card, { step: 0, maxSteps, stepPx });
-      this.setPortfolioImageY(img, 0, false);
-
-      const advance = () => {
-        if (this.portfolioActiveCard !== card) {
-          return;
-        }
-
-        const state = this.portfolioCycles.get(card);
-        if (!state) {
-          return;
-        }
-
-        state.step = state.step >= state.maxSteps ? 0 : state.step + 1;
-        this.setPortfolioImageY(img, -state.step * state.stepPx, true);
-      };
-
-      this.portfolioStepTimeout = setTimeout(() => {
-        if (this.portfolioActiveCard !== card) {
-          return;
-        }
-
-        advance();
-        this.portfolioStepTimer = setInterval(advance, this.portfolioStepIntervalMs);
-      }, 700);
-    };
-
-    if (img.complete && img.naturalWidth) {
-      begin();
-    } else {
-      img.addEventListener('load', begin, { once: true });
-    }
-  }
-
-  private stopPortfolioScroll(reset = false, card?: HTMLElement | null) {
-    if (this.portfolioStepTimer) {
-      clearInterval(this.portfolioStepTimer);
-      this.portfolioStepTimer = null;
-    }
-
-    if (this.portfolioStepTimeout) {
-      clearTimeout(this.portfolioStepTimeout);
-      this.portfolioStepTimeout = null;
-    }
-
-    const target = card ?? this.portfolioActiveCard;
-    if (!target) {
-      return;
-    }
-
-    target.classList.remove('is-scrolling');
-
-    if (reset) {
-      const img = target.querySelector('.portfolio-card-image--scroll') as HTMLImageElement | null;
-      const state = this.portfolioCycles.get(target);
-      if (state) {
-        state.step = 0;
-      }
-
-      if (img) {
-        this.setPortfolioImageY(img, 0, true);
-      }
-    }
-  }
-
-  private preloadPortfolioScrollImages() {
-    for (const project of this.projects) {
-      if (!project.scrollUrl) {
-        continue;
-      }
-
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = project.scrollUrl;
-    }
-  }
-
-  private setupPortfolioScrollImages() {
-    const grid = this.portfolioGrid?.nativeElement;
-    if (!grid) {
-      return;
-    }
-
-    const portfolioScrollEnabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    this.preloadPortfolioScrollImages();
-
-    if (!portfolioScrollEnabled) {
-      return;
-    }
-
-    this.ngZone.runOutsideAngular(() => {
-      grid.querySelectorAll('.portfolio-card--scroll').forEach((node) => {
-        this.bindPortfolioCard(node as HTMLElement);
-      });
-    });
-  }
-
-  private teardownPortfolioScrollListeners() {
-    this.stopPortfolioScroll(true);
-    this.portfolioActiveCard = null;
-    this.unbindPortfolioCards();
   }
 }

@@ -122,53 +122,66 @@
   </div>
 </section>
 
-<section
-  id="proyectos"
-  class="portfolio-section"
-  data-section="grid"
-  [class.is-visible]="sectionVisible.grid"
-  [class.is-intro-done]="gridIntroDone">
-  <div class="portfolio-marquee" aria-hidden="true" [class.is-revealed]="sectionVisible.grid">
-    <div class="portfolio-marquee-track">
-      <span *ngFor="let copy of marqueeCopies">{{ copy }}</span>
-    </div>
+<section id="proyectos" class="pf-work" aria-labelledby="pf-work-title">
+  <!-- El mismo polvo del hero sigue en el fondo: la página no corta, el viaje termina aquí -->
+  <div class="pf-work-dust" aria-hidden="true">
+    <span
+      *ngFor="let d of workDust"
+      class="pf-d"
+      [attr.data-shape]="d.shape"
+      [style.left.%]="d.left"
+      [style.top.%]="d.top"
+      [style.--c]="d.color"
+      [style.--size.px]="d.size"
+      [style.--rot.deg]="d.rot"
+      [style.--f]="d.f"><i></i></span>
   </div>
 
-  <div class="portfolio-inner">
-    <div class="portfolio-header">
-      <h2 class="portfolio-label">Proyectos</h2>
-      <div class="portfolio-header-side">
-        <p class="portfolio-intro">
-          {{ projects.length }} casos reales para empresas peruanas: desde sitios institucionales hasta plataformas a medida.
-        </p>
-      </div>
-    </div>
+  <header class="pf-work-head">
+    <h2 id="pf-work-title" class="pf-work-heading">Proyectos</h2>
+    <p class="pf-work-intro">
+      {{ projects.length }} casos reales para negocios del Perú, desde sitios institucionales hasta sistemas a medida.
+    </p>
+  </header>
 
-    <div class="portfolio-grid" #portfolioGrid>
-      <a
-        *ngFor="let project of projects; let i = index"
-        [routerLink]="['/portafolio', project.id]"
-        class="portfolio-card"
-        [class.portfolio-card--scroll]="!!project.scrollUrl"
-        [style.--card-index]="i">
-        <span class="material-icons portfolio-card-arrow">arrow_outward</span>
-        <div class="portfolio-card-media">
-          <img
-            [src]="project.scrollUrl || ('/' + project.imageUrl)"
-            [alt]="project.title + ' - Proyecto Agencia Digital NeoWeb'"
-            class="portfolio-card-image"
-            [class.portfolio-card-image--scroll]="!!project.scrollUrl"
-            [class.portfolio-card-image--static]="!project.scrollUrl"
-            loading="lazy"
-            decoding="async">
-        </div>
-        <div class="portfolio-card-scrim"></div>
-        <div class="portfolio-card-info">
-          <span class="portfolio-card-category">{{ project.results.type }}</span>
-          <h3 class="portfolio-card-title">{{ project.title }}</h3>
-          <p class="portfolio-card-result">{{ project.description }}</p>
-        </div>
-      </a>
+  <div class="pf-work-body">
+    <ul class="pf-work-list">
+      <li *ngFor="let project of projects; let i = index" class="pf-work-item" [attr.data-index]="i" [class.is-active]="i === 0">
+        <a [routerLink]="['/portafolio', project.id]" class="pf-work-link">
+          <span class="pf-work-media" aria-hidden="true">
+            <span class="pf-work-bar"><i class="pf-work-dots"><b></b><b></b><b></b></i><span>{{ project.title }}</span></span>
+            <span class="pf-work-screen" [class.is-crop]="!project.scrollUrl">
+              <img [src]="project.scrollUrl || ('/' + project.imageUrl)" alt="" loading="lazy" decoding="async" />
+            </span>
+          </span>
+          <span class="pf-work-type">{{ project.results.type }}</span>
+          <h3 class="pf-work-title">{{ project.title }}</h3>
+          <p class="pf-work-desc">{{ project.description }}</p>
+          <span class="pf-work-more">Ver el caso <span class="material-icons" aria-hidden="true">arrow_outward</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- En escritorio, una sola ventana fija muestra la web del proyecto que se está leyendo -->
+    <div class="pf-work-stage" aria-hidden="true">
+      <div class="pf-work-window">
+        <span class="pf-work-bar">
+          <i class="pf-work-dots"><b></b><b></b><b></b></i>
+          <span class="pf-work-names">
+            <span *ngFor="let project of projects; let i = index" class="pf-work-name" [attr.data-index]="i" [class.is-active]="i === 0">{{ project.title }}</span>
+          </span>
+        </span>
+        <span class="pf-work-screens">
+          <span
+            *ngFor="let project of projects; let i = index"
+            class="pf-work-screen"
+            [class.is-crop]="!project.scrollUrl"
+            [class.is-active]="i === 0"
+            [attr.data-index]="i">
+            <img [src]="project.scrollUrl || ('/' + project.imageUrl)" alt="" decoding="async" />
+          </span>
+        </span>
+      </div>
     </div>
   </div>
 </section>
