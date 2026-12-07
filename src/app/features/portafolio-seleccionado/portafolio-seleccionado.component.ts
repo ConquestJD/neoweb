@@ -858,6 +858,34 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     ]
   };
 
+  /** Nombre de cada pantalla de la galería, a partir del archivo */
+  private readonly screenNames: Record<string, string> = {
+    'inicio': 'Inicio',
+    'cursos': 'Cursos',
+    'curso-seleccionado': 'Detalle de un curso',
+    'incripcion': 'Inscripción y pago',
+    'especialidades-medicas': 'Especialidades médicas',
+    'sede-cusco': 'Sede Cusco',
+    'sobre-nosotros': 'Sobre nosotros',
+    'educacion-formativa': 'Educación formativa',
+    'infraestructura': 'Infraestructura',
+    'blog': 'Blog institucional',
+    'acerca-de': 'Acerca del proyecto',
+    'articulos': 'Artículos',
+    'paramitas': 'Paramitas',
+    'experiencia': 'La experiencia',
+    'calendarios': 'Calendario de retiros',
+    'sedes': 'Sedes'
+  };
+
+  screenName(src: string): string {
+    const file = src.split('/').pop()?.replace('.webp', '') ?? '';
+    const key = Object.keys(this.screenNames)
+      .sort((a, b) => b.length - a.length)
+      .find(k => file.endsWith(k));
+    return key ? this.screenNames[key] : this.project?.title ?? '';
+  }
+
   get impact(): Array<{ before: string; after: string }> {
     return this.impactRows[this.project?.id ?? ''] ?? [];
   }

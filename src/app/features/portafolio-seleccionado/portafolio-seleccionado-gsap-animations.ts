@@ -265,36 +265,78 @@ function setupBusiness(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupGallery(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('[data-section="gallery"]');
+  const section = root.querySelector<HTMLElement>('[data-section="gallery"]');
   if (!section) return;
 
-  const figures = section.querySelectorAll('.ps-gallery-item');
-  gsap.set(figures, { opacity: 0, y: 48 });
+  const head = section.querySelectorAll('.ps-gal-title, .ps-gal-now');
+  const track = section.querySelector<HTMLElement>('.ps-gal-track');
+  const slides = Array.from(section.querySelectorAll<HTMLElement>('.ps-gal-slide'));
+  const imgs = slides.map((s) => s.querySelector('img')).filter(Boolean) as HTMLElement[];
+  const nameEl = section.querySelector<HTMLElement>('.ps-gal-now-name');
+  const countEl = section.querySelector<HTMLElement>('.ps-gal-now-count');
+  const barFill = section.querySelector<HTMLElement>('.ps-gal-bar-fill');
 
-  const tl = gsap.timeline({
+  gsap.timeline({
     defaults: { ease: EASE },
     scrollTrigger: { trigger: section, start: 'top 72%', once: true },
     onStart: () => onComplete?.()
-  });
+  }).fromTo(head, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
 
-  headerReveal(section, tl);
-  if (figures.length) {
-    tl.to(figures, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: EASE_SOFT }, 0.28);
+  if (!track || slides.length < 2) return;
 
-    figures.forEach((fig, i) => {
-      const img = fig.querySelector('img');
-      if (img) {
-        gsap.fromTo(
-          img,
-          { scale: 1.14 },
-          {
-            scale: 1, duration: 1.2, delay: 0.35 + i * 0.12, ease: EASE_SOFT,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
+  const mm = gsap.matchMedia();
+
+  // Escritorio: la sección queda fija y las pantallas pasan de derecha a izquierda
+  mm.add('(min-width: 969px)', () => {
+    section.classList.add('is-pinned');
+    let active = -1;
+
+    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+
+    const focus = () => {
+      const center = window.innerWidth / 2;
+      let closest = 0;
+      let best = Infinity;
+      slides.forEach((slide, i) => {
+        const r = slide.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - center);
+        const t = Math.min(1, d / (window.innerWidth * 0.6));
+        gsap.set(imgs[i], { scale: 1 - t * 0.18, opacity: 1 - t * 0.55 });
+        if (d < best) { best = d; closest = i; }
+      });
+      if (closest !== active) {
+        active = closest;
+        if (nameEl) nameEl.textContent = slides[closest].dataset['name'] ?? '';
+        if (countEl) countEl.textContent = `${closest + 1} de ${slides.length}`;
+      }
+    };
+
+    gsap.to(track, {
+      x: () => -distance(),
+      ease: 'none',
+      // El foco se calcula en cada tick del tween (no del scroll) para seguir el suavizado del scrub
+      onUpdate: focus,
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (barFill) gsap.set(barFill, { scaleX: self.progress });
+        },
+        onRefresh: focus
       }
     });
-  }
+
+    focus();
+
+    return () => {
+      section.classList.remove('is-pinned');
+      gsap.set(imgs, { clearProps: 'transform,opacity' });
+    };
+  });
 }
 
 function setupStack(root: HTMLElement, onComplete?: () => void) {

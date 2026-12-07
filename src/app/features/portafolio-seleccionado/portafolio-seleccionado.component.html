@@ -158,23 +158,38 @@
     </div>
   </section>
 
-  <!-- Galería -->
+  <!-- Galería: recorrido horizontal por las pantallas -->
   <section
     *ngIf="getProjectImages().length > 1"
-    class="ps-section ps-section-muted"
+    class="ps-gal"
     data-section="gallery"
-    [class.is-visible]="sectionVisible['gallery']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Galería</h2>
-        <p class="ps-intro">Capturas reales del proyecto en producción.</p>
+    [style.--hero-color]="getHeroColor()"
+    aria-labelledby="ps-gal-title">
+    <div class="ps-gal-stage">
+      <div class="ps-gal-head">
+        <h2 id="ps-gal-title" class="ps-gal-title">Galería</h2>
+        <p class="ps-gal-now">
+          <span class="ps-gal-now-name">{{ screenName(getProjectImages()[0]) }}</span>
+          <span class="ps-gal-now-count">1 de {{ getProjectImages().length }}</span>
+        </p>
       </div>
 
-      <div class="ps-gallery">
-        <figure *ngFor="let img of getProjectImages(); let i = index" class="ps-gallery-item" [style.--item-index]="i">
-          <img [src]="'/' + img" [alt]="project.title + ' captura ' + (i + 1)" loading="lazy">
-        </figure>
-      </div>
+      <ul class="ps-gal-track">
+        <li *ngFor="let img of getProjectImages(); let i = index" class="ps-gal-slide" [attr.data-name]="screenName(img)">
+          <figure class="ps-gal-figure">
+            <img
+              [src]="'/' + img"
+              [alt]="project.title + ': ' + screenName(img)"
+              width="880"
+              height="586"
+              [attr.loading]="i < 2 ? 'eager' : 'lazy'"
+              decoding="async">
+            <figcaption class="ps-gal-cap">{{ screenName(img) }}</figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <div class="ps-gal-bar" aria-hidden="true"><span class="ps-gal-bar-fill"></span></div>
     </div>
   </section>
 

@@ -835,6 +835,166 @@
   .ps-cap-shot img { transition: none; }
 }
 
+/* ----- Galería ----- */
+.ps-gal {
+  background: var(--hero-color, #17171b);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.ps-gal-stage {
+  display: flex;
+  flex-direction: column;
+  padding: 140px 0 72px;
+}
+
+.ps-gal-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1376px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.ps-gal-title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.ps-gal-now {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--sans);
+  text-align: right;
+}
+
+.ps-gal-now-name {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.ps-gal-now-count {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* Sin script (y en móvil) es un carrusel nativo con desplazamiento lateral */
+.ps-gal-track {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0 32px;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ps-gal-track::-webkit-scrollbar { display: none; }
+
+.ps-gal-slide {
+  flex: 0 0 min(72vw, 1080px);
+  scroll-snap-align: center;
+}
+
+.ps-gal-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ps-gal-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 64vh;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ps-gal-cap {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.ps-gal-bar {
+  display: none;
+  max-width: 1312px;
+  width: calc(100% - 64px);
+  height: 4px;
+  margin: 40px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.ps-gal-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Escritorio con animación: la sección se fija y la galería avanza con el scroll */
+.ps-gal.is-pinned .ps-gal-stage {
+  height: 100svh;
+  min-height: 640px;
+  padding: 120px 0 48px;
+}
+
+.ps-gal.is-pinned .ps-gal-track {
+  flex: 1;
+  align-items: center;
+  overflow: visible;
+  scroll-snap-type: none;
+  margin-top: 24px;
+  padding-right: calc((100vw - min(72vw, 1080px)) / 2);
+  padding-left: calc((100vw - min(72vw, 1080px)) / 2);
+  gap: 6vw;
+  will-change: transform;
+}
+
+.ps-gal.is-pinned .ps-gal-cap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ps-gal.is-pinned .ps-gal-bar { display: block; }
+
+@media (max-width: 968px) {
+  .ps-gal-stage { padding: 112px 0 96px; }
+  .ps-gal-head { padding: 0 20px; }
+  .ps-gal-track { padding: 0 20px; gap: 16px; margin-top: 40px; }
+  .ps-gal-slide { flex-basis: 86vw; }
+}
+
+@media (max-width: 640px) {
+  .ps-gal-now { display: none; }
+}
+
 /* ----- Secciones ----- */
 .ps-section {
   padding: 96px 0;
