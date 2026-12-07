@@ -122,20 +122,24 @@
                 <tr>
                   <th scope="col" class="svc-pl-th-label"><span class="sr-only">Detalle</span></th>
                   <th *ngFor="let plan of s.plans; let c = index" scope="col" class="svc-pl-th" [class.is-featured]="c === 1" [attr.data-col]="c">
-                    <span class="svc-pl-th-name">{{ compareHeader(c) }}</span>
+                    <span class="svc-pl-th-name">{{ compareHeader(c) }}<span *ngIf="plan.featured" class="svc-pl-th-tag">Más elegido</span></span>
                     <span class="svc-pl-th-price">{{ plan.price }}</span>
                   </th>
                 </tr>
               </thead>
-              <tbody>
-                <tr *ngFor="let row of compareRows; let r = index" [class.is-lead]="r === 0">
+              <tbody *ngFor="let group of compareGroups; let g = index" class="svc-pl-group">
+                <tr class="svc-pl-group-row">
+                  <th scope="rowgroup" class="svc-pl-group-title">{{ group.title }}</th>
+                  <td *ngFor="let plan of s.plans; let c = index" [class.is-featured]="c === 1" [attr.data-col]="c" aria-hidden="true"></td>
+                </tr>
+                <tr *ngFor="let row of group.rows; let r = index" class="svc-pl-row" [class.is-lead]="g === 0 && r === 0">
                   <th scope="row">{{ row.label }}</th>
                   <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1" [attr.data-col]="c">
                     <ng-container *ngIf="compareCell(cell) as v">
                       <span class="svc-pl-cell" [attr.data-kind]="v.kind">
-                        <svg *ngIf="v.kind === 'yes'" class="svc-pl-mark" viewBox="0 0 16 16" role="img" aria-label="Sí"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        <svg *ngIf="v.kind === 'no'" class="svc-pl-mark" viewBox="0 0 16 16" role="img" aria-label="No"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                        <span *ngIf="v.text">{{ v.text }}</span>
+                        <svg *ngIf="v.kind === 'yes'" class="svc-pl-mark" viewBox="0 0 16 16" role="img" aria-label="Sí"><path d="m3 8.5 3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span *ngIf="v.kind === 'no'" class="svc-pl-dash" role="img" aria-label="No"></span>
+                        <span *ngIf="v.text" class="svc-pl-cell-text">{{ v.text }}</span>
                       </span>
                     </ng-container>
                   </td>

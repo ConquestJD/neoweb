@@ -798,10 +798,14 @@
   color: #3f3f46;
 }
 
+/* La tabla va sobre el fondo de la página: sin caja gris ni líneas.
+   Las filas se separan con un paso de tono y el plan más elegido es una franja de su color. */
 .svc-pl-compare-box {
-  padding: 8px;
-  border-radius: 24px;
-  background: #f4f4f5;
+  --band: color-mix(in srgb, var(--ground, #0c2235) 8%, #ffffff);
+  --band: oklch(from var(--ground, #0c2235) 0.965 calc(c * 0.35 + 0.008) h);
+  --band-strong: color-mix(in srgb, var(--ground, #0c2235) 13%, #ffffff);
+  --band-strong: oklch(from var(--ground, #0c2235) 0.935 calc(c * 0.45 + 0.01) h);
+  --zebra: #f4f4f5;
 }
 
 .svc-pl-table {
@@ -809,151 +813,170 @@
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
 .svc-pl-table th,
 .svc-pl-table td {
-  padding: 16px 22px;
+  padding: 16px 24px;
   text-align: left;
   vertical-align: middle;
 }
 
-/* Cabecera fija mientras bajas: nombre y precio de cada plan */
+/* Cabecera fija: nombre y precio de cada plan */
 .svc-pl-table thead th {
   position: sticky;
   top: 0;
   z-index: 2;
-  padding-top: 22px;
-  padding-bottom: 18px;
-  background: #f4f4f5;
-  box-shadow: inset 0 -1px 0 #e4e4e7;
+  padding-top: 24px;
+  padding-bottom: 20px;
+  background: #ffffff;
+  vertical-align: bottom;
 }
 
 .svc-pl-th-label {
-  width: 28%;
+  width: 30%;
 }
 
 .svc-pl-th-name {
-  display: block;
-  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.svc-pl-th-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ground, #0c2235);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
 .svc-pl-th-price {
   display: block;
-  margin-top: 2px;
-  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  margin-top: 6px;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
-}
-
-.svc-pl-table tbody th {
-  font-weight: 500;
-  color: #52525b;
-}
-
-.svc-pl-table tbody tr + tr > * {
-  box-shadow: inset 0 1px 0 #e4e4e7;
-}
-
-/* La fila de lo que te llevas va más grande */
-.svc-pl-table tbody tr.is-lead > * {
-  padding-top: 22px;
-  padding-bottom: 22px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: #0b0b0d;
-}
-
-/* Al pasar el mouse se marca la fila entera */
-.svc-pl-table tbody tr {
-  transition: background-color 0.2s ease;
-}
-
-.svc-pl-table tbody tr:hover > :not(.is-featured) {
-  background: #e9e9ec;
-}
-
-.svc-pl-table tbody tr:hover > th:first-child {
-  border-radius: 12px 0 0 12px;
-}
-
-/* La columna del más elegido, un bloque con el color del servicio */
-.svc-pl-table .is-featured {
-  background: var(--ground, #0c2235);
-  color: #ffffff;
 }
 
 .svc-pl-table thead th.is-featured {
   background: var(--ground, #0c2235);
-  border-radius: 16px 16px 0 0;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.svc-pl-table tbody tr + tr > .is-featured {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.svc-pl-table tbody tr.is-lead > .is-featured {
   color: #ffffff;
+  border-radius: 20px 20px 0 0;
 }
 
-.svc-pl-table tbody tr:hover > .is-featured {
-  background: color-mix(in srgb, var(--ground, #0c2235) 88%, #ffffff);
+/* Título de cada bloque */
+.svc-pl-group-row > * {
+  padding-top: 48px;
+  padding-bottom: 14px;
 }
 
-.svc-pl-table tfoot td {
-  padding-top: 20px;
-  padding-bottom: 20px;
+.svc-pl-group:first-of-type .svc-pl-group-row > * {
+  padding-top: 28px;
+}
+
+.svc-pl-group-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0b0b0d;
+}
+
+/* Filas: una sí y una no con un tono, de borde redondeado */
+.svc-pl-row > th {
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.svc-pl-row > td {
+  color: #0b0b0d;
+}
+
+.svc-pl-group .svc-pl-row:nth-child(even) > * {
+  background: var(--zebra);
+}
+
+.svc-pl-row > :first-child {
+  border-radius: 14px 0 0 14px;
+}
+
+.svc-pl-row > :last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+/* La franja del plan más elegido corre de arriba a abajo */
+.svc-pl-table tbody .is-featured,
+.svc-pl-table tfoot .is-featured {
+  background: var(--band);
+}
+
+.svc-pl-group .svc-pl-row:nth-child(even) > .is-featured {
+  background: var(--band-strong);
 }
 
 .svc-pl-table tfoot td.is-featured {
-  border-radius: 0 0 16px 16px;
+  border-radius: 0 0 20px 20px;
+}
+
+/* La primera fila (lo que te llevas) va más grande */
+.svc-pl-row.is-lead > * {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0b0b0d;
+}
+
+/* Al pasar el mouse se marca la fila entera */
+.svc-pl-row > * {
+  transition: background-color 0.2s ease;
+}
+
+.svc-pl-row:hover > * {
+  background: #ebebed;
+}
+
+.svc-pl-row:hover > .is-featured {
+  background: oklch(from var(--ground, #0c2235) 0.9 calc(c * 0.5 + 0.014) h);
 }
 
 .svc-pl-cell {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
 }
 
 .svc-pl-mark {
   flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  padding: 3px;
-  border-radius: 999px;
-}
-
-.svc-pl-cell[data-kind='yes'] .svc-pl-mark {
-  background: var(--ground, #0c2235);
-  color: #ffffff;
-}
-
-.svc-pl-cell[data-kind='no'] {
-  color: #71717a;
-}
-
-.svc-pl-cell[data-kind='no'] .svc-pl-mark {
-  background: #e4e4e7;
-  color: #71717a;
-}
-
-.is-featured .svc-pl-cell[data-kind='yes'] .svc-pl-mark {
-  background: #ffffff;
+  width: 20px;
+  height: 20px;
   color: var(--ground, #0c2235);
 }
 
-.is-featured .svc-pl-cell[data-kind='no'] {
-  color: rgba(255, 255, 255, 0.6);
+.svc-pl-dash {
+  flex-shrink: 0;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: #a1a1aa;
 }
 
-.is-featured .svc-pl-cell[data-kind='no'] .svc-pl-mark {
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.7);
+.svc-pl-cell[data-kind='no'] .svc-pl-cell-text {
+  color: #71717a;
+}
+
+.svc-pl-table tfoot td {
+  padding-top: 28px;
+  padding-bottom: 24px;
 }
 
 /* Botón al pie de cada columna */
@@ -987,8 +1010,8 @@
 }
 
 .is-featured .svc-pl-table-cta {
-  background: #ffffff;
-  color: #0b0b0d;
+  background: var(--ground, #0c2235);
+  color: #ffffff;
 }
 
 .svc-pl-table-cta:focus-visible,
@@ -1069,12 +1092,25 @@
   }
 
   .svc-pl-th-label {
-    width: 44%;
+    width: 46%;
   }
 
   .svc-pl-table th,
   .svc-pl-table td {
     padding: 14px 14px;
+    font-size: 0.9375rem;
+  }
+
+  .svc-pl-group-row > * {
+    padding-top: 32px;
+  }
+
+  .svc-pl-group-title {
+    font-size: 1.125rem;
+  }
+
+  .svc-pl-row.is-lead > * {
+    font-size: 1rem;
   }
 
   .svc-pl-table thead th {

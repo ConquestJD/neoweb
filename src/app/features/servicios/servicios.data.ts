@@ -975,9 +975,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "label": "¿Pagas por usuario?",
-        "start": "No",
-        "pro": "No",
-        "premium": "No"
+        "start": "Sin costo extra",
+        "pro": "Sin costo extra",
+        "premium": "Sin costo extra"
       },
       {
         "label": "¿El equipo registra el trabajo del día?",

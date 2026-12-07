@@ -16,7 +16,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
-import { getServicioBySlug, ServicioConfig } from './servicios.data';
+import { getServicioBySlug, ServicioConfig, ServicioPlanComparisonRow } from './servicios.data';
 import { initServicioGsapAnimations } from './servicio-gsap-animations';
 
 /**
@@ -610,6 +610,53 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   /** El precio ya va en la cabecera, así que su fila sobra */
   get compareRows() {
     return (this.service?.plansComparison ?? []).filter(row => !/^precio/i.test(row.label.trim()));
+  }
+
+  /* La comparación, ordenada por tema para leerla en bloques */
+  private readonly compareGroupLabels: Record<string, { title: string; labels: string[] }[]> = {
+    'pagina-web': [
+      { title: 'Lo que recibes', labels: ['Qué te entrego', 'Para qué sirve', '¿Hay menú para cambiar de página?', '¿Un servicio puede tener su propia página?', '¿Tú editas la web solo?'] },
+      { title: 'Dominio, correos y Google', labels: ['Dominio, hosting y SSL', 'Correos con tu dominio', 'Aparecer en Google', '¿Ves cuánta gente entra?'] },
+      { title: 'Uso y plazo', labels: ['¿Sirve para un anuncio?', 'Cuándo está lista'] }
+    ],
+    'rediseno-paginas-web': [
+      { title: 'El trabajo', labels: ['Qué te entrego', 'Para qué sirve', '¿Se conservan tus páginas?', '¿Cambio qué ven primero?', '¿La armo de nuevo?', '¿Paso textos y fotos a código nuevo?'] },
+      { title: 'Hosting, correos y Google', labels: ['Hosting y SSL', '¿Sigues apareciendo en Google?', 'Correos con tu dominio', '¿Ves cuánta gente entra?'] },
+      { title: 'Antes de elegir', labels: ['Si no tienes web'] }
+    ],
+    'digitalizacion-procesos': [
+      { title: 'El sistema', labels: ['Qué te entrego', 'Para qué sirve', '¿El equipo registra el trabajo del día?', '¿Pueden buscarlo después?', '¿Hay ingresos y gastos?', '¿Tú ves un reporte de ingresos y gastos?'] },
+      { title: 'Crecer', labels: ['¿Otra sede?', '¿Otro módulo?', '¿Los datos van a otro programa?'] },
+      { title: 'Costos y propiedad', labels: ['Servidor', '¿Pagas por usuario?'] }
+    ]
+  };
+
+  private compareGroupsCache?: { service: ServicioConfig | null | undefined; groups: { title: string; rows: ServicioPlanComparisonRow[] }[] };
+
+  /** Se calcula una vez por servicio, para que la tabla no se vuelva a dibujar en cada ciclo */
+  get compareGroups(): { title: string; rows: ServicioPlanComparisonRow[] }[] {
+    const cache = this.compareGroupsCache;
+    if (cache && cache.service === this.service) return cache.groups;
+    const groups = this.buildCompareGroups();
+    this.compareGroupsCache = { service: this.service, groups };
+    return groups;
+  }
+
+  private buildCompareGroups(): { title: string; rows: ServicioPlanComparisonRow[] }[] {
+    const rows = this.compareRows;
+    const plan = this.compareGroupLabels[this.service?.slug ?? ''];
+    if (!plan) return [{ title: 'Detalles', rows }];
+    const used = new Set<ServicioPlanComparisonRow>();
+    const groups = plan.map(group => {
+      const picked = group.labels
+        .map(label => rows.find(row => row.label === label))
+        .filter((row): row is ServicioPlanComparisonRow => !!row);
+      picked.forEach(row => used.add(row));
+      return { title: group.title, rows: picked };
+    });
+    const rest = rows.filter(row => !used.has(row));
+    if (rest.length) groups[groups.length - 1].rows.push(...rest);
+    return groups.filter(group => group.rows.length);
   }
 
   compareHeader(index: number): string {
