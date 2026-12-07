@@ -818,10 +818,48 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
   }
 
-  /** "+100%" -> "100", "15+" -> "15": las cifras que la animación cuenta desde cero; el resto queda como texto */
-  countTarget(value: string): string | null {
-    const match = value.match(/^\+?(\d+)(%|\+)?$/);
-    return match ? match[1] : null;
+  /** Impacto: cómo trabajaba cada cliente antes y cómo trabaja ahora */
+  private readonly impactRows: Record<string, Array<{ before: string; after: string }>> = {
+    'liceum': [
+      { before: 'Sus cursos solo se difundían por redes sociales.', after: 'Un catálogo propio con fechas, sedes y detalle de cada curso.' },
+      { before: 'Cada inscripción se coordinaba por mensaje y transferencia.', after: 'Inscripción y pago con tarjeta en línea, en un solo paso.' },
+      { before: 'Los alumnos llegaban sobre todo de Cusco.', after: 'También se inscriben alumnos de El Salvador y Bolivia.' },
+      { before: 'Los registros de alumnos se llevaban a mano.', after: 'Un panel para gestionar cursos, alumnos y pagos.' }
+    ],
+    'omed': [
+      { before: 'Una presencia digital que se veía desactualizada.', after: 'Una web moderna con sus especialidades y sedes.' },
+      { before: 'Era difícil encontrarla en Google.', after: 'Optimizada para aparecer en búsquedas de Cusco y Tacna.' },
+      { before: 'Los pacientes llamaban para pedir información básica.', after: 'Especialidades, sedes y contacto a la vista desde el celular.' }
+    ],
+    'omed-financial': [
+      { before: 'Cada sede llevaba sus registros por separado.', after: 'Un solo sistema para las sedes de Cusco y Tacna.' },
+      { before: 'Los reportes se armaban a mano cada mes.', after: 'Reportes automáticos y un panel con datos al día.' },
+      { before: 'Lo financiero, lo médico y lo operativo no se cruzaban.', after: 'Módulos conectados entre sí, con acceso por usuario.' }
+    ],
+    'sml-web': [
+      { before: 'Su propuesta educativa no tenía dónde mostrarse.', after: 'Una web institucional con cada nivel explicado.' },
+      { before: 'La admisión se atendía solo en persona.', after: 'La admisión 2026 visible desde la página de inicio.' },
+      { before: 'Las noticias del colegio vivían solo en redes.', after: 'Un blog institucional propio.' }
+    ],
+    'sml-portal': [
+      { before: 'Notas y asistencia se comunicaban por canales informales.', after: 'Notas, asistencia y cursos en un portal privado.' },
+      { before: 'Los avisos a padres se perdían en grupos de chat.', after: 'Comunicación directa entre profesores y padres.' },
+      { before: 'Todos veían la misma información, o ninguna.', after: 'Cada alumno, padre y profesor entra con su propio acceso.' }
+    ],
+    'hombre-universal': [
+      { before: 'Los escritos no tenían un lugar propio.', after: 'Una publicación digital con identidad editorial.' },
+      { before: 'Artículos, ensayos y libretos sin orden.', after: 'Secciones claras por formato y por tema.' },
+      { before: 'Ningún contacto directo con los lectores.', after: 'Acceso para lectores registrados.' }
+    ],
+    'yachaytambo': [
+      { before: 'No tenía presencia en internet.', after: 'Su propia web en yachaytambo.pe.' },
+      { before: 'Cada retiro se explicaba por mensaje, uno por uno.', after: 'Los retiros de sus dos sedes en un solo lugar.' },
+      { before: 'Fechas y tarifas se enviaban cuando alguien preguntaba.', after: 'Calendario y tarifas publicados, con botón para reservar.' }
+    ]
+  };
+
+  get impact(): Array<{ before: string; after: string }> {
+    return this.impactRows[this.project?.id ?? ''] ?? [];
   }
 
   getHeroColor(): string {

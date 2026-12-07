@@ -108,36 +108,26 @@
     </div>
   </section>
 
-  <!-- Impacto -->
-  <section class="ps-imp" data-section="impact" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-imp-title">
+  <!-- Impacto: antes y ahora -->
+  <section *ngIf="impact.length" class="ps-imp" data-section="impact" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-imp-title">
     <div class="ps-imp-inner">
       <div class="ps-imp-head">
         <h2 id="ps-imp-title" class="ps-imp-title">Impacto</h2>
-        <p class="ps-imp-intro">Lo que hoy tiene {{ project.title }} y antes no tenía.</p>
+        <p class="ps-imp-intro">Cómo trabajaba {{ project.title }} antes del proyecto y cómo trabaja ahora.</p>
       </div>
 
-      <ul class="ps-imp-grid">
-        <li
-          *ngFor="let metric of project.results.metrics; let i = index"
-          class="ps-imp-tile"
-          [class.is-lead]="i === 0"
-          [class.is-ink]="i === 2"
-          [class.is-wide]="i === 3">
-          <span class="material-icons ps-imp-icon" aria-hidden="true">{{ metric.icon }}</span>
-          <div class="ps-imp-copy">
-            <strong
-              class="ps-imp-value"
-              [class.is-long]="metric.value.length > 12"
-              [attr.data-count]="countTarget(metric.value)">{{ metric.value }}</strong>
-            <span class="ps-imp-label">{{ metric.label }}</span>
-          </div>
-          <img
-            *ngIf="i === 0"
-            class="ps-imp-shot"
-            [src]="'/' + heroShot.src"
-            alt=""
-            loading="lazy"
-            decoding="async">
+      <div class="ps-imp-cols" aria-hidden="true">
+        <span>Antes</span>
+        <span>Ahora</span>
+      </div>
+
+      <ul class="ps-imp-rows">
+        <li *ngFor="let row of impact" class="ps-imp-row">
+          <p class="ps-imp-before"><span class="ps-imp-sr">Antes: </span>{{ row.before }}</p>
+          <span class="ps-imp-arrow" aria-hidden="true">
+            <span class="material-icons">arrow_forward</span>
+          </span>
+          <p class="ps-imp-after"><span class="ps-imp-sr">Ahora: </span>{{ row.after }}</p>
         </li>
       </ul>
     </div>

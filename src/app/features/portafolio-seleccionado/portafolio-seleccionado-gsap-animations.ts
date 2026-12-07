@@ -133,10 +133,8 @@ function setupImpact(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="impact"]');
   if (!section) return;
 
-  const head = section.querySelectorAll('.ps-imp-title, .ps-imp-intro');
-  const tiles = section.querySelectorAll('.ps-imp-tile');
-  const shot = section.querySelector('.ps-imp-shot');
-  const counters = section.querySelectorAll<HTMLElement>('.ps-imp-value[data-count]');
+  const head = section.querySelectorAll('.ps-imp-title, .ps-imp-intro, .ps-imp-cols');
+  const rows = section.querySelectorAll('.ps-imp-row');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
@@ -145,30 +143,23 @@ function setupImpact(root: HTMLElement, onComplete?: () => void) {
   });
 
   if (head.length) tl.fromTo(head, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
-  if (tiles.length) {
-    tl.fromTo(
-      tiles,
-      { opacity: 0, y: 56 },
-      { opacity: 1, y: 0, duration: 1, ease: EASE_EXPO, stagger: 0.1, clearProps: 'transform' },
-      0.15
-    );
-  }
-  if (shot) tl.fromTo(shot, { yPercent: 60 }, { yPercent: 0, duration: 1.4, ease: EASE_EXPO, clearProps: 'transform' }, 0.45);
 
-  // Las cifras cuentan desde cero; el prefijo y sufijo (+, %) se mantienen
-  counters.forEach((el) => {
-    const target = Number(el.dataset['count']);
-    const original = el.textContent ?? '';
-    const [prefix, suffix] = original.split(String(target));
-    const state = { n: 0 };
-    tl.call(() => { el.textContent = `${prefix}0${suffix}`; }, [], 0);
-    tl.to(state, {
-      n: target,
-      duration: 1.6,
-      ease: 'power2.out',
-      onUpdate: () => { el.textContent = `${prefix}${Math.round(state.n)}${suffix}`; },
-      onComplete: () => { el.textContent = original; }
-    }, 0.35);
+  // Cada fila: primero el antes, luego el ahora se abre de izquierda a derecha
+  rows.forEach((row, i) => {
+    const before = row.querySelector('.ps-imp-before');
+    const after = row.querySelector('.ps-imp-after');
+    const arrow = row.querySelector('.ps-imp-arrow');
+    const at = 0.25 + i * 0.14;
+    if (before) tl.fromTo(before, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform' }, at);
+    if (after) {
+      tl.fromTo(
+        after,
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: EASE_EXPO, clearProps: 'clipPath' },
+        at + 0.2
+      );
+    }
+    if (arrow) tl.fromTo(arrow, { opacity: 0 }, { opacity: 1, duration: 0.5 }, at + 0.3);
   });
 }
 
