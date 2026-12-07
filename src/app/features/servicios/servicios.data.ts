@@ -442,7 +442,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "titleHighlight": "fácil de elegir",
       "description": "Tres trabajos. Actualiza: misma web, cara nueva. Evoluciona: además cambio qué ven primero para que te escriban. Transforma: la armo de nuevo y conservo tu dirección. Si no tienes web, eso es Páginas web."
     },
-    "plansSubtitle": "Actualiza es si te da vergüenza mandar el link. Evoluciona es si se ve, pero nadie llama. Transforma es si la web actual ya no se puede tocar. El nombre de tu web va 6 meses en todos.",
+    "plansSubtitle": "Actualiza es si te da vergüenza mandar el link. Evoluciona es si se ve, pero nadie llama. Transforma es si la web actual ya no se puede tocar. En todos van el hosting y el SSL por 1 año.",
     "includesSection": {
       "badgeIcon": "check_circle",
       "badgeText": "Qué recibes",
@@ -469,7 +469,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "language",
         "title": "En los tres planes",
-        "description": "Este servicio es si ya tienes un sitio. Se ve en el celular. Conservas tu dirección si la tienes. Nombre de tu web 6 meses."
+        "description": "Este servicio es si ya tienes un sitio. Se ve en el celular. Conservas tu dirección si la tienes. Hosting y SSL por 1 año."
       }
     ],
     "showBenefitsSection": false,
@@ -509,7 +509,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "language",
         "title": "En los tres planes",
-        "description": "Este servicio es si ya tienes un sitio. Se ve en el celular. Conservas tu dirección si la tienes. Nombre de tu web 6 meses."
+        "description": "Este servicio es si ya tienes un sitio. Se ve en el celular. Conservas tu dirección si la tienes. Hosting y SSL por 1 año."
       }
     ],
     "methodology": [
@@ -589,7 +589,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Colores, tipografía y fotos alineadas a tu negocio",
           "Se ve bien en el celular",
           "Conservas tu dirección si ya la tienes (tunegocio.pe)",
-          "Nombre de tu web y alojamiento 6 meses",
+          "Hosting y SSL por 1 año",
           "Lista en aproximadamente 1 semana"
         ],
         "note": "Si nadie te escribe, o las páginas están mal armadas, el plan es Evoluciona. Si está en Wix o WordPress y ya no se deja tocar, Transforma."
@@ -608,7 +608,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Botón de WhatsApp o formulario a la vista",
           "Servicios y textos más claros, sin páginas de más",
           "Se ve bien en el celular",
-          "Nombre de tu web y alojamiento 6 meses",
+          "Hosting y SSL por 1 año",
           "Lista en 1 a 2 semanas"
         ],
         "note": "Si el código o la plantilla no se puede salvar, el plan es Transforma. Si no tienes web todavía, elige Páginas web."
@@ -626,7 +626,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Paso los textos y fotos que sirven",
           "Conservas tunegocio.pe (o el nombre que ya usas)",
           "Ves cuánta gente entra a tu web",
-          "Nombre de tu web y alojamiento 6 meses",
+          "Hosting y SSL por 1 año",
           "Lista en 2 a 3 semanas"
         ],
         "note": "Este plan es porque ya tienes sitio. Si partes de cero, elige Páginas web (Landing, Sitio o Sitio Pro)."
@@ -637,7 +637,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Este servicio es si ya tienes un sitio",
       "Se ve bien en el celular",
       "Conservas tu dirección si ya la tienes",
-      "Nombre de tu web y alojamiento 6 meses"
+      "Hosting y SSL por 1 año",
+      "No pierdes lo que ya tienes en Google (Evoluciona y Transforma)",
+      "Pagas en 2 partes: 50% al empezar y 50% antes de publicar"
     ],
     "plansBenefitsTitle": "Esto se cotiza aparte",
     "plansBenefits": [
@@ -646,7 +648,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Si no tienes web: eso es el servicio Páginas web, no rediseño"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
+    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, hosting y dominio cuestan S/ 450 al año. El mantenimiento mensual es opcional, desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Actualiza",
       "pro": "Evoluciona",
@@ -689,6 +691,24 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "start": "No hace falta",
         "pro": "No hace falta",
         "premium": "Sí"
+      },
+      {
+        "label": "Hosting y SSL",
+        "start": "1 año incluido",
+        "pro": "1 año incluido",
+        "premium": "1 año incluido"
+      },
+      {
+        "label": "¿Sigues apareciendo en Google?",
+        "start": "Sí, no cambian tus páginas",
+        "pro": "Sí, con redirecciones",
+        "premium": "Sí, con redirecciones"
+      },
+      {
+        "label": "Correos con tu dominio",
+        "start": false,
+        "pro": "3 correos",
+        "premium": "5 correos"
       },
       {
         "label": "¿Ves cuánta gente entra?",
@@ -912,6 +932,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     ],
     "plansHighlightsTitle": "En las tres fases va incluido",
     "plansHighlights": [
+      "Sin pago por usuario: entra todo tu equipo",
+      "Servidor incluido el primer año",
+      "El sistema y los datos son tuyos",
       "Sistema interno, no una web pública",
       "El equipo entra con usuario",
       "Hecho para tu negocio, no un programa genérico",
@@ -921,10 +944,10 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "plansBenefits": [
       "Una segunda extra en Amplía (la primera se acuerda al cotizar)",
       "Una web para que te encuentren: eso es Páginas web",
-      "El servidor del sistema después de la entrega: se cotiza según uso"
+      "Más de una extra en Amplía, o funciones que no estén en la fase"
     ],
     "plansGuaranteeLabel": "Después de entregarlo",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
+    "plansGuarantee": "Los primeros 60 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra. Desde el segundo año, el servidor cuesta S/ 900 al año. El mantenimiento mensual es opcional, desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Diario",
       "pro": "Control",
@@ -943,6 +966,18 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "start": "Sistema del día a día",
         "pro": "Día a día + ingresos y gastos",
         "premium": "Eso + una extra"
+      },
+      {
+        "label": "Servidor",
+        "start": "1 año incluido",
+        "pro": "1 año incluido",
+        "premium": "1 año incluido"
+      },
+      {
+        "label": "¿Pagas por usuario?",
+        "start": "No",
+        "pro": "No",
+        "premium": "No"
       },
       {
         "label": "¿El equipo registra el trabajo del día?",

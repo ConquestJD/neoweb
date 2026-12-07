@@ -443,18 +443,18 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       ]
     },
     'rediseno-paginas-web': {
-      intro: 'Elige según lo que le pasa hoy a tu web. En los tres conservas tu dirección y el alojamiento va por 6 meses.',
+      intro: 'Precio final. En los tres conservas tu dirección y van el hosting y el SSL por 1 año. Pagas en 2 partes, 50% al empezar y 50% antes de publicar.',
       plans: [
-        { forWho: 'Verse profesional', deliver: 'Tu misma web, con cara nueva', items: ['Colores, letras y fotos nuevas', 'Se lee bien en el celular', 'Conservas páginas y textos'], time: 'Lista en 1 semana' },
-        { forWho: 'Que te escriban', deliver: 'Cara nueva y un camino más claro', items: ['Todo lo de Actualiza', 'Cambio qué ven primero', 'Botón para escribirte a la vista'], time: 'Lista en 1 a 2 semanas' },
-        { forWho: 'Cuando la actual ya no sirve', deliver: 'Tu web hecha de nuevo', items: ['Programada desde cero', 'Paso los textos y fotos que sirven', 'Conservas tu dirección'], time: 'Lista en 2 a 3 semanas' }
+        { forWho: 'Verse profesional', deliver: 'Tu misma web, con cara nueva', items: ['Colores, letras y fotos nuevas', 'Se lee bien en el celular', 'Hosting y SSL por 1 año'], time: 'Lista en 1 semana' },
+        { forWho: 'Que te escriban', deliver: 'Cara nueva y un camino más claro', items: ['Cambio qué ven primero y el botón para escribirte', 'No pierdes lo que ya tienes en Google', '3 correos con tu dominio'], time: 'Lista en 1 a 2 semanas' },
+        { forWho: 'Cuando la actual ya no sirve', deliver: 'Tu web hecha de nuevo', items: ['Programada desde cero, con tus textos y fotos', 'No pierdes lo que ya tienes en Google', '5 correos con tu dominio'], time: 'Lista en 2 a 3 semanas' }
       ]
     },
     'digitalizacion-procesos': {
-      intro: 'El mismo sistema en tres fases. Todo empieza con un diagnóstico de S/ 600 que se descuenta si contratas.',
+      intro: 'El mismo sistema en tres fases, con precio cerrado y sin pago por usuario. Empieza con un diagnóstico de S/ 600 que se descuenta si contratas.',
       plans: [
-        { forWho: 'Dejar el Excel del día a día', deliver: 'El sistema del trabajo diario', items: ['El equipo entra con usuario', 'Registran y buscan lo que hacen', 'Un reporte de ese trabajo'], time: 'Listo en 4 a 6 semanas' },
-        { forWho: 'Ver también tus finanzas', deliver: 'Día a día + ingresos y gastos', items: ['Todo lo de Diario', 'Ingresos y gastos registrados', 'Un reporte de cómo va el dinero'], time: 'Listo en 2 a 3 meses' },
+        { forWho: 'Dejar el Excel del día a día', deliver: 'El sistema del trabajo diario', items: ['Entra todo tu equipo, sin pago por usuario', 'Registran, buscan y ven un reporte', 'Servidor incluido el primer año'], time: 'Listo en 4 a 6 semanas' },
+        { forWho: 'Ver también tus finanzas', deliver: 'Día a día + ingresos y gastos', items: ['Todo lo de Diario', 'Ingresos, gastos y reporte del dinero', 'El sistema y los datos son tuyos'], time: 'Listo en 2 a 3 meses' },
         { forWho: 'Otra sede, módulo o programa', deliver: 'Control + una extra a elegir', items: ['Todo lo de Control', 'Otra sede u otro módulo', 'O tus datos hacia un programa que ya usas'], time: 'El plazo se define al cotizar' }
       ]
     }
@@ -462,9 +462,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /** La línea de después de entregar: en Página web también dice cuánto cuesta renovar */
   get afterLine() {
-    return this.service?.slug === 'pagina-web'
-      ? 'Después de entregar: 30 días de ajustes sin costo. Desde el segundo año, dominio y hosting a S/ 450 al año.'
-      : 'Después de entregar: 30 días de ajustes sin costo. Luego, mantenimiento desde S/ 150 al mes.';
+    const slug = this.service?.slug;
+    if (slug === 'digitalizacion-procesos') {
+      return 'Después de entregar: 60 días de ajustes sin costo. Desde el segundo año, el servidor a S/ 900 al año.';
+    }
+    return 'Después de entregar: 30 días de ajustes sin costo. Desde el segundo año, dominio y hosting a S/ 450 al año.';
   }
 
   get planCopy() {
@@ -509,7 +511,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       ]
     },
     'rediseno-paginas-web': {
-      legend: { add: 'Lo cambio', on: 'Se queda igual', off: 'No se toca' },
+      legend: { add: 'Lo hago nuevo', on: 'Se queda igual', off: 'No se toca' },
       groups: [
         { title: 'Tu web actual', tiles: [
           { label: 'Colores, letras y fotos', states: ['add', 'add', 'add'] },
@@ -519,6 +521,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
           { label: 'El código', states: ['off', 'off', 'add'] },
           { label: 'Tus textos y fotos', states: ['on', 'on', 'add'] },
           { label: 'Tu dirección web', states: ['on', 'on', 'on'] }
+        ] },
+        { title: 'Además', tiles: [
+          { label: 'Hosting y SSL por 1 año', states: ['add', 'add', 'add'] },
+          { label: 'Tu lugar en Google', states: ['on', 'on', 'on'] },
+          { label: 'Correos con tu dominio', states: ['off', 'add', 'add'] }
         ] }
       ],
       plans: [
@@ -545,6 +552,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
           { label: 'Otra sede', states: ['off', 'off', 'add'] },
           { label: 'Otro módulo', states: ['off', 'off', 'add'] },
           { label: 'Conexión a otro programa', states: ['off', 'off', 'add'] }
+        ] },
+        { title: 'En las tres fases', tiles: [
+          { label: 'Sin pago por usuario', states: ['add', 'on', 'on'] },
+          { label: 'Servidor 1 año', states: ['add', 'on', 'on'] },
+          { label: 'El sistema y los datos son tuyos', states: ['add', 'on', 'on'] }
         ] }
       ],
       plans: [
