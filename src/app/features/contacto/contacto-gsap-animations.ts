@@ -103,104 +103,28 @@ function setupChannels(root: HTMLElement, onComplete?: () => void) {
   });
 }
 
+/** Horario: el título sube, aparecen los días y las barras crecen desde su hora de inicio. */
 function setupSchedule(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.con-schedule');
+  const section = root.querySelector('.con-week');
   if (!section) return;
 
-  const label = section.querySelector('.con-label');
-  const intro = section.querySelector('.con-intro');
-  const cards = section.querySelectorAll('.con-schedule-card');
-  const note = section.querySelector('.con-schedule-note');
+  const head = section.querySelectorAll('.con-week-title, .con-week-intro');
+  const chart = section.querySelector('.con-week-chart');
+  const names = section.querySelectorAll('.con-week-name, .con-week-scale');
+  const bars = section.querySelectorAll('.con-week-bar, .con-week-off');
 
-  gsap.set([label, intro, note].filter(Boolean), { opacity: 0, y: 24 });
-  gsap.set(cards, { opacity: 0, y: 36, scale: 0.96 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 74%',
-      once: true
-    },
-    onComplete: () => onComplete?.()
+  gsap.fromTo(head, { opacity: 0, y: 32 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true }
   });
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'back.out(1.35)'
-      },
-      0.28
-    );
-
-    cards.forEach((card, i) => {
-      const day = card.querySelector('h3');
-      const time = card.querySelector('.con-schedule-time');
-      const badge = card.querySelector('.con-schedule-badge');
-      const delay = 0.35 + i * 0.1;
-
-      if (day) {
-        gsap.fromTo(
-          day,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            delay,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (time) {
-        gsap.fromTo(
-          time,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            delay: delay + 0.06,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (badge) {
-        gsap.fromTo(
-          badge,
-          { opacity: 0, scale: 0.7 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.45,
-            delay: delay + 0.12,
-            ease: 'back.out(1.8)',
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-    });
-  }
-  if (note) {
-    tl.fromTo(note, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55 }, 0.65);
-  }
+  if (!chart) return;
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: chart, start: 'top 80%', once: true },
+    onComplete: () => onComplete?.()
+  });
+  tl.fromTo(names, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: EASE })
+    .fromTo(bars, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1, stagger: 0.07, ease: EASE_EXPO, transformOrigin: 'left center' }, 0.15);
 }
 
 function setupFaq(root: HTMLElement, onComplete?: () => void) {

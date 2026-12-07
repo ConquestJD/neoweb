@@ -85,11 +85,21 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
   faqIntroDone = false;
   activeFaqIndex = -1;
 
-  schedule = [
-    { day: 'Lunes a Viernes', time: '9:00 AM – 8:00 PM', badge: 'Disponible', badgeClass: 'is-open' },
-    { day: 'Sábados', time: '10:00 AM – 4:00 PM', badge: 'Horario reducido', badgeClass: 'is-limited' },
-    { day: 'Domingos', time: 'Cerrado', badge: 'No disponible', badgeClass: 'is-closed' }
+  /** Horario: la semana sobre una escala de 8:00 a 21:00. Sin end = cerrado. */
+  readonly week: { day: string; start: number; end?: number }[] = [
+    { day: 'Lunes', start: 9, end: 20 },
+    { day: 'Martes', start: 9, end: 20 },
+    { day: 'Miércoles', start: 9, end: 20 },
+    { day: 'Jueves', start: 9, end: 20 },
+    { day: 'Viernes', start: 9, end: 20 },
+    { day: 'Sábado', start: 10, end: 16 },
+    { day: 'Domingo', start: 0 }
   ];
+  readonly weekScale = [8, 12, 16, 20];
+
+  hourPos(h: number) {
+    return ((h - 8) / (21 - 8)) * 100;
+  }
 
   faqs: ContactFaq[] = [
     {

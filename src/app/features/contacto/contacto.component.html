@@ -201,22 +201,32 @@
   </ul>
 </section>
 
-<section class="con-section con-schedule" data-section="schedule" [class.is-visible]="sectionVisible.schedule">
-  <div class="con-inner">
-    <div class="con-header">
-      <h2 class="con-label">Horario de atención</h2>
-      <p class="con-intro">Disponibilidad habitual para reuniones y consultas.</p>
-    </div>
+<!-- Horario: la semana dibujada. Cada día es una fila y la barra marca las horas
+     de atención sobre una escala de 8:00 a 21:00 (hora de Perú). -->
+<section class="con-week" data-section="schedule" aria-labelledby="con-week-title">
+  <header class="con-week-head">
+    <h2 id="con-week-title" class="con-week-title">Horario de atención</h2>
+    <p class="con-week-intro">Para reuniones y llamadas, en hora de Perú. Por WhatsApp puedes escribirme cuando quieras: te respondo en menos de 24 horas.</p>
+  </header>
 
-    <div class="con-schedule-grid">
-      <article *ngFor="let item of schedule" class="con-schedule-card">
-        <h3>{{ item.day }}</h3>
-        <p class="con-schedule-time">{{ item.time }}</p>
-        <span class="con-schedule-badge" [class]="item.badgeClass">{{ item.badge }}</span>
-      </article>
+  <div class="con-week-chart">
+    <div class="con-week-scale" aria-hidden="true">
+      <span *ngFor="let h of weekScale" [style.left.%]="hourPos(h)">{{ h }}:00</span>
     </div>
-
-    <p class="con-schedule-note">Respuesta típica: <strong>&lt; 24 horas</strong></p>
+    <ul class="con-week-days">
+      <li *ngFor="let d of week" class="con-week-day" [class.is-closed]="!d.end">
+        <span class="con-week-name">{{ d.day }}</span>
+        <span class="con-week-track">
+          @if (d.end) {
+            <span class="con-week-bar" [style.left.%]="hourPos(d.start)" [style.width.%]="hourPos(d.end) - hourPos(d.start)">
+              {{ d.start }}:00 a {{ d.end }}:00
+            </span>
+          } @else {
+            <span class="con-week-off">Cerrado</span>
+          }
+        </span>
+      </li>
+    </ul>
   </div>
 </section>
 
