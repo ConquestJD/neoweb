@@ -72,26 +72,10 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   /** Cómo trabajo: los cuatro principios, cada uno con lo que significa en la práctica */
   readonly values = [
-    {
-      title: 'Trato directo',
-      description: 'Hablas conmigo, no con un intermediario. Quien escucha lo que necesitas es quien lo programa.',
-      practice: 'Por WhatsApp, correo o videollamada, como prefieras.'
-    },
-    {
-      title: 'Soluciones a medida',
-      description: 'Primero entiendo cómo funciona tu negocio y después te propongo lo que de verdad te sirve, no un paquete genérico.',
-      practice: 'Si algo no te hace falta, te lo digo antes de empezar.'
-    },
-    {
-      title: 'Rapidez y eficiencia',
-      description: 'Entrego proyectos de calidad en tiempos razonables, sin descuidar los detalles.',
-      practice: 'Una web informativa está lista en 1 a 3 semanas.'
-    },
-    {
-      title: 'Soporte cercano',
-      description: 'Te acompaño después de la entrega con mejoras, ajustes y soporte técnico cuando lo necesites.',
-      practice: 'Me escribes al mismo número de siempre.'
-    }
+    { kind: 'chat', title: 'Trato directo', line: 'Hablas conmigo, no con un intermediario.' },
+    { kind: 'tailor', title: 'A tu medida', line: 'Te propongo lo que tu negocio necesita, no un paquete.' },
+    { kind: 'time', title: 'Rapidez', line: 'Una web informativa, lista en pocas semanas.' },
+    { kind: 'support', title: 'Soporte cercano', line: 'Sigo contigo después de entregar.' }
   ];
 
   /** Reloj de Cómo trabajo: la hora de Lima y, en el navegador, la del visitante */

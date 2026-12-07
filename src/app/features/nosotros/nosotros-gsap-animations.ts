@@ -169,16 +169,16 @@ function setupPurpose(root: HTMLElement, onComplete?: () => void) {
 }
 
 /** Cómo trabajo: el título y la intro suben, los dígitos de la hora salen desde abajo
- *  de su máscara y los principios entran uno tras otro. */
+ *  de su máscara y las fichas entran una tras otra y sus escenas se animan. */
 function setupValores(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('.nos-work');
   if (!section) return;
 
   const head = section.querySelectorAll('.nos-work-heading, .nos-work-intro');
-  const clock = section.querySelector('.nos-work-clock');
+  const tiles = section.querySelectorAll('.nos-work-tile');
   const digits = section.querySelectorAll('.nos-work-digit > span');
-  const clockText = section.querySelectorAll('.nos-work-place, .nos-work-yours');
-  const items = section.querySelectorAll('.nos-work-item');
+  const bubbles = section.querySelectorAll('.nos-work-chat p, .nos-work-tailor li');
+  const bar = section.querySelector('.nos-work-bar i');
 
   gsap.fromTo(head, { opacity: 0, y: 32 }, {
     opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
@@ -186,18 +186,13 @@ function setupValores(root: HTMLElement, onComplete?: () => void) {
     onComplete: () => onComplete?.()
   });
 
-  if (clock) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: clock, start: 'top 80%', once: true } });
-    tl.fromTo(clock, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE })
-      .fromTo(digits, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: EASE_EXPO }, 0.15)
-      .fromTo(clockText, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: EASE_SOFT }, 0.45);
-  }
-
-  if (items.length) {
-    gsap.fromTo(items, { opacity: 0, y: 28 }, {
-      opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: EASE,
-      scrollTrigger: { trigger: items[0], start: 'top 85%', once: true }
-    });
+  if (!tiles.length) return;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: tiles[0], start: 'top 82%', once: true } });
+  tl.fromTo(tiles, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE })
+    .fromTo(digits, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: EASE_EXPO }, 0.15)
+    .fromTo(bubbles, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.12, ease: EASE_SOFT }, 0.5);
+  if (bar) {
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0.6);
   }
 }
 

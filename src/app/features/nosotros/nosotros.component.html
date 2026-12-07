@@ -154,31 +154,49 @@
   </div>
 </section>
 
-<!-- Cómo trabajo: trabajo remoto desde Lima con clientes de otros países. Un reloj vivo muestra
-     la hora de Lima junto a la del visitante, y debajo van los cuatro principios. -->
+<!-- Cómo trabajo: un bento. La tarjeta grande es la hora de Lima en vivo junto a la del visitante;
+     cada principio es una escena pequeña con una sola frase. -->
 <section class="nos-work" data-section="valores" [class.is-visible]="sectionVisible.valores" aria-labelledby="nos-work-title">
   <header class="nos-work-head">
     <h2 id="nos-work-title" class="nos-work-heading">Cómo trabajo</h2>
-    <p class="nos-work-intro">Trabajo a distancia, pero hablas conmigo de principio a fin, por el canal que prefieras y en tu horario.</p>
+    <p class="nos-work-intro">Trabajo a distancia, pero hablas conmigo de principio a fin, en tu horario.</p>
   </header>
 
-  <div class="nos-work-clock">
-    <div class="nos-work-now">
-      <p class="nos-work-digits" [attr.aria-label]="'En Lima son las ' + limaTime().hh + ':' + limaTime().mm">
-        <span class="nos-work-digit"><span>{{ limaTime().hh }}</span></span><span class="nos-work-colon" aria-hidden="true">:</span><span class="nos-work-digit"><span>{{ limaTime().mm }}</span></span>
-      </p>
-      <p class="nos-work-place">Ahora en Lima, Perú (GMT-5)</p>
+  <div class="nos-work-bento">
+    <div class="nos-work-tile nos-work-clock">
+      <div class="nos-work-now">
+        <p class="nos-work-digits" [attr.aria-label]="'En Lima son las ' + limaTime().hh + ':' + limaTime().mm">
+          <span class="nos-work-digit"><span>{{ limaTime().hh }}</span></span><span class="nos-work-colon" aria-hidden="true">:</span><span class="nos-work-digit"><span>{{ limaTime().mm }}</span></span>
+        </p>
+        <p class="nos-work-place">Ahora en Lima, Perú (GMT-5)</p>
+      </div>
+      <p class="nos-work-yours">{{ yourTime() }}</p>
     </div>
-    <p class="nos-work-yours">{{ yourTime() }}</p>
-  </div>
 
-  <ul class="nos-work-list">
-    <li *ngFor="let value of values" class="nos-work-item">
+    <article *ngFor="let value of values" class="nos-work-tile nos-work-item" [attr.data-kind]="value.kind">
+      <div class="nos-work-scene" aria-hidden="true" [ngSwitch]="value.kind">
+        <div *ngSwitchCase="'chat'" class="nos-work-chat">
+          <p class="is-in">¿Podemos cambiar la foto principal?</p>
+          <p class="is-out">Claro. Te dejo dos opciones para elegir.</p>
+        </div>
+        <ul *ngSwitchCase="'tailor'" class="nos-work-tailor">
+          <li class="is-off">Paquete genérico</li>
+          <li class="is-on"><span class="material-icons">check</span>Lo que tu negocio necesita</li>
+        </ul>
+        <div *ngSwitchCase="'time'" class="nos-work-time">
+          <strong>1 a 3 semanas</strong>
+          <span class="nos-work-bar"><i></i></span>
+          <span class="nos-work-stops"><b>Diseño</b><b>Construcción</b><b>Publicada</b></span>
+        </div>
+        <div *ngSwitchCase="'support'" class="nos-work-support">
+          <p class="nos-work-note"><i></i>Ajuste publicado<small>hace 2 min</small></p>
+          <p class="nos-work-days"><strong>30 días</strong>de ajustes incluidos</p>
+        </div>
+      </div>
       <h3>{{ value.title }}</h3>
-      <p>{{ value.description }}</p>
-      <p class="nos-work-practice">{{ value.practice }}</p>
-    </li>
-  </ul>
+      <p>{{ value.line }}</p>
+    </article>
+  </div>
 </section>
 
 <!-- Tecnologías: no empiezo por la herramienta. El visitante elige una situación de su negocio
