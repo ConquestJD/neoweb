@@ -10,6 +10,8 @@ type PortfolioProject = {
   category: string;
   imageUrl: string;
   scrollUrl?: string;
+  /** Captura fija de una sola pantalla (sistemas internos: su pantalla de ingreso) */
+  screenUrl?: string;
   description: string;
   technologies: string[];
   results: {
@@ -194,6 +196,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'Gestión Financiera OMED',
       category: 'Software a Medida',
       imageUrl: 'assets/portfolio/gestion-financiera-omed-login.webp',
+      screenUrl: '/assets/portfolio/scrolls-hd/gestion-financiera.webp',
       description: 'Sistema web interno para la administración financiera, médica y operativa de la Clínica OMED.',
       technologies: ['Angular 19', 'TypeScript', 'RxJS', 'Chart.js', 'Angular Material', 'REST API', 'JWT Auth', 'MySQL', 'jsPDF', 'xlsx'],
       results: {

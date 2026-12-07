@@ -150,8 +150,8 @@
         <a [routerLink]="['/portafolio', project.id]" class="pf-work-link">
           <span class="pf-work-media" aria-hidden="true">
             <span class="pf-work-bar"><i class="pf-work-dots"><b></b><b></b><b></b></i><span>{{ project.title }}</span></span>
-            <span class="pf-work-screen" [class.is-crop]="!project.scrollUrl">
-              <img [src]="project.scrollUrl || ('/' + project.imageUrl)" alt="" loading="lazy" decoding="async" />
+            <span class="pf-work-screen" [class.is-crop]="!project.scrollUrl && !project.screenUrl" [class.is-still]="!!project.screenUrl">
+              <img [src]="project.scrollUrl || project.screenUrl || ('/' + project.imageUrl)" alt="" loading="lazy" decoding="async" />
             </span>
           </span>
           <span class="pf-work-type">{{ project.results.type }}</span>
@@ -175,10 +175,11 @@
           <span
             *ngFor="let project of projects; let i = index"
             class="pf-work-screen"
-            [class.is-crop]="!project.scrollUrl"
+            [class.is-crop]="!project.scrollUrl && !project.screenUrl"
+            [class.is-still]="!!project.screenUrl"
             [class.is-active]="i === 0"
             [attr.data-index]="i">
-            <img [src]="project.scrollUrl || ('/' + project.imageUrl)" alt="" decoding="async" />
+            <img [src]="project.scrollUrl || project.screenUrl || ('/' + project.imageUrl)" alt="" decoding="async" />
           </span>
         </span>
       </div>

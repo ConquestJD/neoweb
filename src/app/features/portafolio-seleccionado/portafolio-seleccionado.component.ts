@@ -168,11 +168,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       title: 'Gestión Financiera OMED',
       category: 'Software a Medida',
       heroColor: '#0B3D45',
-      imageUrl: 'assets/portfolio/gestion-financiera-omed-login.webp',
-      imageUrl2: 'assets/portfolio/gestion-financiera-omed-login.webp',
-      imageUrl3: 'assets/portfolio/gestion-financiera-omed-login.webp',
+      imageUrl: 'assets/portfolio/scrolls-hd/gestion-financiera.webp',
+      imageUrl2: 'assets/portfolio/scrolls-hd/gestion-financiera.webp',
+      imageUrl3: 'assets/portfolio/scrolls-hd/gestion-financiera.webp',
       galleryImages: [
-        'assets/portfolio/gestion-financiera-omed-login.webp'
+        'assets/portfolio/scrolls-hd/gestion-financiera.webp'
       ],
       description: 'Sistema web interno para la administración financiera, médica y operativa de la Clínica OMED.',
       technologies: ['Angular 19', 'TypeScript', 'RxJS', 'Chart.js', 'Angular Material', 'REST API', 'JWT Auth', 'MySQL', 'jsPDF', 'xlsx'],

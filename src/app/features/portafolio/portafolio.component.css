@@ -978,6 +978,16 @@
   transform: translate(-23.6%, -8%);
 }
 
+/* Captura fija de una sola pantalla: llena la ventana, sin recorrido */
+.pf-work-screen.is-still img,
+.pf-work-media .pf-work-screen.is-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  animation: none;
+}
+
 /* En celular cada proyecto lleva su propia ventana */
 .pf-work-media {
   display: none;
