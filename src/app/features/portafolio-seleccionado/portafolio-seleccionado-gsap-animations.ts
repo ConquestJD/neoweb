@@ -109,14 +109,8 @@ function setupOverview(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="overview"]');
   if (!section) return;
 
-  const main = section.querySelector('.ps-overview-main');
-  const prose = section.querySelectorAll('.ps-prose');
-  const facts = section.querySelector('.ps-facts');
-  const rows = section.querySelectorAll('.ps-facts-list > div');
-
-  gsap.set([main, facts].filter(Boolean), { opacity: 0 });
-  gsap.set(prose, { opacity: 0, y: 20 });
-  gsap.set(rows, { opacity: 0, x: 16 });
+  const side = section.querySelectorAll('.ps-sum-title, .ps-sum-lead');
+  const steps = section.querySelectorAll('.ps-sum-step');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
@@ -124,18 +118,15 @@ function setupOverview(root: HTMLElement, onComplete?: () => void) {
     onStart: () => onComplete?.()
   });
 
-  headerReveal(section, tl);
-  if (main) tl.to(main, { opacity: 1, duration: 0.4 }, 0.25);
-  if (prose.length) tl.to(prose, { opacity: 1, y: 0, duration: 0.65, stagger: 0.1 }, 0.3);
-  if (facts) {
+  if (side.length) tl.fromTo(side, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
+  if (steps.length) {
     tl.fromTo(
-      facts,
-      { opacity: 0, x: 36 },
-      { opacity: 1, x: 0, duration: 0.8, ease: EASE_SOFT },
-      0.35
+      steps,
+      { opacity: 0, y: 48 },
+      { opacity: 1, y: 0, duration: 1, ease: EASE_EXPO, stagger: 0.12, clearProps: 'transform' },
+      0.15
     );
   }
-  if (rows.length) tl.to(rows, { opacity: 1, x: 0, duration: 0.45, stagger: 0.07 }, 0.5);
 }
 
 function setupImpact(root: HTMLElement, onComplete?: () => void) {

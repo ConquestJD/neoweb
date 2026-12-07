@@ -76,47 +76,35 @@
     </div>
   </section>
 
-  <!-- Resumen -->
-  <section class="ps-section" data-section="overview" [class.is-visible]="sectionVisible['overview']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Resumen</h2>
-        <p class="ps-intro">{{ project.results.title }}</p>
+  <!-- Resumen: punto de partida, lo que hice y lo que cambió -->
+  <section class="ps-sum" data-section="overview" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-sum-title">
+    <div class="ps-sum-inner">
+      <div class="ps-sum-side">
+        <h2 id="ps-sum-title" class="ps-sum-title">Resumen</h2>
+        <p class="ps-sum-lead">
+          Qué necesitaba {{ project.title }}, qué construí y qué cambió después de {{ siteDomain ? 'publicar' : 'entregar' }}.
+        </p>
       </div>
 
-      <div class="ps-overview-grid">
-        <div class="ps-overview-main">
-          <p class="ps-prose">{{ project.results.solution }}</p>
-          <p class="ps-prose ps-prose-muted">{{ project.results.problem }}</p>
-        </div>
-
-        <aside class="ps-facts">
-          <h3 class="ps-facts-title">Ficha del proyecto</h3>
-          <dl class="ps-facts-list">
-            <div>
-              <dt>Cliente</dt>
-              <dd>{{ project.title }}</dd>
-            </div>
-            <div>
-              <dt>Industria</dt>
-              <dd>{{ project.category }}</dd>
-            </div>
-            <div>
-              <dt>Servicio</dt>
-              <dd>{{ project.results.type }}</dd>
-            </div>
-            <div *ngIf="project.results.websiteUrl !== '#'">
-              <dt>Web</dt>
-              <dd>
-                <a [href]="project.results.websiteUrl" target="_blank" rel="noopener">
-                  Ver sitio
-                  <span class="material-icons" aria-hidden="true">north_east</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
+      <ol class="ps-sum-steps">
+        <li class="ps-sum-step">
+          <h3 class="ps-sum-step-title">El punto de partida</h3>
+          <p class="ps-sum-step-text">{{ project.results.problem }}</p>
+        </li>
+        <li class="ps-sum-step">
+          <h3 class="ps-sum-step-title">Lo que hice</h3>
+          <p class="ps-sum-step-text">{{ project.results.solution }}</p>
+        </li>
+        <li *ngIf="project.results.businessImpact.length" class="ps-sum-step is-result">
+          <h3 class="ps-sum-step-title">Lo que cambió</h3>
+          <ul class="ps-sum-changes">
+            <li *ngFor="let change of project.results.businessImpact">
+              <span class="material-icons" aria-hidden="true">check</span>
+              <span>{{ change }}</span>
+            </li>
+          </ul>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -138,24 +126,6 @@
     </div>
   </section>
 
-  <!-- Reto / Solución -->
-  <section class="ps-section" data-section="story" [class.is-visible]="sectionVisible['story']">
-    <div class="ps-inner">
-      <div class="ps-story-grid">
-        <article class="ps-story-card" [style.--item-index]="0">
-          <span class="ps-story-kicker">El reto</span>
-          <h3 class="ps-story-title">Punto de partida</h3>
-          <p>{{ project.results.problem }}</p>
-        </article>
-        <article class="ps-story-card ps-story-card-dark" [style.--item-index]="1">
-          <span class="ps-story-kicker">La solución</span>
-          <h3 class="ps-story-title">Cómo lo resolví</h3>
-          <p>{{ project.results.solution }}</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- Capacidades -->
   <section class="ps-section ps-section-dark" data-section="features" [class.is-visible]="sectionVisible['features']">
     <div class="ps-inner">
@@ -169,27 +139,6 @@
           <span class="ps-feature-num">{{ formatNumber(i + 1) }}</span>
           <span class="ps-feature-text">{{ feature }}</span>
           <span class="material-icons ps-feature-arrow" aria-hidden="true">arrow_outward</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Negocio -->
-  <section
-    *ngIf="project.results.businessImpact?.length"
-    class="ps-section"
-    data-section="business"
-    [class.is-visible]="sectionVisible['business']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Para el negocio</h2>
-        <p class="ps-intro">Resultados tangibles más allá del producto digital.</p>
-      </div>
-
-      <ul class="ps-impact-list">
-        <li *ngFor="let impact of project.results.businessImpact; let i = index" [style.--item-index]="i">
-          <span class="material-icons" aria-hidden="true">check</span>
-          <span>{{ impact }}</span>
         </li>
       </ul>
     </div>
