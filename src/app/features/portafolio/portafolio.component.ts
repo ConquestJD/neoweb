@@ -64,11 +64,11 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     const colors = ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#b6e05a', '#3f6bff', '#ff9f43', '#1fb5a8'];
     // Algunas piezas son mis proyectos reales: la web completa se va recorriendo dentro de la ventana
     const sites: Record<number, { name: string; src: string }> = {
-      1: { name: 'LICEUM', src: 'assets/portfolio/scrolls/liceum-scroll.webp' },
+      1: { name: 'LICEUM', src: 'assets/portfolio/scrolls-hd/liceum.webp' },
       7: { name: 'OMED', src: 'assets/portfolio/scrolls/omed-scroll.webp' },
-      13: { name: 'Santa María Laura', src: 'assets/portfolio/scrolls/sml-scroll.webp' },
-      19: { name: 'Yachay Tambo', src: 'assets/portfolio/scrolls/yachaytambo-scroll.webp' },
-      25: { name: 'Hombre Universal', src: 'assets/portfolio/scrolls/hombreuniversal-scroll.webp' }
+      13: { name: 'Santa María Laura', src: 'assets/portfolio/scrolls-hd/sml.webp' },
+      19: { name: 'Yachay Tambo', src: 'assets/portfolio/scrolls-hd/yachaytambo.webp' },
+      25: { name: 'Hombre Universal', src: 'assets/portfolio/scrolls-hd/hombreuniversal.webp' }
     };
     return Array.from({ length: 36 }, (_, i) => {
       const angle = i * 2.39996; // ángulo dorado: nunca dos piezas en la misma línea
@@ -138,7 +138,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'LICEUM',
       category: 'Centro de Investigación Médica',
       imageUrl: 'assets/portfolio/liceum-inicio.webp',
-      scrollUrl: '/assets/portfolio/scrolls/liceum-scroll.webp',
+      scrollUrl: '/assets/portfolio/scrolls-hd/liceum.webp',
       description: 'Plataforma institucional y comercial para cursos médicos, inscripciones y comunicación académica.',
       technologies: ['Angular 19', 'TypeScript', 'Angular Material', 'FastAPI', 'Python', 'MySQL', 'Izipay API'],
       results: {
@@ -221,7 +221,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'Santa María Laura',
       category: 'Colegio Privado · Lima',
       imageUrl: 'assets/portfolio/sml-inicio.webp',
-      scrollUrl: '/assets/portfolio/scrolls/sml-scroll.webp',
+      scrollUrl: '/assets/portfolio/scrolls-hd/sml.webp',
       description: 'Sitio institucional para comunicar propuesta educativa, niveles, infraestructura y proceso de admisión.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
       results: {
@@ -276,7 +276,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'Hombre Universal',
       category: 'Publicación Editorial · Cultura',
       imageUrl: 'assets/portfolio/hombre-universal-inicio.webp',
-      scrollUrl: '/assets/portfolio/scrolls/hombreuniversal-scroll.webp',
+      scrollUrl: '/assets/portfolio/scrolls-hd/hombreuniversal.webp',
       description: 'Publicación digital de ciencia, arte, filosofía y educación para lectores en búsqueda de sentido.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
       results: {
@@ -304,7 +304,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'Yachay Tambo',
       category: 'Retiro Vivencial · Bienestar',
       imageUrl: 'assets/portfolio/yachaytambo-inicio.webp',
-      scrollUrl: '/assets/portfolio/scrolls/yachaytambo-scroll.webp',
+      scrollUrl: '/assets/portfolio/scrolls-hd/yachaytambo.webp',
       description: 'Sitio web para presentar retiros vivenciales, sedes, calendario y reserva en Urubamba y Tacna.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
       results: {
