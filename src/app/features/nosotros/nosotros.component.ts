@@ -57,16 +57,19 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     { name: 'Python for Everybody', by: 'University of Michigan', year: '2024' }
   ];
 
-  missionVision = [
+  /** Misión y visión: cada frase va partida en palabras para encenderlas una por una al bajar */
+  readonly missionVision = [
     {
       title: 'Misión',
-      description: 'Darle a cada negocio una presencia digital profesional, rápida y clara, con código a medida y un trato cercano que entienda sus objetivos reales.',
-      points: ['Desarrollo accesible y a medida', 'Enfoque en conversión']
+      when: 'Lo que hago hoy',
+      words: 'Darle a cada negocio una web o un sistema hecho a su medida, rápido y claro, y que hable directo conmigo de principio a fin.'.split(' '),
+      points: ['Código propio, sin plantillas', 'Entregas por etapas', 'Avances por escrito']
     },
     {
       title: 'Visión',
-      description: 'Convertirme en el desarrollador de confianza de pymes y emprendedores que buscan resultados medibles y un sitio que de verdad trabaje por su negocio.',
-      points: ['Relaciones a largo plazo', 'Resultados reales']
+      when: 'Hacia dónde voy',
+      words: 'Ser el desarrollador de confianza de las pymes del Perú y de más allá: relaciones largas y resultados que se puedan medir.'.split(' '),
+      points: ['Relaciones a largo plazo', 'Resultados medibles', 'Clientes dentro y fuera del Perú']
     }
   ];
 

@@ -126,93 +126,46 @@ function setupHistoria(root: HTMLElement, onComplete?: () => void) {
   });
 }
 
+/** Misión y visión: el título entra al llegar; cada frase se enciende palabra por palabra
+ *  mientras la fila cruza la pantalla, y sus puntos suben al final. */
 function setupPurpose(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.nos-purpose');
+  const section = root.querySelector<HTMLElement>('.nos-purpose');
   if (!section) return;
 
-  const label = section.querySelector('.nos-label');
-  const intro = section.querySelector('.nos-intro');
-  const cards = section.querySelectorAll('.nos-purpose-card');
+  const heading = section.querySelector('.nos-purpose-heading');
+  const intro = section.querySelector('.nos-purpose-intro');
 
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  gsap.set(cards, { opacity: 0, y: 48 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  const head = gsap.timeline({
+    defaults: { ease: EASE_EXPO },
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true },
     onComplete: () => onComplete?.()
   });
+  if (heading) head.fromTo(heading, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1.1 }, 0);
+  if (intro) head.fromTo(intro, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0.12);
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.14, ease: EASE_SOFT },
-      0.28
-    );
+  section.querySelectorAll<HTMLElement>('.nos-purpose-row').forEach((row) => {
+    const side = row.querySelectorAll('.nos-purpose-title, .nos-purpose-when');
+    const words = row.querySelectorAll('.nos-purpose-word');
+    const points = row.querySelectorAll('.nos-purpose-points li');
 
-    cards.forEach((card, i) => {
-      const title = card.querySelector('h3');
-      const desc = card.querySelector('p');
-      const points = card.querySelectorAll('li');
-      const delay = 0.35 + i * 0.14;
-
-      if (title) {
-        gsap.fromTo(
-          title,
-          { opacity: 0, y: 16 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            delay,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (desc) {
-        gsap.fromTo(
-          desc,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            delay: delay + 0.08,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (points.length) {
-        gsap.fromTo(
-          points,
-          { opacity: 0, x: -12 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.4,
-            stagger: 0.06,
-            delay: delay + 0.18,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
+    gsap.fromTo(side, { opacity: 0, y: 32 }, {
+      opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: EASE_EXPO,
+      scrollTrigger: { trigger: row, start: 'top 80%', once: true }
     });
-  }
+
+    // Las palabras empiezan apagadas y se encienden con el scroll
+    gsap.fromTo(words, { opacity: 0.14 }, {
+      opacity: 1,
+      stagger: 0.1,
+      ease: 'none',
+      scrollTrigger: { trigger: row, start: 'top 78%', end: 'top 30%', scrub: 0.5 }
+    });
+
+    gsap.fromTo(points, { opacity: 0, y: 18 }, {
+      opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: EASE,
+      scrollTrigger: { trigger: row, start: 'top 45%', once: true }
+    });
+  });
 }
 
 function setupValores(root: HTMLElement, onComplete?: () => void) {

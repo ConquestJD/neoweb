@@ -132,22 +132,27 @@ Application bundle generation complete.
   </div>
 </section>
 
-<section class="nos-section nos-purpose" data-section="purpose" [class.is-visible]="sectionVisible.purpose">
-  <div class="nos-inner">
-    <div class="nos-header nos-header--center">
-      <h2 class="nos-label">Misión y visión</h2>
-      <p class="nos-intro">Lo que me mueve y hacia dónde voy con cada proyecto.</p>
-    </div>
+<!-- Misión y visión: dos frases grandes. Hoy y hacia dónde voy. Al bajar, cada frase se
+     enciende palabra por palabra, como si la fuera diciendo. -->
+<section class="nos-purpose" data-section="purpose" [class.is-visible]="sectionVisible.purpose" aria-labelledby="nos-purpose-title">
+  <header class="nos-purpose-head">
+    <h2 id="nos-purpose-title" class="nos-purpose-heading">Misión y visión</h2>
+    <p class="nos-purpose-intro">Lo que hago hoy por cada cliente y hacia dónde llevo NeoWeb.</p>
+  </header>
 
-    <div class="nos-purpose-grid">
-      <article *ngFor="let item of missionVision" class="nos-purpose-card">
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.description }}</p>
-        <ul>
+  <div class="nos-purpose-rows">
+    <article *ngFor="let item of missionVision" class="nos-purpose-row">
+      <div class="nos-purpose-side">
+        <h3 class="nos-purpose-title">{{ item.title }}</h3>
+        <p class="nos-purpose-when">{{ item.when }}</p>
+      </div>
+      <div class="nos-purpose-main">
+        <p class="nos-purpose-statement"><span *ngFor="let word of item.words" class="nos-purpose-word">{{ word }} </span></p>
+        <ul class="nos-purpose-points">
           <li *ngFor="let point of item.points">{{ point }}</li>
         </ul>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 

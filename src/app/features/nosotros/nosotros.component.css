@@ -5,7 +5,6 @@
 /* GSAP controla las intros */
 :host.gsap-enabled .nos-label,
 :host.gsap-enabled .nos-intro,
-:host.gsap-enabled .nos-purpose-card,
 :host.gsap-enabled .nos-valor-item,
 :host.gsap-enabled .nos-tech-card,
 :host.gsap-enabled .cta-headline-outline,
@@ -16,7 +15,6 @@
   transition: none !important;
 }
 
-:host.gsap-enabled .nos-purpose-grid,
 :host.gsap-enabled .nos-tech-grid {
   perspective: 1000px;
 }
@@ -679,86 +677,105 @@
   line-height: 1.55;
 }
 
-/* ----- Misión y visión ----- */
+/* ----- Misión y visión -----
+   Fondo gris claro entre el blanco de Mi historia y el negro de Cómo trabajo. Dos filas con las
+   mismas columnas que Mi historia: el nombre a la izquierda, la frase grande a la derecha. */
 .nos-purpose {
-  background: #fafafa;
-  color: #1f150c;
+  --ink: #0a0a0b;
+  --muted: #55555e;
+  padding: 160px 32px 176px;
+  background: #f4f4f6;
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
 }
 
-.nos-purpose-grid {
+.nos-purpose-head,
+.nos-purpose-rows {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nos-purpose-head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 32px 72px;
+  margin-bottom: 120px;
 }
 
-.nos-purpose-card {
-  padding: clamp(24px, 3vw, 36px);
-  border: 1px solid rgba(31, 21, 12, 0.12);
-  border-radius: 8px;
-  background: #ffffff;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nos-section.is-visible .nos-purpose-card:nth-child(1) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.28s;
-}
-
-.nos-section.is-visible .nos-purpose-card:nth-child(2) {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.36s;
-}
-
-.nos-purpose-card h3 {
-  margin: 0 0 14px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #1f150c;
-}
-
-.nos-purpose-card p {
-  margin: 0 0 20px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: rgba(31, 21, 12, 0.68);
-}
-
-.nos-purpose-card ul {
+.nos-purpose-heading {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid rgba(31, 21, 12, 0.1);
-  padding-top: 18px;
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.nos-purpose-intro {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.nos-purpose-rows {
   display: flex;
   flex-direction: column;
+  gap: 112px;
+}
+
+.nos-purpose-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 72px;
+  align-items: start;
+}
+
+.nos-purpose-title {
+  margin: 0;
+  font-size: clamp(3rem, 6.4vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.nos-purpose-when {
+  margin: 16px 0 0;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.nos-purpose-statement {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.nos-purpose-points {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.nos-purpose-card li {
-  position: relative;
-  padding-left: 16px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: rgba(31, 21, 12, 0.72);
+.nos-purpose-points li {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.nos-purpose-card li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #1f150c;
+.nos-purpose-points li:hover {
+  background: var(--ink);
+  color: #ffffff;
 }
 
 /* ----- Valores (sección oscura como FAQ home) ----- */
@@ -1198,9 +1215,23 @@
     align-items: start;
   }
 
-  .nos-purpose-grid {
+  .nos-purpose {
+    padding: 112px 20px 120px;
+  }
+
+  .nos-purpose-head,
+  .nos-purpose-row {
     grid-template-columns: 1fr;
   }
+
+  .nos-purpose-head {
+    margin-bottom: 72px;
+  }
+
+  .nos-purpose-rows {
+    gap: 80px;
+  }
+
 
 }
 
@@ -1261,7 +1292,6 @@
   .nos-story-photo img,
   .nos-label,
   .nos-intro,
-  .nos-purpose-card,
   .nos-valor-item,
   .nos-tech-card,
   .cta-headline-outline,
