@@ -33,33 +33,44 @@ export function initPortafolioGsapAnimations(
 }
 
 function setupHero(root: HTMLElement) {
-  const section = root.querySelector('.pf-hero');
+  const section = root.querySelector<HTMLElement>('.pf-hero');
   if (!section) return;
 
-  const lines = section.querySelectorAll('.pf-hero-line-text');
-  const desc = section.querySelector('.pf-hero-desc');
-  const items = section.querySelectorAll('.pf-hero-item');
-  const frame = section.querySelector('.pf-hero-frame');
-  const caption = section.querySelector('.pf-hero-caption');
+  const lead = section.querySelector('.pf-hero-lead');
+  const down = section.querySelector('.pf-hero-down');
+  const facts = section.querySelectorAll('.pf-hero-facts li');
+  const word = section.querySelector<HTMLElement>('.pf-hero-word');
+  const letters = Array.from(section.querySelectorAll<HTMLElement>('.pf-hero-letter-in'));
 
   const tl = gsap.timeline({ defaults: { ease: EASE } });
+  // Las letras suben desde abajo, una tras otra
+  tl.fromTo(letters, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.045, ease: EASE_EXPO }, 0.1);
+  if (lead) tl.fromTo(lead, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.35);
+  if (down) tl.fromTo(down, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0.55);
+  tl.fromTo(facts, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform,opacity' }, 0.5);
 
-  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.05, stagger: 0.1, ease: EASE_EXPO, clearProps: 'transform' }, 0.1);
-  if (desc) {
-    tl.fromTo(desc, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.4);
+  // Al bajar, la palabra se queda un poco atrás
+  if (word) {
+    gsap.to(word, {
+      yPercent: -18,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.6 }
+    });
   }
-  tl.fromTo(items, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, clearProps: 'transform,opacity' }, 0.55);
-  if (frame) {
-    tl.fromTo(
-      frame,
-      { clipPath: 'inset(12% 8% 12% 8% round 16px)', opacity: 0 },
-      { clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1, duration: 1.2, ease: EASE_EXPO, clearProps: 'clipPath,opacity' },
-      0.3
-    );
-  }
-  if (caption) {
-    tl.fromTo(caption, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0.9);
-  }
+
+  if (!word || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // Las letras cerca del cursor se levantan, como teclas
+  const lifts = letters.map((el) => gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' }));
+  word.addEventListener('pointermove', (event) => {
+    letters.forEach((el, i) => {
+      const box = el.getBoundingClientRect();
+      const dist = Math.abs(event.clientX - (box.left + box.width / 2)) / box.width;
+      const lift = Math.max(0, 1 - dist / 1.6);
+      lifts[i](-lift * box.height * 0.16);
+    });
+  });
+  word.addEventListener('pointerleave', () => lifts.forEach((fn) => fn(0)));
 }
 
 function setupGrid(root: HTMLElement, onComplete?: () => void) {

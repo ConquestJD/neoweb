@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, Inject, PLATFORM_ID, NgZone, HostBinding, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, Inject, PLATFORM_ID, NgZone, HostBinding } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -46,22 +46,8 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   gridIntroDone = false;
 
-  /* Hero: cada proyecto con su color de marca y su captura real.
-     scroll = página larga que se recorre; still = una pantalla; ui = la pantalla hecha en HTML (no hay captura limpia) */
-  readonly heroItems = [
-    { id: 'liceum', title: 'LICEUM', type: 'Cursos de cirugía', where: 'Cursos de cirugía en Cusco', ground: '#0c2235', kind: 'scroll', src: '/assets/home/servicios/liceum.webp', pan: '18s' },
-    { id: 'omed', title: 'OMED', type: 'Clínica oncológica', where: 'Clínica en Cusco y Tacna', ground: '#0b3337', kind: 'scroll', src: '/assets/portfolio/scrolls/omed-scroll.webp', pan: '16s' },
-    { id: 'omed-financial', title: 'Gestión OMED', type: 'Sistema a medida', where: 'Sistema clínico y financiero', ground: '#073a37', kind: 'still', src: '/assets/home/servicios/gestion-omed.webp', pan: '0s' },
-    { id: 'sml-web', title: 'Santa María Laura', type: 'Colegio', where: 'Web del colegio', ground: '#3a0d17', kind: 'scroll', src: '/assets/portfolio/scrolls/sml-scroll.webp', pan: '26s' },
-    { id: 'sml-portal', title: 'Portal SML', type: 'Plataforma educativa', where: 'Plataforma para padres y profesores', ground: '#0f2160', kind: 'ui', src: '', pan: '0s' },
-    { id: 'hombre-universal', title: 'Hombre Universal', type: 'Editorial', where: 'Publicación de ensayos y artículos', ground: '#141a33', kind: 'scroll', src: '/assets/portfolio/scrolls/hombreuniversal-scroll.webp', pan: '14s' },
-    { id: 'yachaytambo', title: 'Yachay Tambo', type: 'Retiro vivencial', where: 'Retiros en Urubamba y Tacna', ground: '#1b2a14', kind: 'scroll', src: '/assets/home/servicios/yachaytambo.webp', pan: '18s' }
-  ];
-  activeHero = 0;
-  heroPointerInside = false;
-  private heroTimer = 0;
-  private heroVisible = true;
-  private heroObserver?: IntersectionObserver;
+  // Hero: la palabra se arma letra por letra para que cada una reaccione al cursor
+  readonly heroLetters = 'Portafolio'.split('');
   ctaVisible = false;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
@@ -298,32 +284,16 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     private ngZone: NgZone,
     private host: ElementRef<HTMLElement>,
     private title: Title,
-    private meta: Meta,
-    private cdr: ChangeDetectorRef
+    private meta: Meta
   ) {}
 
-  /** Mostrar un proyecto en el hero (mouse, foco o el avance solo) */
-  setHero(index: number) {
-    if (index === this.activeHero) return;
-    this.activeHero = index;
-    this.cdr.markForCheck();
-  }
-
-  /** Cada 6 s pasa al siguiente proyecto, salvo que el mouse esté encima o el hero no se vea */
-  private startHeroCycle() {
-    const hero = this.host.nativeElement.querySelector('.pf-hero');
-    if (hero && 'IntersectionObserver' in window) {
-      this.heroObserver = new IntersectionObserver(([entry]) => {
-        this.heroVisible = entry.isIntersecting;
-      });
-      this.heroObserver.observe(hero);
-    }
-    this.heroTimer = window.setInterval(() => {
-      if (this.heroPointerInside || !this.heroVisible || document.hidden) return;
-      const focused = document.activeElement?.closest('.pf-hero-list');
-      if (focused) return;
-      this.setHero((this.activeHero + 1) % this.heroItems.length);
-    }, 6000);
+  /** «Ver los proyectos»: baja suave hasta la grilla */
+  scrollToProjects(event: Event) {
+    const target = this.host.nativeElement.querySelector<HTMLElement>('#proyectos');
+    if (!target) return;
+    event.preventDefault();
+    const reduce = this.prefersReducedMotion();
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   ngOnInit() {
@@ -345,7 +315,6 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    this.startHeroCycle();
     this.gsapEnabled = true;
     this.ngZone.runOutsideAngular(() => {
       this.gsapCleanup = initPortafolioGsapAnimations(this.host.nativeElement, {
@@ -364,8 +333,6 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    if (this.heroTimer) clearInterval(this.heroTimer);
-    this.heroObserver?.disconnect();
     this.sectionObserver?.disconnect();
     this.teardownPortfolioScrollListeners();
 
