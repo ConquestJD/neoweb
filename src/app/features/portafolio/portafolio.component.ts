@@ -3,6 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initPortafolioGsapAnimations } from './portafolio-gsap-animations';
+import { SITE_PHONE } from '../../core/seo/site.config';
 
 type PortfolioProject = {
   id: string;
@@ -118,10 +119,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   })();
   ctaVisible = false;
-  ctaMagnetX = 0;
-  ctaMagnetY = 0;
-  ctaMagnetActive = false;
-  private ctaMagnetRect: DOMRect | null = null;
+  readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, vi tu portafolio y quiero cotizar mi proyecto.')}`;
 
   // El polvo sigue detrás de los proyectos, más disperso, para que el hero no termine en un corte
   readonly workDust = Array.from({ length: 34 }, (_, i) => ({
@@ -425,27 +423,4 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.ctaVisible = true;
   }
 
-  onCtaMouseMove(event: MouseEvent) {
-    const wrap = event.currentTarget as HTMLElement;
-    if (!this.ctaMagnetRect) {
-      this.ctaMagnetRect = wrap.getBoundingClientRect();
-    }
-    const rect = this.ctaMagnetRect;
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const maxOffset = window.innerWidth <= 768 ? 12 : 24;
-    const deltaX = (event.clientX - centerX) * 0.18;
-    const deltaY = (event.clientY - centerY) * 0.18;
-
-    this.ctaMagnetX = Math.max(-maxOffset, Math.min(maxOffset, deltaX));
-    this.ctaMagnetY = Math.max(-maxOffset, Math.min(maxOffset, deltaY));
-    this.ctaMagnetActive = true;
-  }
-
-  onCtaMouseLeave() {
-    this.ctaMagnetRect = null;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
-  }
 }

@@ -209,23 +209,36 @@
   </dl>
 </section>
 
-<section class="cta-section" data-section="cta" [class.is-visible]="ctaVisible">
-  <p class="cta-headline-outline" aria-hidden="true">Tu próximo caso<br>de éxito</p>
-  <div class="cta-container">
-    <div class="cta-magnet-wrap"
-         (mousemove)="onCtaMouseMove($event)"
-         (mouseleave)="onCtaMouseLeave()">
-      <div class="cta-magnet-inner"
-           [class.is-active]="ctaMagnetActive"
-           [style.transform]="'translate(' + ctaMagnetX + 'px, ' + ctaMagnetY + 'px)'">
-        <a routerLink="/contacto" class="cta-magnet-btn">
-          <span>Hablemos</span>
-        </a>
+<!-- CTA: el mismo cierre que Inicio. Título en contorno que se llena con la luz del cursor y círculo magnético -->
+<section class="pf-cta" [class.is-visible]="ctaVisible" aria-labelledby="pf-cta-title">
+  <h2 id="pf-cta-title" class="pf-cta-sr">Tu próximo caso de éxito</h2>
+  <div class="pf-cta-stage">
+    <p class="pf-cta-outline" aria-hidden="true">Tu próximo caso<br>de éxito</p>
+    <p class="pf-cta-fill" aria-hidden="true">Tu próximo caso<br>de éxito</p>
+    <div class="pf-cta-inner">
+      <div class="pf-magnet-wrap">
+        <div class="pf-magnet-inner">
+          <a routerLink="/contacto" class="pf-magnet-btn" aria-label="Hablemos: ir a contacto">
+            <span class="pf-cta-label" aria-hidden="true">
+              <span class="pf-cta-label-a">Hablemos</span>
+              <span class="pf-cta-label-b">Escríbeme <span class="material-icons">arrow_outward</span></span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
-    <a routerLink="/servicios/pagina-web" class="cta-link-secondary">
-      <span>Ver servicios</span>
-      <span class="material-icons">arrow_forward</span>
-    </a>
+  </div>
+  <div class="pf-cta-foot">
+    <p class="pf-cta-desc">Cuéntame qué necesita tu negocio. Te respondo con una propuesta clara, un plazo y un precio.</p>
+    <div class="pf-cta-links">
+      <a [href]="whatsappUrl" target="_blank" rel="noopener" class="pf-cta-link">
+        <span>Escribir por WhatsApp</span>
+        <span class="material-icons" aria-hidden="true">arrow_outward</span>
+      </a>
+      <a routerLink="/servicios/pagina-web" class="pf-cta-link">
+        <span>Ver servicios</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
   </div>
 </section>
