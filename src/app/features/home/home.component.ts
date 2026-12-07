@@ -169,11 +169,11 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       title: 'Hablas directo conmigo',
       description: 'Sin vendedores ni intermediarios. Me escribes por WhatsApp o correo y te responde quien hace tu web. Los primeros 30 días después de publicar, los ajustes chicos van sin costo.',
-      points: ['Te responde quien programa tu web', '30 días de ajustes incluidos'],
+      points: ['Te responde quien hace tu web', '30 días de ajustes incluidos'],
       visual: 'chat'
     },
     {
-      title: 'Código propio, sin plantillas',
+      title: 'Hecha a tu medida, sin plantillas',
       description: 'Hago tu web desde cero, sin Wix ni WordPress. Así carga rápido en el celular, no depende de plugins y se ve como tu marca, no como una plantilla más.',
       points: ['Sin Wix ni WordPress', 'Rápida en el celular'],
       visual: 'code'
@@ -203,13 +203,13 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       title: 'Diseño',
-      description: 'Te muestro cómo se verá tu web antes de programarla. Me dices qué cambiar y lo ajusto hasta que te guste.',
+      description: 'Te muestro cómo se verá tu web antes de construirla. Me dices qué cambiar y lo ajusto hasta que te guste.',
       receive: 'El diseño de tus páginas principales para revisarlo',
       art: 'design'
     },
     {
       title: 'Desarrollo',
-      description: 'Programo tu web desde cero. No esperas al final: te paso un enlace para ver el avance desde tu celular.',
+      description: 'Construyo tu web tal como la aprobaste. No esperas al final: te paso un enlace para ver el avance desde tu celular.',
       receive: 'Un enlace para revisar cada página mientras la hago',
       art: 'dev'
     },
@@ -250,7 +250,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       question: '¿Usas WordPress, Wix o plantillas?',
-      answer: 'No. La programo desde cero, a la medida de tu negocio. Por eso carga rápido, no depende de plugins y se ve como tu marca.'
+      answer: 'No. La hago desde cero, a la medida de tu negocio. Por eso carga rápido, no depende de plugins y se ve como tu marca.'
     },
     {
       question: '¿Trabajas con clientes de otras ciudades?',

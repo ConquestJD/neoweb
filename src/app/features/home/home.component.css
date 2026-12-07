@@ -1016,6 +1016,46 @@ section {
 .rv-code-body .s { color: #86efac; }
 .rv-code-body .t { color: #fcd34d; }
 
+/* Hecha a tu medida: cada pedido del cliente con lo que se hizo */
+.rv-brief .rv-code-tab {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+
+.rv-brief-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 18px 16px 22px;
+  list-style: none;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: clamp(0.875rem, 1.25vw, 1.0625rem);
+}
+
+.rv-brief-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #e4e4e7;
+  transition: background-color 0.2s ease;
+}
+
+.rv-brief-list li:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rv-brief-list span {
+  color: #a1a1aa;
+}
+
+.rv-brief-list b {
+  font-weight: 500;
+  text-align: right;
+}
+
 .rv-caret {
   display: inline-block;
   width: 8px;

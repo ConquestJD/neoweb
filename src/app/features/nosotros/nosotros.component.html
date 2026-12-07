@@ -10,7 +10,7 @@
         <span class="nos-hero-line"><span>Juan Diego</span></span>
       </h1>
       <p class="nos-hero-lead">
-        Desarrollador full-stack en Lima y la única persona detrás de NeoWeb. Diseño, programo y publico cada proyecto, así que hablas directo conmigo.
+        Soy la única persona detrás de NeoWeb, en Lima. Escucho lo que necesita tu negocio, te propongo una solución y te la entrego funcionando, así que hablas directo conmigo.
       </p>
       <div class="nos-hero-actions">
         <a routerLink="/contacto" class="nos-hero-cta">Escríbeme <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
@@ -24,7 +24,7 @@
           *ngFor="let layer of layers; let i = index"
           class="nos-layer"
           [attr.data-kind]="layer.kind"
-          [style.--i]="i"
+          [style.--i]="layer.pos"
           [class.is-active]="activeLayer === i"
           (mouseenter)="activeLayer = i">
           <div class="nos-layer-face">
@@ -37,27 +37,25 @@
               <span *ngSwitchCase="'design'" class="nos-layer-shot">
                 <img src="/assets/portfolio/scrolls-hd/liceum.webp" alt="Página de inicio de LICEUM, un proyecto de NeoWeb" decoding="async" fetchpriority="high" />
               </span>
-              <pre *ngSwitchCase="'code'" class="nos-layer-code"><code><span class="k">&#64;Component</span>(&#123;
-  selector: <span class="s">'app-nosotros'</span>,
-  standalone: <span class="k">true</span>,
-  templateUrl: <span class="s">'./nosotros.component.html'</span>
-&#125;)
-<span class="k">export class</span> <span class="t">NosotrosComponent</span> &#123;
-  <span class="k">readonly</span> owner = SITE_OWNER;
-  activeLayer: <span class="t">number</span> | <span class="k">null</span> = <span class="k">null</span>;
-&#125;</code></pre>
-              <pre *ngSwitchCase="'server'" class="nos-layer-code is-term"><code><span class="p">$</span> ng build
-<span class="ok">✔</span> Building...
-Initial total     151.33 kB
-Application bundle generation complete.
-<span class="p">$</span> git push origin main
-<span class="ok">✔</span> Publicado en neoweb.website</code></pre>
+              <div *ngSwitchCase="'code'" class="nos-layer-doc">
+                <strong>Propuesta para Pedidos Rosita</strong>
+                <span><b>Lo que necesitas</b>Que ningún pedido se pierda</span>
+                <span><b>Lo que te propongo</b>Un panel de pedidos con su estado</span>
+                <span><b>Cómo lo hacemos</b>Diseño, construcción y entrega</span>
+                <span><b>Plazo y precio</b>Por escrito, antes de empezar</span>
+              </div>
+              <div *ngSwitchCase="'server'" class="nos-layer-chat">
+                <p class="is-in">Hola, recibo pedidos por WhatsApp y se me pierden.</p>
+                <p class="is-out">Cuéntame, ¿cuántos pedidos tienes en un día normal?</p>
+                <p class="is-in">Unos 40. Los anoto en un cuaderno.</p>
+                <p class="is-out">Entonces te propongo algo simple para tenerlos ordenados.</p>
+              </div>
             </ng-container>
           </div>
         </div>
       </div>
       <figcaption class="nos-stack-caption">
-        <p>Lo que ves, el código y el servidor de cada web: las tres capas las hago yo.</p>
+        <p>Te escucho, te propongo una solución y te la entrego. Las tres partes las hago yo.</p>
         <div class="nos-stack-tabs">
           <button
             *ngFor="let layer of layers; let i = index"
@@ -76,7 +74,7 @@ Application bundle generation complete.
 <section class="nos-story" data-section="historia" [class.is-visible]="sectionVisible.historia" aria-labelledby="nos-story-title">
   <header class="nos-story-head">
     <h2 id="nos-story-title" class="nos-story-heading">Mi historia</h2>
-    <p class="nos-story-intro">Estudio Ingeniería de Software en la UPC y trabajo como desarrollador full-stack, 100 % remoto desde Lima, con clientes en Perú, El Salvador y Bolivia.</p>
+    <p class="nos-story-intro">Estudio Ingeniería de Software en la UPC y trabajo 100 % remoto desde Lima, con clientes en Perú, El Salvador y Bolivia.</p>
   </header>
 
   <div class="nos-story-body">
@@ -86,7 +84,7 @@ Application bundle generation complete.
       </span>
       <figcaption>
         <span class="nos-story-name">{{ owner.name }}</span>
-        <span class="nos-story-role">Desarrollador full-stack · Lima, Perú (GMT-5)</span>
+        <span class="nos-story-role">Fundador de NeoWeb · Lima, Perú (GMT-5)</span>
         <span class="nos-story-links">
           <a [href]="owner.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
           <a [href]="owner.github" target="_blank" rel="noopener noreferrer">GitHub <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
@@ -183,78 +181,59 @@ Application bundle generation complete.
   </ul>
 </section>
 
-<!-- Tecnologías: las tres capas de cada web como un bento. Código es un editor con pestañas que
-     rotan solas, Diseño un lienzo con mi cursor y Servidor una cinta continua de herramientas. -->
+<!-- Tecnologías: no empiezo por la herramienta. El visitante elige una situación de su negocio
+     y ve el orden real: lo que le preguntaría, lo que le propondría y con qué lo construiría. -->
 <section class="nos-tools" data-section="tech" [class.is-visible]="sectionVisible.tech" aria-labelledby="nos-tools-title">
   <header class="nos-tools-head">
     <h2 id="nos-tools-title" class="nos-tools-heading">Tecnologías</h2>
-    <p class="nos-tools-intro">Las herramientas con las que hago cada una de las tres capas de una web: lo que ves, el código y el servidor.</p>
+    <p class="nos-tools-intro">No elijo la herramienta primero. Escucho qué necesita tu negocio, te propongo una solución y recién ahí decido con qué construirla.</p>
   </header>
 
-  <div class="nos-tools-bento">
-    <article class="nos-tools-card nos-tools-card--code" (mouseenter)="codePaused = true" (mouseleave)="codePaused = false" (focusin)="codePaused = true" (focusout)="codePaused = false">
-      <div class="nos-tools-text">
-        <h3>Código</h3>
-        <p>Programo las interfaces con Angular o React en TypeScript, y la lógica con Python.</p>
-      </div>
-      <div class="nos-tools-editor">
-        <div class="nos-tools-tabs" role="tablist" aria-label="Lenguajes y frameworks">
-          <button
-            *ngFor="let tab of codeTabs; let i = index"
-            type="button"
-            role="tab"
-            class="nos-tools-tab"
-            [attr.aria-selected]="activeCode() === i"
-            (click)="activeCode.set(i)">
-            <img [src]="tab.image" alt="" width="16" height="16" loading="lazy" decoding="async" />
-            <span>{{ tab.name }}</span>
-          </button>
-        </div>
-        <p class="nos-tools-file">{{ codeTabs[activeCode()].file }}</p>
-        <pre class="nos-tools-code" role="tabpanel" [attr.aria-label]="codeTabs[activeCode()].name"><code>{{ codeTabs[activeCode()].code }}</code></pre>
-        <span class="nos-tools-progress" [class.is-paused]="codePaused" aria-hidden="true">
-          <i *ngFor="let key of [activeCode()]" (animationend)="nextCode()"></i>
-        </span>
-      </div>
-    </article>
+  <div class="nos-tools-body">
+    <div class="nos-tools-needs" role="tablist" aria-orientation="vertical" aria-label="Situaciones de tu negocio">
+      <p class="nos-tools-needs-title">¿Cuál se parece a tu caso?</p>
+      <button
+        *ngFor="let item of needs; let i = index"
+        type="button"
+        role="tab"
+        class="nos-tools-need"
+        [id]="'nos-need-' + i"
+        [attr.aria-selected]="activeNeed() === i"
+        aria-controls="nos-need-panel"
+        (click)="activeNeed.set(i)">
+        <span>{{ item.need }}</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </button>
+    </div>
 
-    <article class="nos-tools-card nos-tools-card--design">
-      <div class="nos-tools-text">
-        <h3>Diseño</h3>
-        <p>Diseño cada pantalla en Figma y la llevo a código con Tailwind CSS o Angular Material.</p>
-      </div>
-      <div class="nos-tools-canvas" aria-hidden="true">
-        <div class="nos-tools-frame">
-          <span class="nos-tools-frame-bar"><b></b><b></b><b></b></span>
-          <span class="nos-tools-frame-line"></span>
-          <span class="nos-tools-frame-line is-short"></span>
-          <span class="nos-tools-frame-btn">Escríbeme</span>
+    <div class="nos-tools-panel" id="nos-need-panel" role="tabpanel" [attr.aria-labelledby]="'nos-need-' + activeNeed()">
+      <ng-container *ngFor="let item of [needs[activeNeed()]]">
+        <div class="nos-tools-step">
+          <h3 class="nos-tools-step-title">Primero te pregunto</h3>
+          <ul class="nos-tools-asks">
+            <li *ngFor="let ask of item.ask">{{ ask }}</li>
+          </ul>
         </div>
-        <span class="nos-tools-cursor">
-          <svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 1.5 14 7.2l-5.3 1.5L6.4 14z" /></svg>
-          <b>Juan Diego</b>
-        </span>
-      </div>
-      <ul class="nos-tools-chips">
-        <li *ngFor="let tool of designTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
-      </ul>
-    </article>
+        <div class="nos-tools-step">
+          <h3 class="nos-tools-step-title">Te propongo</h3>
+          <p class="nos-tools-solution">{{ item.title }}</p>
+          <p class="nos-tools-solution-text">{{ item.text }}</p>
+        </div>
+        <div class="nos-tools-step">
+          <h3 class="nos-tools-step-title">Lo construyo con</h3>
+          <ul class="nos-tools-chips">
+            <li *ngFor="let tool of item.tools"><img [src]="toolImage(tool)" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool }}</li>
+          </ul>
+        </div>
+      </ng-container>
+    </div>
+  </div>
 
-    <article class="nos-tools-card nos-tools-card--server">
-      <div class="nos-tools-text">
-        <h3>Servidor</h3>
-        <p>APIs con Node.js o FastAPI, bases de datos SQL o NoSQL, y cada cambio publicado con Git.</p>
-      </div>
-      <p class="nos-tools-status"><i aria-hidden="true"></i>En línea · neoweb.website</p>
-      <div class="nos-tools-marquee">
-        <ul class="nos-tools-chips">
-          <li *ngFor="let tool of serverTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
-        </ul>
-        <ul class="nos-tools-chips" aria-hidden="true">
-          <li *ngFor="let tool of serverTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
-        </ul>
-      </div>
-    </article>
+  <div class="nos-tools-all">
+    <h3 class="nos-tools-all-title">Todas las herramientas que uso</h3>
+    <ul class="nos-tools-chips">
+      <li *ngFor="let tool of allTools"><img [src]="toolImage(tool)" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool }}</li>
+    </ul>
   </div>
 </section>
 

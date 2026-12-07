@@ -201,13 +201,13 @@ function setupValores(root: HTMLElement, onComplete?: () => void) {
   }
 }
 
-/** Tecnologías: título e intro suben y las tres tarjetas del bento entran una tras otra. */
+/** Tecnologías: título e intro suben, luego las situaciones, la propuesta y la lista de herramientas. */
 function setupTech(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('.nos-tools');
   if (!section) return;
 
   const head = section.querySelectorAll('.nos-tools-heading, .nos-tools-intro');
-  const cards = section.querySelectorAll('.nos-tools-card');
+  const cards = section.querySelectorAll('.nos-tools-need, .nos-tools-panel, .nos-tools-all');
 
   gsap.fromTo(head, { opacity: 0, y: 32 }, {
     opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
@@ -217,7 +217,7 @@ function setupTech(root: HTMLElement, onComplete?: () => void) {
 
   if (cards.length) {
     gsap.fromTo(cards, { opacity: 0, y: 48 }, {
-      opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: EASE,
+      opacity: 1, y: 0, duration: 0.9, stagger: 0.07, ease: EASE,
       scrollTrigger: { trigger: cards[0], start: 'top 85%', once: true }
     });
   }

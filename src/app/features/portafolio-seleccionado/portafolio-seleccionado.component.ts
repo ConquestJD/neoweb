@@ -513,7 +513,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           'Solución digital completa a medida',
           'Análisis de necesidades',
           'Diseño UI/UX personalizado',
-          'Desarrollo full-stack',
+          'Sistema completo a medida',
           'Integraciones avanzadas',
           'Panel administrativo completo',
           'Soporte técnico extendido',

@@ -30,11 +30,11 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   readonly owner = SITE_OWNER;
 
-  /** Las tres capas del hero: lo que se ve, el código y el servidor */
+  /** Las tres capas del hero: escucho, propongo y entrego (pos 0 queda arriba de la pila) */
   readonly layers = [
-    { kind: 'design', name: 'Diseño', file: 'liceum.pe' },
-    { kind: 'code', name: 'Código', file: 'nosotros.component.ts' },
-    { kind: 'server', name: 'Servidor', file: 'deploy' }
+    { kind: 'server', name: 'Escucho', file: 'WhatsApp', pos: 2 },
+    { kind: 'code', name: 'Propongo', file: 'propuesta.pdf', pos: 1 },
+    { kind: 'design', name: 'Entrego', file: 'liceum.pe', pos: 0 }
   ];
   activeLayer: number | null = null;
 
@@ -63,7 +63,7 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
       title: 'Misión',
       when: 'Lo que hago hoy',
       words: 'Darle a cada negocio una web o un sistema hecho a su medida, rápido y claro, y que hable directo conmigo de principio a fin.'.split(' '),
-      points: ['Código propio, sin plantillas', 'Entregas por etapas', 'Avances por escrito']
+      points: ['Hecho a medida, sin plantillas', 'Entregas por etapas', 'Avances por escrito']
     },
     {
       title: 'Visión',
@@ -81,9 +81,9 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
       practice: 'Por WhatsApp, correo o videollamada, como prefieras.'
     },
     {
-      title: 'Código a medida',
-      description: 'Desarrollo desde cero, sin plantillas ni WordPress. Mejor rendimiento, más seguridad y un diseño que es solo tuyo.',
-      practice: 'Angular, React o Python, según lo que pida tu proyecto.'
+      title: 'Soluciones a medida',
+      description: 'Primero entiendo cómo funciona tu negocio y después te propongo lo que de verdad te sirve, no un paquete genérico.',
+      practice: 'Si algo no te hace falta, te lo digo antes de empezar.'
     },
     {
       title: 'Rapidez y eficiencia',
@@ -102,41 +102,53 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   readonly yourTime = signal('Coordinamos reuniones en tu zona horaria, estés donde estés.');
   private clockTimer?: ReturnType<typeof setInterval>;
 
-  /** Tecnologías: la capa de código es un editor con un ejemplo corto por lenguaje */
-  readonly codeTabs = [
-    { name: 'Angular', file: 'hero.component.ts', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg',
-      code: '@Component({ selector: "app-hero", standalone: true })\nexport class HeroComponent {\n  readonly title = signal("Hola, soy Juan Diego");\n}' },
-    { name: 'React', file: 'Contacto.tsx', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
-      code: 'export function Contacto() {\n  const [enviado, setEnviado] = useState(false);\n  return <button onClick={() => setEnviado(true)}>Escríbeme</button>;\n}' },
-    { name: 'TypeScript', file: 'proyectos.ts', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
-      code: 'type Proyecto = { cliente: string; pais: "PE" | "SV" | "BO" };\n\nconst activos: Proyecto[] = proyectos.filter(p => p.activo);' },
-    { name: 'JavaScript', file: 'cotizar.js', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
-      code: 'const form = document.querySelector("form");\n\nform.addEventListener("submit", enviarCotizacion);' },
-    { name: 'Python', file: 'main.py', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
-      code: '@app.post("/cotizaciones")\nasync def crear(cotizacion: Cotizacion):\n    return await db.guardar(cotizacion)' }
+  /** Tecnologías: cada situación sigue el orden real, preguntar, proponer y recién elegir herramientas */
+  readonly needs = [
+    {
+      need: 'Quiero que me encuentren en Google',
+      ask: ['¿Qué busca tu cliente cuando necesita lo que vendes?', '¿Por dónde te contactan hoy?'],
+      title: 'Una web rápida, pensada para aparecer en Google',
+      text: 'Una página a medida que carga rápido en el celular, explica bien lo que ofreces y lleva cada visita a escribirte por WhatsApp.',
+      tools: ['Figma', 'Angular', 'Tailwind CSS']
+    },
+    {
+      need: 'Los pedidos por WhatsApp se me pierden',
+      ask: ['¿Cuántos pedidos recibes en un día normal?', '¿Quién los atiende y dónde los anota hoy?'],
+      title: 'Un sistema de pedidos a tu medida',
+      text: 'Cada pedido queda registrado con su estado, ves en un panel qué falta entregar y tu cliente recibe la confirmación sin que la escribas a mano.',
+      tools: ['React', 'Node.js', 'MongoDB']
+    },
+    {
+      need: 'Llevo el negocio en Excel y ya no me alcanza',
+      ask: ['¿Qué datos anotas cada día?', '¿Qué reporte te gustaría tener sin armarlo a mano?'],
+      title: 'Un sistema de gestión hecho para tu negocio',
+      text: 'Inventario, ventas y clientes en un solo lugar, con los reportes que hoy armas a mano listos en un clic.',
+      tools: ['Angular', 'Python', 'FastAPI', 'PostgreSQL']
+    },
+    {
+      need: 'Mi web está vieja y no me trae clientes',
+      ask: ['¿Qué es lo que más te preguntan tus clientes?', '¿Qué parte de tu web ya no te representa?'],
+      title: 'Un rediseño enfocado en conseguir contactos',
+      text: 'Rehago la web con tu marca de hoy y ordeno la información según lo que buscan tus clientes, para que te escriban más.',
+      tools: ['Figma', 'Angular', 'Tailwind CSS', 'Firebase']
+    }
   ];
-  readonly activeCode = signal(0);
-  codePaused = false;
+  readonly activeNeed = signal(0);
 
-  readonly designTools = [
-    { name: 'Figma', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg' },
-    { name: 'Tailwind CSS', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg' },
-    { name: 'Angular Material', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularmaterial/angularmaterial-original.svg' }
-  ];
+  readonly allTools = ['Figma', 'Tailwind CSS', 'Angular Material', 'Angular', 'React', 'TypeScript', 'JavaScript', 'Python', 'Node.js', 'FastAPI', 'MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Git'];
 
-  readonly serverTools = [
-    { name: 'Node.js', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-    { name: 'FastAPI', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg' },
-    { name: 'MySQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-    { name: 'PostgreSQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
-    { name: 'MongoDB', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
-    { name: 'Firebase', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg' },
-    { name: 'Git', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' }
-  ];
+  private readonly toolIcons: Record<string, string> = {
+    'Figma': 'figma/figma-original', 'Tailwind CSS': 'tailwindcss/tailwindcss-original',
+    'Angular Material': 'angularmaterial/angularmaterial-original', 'Angular': 'angular/angular-original',
+    'React': 'react/react-original', 'TypeScript': 'typescript/typescript-original',
+    'JavaScript': 'javascript/javascript-original', 'Python': 'python/python-original',
+    'Node.js': 'nodejs/nodejs-original', 'FastAPI': 'fastapi/fastapi-original',
+    'MySQL': 'mysql/mysql-original', 'PostgreSQL': 'postgresql/postgresql-original',
+    'MongoDB': 'mongodb/mongodb-original', 'Firebase': 'firebase/firebase-plain', 'Git': 'git/git-original'
+  };
 
-  /** La barra de progreso del editor avisa cuando termina y pasa a la siguiente pestaña */
-  nextCode() {
-    this.activeCode.set((this.activeCode() + 1) % this.codeTabs.length);
+  toolImage(name: string) {
+    return 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/' + this.toolIcons[name] + '.svg';
   }
 
   private sectionObserver?: IntersectionObserver;

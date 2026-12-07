@@ -124,7 +124,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "description": "Lo mismo que el Sitio, y además hasta 4 páginas extra (por ejemplo “Ortodoncia”, “El equipo” o “Nuestra sede”). Ves cuánta gente entra."
       },
       {
-        "icon": "code",
+        "icon": "handyman",
         "title": "En los tres planes",
         "description": "Diseño hecho para ti, se ve bien en el celular, botón para escribirte, dominio, hosting y SSL por 1 año."
       }
@@ -132,9 +132,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     "showBenefitsSection": true,
     "benefits": [
       {
-        "icon": "code",
+        "icon": "handyman",
         "title": "Sin plantillas",
-        "description": "Cada proyecto se programa a medida. No uso Wix, WordPress ni temas genéricos."
+        "description": "Cada proyecto se hace a medida. No uso Wix, WordPress ni temas genéricos."
       },
       {
         "icon": "devices",
@@ -181,9 +181,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
     },
     "features": [
       {
-        "icon": "code",
+        "icon": "handyman",
         "title": "Sin plantillas",
-        "description": "Cada proyecto se programa a medida. No uso Wix, WordPress ni temas genéricos."
+        "description": "Cada proyecto se hace a medida. No uso Wix, WordPress ni temas genéricos."
       },
       {
         "icon": "devices",
@@ -227,8 +227,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "step": "03",
         "title": "Armado",
-        "description": "Lo programo desde cero, a la medida de tu negocio. No uso plantillas de Wix ni WordPress.",
-        "icon": "code"
+        "description": "Lo construyo a la medida de tu negocio, tal como lo aprobaste. No uso plantillas de Wix ni WordPress.",
+        "icon": "handyman"
       },
       {
         "step": "04",
@@ -250,7 +250,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "description": "Landing, Sitio y Sitio Pro no son “más de lo mismo”. Cada uno te entrega un tipo de web distinto."
       },
       {
-        "icon": "code",
+        "icon": "handyman",
         "title": "Hecha para ti, no con un molde",
         "description": "Se programa a medida. Se ve y funciona distinto a una web armada con plantilla."
       },
@@ -464,7 +464,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "restart_alt",
         "title": "Transforma: hecha de nuevo",
-        "description": "La programo de cero y paso textos y fotos. Conservo tu dirección (tunegocio.pe). Para web lenta, insegura o hecha en plantilla que ya no se deja tocar."
+        "description": "La hago de nuevo y paso textos y fotos. Conservo tu dirección (tunegocio.pe). Para web lenta, insegura o hecha en plantilla que ya no se deja tocar."
       },
       {
         "icon": "language",
@@ -504,7 +504,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "restart_alt",
         "title": "Transforma: hecha de nuevo",
-        "description": "La programo de cero y paso textos y fotos. Conservo tu dirección (tunegocio.pe). Para web lenta, insegura o hecha en plantilla que ya no se deja tocar."
+        "description": "La hago de nuevo y paso textos y fotos. Conservo tu dirección (tunegocio.pe). Para web lenta, insegura o hecha en plantilla que ya no se deja tocar."
       },
       {
         "icon": "language",
@@ -528,8 +528,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "step": "03",
         "title": "El trabajo",
-        "description": "Según el plan: actualizo lo que hay, cambio el recorrido, o la programo de nuevo y paso tu contenido.",
-        "icon": "code"
+        "description": "Según el plan: actualizo lo que hay, cambio el recorrido, o la hago de nuevo y paso tu contenido.",
+        "icon": "handyman"
       },
       {
         "step": "04",
@@ -622,7 +622,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "benefit": "Para web lenta, insegura o hecha en plantilla que ya no se deja tocar.",
         "features": [
           "Todo lo de Evoluciona",
-          "La programo de cero, a medida, sin plantilla",
+          "La hago de nuevo, a medida, sin plantilla",
           "Paso los textos y fotos que sirven",
           "Conservas tunegocio.pe (o el nombre que ya usas)",
           "Ves cuánta gente entra a tu web",
@@ -828,8 +828,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "step": "03",
         "title": "Armado",
-        "description": "Programo el sistema a medida, con lo de la fase que contrataste. Sin un programa genérico de internet.",
-        "icon": "code"
+        "description": "Construyo el sistema a medida, con lo de la fase que contrataste. Sin un programa genérico de internet.",
+        "icon": "handyman"
       },
       {
         "step": "04",

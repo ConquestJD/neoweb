@@ -573,7 +573,7 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
         break;
       }
       case 'code': {
-        const lines = visual.querySelectorAll('.rv-line');
+        const lines = visual.querySelectorAll('.rv-brief-list li');
         gsap.set(lines, { opacity: 0, x: -10 });
         tl.to(lines, { opacity: 1, x: 0, duration: 0.35, stagger: 0.14 }, 0.2);
         break;

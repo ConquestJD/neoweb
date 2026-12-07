@@ -20,7 +20,7 @@
         </span>
       </h1>
 
-      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Diseño y programo páginas web y software a medida para que más clientes te encuentren, te escriban y tu negocio funcione ordenado.</p>
+      <p class="hero-lead">NeoWeb es una agencia digital en Perú. Escucho lo que necesita tu negocio y lo convierto en una página web o un sistema a medida, para que más clientes te encuentren, te escriban y todo funcione ordenado.</p>
       <div class="hero-actions">
         <a routerLink="/contacto" class="hero-button">
           <span class="hero-button-fill" aria-hidden="true"></span>
@@ -175,18 +175,16 @@
             </div>
           </div>
 
-          <!-- Código propio -->
-          <div *ngSwitchCase="'code'" class="rv-code">
-            <div class="rv-code-tab">inicio.component.ts</div>
-            <pre class="rv-code-body"><code><span class="rv-line"><b class="k">&#64;Component</b>({{ '{' }}</span>
-<span class="rv-line">  selector: <b class="s">'app-inicio'</b>,</span>
-<span class="rv-line">  templateUrl: <b class="s">'./inicio.html'</b></span>
-<span class="rv-line">{{ '}' }})</span>
-<span class="rv-line"><b class="k">export class</b> <b class="t">Inicio</b> {{ '{' }}</span>
-<span class="rv-line">  titulo = <b class="s">'Tu negocio, en línea'</b>;</span>
-<span class="rv-line">  horario = <b class="s">'Lun a sáb, 9 a 18 h'</b>;</span>
-<span class="rv-line">  escribeme = <b class="s">'WhatsApp'</b>;</span>
-<span class="rv-line">{{ '}' }}<span class="rv-caret"></span></span></code></pre>
+          <!-- Hecha a tu medida: lo que me pediste, convertido en tu web -->
+          <div *ngSwitchCase="'code'" class="rv-code rv-brief">
+            <div class="rv-code-tab">Lo que me pediste → lo que hice</div>
+            <ul class="rv-brief-list">
+              <li><span>Colores</span><b>Los de tu logo</b></li>
+              <li><span>Botón principal</span><b>Escríbeme por WhatsApp</b></li>
+              <li><span>Horario</span><b>Lun a sáb, 9 a 18 h</b></li>
+              <li><span>Fotos</span><b>Las de tu local</b></li>
+              <li><span>En el celular</span><b>Carga rápido</b></li>
+            </ul>
           </div>
 
           <!-- Que te encuentren -->

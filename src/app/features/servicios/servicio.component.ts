@@ -317,8 +317,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       totalNote: 'en total, según el plan.',
       steps: [
         { you: 'Me cuentas de tu negocio por WhatsApp o en una llamada, y eliges el plan.', get: 'Por escrito: el plan, las páginas que entran y la fecha de entrega.' },
-        { you: 'Me pasas tu logo, fotos y textos. Si no tienes textos, te ayudo a escribirlos.', get: 'Cómo se verá tu web, para que la apruebes antes de programarla.' },
-        { you: 'Nada. Te aviso cómo va.', get: 'Tu web programada desde cero, sin plantillas.' },
+        { you: 'Me pasas tu logo, fotos y textos. Si no tienes textos, te ayudo a escribirlos.', get: 'Cómo se verá tu web, para que la apruebes antes de construirla.' },
+        { you: 'Nada. Te aviso cómo va.', get: 'Tu web hecha a medida, sin plantillas.' },
         { you: 'La abres en tu celular y me pides los ajustes que quieras.', get: 'La web probada: celular, botón de WhatsApp y velocidad.' },
         { you: 'Pagas el 50% restante.', get: 'Tu web publicada con tu dominio y 30 días de ajustes sin costo.' }
       ]
@@ -339,7 +339,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       totalNote: 'en total, según la fase.',
       steps: [
         { you: 'Me muestras tus Excel, cuadernos o chats donde hoy llevas el trabajo.', get: 'Por escrito: la fase que te toca, el precio y el plazo.' },
-        { you: 'Revisas las pantallas con tu equipo.', get: 'Las pantallas del sistema, antes de programarlo.' },
+        { you: 'Revisas las pantallas con tu equipo.', get: 'Las pantallas del sistema, antes de construirlo.' },
         { you: 'Respondes mis dudas cuando aparecen.', get: 'Avances que puedes abrir y probar.' },
         { you: 'Tu equipo lo usa con datos de prueba.', get: 'Ajustes hasta que el registro, la búsqueda y el reporte salgan bien.' },
         { you: 'Tu equipo empieza a usarlo de verdad.', get: 'El sistema en línea, una capacitación y 60 días de ajustes sin costo.' }
@@ -362,7 +362,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     'pagina-web': {
       line1: 'Páginas web',
       line2: 'hechas a medida',
-      lead: 'Diseño y programo tu web desde cero, sin plantillas, para que más clientes te encuentren y te escriban. Una página, un sitio con menú o un sitio con una página por servicio.',
+      lead: 'Hago tu web a la medida de tu negocio, sin plantillas, para que más clientes te encuentren y te escriban. Una página, un sitio con menú o un sitio con una página por servicio.',
       ground: '#0c2235',
       project: 'LICEUM, cursos de cirugía en Cusco',
       desktop: '/assets/home/servicios/liceum.webp', desktopHeight: 3600,
@@ -456,7 +456,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       plans: [
         { forWho: 'Verse profesional', deliver: 'Tu misma web, con cara nueva', items: ['Colores, letras y fotos nuevas', 'Se lee bien en el celular', 'Hosting y SSL por 1 año'], time: 'Lista en 1 semana' },
         { forWho: 'Que te escriban', deliver: 'Cara nueva y un camino más claro', items: ['Cambio qué ven primero y el botón para escribirte', 'No pierdes lo que ya tienes en Google', '3 correos con tu dominio'], time: 'Lista en 1 a 2 semanas' },
-        { forWho: 'Cuando la actual ya no sirve', deliver: 'Tu web hecha de nuevo', items: ['Programada desde cero, con tus textos y fotos', 'No pierdes lo que ya tienes en Google', '5 correos con tu dominio'], time: 'Lista en 2 a 3 semanas' }
+        { forWho: 'Cuando la actual ya no sirve', deliver: 'Tu web hecha de nuevo', items: ['Hecha a medida, con tus textos y fotos', 'No pierdes lo que ya tienes en Google', '5 correos con tu dominio'], time: 'Lista en 2 a 3 semanas' }
       ]
     },
     'digitalizacion-procesos': {
@@ -540,7 +540,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       plans: [
         { short: 'Cara nueva', text: 'Tus páginas y textos se quedan. Cambio cómo se ve para que no te dé vergüenza mandar el link.' },
         { short: 'Cara nueva + otro camino', text: 'Además de la cara nueva, ordeno lo que ven primero y dejo a la vista el botón para escribirte.' },
-        { short: 'Hecha de nuevo', text: 'La programo desde cero, paso los textos y fotos que sirven y conservas tu dirección.' }
+        { short: 'Hecha de nuevo', text: 'La hago de nuevo, paso los textos y fotos que sirven y conservas tu dirección.' }
       ]
     },
     'digitalizacion-procesos': {
