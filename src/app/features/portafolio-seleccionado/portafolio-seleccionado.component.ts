@@ -271,11 +271,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       title: 'Portal SML',
       category: 'Plataforma Educativa Interna',
       heroColor: '#6B1230',
-      imageUrl: 'assets/portfolio/sml-portal-login.webp',
-      imageUrl2: 'assets/portfolio/sml-portal-login.webp',
-      imageUrl3: 'assets/portfolio/sml-portal-login.webp',
+      imageUrl: 'assets/portfolio/scrolls-hd/portal-sml.webp',
+      imageUrl2: 'assets/portfolio/scrolls-hd/portal-sml.webp',
+      imageUrl3: 'assets/portfolio/scrolls-hd/portal-sml.webp',
       galleryImages: [
-        'assets/portfolio/sml-portal-login.webp'
+        'assets/portfolio/scrolls-hd/portal-sml.webp'
       ],
       description: 'Plataforma educativa integral del colegio Santa María Laura: gestión académica, comunicación profesores‑padres y acceso privado por rol.',
       technologies: ['Angular', 'TypeScript', 'JWT Auth', 'REST API', 'Responsive UI'],

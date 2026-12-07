@@ -252,6 +252,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       title: 'Portal SML',
       category: 'Plataforma Educativa Interna',
       imageUrl: 'assets/portfolio/sml-portal-login.webp',
+      screenUrl: '/assets/portfolio/scrolls-hd/portal-sml.webp',
       description: 'Plataforma educativa integral: gestión académica, comunicación profesores-padres y acceso seguro.',
       technologies: ['Angular', 'TypeScript', 'JWT Auth', 'REST API', 'Responsive UI'],
       results: {
