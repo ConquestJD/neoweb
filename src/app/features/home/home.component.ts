@@ -168,8 +168,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly reasons: { title: string; description: string; points: string[]; visual: 'chat' | 'code' | 'search' | 'mail' }[] = [
     {
       title: 'Hablas directo conmigo',
-      description: 'Sin vendedores ni intermediarios. Me escribes por WhatsApp o correo y te responde quien hace tu web. Los primeros 30 días después de publicar, los ajustes chicos van sin costo.',
-      points: ['Te responde quien hace tu web', '30 días de ajustes incluidos'],
+      description: 'Sin vendedores ni intermediarios. Me escribes por WhatsApp o correo y te responde quien hace tu web. Los primeros 60 días después de publicar, los ajustes chicos van sin costo.',
+      points: ['Te responde quien hace tu web', '60 días de ajustes incluidos'],
       visual: 'chat'
     },
     {
@@ -215,8 +215,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       title: 'Publicación',
-      description: 'Conecto tu dominio, publico la web y la revisamos juntos. Los 30 días siguientes, los ajustes chicos van sin costo.',
-      receive: 'Tu web en línea y 30 días de ajustes incluidos',
+      description: 'Conecto tu dominio, publico la web y la revisamos juntos. Los 60 días siguientes, los ajustes chicos van sin costo.',
+      receive: 'Tu web en línea y 60 días de ajustes incluidos',
       payment: '50% antes de publicar',
       art: 'launch'
     }
@@ -246,7 +246,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       question: '¿Qué pasa después de publicar?',
-      answer: 'Una página web nueva incluye dominio, hosting y SSL por 1 año, y 30 días de ajustes sin costo. Desde el segundo año la renovación es S/ 450 al año, o puedes llevarla a tu propio proveedor: la web es tuya.'
+      answer: 'Una página web nueva incluye dominio, hosting y SSL por 1 año, y 60 días de ajustes sin costo. Desde el segundo año, el mantenimiento anual es S/ 450, o puedes llevarla a tu propio proveedor: la web es tuya.'
     },
     {
       question: '¿Usas WordPress, Wix o plantillas?',

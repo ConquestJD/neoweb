@@ -320,7 +320,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
         { you: 'Me pasas tu logo, fotos y textos. Si no tienes textos, te ayudo a escribirlos.', get: 'Cómo se verá tu web, para que la apruebes antes de construirla.' },
         { you: 'Nada. Te aviso cómo va.', get: 'Tu web hecha a medida, sin plantillas.' },
         { you: 'La abres en tu celular y me pides los ajustes que quieras.', get: 'La web probada: celular, botón de WhatsApp y velocidad.' },
-        { you: 'Pagas el 50% restante.', get: 'Tu web publicada con tu dominio y 30 días de ajustes sin costo.' }
+        { you: 'Pagas el 50% restante.', get: 'Tu web publicada con tu dominio y 60 días de ajustes sin costo.' }
       ]
     },
     'rediseno-paginas-web': {
@@ -331,7 +331,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
         { you: 'Apruebas el diseño o me pides cambios.', get: 'Cómo va a quedar, antes de tocar tu web.' },
         { you: 'Nada. Tu web actual sigue en línea mientras trabajo.', get: 'La web nueva lista para revisar, sin tocar la actual.' },
         { you: 'Me das acceso a tu dominio. Te guío paso a paso.', get: 'La misma dirección, y tus páginas de siempre llevan a las nuevas.' },
-        { you: 'Pagas el 50% restante.', get: 'Tu web nueva publicada y 30 días de ajustes sin costo.' }
+        { you: 'Pagas el 50% restante.', get: 'Tu web nueva publicada y 60 días de ajustes sin costo.' }
       ]
     },
     'digitalizacion-procesos': {
@@ -473,9 +473,9 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   get afterLine() {
     const slug = this.service?.slug;
     if (slug === 'digitalizacion-procesos') {
-      return 'Después de entregar: 60 días de ajustes sin costo. Desde el segundo año, el servidor a S/ 900 al año.';
+      return 'Después de entregar: 60 días de ajustes sin costo. Desde el segundo año, mantenimiento anual de S/ 900 con el servidor incluido.';
     }
-    return 'Después de entregar: 30 días de ajustes sin costo. Desde el segundo año, dominio y hosting a S/ 450 al año.';
+    return 'Después de entregar: 60 días de ajustes sin costo. Desde el segundo año, mantenimiento anual de S/ 450 con dominio y hosting incluidos.';
   }
 
   get planCopy() {

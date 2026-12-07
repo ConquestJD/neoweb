@@ -354,7 +354,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Otra página tipo anuncio si ya tienes un Sitio conmigo"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, dominio y hosting cuestan S/ 450 al año. El mantenimiento mensual es opcional, desde S/ 150.",
+    "plansGuarantee": "Los primeros 60 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, el mantenimiento anual cuesta S/ 450 e incluye dominio, hosting, copias de seguridad y corrección de fallas.",
     "plansComparisonHeaders": {
       "start": "Landing",
       "pro": "Sitio",
@@ -648,7 +648,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Si no tienes web: eso es el servicio Páginas web, no rediseño"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, hosting y dominio cuestan S/ 450 al año. El mantenimiento mensual es opcional, desde S/ 150.",
+    "plansGuarantee": "Los primeros 60 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, el mantenimiento anual cuesta S/ 450 e incluye dominio, hosting, copias de seguridad y corrección de fallas.",
     "plansComparisonHeaders": {
       "start": "Actualiza",
       "pro": "Evoluciona",
@@ -947,7 +947,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Más de una extra en Amplía, o funciones que no estén en la fase"
     ],
     "plansGuaranteeLabel": "Después de entregarlo",
-    "plansGuarantee": "Los primeros 60 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra. Desde el segundo año, el servidor cuesta S/ 900 al año. El mantenimiento mensual es opcional, desde S/ 150.",
+    "plansGuarantee": "Los primeros 60 días te ayudo a corregir fallas y detalles chicos que entren en la fase, sin costo extra. Desde el segundo año, el mantenimiento anual cuesta S/ 900 e incluye el servidor, copias de seguridad y corrección de fallas.",
     "plansComparisonHeaders": {
       "start": "Diario",
       "pro": "Control",

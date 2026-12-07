@@ -149,12 +149,11 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     },
     {
       topic: 'Soporte',
-      question: '¿Cuánto cuesta el mantenimiento mensual?',
-      answer: 'Los primeros 30 días después de publicar corrijo fallas sin costo. Después puedes elegir un plan:',
+      question: '¿Cuánto cuesta el mantenimiento?',
+      answer: 'Los primeros 60 días después de publicar corrijo fallas sin costo. Después, el mantenimiento se paga una vez al año y depende de lo que hice para ti:',
       details: [
-        'Básico (S/ 150/mes): alojamiento y nombre de tu web, copias de seguridad, actualizaciones de seguridad y corrección de fallas.',
-        'Estándar (S/ 300/mes): lo de Básico más hasta 2 horas de cambios al mes y respuesta en 48 horas hábiles.',
-        'Prioritario (S/ 450/mes): lo de Estándar más hasta 5 horas de cambios al mes, respuesta en 24 horas hábiles y un reporte mensual.'
+        'Página web (S/ 450 al año): dominio, hosting y SSL, copias de seguridad, actualizaciones de seguridad y corrección de fallas.',
+        'Software a medida (S/ 900 al año): el servidor, copias de seguridad de tus datos, actualizaciones de seguridad y corrección de fallas.'
       ]
     },
     {
@@ -164,13 +163,13 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       details: [
         'Página web y rediseño: 50% para empezar y 50% antes de publicar.',
         'Software a medida: el diagnóstico por adelantado; luego 40% al empezar, 30% cuando ves el sistema funcionando y 30% al entregar.',
-        'Mantenimiento: cada mes por adelantado.'
+        'Mantenimiento: una vez al año, por adelantado.'
       ]
     },
     {
       topic: 'Soporte',
       question: '¿Incluye soporte?',
-      answer: 'Sí. Los primeros 30 días después de publicar corrijo fallas y ajustes chicos sin costo. Después puedes seguir con un mantenimiento mensual desde S/ 150.'
+      answer: 'Sí. Los primeros 60 días después de publicar corrijo fallas y ajustes chicos sin costo. Después sigues con el mantenimiento anual: S/ 450 para una página web y S/ 900 para un sistema.'
     },
     {
       topic: 'Forma de trabajo',
