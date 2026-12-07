@@ -1,27 +1,71 @@
 <!-- Portafolio NeoWeb -->
 
-<!-- Hero: sin proyectos (el resto de la vista son proyectos). Habla de cómo trabajo
-     y cierra con la palabra «Portafolio» de lado a lado, con letras que reaccionan al cursor. -->
-<section class="pf-hero" aria-labelledby="pf-hero-title">
-  <div class="pf-hero-top">
-    <div class="pf-hero-intro">
-      <p class="pf-hero-lead">
-        Webs y sistemas hechos a medida para negocios del Perú. Cada uno lo pensé, diseñé y programé yo, de principio a fin.
-      </p>
-      <a href="#proyectos" class="pf-hero-down" (click)="scrollToProjects($event)">
-        <span>Ver los proyectos</span>
+<!-- Hero: un viaje. Al bajar, la cámara avanza entre piezas de una web que se arma
+     (ventanas, bloques, botones, código, un celular) y aparecen las frases de cómo trabajo.
+     Al final entrega a la grilla de proyectos. -->
+<section class="pf-intro" aria-labelledby="pf-hero-title">
+  <div class="pf-intro-stage">
+    <div class="pf-intro-world" aria-hidden="true">
+      <div class="pf-intro-cam">
+        <div
+          *ngFor="let p of introPieces"
+          class="pf-p"
+          [attr.data-kind]="p.kind"
+          [attr.data-tone]="p.tone"
+          [class.is-far]="p.far"
+          [style.--x.px]="p.x"
+          [style.--y.px]="p.y"
+          [style.--z.px]="p.z"
+          [style.--ry.deg]="p.ry"
+          [style.--rx.deg]="p.rx"
+          [style.--f]="p.f">
+          <div class="pf-p-body">
+            <ng-container [ngSwitch]="p.kind">
+              <ng-container *ngSwitchCase="'win'">
+                <i class="pf-p-dots"><b></b><b></b><b></b></i>
+                <i class="pf-p-hero"></i>
+                <i class="pf-p-line" style="width: 72%"></i>
+                <i class="pf-p-line" style="width: 54%"></i>
+                <i class="pf-p-cols"><b></b><b></b><b></b></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'code'">
+                <i class="pf-p-code" style="--w: 38%; --c: 1"></i>
+                <i class="pf-p-code" style="--w: 64%; --c: 2; --in: 1"></i>
+                <i class="pf-p-code" style="--w: 50%; --c: 3; --in: 1"></i>
+                <i class="pf-p-code" style="--w: 70%; --c: 1; --in: 2"></i>
+                <i class="pf-p-code" style="--w: 44%; --c: 2; --in: 1"></i>
+                <i class="pf-p-code" style="--w: 26%; --c: 3"></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'phone'">
+                <i class="pf-p-screen"><b class="pf-p-line" style="width: 70%"></b><b class="pf-p-block"></b><b class="pf-p-line" style="width: 50%"></b><b class="pf-p-btn"></b></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'pill'">
+                <i class="pf-p-line" style="width: 60%"></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'chat'">
+                <i class="pf-p-line" style="width: 78%"></i>
+                <i class="pf-p-line" style="width: 52%"></i>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-intro-copy">
+      <div class="pf-intro-start">
+        <h1 id="pf-hero-title" class="pf-intro-title">Portafolio</h1>
+        <p class="pf-intro-lead">Webs y sistemas hechos a medida para negocios del Perú. Baja y mira cómo se arma cada uno.</p>
+      </div>
+      <p *ngFor="let line of introLines" class="pf-intro-line">{{ line }}</p>
+      <a href="#proyectos" class="pf-intro-end" (click)="scrollToProjects($event)">
+        <span>Estos son los proyectos</span>
         <span class="material-icons" aria-hidden="true">arrow_downward</span>
       </a>
     </div>
-    <ul class="pf-hero-facts">
-      <li><strong>Sin plantillas</strong><span>Cada diseño empieza en blanco.</span></li>
-      <li><strong>Código propio</strong><span>Escrito para ese negocio, no copiado.</span></li>
-      <li><strong>Una sola persona</strong><span>Hablas siempre conmigo, del primer mensaje a la entrega.</span></li>
-    </ul>
+
+    <div class="pf-intro-progress" aria-hidden="true"><i></i></div>
   </div>
-  <h1 id="pf-hero-title" class="pf-hero-word" aria-label="Portafolio">
-    <span *ngFor="let letter of heroLetters" class="pf-hero-letter" aria-hidden="true"><span class="pf-hero-letter-in">{{ letter }}</span></span>
-  </h1>
 </section>
 
 <section

@@ -33,44 +33,73 @@ export function initPortafolioGsapAnimations(
 }
 
 function setupHero(root: HTMLElement) {
-  const section = root.querySelector<HTMLElement>('.pf-hero');
+  const section = root.querySelector<HTMLElement>('.pf-intro');
   if (!section) return;
 
-  const lead = section.querySelector('.pf-hero-lead');
-  const down = section.querySelector('.pf-hero-down');
-  const facts = section.querySelectorAll('.pf-hero-facts li');
-  const word = section.querySelector<HTMLElement>('.pf-hero-word');
-  const letters = Array.from(section.querySelectorAll<HTMLElement>('.pf-hero-letter-in'));
+  const cam = section.querySelector<HTMLElement>('.pf-intro-cam');
+  const pieces = Array.from(section.querySelectorAll<HTMLElement>('.pf-p'));
+  const start = section.querySelector<HTMLElement>('.pf-intro-start');
+  const lines = Array.from(section.querySelectorAll<HTMLElement>('.pf-intro-line'));
+  const end = section.querySelector<HTMLElement>('.pf-intro-end');
+  const bar = section.querySelector<HTMLElement>('.pf-intro-progress i');
+  if (!cam) return;
 
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
-  // Las letras suben desde abajo, una tras otra
-  tl.fromTo(letters, { yPercent: 105 }, { yPercent: 0, duration: 1.1, stagger: 0.045, ease: EASE_EXPO }, 0.1);
-  if (lead) tl.fromTo(lead, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.35);
-  if (down) tl.fromTo(down, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0.55);
-  tl.fromTo(facts, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform,opacity' }, 0.5);
+  const depth = pieces.map((el) => parseFloat(getComputedStyle(el).getPropertyValue('--z')) || 0);
+  const TRAVEL = 4200;
+  const state = { z: 0, rx: 0, ry: 0 };
 
-  // Al bajar, la palabra se queda un poco atrás
-  if (word) {
-    gsap.to(word, {
-      yPercent: -18,
-      ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.6 }
-    });
-  }
+  // Las piezas lejanas aparecen desde la niebla y las que pasan la cámara se desvanecen
+  const render = () => {
+    cam.style.transform = `translateZ(${state.z}px) rotateX(${state.rx}deg) rotateY(${state.ry}deg)`;
+    for (let i = 0; i < pieces.length; i++) {
+      const zEff = depth[i] + state.z;
+      const fadeIn = Math.min(1, Math.max(0, (zEff + 3600) / 1400));
+      const fadeOut = Math.min(1, Math.max(0, (900 - zEff) / 500));
+      pieces[i].style.opacity = String(Math.min(fadeIn, fadeOut));
+    }
+  };
+  render();
 
-  if (!word || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  // Entrada: la cámara llega desde atrás y el título sube
+  gsap.fromTo(state, { z: -900 }, { z: 0, duration: 2.2, ease: 'expo.out', onUpdate: render });
+  const entrance = start ? gsap.fromTo(start, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.1, ease: EASE_EXPO, delay: 0.3 }) : null;
 
-  // Las letras cerca del cursor se levantan, como teclas
-  const lifts = letters.map((el) => gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' }));
-  word.addEventListener('pointermove', (event) => {
-    letters.forEach((el, i) => {
-      const box = el.getBoundingClientRect();
-      const dist = Math.abs(event.clientX - (box.left + box.width / 2)) / box.width;
-      const lift = Math.max(0, 1 - dist / 1.6);
-      lifts[i](-lift * box.height * 0.16);
-    });
+  // El scroll mueve la cámara y va cambiando la frase
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.8,
+      // Si se baja antes de que termine la entrada del título, la entrada se da por terminada
+      onUpdate: (self) => { if (self.progress > 0.02) entrance?.kill(); }
+    }
   });
-  word.addEventListener('pointerleave', () => lifts.forEach((fn) => fn(0)));
+  tl.to(state, { z: TRAVEL, duration: 1, onUpdate: render }, 0);
+  if (bar) tl.fromTo(bar, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
+  // fromTo: el scroll define el inicio y el final del título, aunque la entrada aún esté corriendo
+  if (start) tl.fromTo(start, { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.08, ease: EASE_SOFT, immediateRender: false }, 0.1);
+
+  const slot = 0.72 / Math.max(lines.length, 1);
+  lines.forEach((line, i) => {
+    const at = 0.17 + i * slot;
+    tl.fromTo(line, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: slot * 0.35, ease: EASE_SOFT }, at);
+    tl.to(line, { opacity: 0, y: -30, duration: slot * 0.3, ease: EASE_SOFT }, at + slot * 0.65);
+  });
+  if (end) tl.fromTo(end, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.06, ease: EASE_SOFT }, 0.9);
+
+  // Con mouse, el espacio gira un poco hacia donde mira el cursor
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const tilt = { x: 0, y: 0 };
+  const toX = gsap.quickTo(tilt, 'x', { duration: 1.2, ease: 'power3.out', onUpdate: () => { state.rx = tilt.x; render(); } });
+  const toY = gsap.quickTo(tilt, 'y', { duration: 1.2, ease: 'power3.out', onUpdate: () => { state.ry = tilt.y; render(); } });
+  section.addEventListener('pointermove', (event) => {
+    const px = event.clientX / window.innerWidth - 0.5;
+    const py = event.clientY / window.innerHeight - 0.5;
+    toY(px * 7);
+    toX(py * -5);
+  });
 }
 
 function setupGrid(root: HTMLElement, onComplete?: () => void) {

@@ -24,126 +24,314 @@
   perspective: 1000px;
 }
 
-/* ----- Hero ----- */
-.pf-hero {
+/* ----- Hero: viaje entre las piezas de una web -----
+   La sección es alta; el escenario se queda fijo y el scroll mueve la cámara (GSAP). */
+.pf-intro {
+  --ink: #0b1a2b;
+  --navy: #3d6ea3;
+  --green: #6f9a4f;
+  --teal: #2c9488;
+  --sand: #e9e4d8;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 56px;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(116px, 16svh, 156px) 20px 0;
-  container-type: inline-size;
-  overflow: hidden;
-  background: #0b0b0d;
+  height: 340vh;
+  background: var(--ink);
   color: #ffffff;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
-.pf-hero-top {
+.pf-intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.pf-intro-world {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 46%;
+}
+
+.pf-intro-cam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Cada pieza flota en su lugar del espacio */
+.pf-p {
+  position: absolute;
+  transform: translate3d(var(--x), var(--y), var(--z)) rotateY(var(--ry)) rotateX(var(--rx));
+  transform-style: preserve-3d;
+  will-change: opacity;
+}
+
+.pf-p-body {
+  position: relative;
+  translate: -50% -50%;
+  animation: pf-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--f) * -1s);
+}
+
+@keyframes pf-float {
+  50% {
+    translate: -50% calc(-50% - 14px);
+  }
+}
+
+/* Grosor: capas sólidas a un costado, como en las escenas de los servicios */
+.pf-p[data-kind='slab'] .pf-p-body,
+.pf-p[data-kind='win'] .pf-p-body,
+.pf-p[data-kind='code'] .pf-p-body,
+.pf-p[data-kind='phone'] .pf-p-body,
+.pf-p[data-kind='pill'] .pf-p-body,
+.pf-p[data-kind='chat'] .pf-p-body {
+  --side: #c9ccd3;
+  box-shadow: -3px 3px 0 var(--side), -6px 6px 0 var(--side), -9px 9px 0 var(--side);
+}
+
+.pf-p[data-tone='navy'] .pf-p-body { --fill: var(--navy); --side: #274b72; }
+.pf-p[data-tone='green'] .pf-p-body { --fill: var(--green); --side: #4b6c33; }
+.pf-p[data-tone='teal'] .pf-p-body { --fill: var(--teal); --side: #1d665e; }
+.pf-p[data-tone='sand'] .pf-p-body { --fill: var(--sand); --side: #bdb6a4; }
+
+.pf-p[data-kind='slab'] .pf-p-body {
+  width: 150px;
+  height: 150px;
+  border-radius: 18px;
+  background: var(--fill, var(--navy));
+}
+
+.pf-p[data-kind='win'] .pf-p-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 40px clamp(48px, 8vw, 160px);
+  align-content: start;
+  gap: 10px;
+  width: 300px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.pf-p-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.pf-p-dots b {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #d4d6dc;
+}
+
+.pf-p-hero {
+  height: 92px;
+  border-radius: 8px;
+  background: var(--fill, var(--navy));
+}
+
+.pf-p-line {
+  display: block;
+  height: 9px;
+  border-radius: 5px;
+  background: #e2e4e9;
+}
+
+.pf-p-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pf-p-cols b {
+  height: 46px;
+  border-radius: 6px;
+  background: #eef0f3;
+}
+
+.pf-p[data-kind='code'] .pf-p-body {
+  --side: #05101c;
+  display: grid;
+  gap: 11px;
+  width: 260px;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: #13263c;
+}
+
+.pf-p-code {
+  display: block;
+  width: var(--w);
+  height: 9px;
+  margin-left: calc(var(--in, 0) * 18px);
+  border-radius: 5px;
+  background: var(--navy);
+}
+
+.pf-p-code[style*='--c: 2'] { background: var(--green); }
+.pf-p-code[style*='--c: 3'] { background: var(--sand); opacity: 0.7; }
+
+.pf-p[data-kind='phone'] .pf-p-body {
+  --side: #05101c;
+  width: 128px;
+  height: 250px;
+  padding: 8px;
+  border-radius: 24px;
+  background: #13263c;
+}
+
+.pf-p-screen {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  padding: 18px 12px;
+  border-radius: 17px;
+  background: #ffffff;
+}
+
+.pf-p-block {
+  height: 70px;
+  border-radius: 8px;
+  background: var(--fill, var(--teal));
+}
+
+.pf-p-btn {
+  width: 64px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--fill, var(--teal));
+}
+
+.pf-p[data-kind='pill'] .pf-p-body {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--fill, var(--green));
+}
+
+.pf-p[data-kind='pill'] .pf-p-line {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.pf-p[data-kind='chat'] .pf-p-body {
+  display: grid;
+  gap: 9px;
+  width: 190px;
+  padding: 16px 18px;
+  border-radius: 18px 18px 18px 4px;
+  background: #ffffff;
+}
+
+/* Textos: fijos sobre el viaje, alineados a la izquierda */
+.pf-intro-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
+  padding: 0 20px;
+  pointer-events: none;
 }
 
-.pf-hero-lead {
-  max-width: 22em;
+.pf-intro-start,
+.pf-intro-line,
+.pf-intro-end {
+  position: absolute;
+  left: 20px;
+  bottom: clamp(56px, 12svh, 120px);
+  max-width: 18em;
   margin: 0;
-  font-size: clamp(1.375rem, 2.2vw, 2.125rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
 }
 
-.pf-hero-down {
+.pf-intro-title {
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.pf-intro-lead {
+  max-width: 26rem;
+  margin: 24px 0 0;
+  font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.pf-intro-line {
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  opacity: 0;
+}
+
+.pf-intro-end {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 36px;
-  padding: 15px 24px;
+  gap: 12px;
+  padding: 18px 28px;
   border-radius: 999px;
   background: #ffffff;
-  color: #0b0b0d;
-  font-size: 1rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
+  opacity: 0;
+  pointer-events: auto;
   transition: scale 0.2s ease;
 }
 
-.pf-hero-down .material-icons {
+.pf-intro-end:active {
+  scale: 0.97;
+}
+
+.pf-intro-end .material-icons {
   font-size: 20px;
-  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pf-nudge 1.6s ease-in-out infinite;
 }
 
-.pf-hero-down:hover .material-icons {
-  translate: 0 4px;
+@keyframes pf-nudge {
+  50% {
+    translate: 0 4px;
+  }
 }
 
-.pf-hero-down:active {
-  scale: 0.96;
-}
-
-.pf-hero-down:focus-visible {
+.pf-intro-end:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
 }
 
-/* Cómo trabajo, en tres líneas */
-.pf-hero-facts {
-  display: grid;
-  align-content: start;
-  gap: 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pf-hero-facts li {
-  display: grid;
-  gap: 4px;
-}
-
-.pf-hero-facts strong {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.pf-hero-facts span {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* La palabra de lado a lado, pegada al borde de abajo */
-.pf-hero-word {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto -0.03em;
-  /* Medido: la palabra ocupa 4,4 veces su tamaño de letra; así llena el ancho exacto
-     (cqw = ancho del hero sin sus márgenes, sin contar la barra de scroll) */
-  font-size: calc(min(100cqw, 1400px) / 4.4);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.pf-hero-letter {
-  display: inline-block;
+/* Avance del viaje, al borde derecho */
+.pf-intro-progress {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 3px;
+  height: 120px;
+  margin-top: -60px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
-  padding: 0.04em 0.01em 0.1em;
 }
 
-.pf-hero-letter-in {
-  display: inline-block;
-  will-change: transform;
+.pf-intro-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #ffffff;
+  transform-origin: top;
+  transform: scaleY(0);
 }
 
 /* ----- Grid portafolio (mismo bloque que home) ----- */
@@ -769,21 +957,28 @@
 }
 
 @media (max-width: 768px) {
-  .pf-hero {
-    gap: 48px;
-    padding: 112px 16px 0;
+  .pf-intro {
+    height: 280vh;
   }
 
-  .pf-hero-top {
-    grid-template-columns: 1fr;
+  .pf-intro-world {
+    perspective: 760px;
   }
 
-  .pf-hero-lead {
-    font-size: 1.375rem;
+  .pf-p.is-far {
+    display: none;
   }
 
-  .pf-hero-down {
-    margin-top: 28px;
+  .pf-intro-start,
+  .pf-intro-line,
+  .pf-intro-end {
+    left: 16px;
+    right: 16px;
+    bottom: 64px;
+  }
+
+  .pf-intro-progress {
+    right: 10px;
   }
 
   .portfolio-inner,
@@ -815,6 +1010,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Sin viaje: la escena queda quieta y se lee solo el inicio */
+  .pf-intro {
+    height: auto;
+  }
+
+  .pf-intro-line,
+  .pf-intro-progress,
+  .pf-intro-end {
+    display: none;
+  }
+
+  .pf-p-body,
+  .pf-intro-end .material-icons {
+    animation: none !important;
+  }
+
   .portfolio-marquee-track,
   .portfolio-label,
   .portfolio-intro,

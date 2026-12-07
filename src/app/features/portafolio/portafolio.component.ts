@@ -46,8 +46,39 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
 
   gridIntroDone = false;
 
-  // Hero: la palabra se arma letra por letra para que cada una reaccione al cursor
-  readonly heroLetters = 'Portafolio'.split('');
+  // Hero: las frases que aparecen durante el viaje
+  readonly introLines = [
+    'Todo empieza con una conversación.',
+    'Se diseña desde cero, para ese negocio.',
+    'Se programa pieza por pieza.',
+    'Y sale al aire, listo para usarse.'
+  ];
+
+  // Hero: piezas de una web repartidas en espiral alrededor del camino de la cámara.
+  // Posiciones fijas (no al azar) para que el servidor y el navegador pinten lo mismo.
+  readonly introPieces = (() => {
+    const kinds = ['win', 'slab', 'code', 'pill', 'phone', 'slab', 'chat', 'win', 'slab', 'pill', 'code', 'slab'];
+    const tones = ['navy', 'green', 'teal', 'sand'];
+    return Array.from({ length: 30 }, (_, i) => {
+      const angle = i * 2.39996; // ángulo dorado: nunca dos piezas en la misma línea
+      const radius = 330 + ((i * 97) % 280);
+      let x = Math.round(Math.cos(angle) * radius * 1.35);
+      let y = Math.round(Math.sin(angle) * radius * 0.8);
+      // La esquina de abajo a la izquierda es de los textos: las piezas que caerían ahí suben
+      if (x < 160 && y > 40) y = -y;
+      return {
+        kind: kinds[i % kinds.length],
+        tone: tones[(i * 3) % tones.length],
+        x,
+        y,
+        z: -250 - i * 150,
+        ry: Math.round(Math.sin(i * 1.7) * 28),
+        rx: Math.round(Math.cos(i * 1.3) * 14),
+        f: (i * 0.73) % 7,
+        far: i % 3 === 2
+      };
+    });
+  })();
   ctaVisible = false;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
