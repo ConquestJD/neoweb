@@ -183,32 +183,79 @@ Application bundle generation complete.
   </ul>
 </section>
 
-<!-- Tecnologías: un muro de nombres grandes con su logo. Se filtra por las mismas tres capas
-     del hero (diseño, código, servidor) y una frase dice qué hago en cada una. -->
+<!-- Tecnologías: las tres capas de cada web como un bento. Código es un editor con pestañas que
+     rotan solas, Diseño un lienzo con mi cursor y Servidor una cinta continua de herramientas. -->
 <section class="nos-tools" data-section="tech" [class.is-visible]="sectionVisible.tech" aria-labelledby="nos-tools-title">
   <header class="nos-tools-head">
     <h2 id="nos-tools-title" class="nos-tools-heading">Tecnologías</h2>
-    <div class="nos-tools-side">
-      <p class="nos-tools-intro">Las herramientas que uso en cada una de las tres capas de una web. Elige una capa para verlas.</p>
-      <div class="nos-tools-filter" role="group" aria-label="Filtrar tecnologías por capa">
-        <button
-          *ngFor="let f of techFilters"
-          type="button"
-          class="nos-tools-chip"
-          [attr.aria-pressed]="techFilter() === f.key"
-          (click)="techFilter.set(f.key)">{{ f.name }}</button>
-      </div>
-    </div>
+    <p class="nos-tools-intro">Las herramientas con las que hago cada una de las tres capas de una web: lo que ves, el código y el servidor.</p>
   </header>
 
-  <ul class="nos-tools-wall">
-    <li *ngFor="let tech of technologies" class="nos-tools-item" [class.is-dim]="techFilter() !== 'all' && techFilter() !== tech.layer">
-      <img [src]="tech.image" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.style.display='none'" />
-      <span>{{ tech.name }}</span>
-    </li>
-  </ul>
+  <div class="nos-tools-bento">
+    <article class="nos-tools-card nos-tools-card--code" (mouseenter)="codePaused = true" (mouseleave)="codePaused = false" (focusin)="codePaused = true" (focusout)="codePaused = false">
+      <div class="nos-tools-text">
+        <h3>Código</h3>
+        <p>Programo las interfaces con Angular o React en TypeScript, y la lógica con Python.</p>
+      </div>
+      <div class="nos-tools-editor">
+        <div class="nos-tools-tabs" role="tablist" aria-label="Lenguajes y frameworks">
+          <button
+            *ngFor="let tab of codeTabs; let i = index"
+            type="button"
+            role="tab"
+            class="nos-tools-tab"
+            [attr.aria-selected]="activeCode() === i"
+            (click)="activeCode.set(i)">
+            <img [src]="tab.image" alt="" width="16" height="16" loading="lazy" decoding="async" />
+            <span>{{ tab.name }}</span>
+          </button>
+        </div>
+        <p class="nos-tools-file">{{ codeTabs[activeCode()].file }}</p>
+        <pre class="nos-tools-code" role="tabpanel" [attr.aria-label]="codeTabs[activeCode()].name"><code>{{ codeTabs[activeCode()].code }}</code></pre>
+        <span class="nos-tools-progress" [class.is-paused]="codePaused" aria-hidden="true">
+          <i *ngFor="let key of [activeCode()]" (animationend)="nextCode()"></i>
+        </span>
+      </div>
+    </article>
 
-  <p class="nos-tools-note" aria-live="polite">{{ techNote() }}</p>
+    <article class="nos-tools-card nos-tools-card--design">
+      <div class="nos-tools-text">
+        <h3>Diseño</h3>
+        <p>Diseño cada pantalla en Figma y la llevo a código con Tailwind CSS o Angular Material.</p>
+      </div>
+      <div class="nos-tools-canvas" aria-hidden="true">
+        <div class="nos-tools-frame">
+          <span class="nos-tools-frame-bar"><b></b><b></b><b></b></span>
+          <span class="nos-tools-frame-line"></span>
+          <span class="nos-tools-frame-line is-short"></span>
+          <span class="nos-tools-frame-btn">Escríbeme</span>
+        </div>
+        <span class="nos-tools-cursor">
+          <svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 1.5 14 7.2l-5.3 1.5L6.4 14z" /></svg>
+          <b>Juan Diego</b>
+        </span>
+      </div>
+      <ul class="nos-tools-chips">
+        <li *ngFor="let tool of designTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
+      </ul>
+    </article>
+
+    <article class="nos-tools-card nos-tools-card--server">
+      <div class="nos-tools-text">
+        <h3>Servidor</h3>
+        <p>APIs con Node.js o FastAPI, bases de datos SQL o NoSQL, y cada cambio publicado con Git.</p>
+      </div>
+      <p class="nos-tools-status"><i aria-hidden="true"></i>En línea · neoweb.website</p>
+      <div class="nos-tools-marquee">
+        <ul class="nos-tools-chips">
+          <li *ngFor="let tool of serverTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
+        </ul>
+        <ul class="nos-tools-chips" aria-hidden="true">
+          <li *ngFor="let tool of serverTools"><img [src]="tool.image" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool.name }}</li>
+        </ul>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="cta-section" data-section="cta" id="cta-section" [class.is-visible]="ctaVisible">

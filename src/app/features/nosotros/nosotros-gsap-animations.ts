@@ -201,14 +201,13 @@ function setupValores(root: HTMLElement, onComplete?: () => void) {
   }
 }
 
-/** Tecnologías: título e intro suben, luego los nombres del muro entran uno tras otro. */
+/** Tecnologías: título e intro suben y las tres tarjetas del bento entran una tras otra. */
 function setupTech(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('.nos-tools');
   if (!section) return;
 
-  const head = section.querySelectorAll('.nos-tools-heading, .nos-tools-intro, .nos-tools-filter');
-  const items = section.querySelectorAll('.nos-tools-item');
-  const note = section.querySelector('.nos-tools-note');
+  const head = section.querySelectorAll('.nos-tools-heading, .nos-tools-intro');
+  const cards = section.querySelectorAll('.nos-tools-card');
 
   gsap.fromTo(head, { opacity: 0, y: 32 }, {
     opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
@@ -216,16 +215,10 @@ function setupTech(root: HTMLElement, onComplete?: () => void) {
     onComplete: () => onComplete?.()
   });
 
-  if (items.length) {
-    gsap.fromTo(items, { opacity: 0, y: 40 }, {
-      opacity: 1, y: 0, duration: 0.8, stagger: 0.04, ease: EASE,
-      scrollTrigger: { trigger: items[0], start: 'top 85%', once: true }
-    });
-  }
-  if (note) {
-    gsap.fromTo(note, { opacity: 0, y: 20 }, {
-      opacity: 1, y: 0, duration: 0.7, ease: EASE_SOFT,
-      scrollTrigger: { trigger: note, start: 'top 90%', once: true }
+  if (cards.length) {
+    gsap.fromTo(cards, { opacity: 0, y: 48 }, {
+      opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: EASE,
+      scrollTrigger: { trigger: cards[0], start: 'top 85%', once: true }
     });
   }
 }
