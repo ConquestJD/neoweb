@@ -63,6 +63,14 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     ];
     // Colores variados: coral, ámbar, menta, cielo, rosa, lima, azul eléctrico, naranja, turquesa
     const colors = ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#b6e05a', '#3f6bff', '#ff9f43', '#1fb5a8'];
+    // Algunas piezas son mis proyectos reales: la web completa se va recorriendo dentro de la ventana
+    const sites: Record<number, { name: string; src: string }> = {
+      1: { name: 'LICEUM', src: 'assets/portfolio/scrolls/liceum-scroll.webp' },
+      7: { name: 'OMED', src: 'assets/portfolio/scrolls/omed-scroll.webp' },
+      13: { name: 'Santa María Laura', src: 'assets/portfolio/scrolls/sml-scroll.webp' },
+      19: { name: 'Yachay Tambo', src: 'assets/portfolio/scrolls/yachaytambo-scroll.webp' },
+      25: { name: 'Hombre Universal', src: 'assets/portfolio/scrolls/hombreuniversal-scroll.webp' }
+    };
     return Array.from({ length: 36 }, (_, i) => {
       const angle = i * 2.39996; // ángulo dorado: nunca dos piezas en la misma línea
       const radius = 330 + ((i * 97) % 300);
@@ -70,18 +78,41 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       let y = Math.round(Math.sin(angle) * radius * 0.8);
       // La esquina de abajo a la izquierda es de los textos: las piezas que caerían ahí suben
       if (x < 160 && y > 40) y = -y;
+      const site = sites[i] ?? null;
       return {
-        kind: kinds[i % kinds.length],
+        kind: site ? 'site' : kinds[i % kinds.length],
+        site,
         fill: colors[(i * 4) % colors.length],
         fill2: colors[(i * 4 + 3) % colors.length],
-        s: (0.75 + ((i * 37) % 60) / 100).toFixed(2),
+        s: site ? '1.15' : (0.75 + ((i * 37) % 60) / 100).toFixed(2),
         x,
         y,
         z: -250 - i * 125,
-        ry: Math.round(Math.sin(i * 1.7) * 34),
+        ry: Math.round(Math.sin(i * 1.7) * (site ? 18 : 34)),
         rx: Math.round(Math.cos(i * 1.3) * 18),
         f: (i * 0.73) % 7,
         far: i % 3 === 2
+      };
+    });
+  })();
+
+  // Polvo del fondo: puntos, cruces, aros y cuadritos sueltos a distintas profundidades
+  readonly introDust = (() => {
+    const shapes = ['dot', 'plus', 'ring', 'sq', 'dot', 'dash'];
+    const colors = ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#b6e05a', '#ffffff', '#ffffff'];
+    return Array.from({ length: 90 }, (_, i) => {
+      const a = i * 2.39996 + 0.7;
+      const r = 120 + ((i * 131) % 1100);
+      return {
+        shape: shapes[i % shapes.length],
+        color: colors[(i * 5) % colors.length],
+        x: Math.round(Math.cos(a) * r * 1.5),
+        y: Math.round(Math.sin(a) * r * 0.9),
+        z: -60 - ((i * 211) % 5200),
+        size: 6 + ((i * 7) % 11),
+        rot: (i * 47) % 180,
+        f: (i * 0.61) % 5,
+        far: i % 2 === 1
       };
     });
   })();

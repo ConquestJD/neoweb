@@ -7,6 +7,18 @@
   <div class="pf-intro-stage">
     <div class="pf-intro-world" aria-hidden="true">
       <div class="pf-intro-cam">
+        <span
+          *ngFor="let d of introDust"
+          class="pf-d"
+          [attr.data-shape]="d.shape"
+          [class.is-far]="d.far"
+          [style.--x.px]="d.x"
+          [style.--y.px]="d.y"
+          [style.--z.px]="d.z"
+          [style.--c]="d.color"
+          [style.--size.px]="d.size"
+          [style.--rot.deg]="d.rot"
+          [style.--f]="d.f"><i></i></span>
         <div
           *ngFor="let p of introPieces"
           class="pf-p"
@@ -23,6 +35,10 @@
           [style.--f]="p.f">
           <div class="pf-p-body">
             <ng-container [ngSwitch]="p.kind">
+              <ng-container *ngSwitchCase="'site'">
+                <i class="pf-p-bar"><i class="pf-p-dots"><b></b><b></b><b></b></i><span>{{ p.site?.name }}</span></i>
+                <i class="pf-p-site"><img [src]="p.site?.src" alt="" decoding="async" /></i>
+              </ng-container>
               <ng-container *ngSwitchCase="'win'">
                 <i class="pf-p-dots"><b></b><b></b><b></b></i>
                 <i class="pf-p-hero"></i>

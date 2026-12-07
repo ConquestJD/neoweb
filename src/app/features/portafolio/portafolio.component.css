@@ -115,6 +115,110 @@
   background: var(--fill);
 }
 
+/* Mis proyectos: ventana con la web real, que se va recorriendo sola de arriba abajo */
+.pf-p[data-kind='site'] .pf-p-body {
+  --side: #8e929c;
+  width: 340px;
+  padding: 0 8px 8px;
+  border-radius: 14px;
+  background: #f4f4f6;
+}
+
+.pf-p-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding: 0 6px;
+}
+
+.pf-p-bar span {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: normal;
+  color: #2a2a31;
+  white-space: nowrap;
+}
+
+.pf-p-site {
+  display: block;
+  height: 212px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e6e7ea;
+}
+
+.pf-p-site img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: pf-site-scroll 16s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  animation-delay: calc(var(--f) * -2s);
+}
+
+@keyframes pf-site-scroll {
+  0%,
+  12% {
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    transform: translateY(calc(-100% + 212px));
+  }
+}
+
+/* Polvo del fondo: piezas diminutas que dan profundidad al viaje */
+.pf-d {
+  position: absolute;
+  transform: translate3d(var(--x), var(--y), var(--z));
+  will-change: opacity;
+}
+
+.pf-d i {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  rotate: var(--rot);
+  animation: pf-twinkle 5s ease-in-out infinite;
+  animation-delay: calc(var(--f) * -1s);
+}
+
+.pf-d[data-shape='dot'] i {
+  border-radius: 999px;
+  background: var(--c);
+}
+
+.pf-d[data-shape='sq'] i {
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.pf-d[data-shape='ring'] i {
+  border: 2px solid var(--c);
+  border-radius: 999px;
+}
+
+.pf-d[data-shape='dash'] i {
+  width: calc(var(--size) * 2);
+  height: 3px;
+  border-radius: 999px;
+  background: var(--c);
+}
+
+.pf-d[data-shape='plus'] i {
+  background:
+    linear-gradient(var(--c), var(--c)) center / 100% 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) center / 2px 100% no-repeat;
+}
+
+@keyframes pf-twinkle {
+  50% {
+    opacity: 0.35;
+    scale: 0.8;
+  }
+}
+
 .pf-p[data-kind='win'] .pf-p-body {
   display: grid;
   align-content: start;
@@ -1224,7 +1328,8 @@
     perspective: 760px;
   }
 
-  .pf-p.is-far {
+  .pf-p.is-far,
+  .pf-d.is-far {
     display: none;
   }
 
@@ -1281,6 +1386,8 @@
   }
 
   .pf-p-body,
+  .pf-p-site img,
+  .pf-d i,
   .pf-intro-end .material-icons {
     animation: none !important;
   }

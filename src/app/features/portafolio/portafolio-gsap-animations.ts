@@ -44,7 +44,10 @@ function setupHero(root: HTMLElement) {
   const bar = section.querySelector<HTMLElement>('.pf-intro-progress i');
   if (!cam) return;
 
+  // El polvo del fondo vive en el mismo espacio: pasa junto a la cámara igual que las piezas
+  const dust = Array.from(section.querySelectorAll<HTMLElement>('.pf-d'));
   const depth = pieces.map((el) => parseFloat(getComputedStyle(el).getPropertyValue('--z')) || 0);
+  const dustDepth = dust.map((el) => parseFloat(getComputedStyle(el).getPropertyValue('--z')) || 0);
   const TRAVEL = 4200;
   const state = { z: 0, rx: 0, ry: 0 };
 
@@ -56,6 +59,12 @@ function setupHero(root: HTMLElement) {
       const fadeIn = Math.min(1, Math.max(0, (zEff + 3600) / 1400));
       const fadeOut = Math.min(1, Math.max(0, (900 - zEff) / 500));
       pieces[i].style.opacity = String(Math.min(fadeIn, fadeOut));
+    }
+    for (let i = 0; i < dust.length; i++) {
+      const zEff = dustDepth[i] + state.z;
+      const fadeIn = Math.min(1, Math.max(0, (zEff + 4200) / 1800));
+      const fadeOut = Math.min(1, Math.max(0, (950 - zEff) / 400));
+      dust[i].style.opacity = String(Math.min(fadeIn, fadeOut));
     }
   };
   render();
