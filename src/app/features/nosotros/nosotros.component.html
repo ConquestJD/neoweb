@@ -71,48 +71,59 @@ Application bundle generation complete.
   </div>
 </section>
 
-<section class="nos-section nos-historia" data-section="historia" [class.is-visible]="sectionVisible.historia">
-  <div class="nos-inner">
-    <div class="nos-header">
-      <h2 class="nos-label">Mi historia</h2>
-      <p class="nos-intro">De estudiante de ingeniería a tu desarrollador de confianza, con foco en resultados reales para pymes peruanas.</p>
-    </div>
+<!-- Mi historia: tres capítulos con fecha. A la izquierda el año grande cambia mientras bajas;
+     a la derecha lo que pasó, con los proyectos reales y sus pantallas. -->
+<section class="nos-story" data-section="historia" [class.is-visible]="sectionVisible.historia" aria-labelledby="nos-story-title">
+  <header class="nos-story-head">
+    <h2 id="nos-story-title" class="nos-story-heading">Mi historia</h2>
+    <p class="nos-story-intro">De la universidad a mis primeros clientes: una clínica, un colegio en Abancay y un instituto en Cusco. Todo hecho por mí, de punta a punta.</p>
+  </header>
 
-    <div class="nos-historia-grid">
-      <div class="nos-historia-copy">
-        <p>Empecé NeoWeb en 2025 con una idea simple: ofrecer desarrollo web profesional, con código real (sin plantillas, sin WordPress), accesible para pymes y emprendedores peruanos.</p>
-        <p>NeoWeb es mi agencia, pero por ahora no tiene equipo: cada proyecto lo trabajo yo de principio a fin, desde el diseño y el código hasta el soporte. Comunicación directa, decisiones rápidas y un producto hecho a tu medida.</p>
-        <div class="nos-stats">
-          <div *ngFor="let stat of stats" class="nos-stat">
-            <span class="nos-stat-value">{{ stat.value }}</span>
-            <span class="nos-stat-label">{{ stat.label }}</span>
+  <div class="nos-story-body">
+    <aside class="nos-story-aside" aria-hidden="true">
+      <span class="nos-story-years">
+        <span *ngFor="let chapter of story; let i = index" class="nos-story-year" [class.is-active]="i === 0" [attr.data-index]="i">{{ chapter.year }}</span>
+      </span>
+      <span class="nos-story-places">
+        <span *ngFor="let chapter of story; let i = index" class="nos-story-place" [class.is-active]="i === 0" [attr.data-index]="i">{{ chapter.place }}</span>
+      </span>
+    </aside>
+
+    <ol class="nos-story-list">
+      <li *ngFor="let chapter of story; let i = index" class="nos-story-chapter" [attr.data-index]="i">
+        <p class="nos-story-mark"><span>{{ chapter.year }}</span> {{ chapter.place }}</p>
+        <h3 class="nos-story-title">{{ chapter.title }}</h3>
+        <p class="nos-story-text">{{ chapter.text }}</p>
+
+        <ul *ngIf="chapter.work.length" class="nos-story-work">
+          <li *ngFor="let item of chapter.work" class="nos-story-item">
+            <figure *ngIf="item.image" class="nos-story-shot">
+              <img [src]="item.image" [alt]="'Pantalla de ' + item.name" loading="lazy" decoding="async" />
+            </figure>
+            <div class="nos-story-item-body">
+              <h4 class="nos-story-item-name">{{ item.name }} <span>{{ item.where }}</span></h4>
+              <p>{{ item.text }}</p>
+              <a *ngIf="item.link" [routerLink]="item.link" class="nos-story-more">Ver el caso <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+            </div>
+          </li>
+        </ul>
+
+        <ul *ngIf="chapter.sites.length" class="nos-story-sites">
+          <li *ngFor="let site of chapter.sites">
+            <a [href]="'https://' + site" target="_blank" rel="noopener">{{ site }} <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+          </li>
+        </ul>
+
+        <div *ngIf="i === story.length - 1" class="nos-story-me">
+          <p class="nos-story-me-name">{{ owner.name }}</p>
+          <p class="nos-story-me-role">{{ owner.role }} · {{ owner.study }}, {{ owner.universityShort }}</p>
+          <div class="nos-story-me-links">
+            <a [href]="owner.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+            <a [href]="owner.github" target="_blank" rel="noopener noreferrer">GitHub <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
           </div>
         </div>
-      </div>
-      <figure class="nos-figure nos-profile">
-        <div class="nos-profile-photo">
-          <img *ngIf="owner.photo" [src]="owner.photo" [alt]="'Foto de ' + owner.name" loading="lazy" decoding="async">
-          <span *ngIf="!owner.photo" class="nos-profile-initials" aria-hidden="true">{{ owner.initials }}</span>
-        </div>
-        <figcaption class="nos-profile-body">
-          <p class="nos-profile-name">{{ owner.name }}</p>
-          <p class="nos-profile-role">{{ owner.role }} · Fundador de NeoWeb</p>
-          <ul class="nos-profile-facts">
-            <li><span class="material-icons" aria-hidden="true">school</span>{{ owner.study }} · {{ owner.university }}</li>
-            <li><span class="material-icons" aria-hidden="true">location_on</span>{{ owner.city }} · trabajo remoto con todo el Perú</li>
-            <li><span class="material-icons" aria-hidden="true">person</span>Por ahora trabajo solo: hablas directo conmigo</li>
-          </ul>
-          <div class="nos-profile-links">
-            <a [href]="owner.linkedin" target="_blank" rel="noopener noreferrer" class="nos-profile-link">
-              LinkedIn <span class="material-icons" aria-hidden="true">arrow_outward</span>
-            </a>
-            <a [href]="owner.github" target="_blank" rel="noopener noreferrer" class="nos-profile-link">
-              GitHub <span class="material-icons" aria-hidden="true">arrow_outward</span>
-            </a>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 

@@ -76,68 +76,59 @@ function setupHero(root: HTMLElement) {
   }
 }
 
+/** Mi historia: cada parte entra al llegar; el año de la columna fija cambia con el capítulo que se lee */
 function setupHistoria(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.nos-historia');
+  const section = root.querySelector<HTMLElement>('.nos-story');
   if (!section) return;
 
-  const label = section.querySelector('.nos-label');
-  const intro = section.querySelector('.nos-intro');
-  const paragraphs = section.querySelectorAll('.nos-historia-copy > p');
-  const stats = section.querySelectorAll('.nos-stat');
-  const figure = section.querySelector('.nos-figure');
-  const img = section.querySelector('.nos-figure img');
+  const heading = section.querySelector('.nos-story-heading');
+  const intro = section.querySelector('.nos-story-intro');
+  const aside = section.querySelector('.nos-story-aside');
 
-  gsap.set([label, intro, figure].filter(Boolean), { opacity: 0 });
-  gsap.set(paragraphs, { opacity: 0, y: 24 });
-  gsap.set(stats, { opacity: 0, y: 18 });
-  if (img) gsap.set(img, { scale: 1.12 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+  const head = gsap.timeline({
+    defaults: { ease: EASE_EXPO },
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true },
     onComplete: () => onComplete?.()
   });
+  if (heading) head.fromTo(heading, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1.1 }, 0);
+  if (intro) head.fromTo(intro, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0.12);
+  if (aside) head.fromTo(aside, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9 }, 0.2);
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7 }, 0.12);
-  }
-  if (paragraphs.length) {
-    tl.to(
-      paragraphs,
-      { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 },
-      0.28
-    );
-  }
-  if (stats.length) {
-    tl.to(
-      stats,
-      { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'back.out(1.4)' },
-      0.5
-    );
-  }
-  if (figure) {
-    tl.fromTo(
-      figure,
-      { opacity: 0, x: 48, rotateY: -8 },
-      { opacity: 1, x: 0, rotateY: 0, duration: 1, ease: EASE_SOFT },
-      0.35
-    );
-  }
-  if (img) {
-    tl.to(img, { scale: 1, duration: 1.25, ease: EASE_SOFT }, 0.35);
-  }
+  // Cada capítulo y cada proyecto suben al entrar
+  section.querySelectorAll<HTMLElement>('.nos-story-chapter').forEach((chapter) => {
+    const parts = chapter.querySelectorAll(':scope > .nos-story-mark, :scope > .nos-story-title, :scope > .nos-story-text, :scope > .nos-story-sites, :scope > .nos-story-me');
+    gsap.fromTo(parts, { opacity: 0, y: 28 }, {
+      opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE_EXPO,
+      scrollTrigger: { trigger: chapter, start: 'top 80%', once: true }
+    });
+  });
+  section.querySelectorAll<HTMLElement>('.nos-story-item').forEach((item) => {
+    const shot = item.querySelector('.nos-story-shot');
+    const body = item.querySelector('.nos-story-item-body');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: item, start: 'top 82%', once: true } });
+    if (shot) tl.fromTo(shot, { opacity: 0, y: 40, clipPath: 'inset(12% 0 0 0 round 14px)' }, { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0 round 14px)', duration: 1.1, ease: EASE_EXPO }, 0);
+    if (body) tl.fromTo(body, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE_EXPO }, 0.15);
+  });
+
+  // El año grande: el que está antes queda arriba, el que viene espera abajo
+  const years = section.querySelectorAll<HTMLElement>('.nos-story-year, .nos-story-place');
+  const setActive = (index: number) => {
+    years.forEach((el) => {
+      const i = Number(el.dataset['index']);
+      el.classList.toggle('is-active', i === index);
+      el.classList.toggle('is-past', i < index);
+    });
+  };
+  section.querySelectorAll<HTMLElement>('.nos-story-chapter').forEach((chapter, index) => {
+    ScrollTrigger.create({
+      trigger: chapter,
+      start: 'top 55%',
+      end: 'bottom 55%',
+      onEnter: () => setActive(index),
+      onEnterBack: () => setActive(index),
+      onLeaveBack: () => setActive(Math.max(0, index - 1))
+    });
+  });
 }
 
 function setupPurpose(root: HTMLElement, onComplete?: () => void) {

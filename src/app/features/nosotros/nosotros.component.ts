@@ -2,7 +2,10 @@ import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, Eleme
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
-import { PORTFOLIO_PROJECTS, SITE_OWNER } from '../../core/seo/site.config';
+import { SITE_OWNER } from '../../core/seo/site.config';
+
+type StoryWork = { name: string; where: string; text: string; image: string; link: string };
+type StoryChapter = { year: string; place: string; title: string; text: string; work: StoryWork[]; sites: string[] };
 
 @Component({
   selector: 'app-nosotros',
@@ -37,9 +40,61 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   ];
   activeLayer: number | null = null;
 
-  stats = [
-    { value: '2025', label: 'Inicio del proyecto' },
-    { value: String(Object.keys(PORTFOLIO_PROJECTS).length), label: 'Proyectos entregados' }
+  /** Mi historia: tres capítulos tomados del CV */
+  readonly story: StoryChapter[] = [
+    {
+      year: '2023',
+      place: 'Lima',
+      title: 'Empiezo Ingeniería de Software',
+      text: 'Entro a la Universidad Peruana de Ciencias Aplicadas (UPC). Hoy curso el 8.º ciclo y egreso en 2027.',
+      work: [],
+      sites: []
+    },
+    {
+      year: '2025',
+      place: 'Cusco, Tacna y Abancay',
+      title: 'Abro NeoWeb',
+      text: 'En diciembre empiezo a hacer webs y sistemas con código real, sin plantillas ni WordPress. Llevo cada proyecto solo: requerimientos con el cliente, diseño, frontend, backend, despliegue y soporte.',
+      work: [
+        {
+          name: 'Gestión OMED',
+          where: 'Clínica en Cusco y Tacna',
+          text: 'El sitio web de la clínica y un sistema interno para consultas, cirugías, pagos y recursos humanos.',
+          image: '/assets/portfolio/scrolls-hd/gestion-financiera.webp',
+          link: '/portafolio/omed-financial'
+        },
+        {
+          name: 'Santa María Laura',
+          where: 'Colegio en Abancay',
+          text: 'Sitio institucional y portal académico con cuentas para administradores, docentes, alumnos y padres. La asistencia se marca con un código de barras propio de cada alumno.',
+          image: '/assets/portfolio/scrolls-hd/portal-sml.webp',
+          link: '/portafolio/sml-portal'
+        },
+        {
+          name: 'LICEUM',
+          where: 'Instituto de cirugía laparoscópica, Cusco',
+          text: 'El sitio web del instituto. Ahora construyo su panel de administración y el portal de alumnos.',
+          image: '/assets/portfolio/scrolls-hd/liceum.webp',
+          link: '/portafolio/liceum'
+        },
+        {
+          name: 'Prospección comercial',
+          where: 'Herramienta propia',
+          text: 'Una app con Google Places que encuentra negocios sin página web en el Perú, filtra por departamento, provincia y distrito, quita duplicados y exporta la lista a CSV.',
+          image: '',
+          link: ''
+        }
+      ],
+      sites: []
+    },
+    {
+      year: 'Hoy',
+      place: 'Lima, remoto a todo el Perú',
+      title: '8 proyectos en producción',
+      text: 'Sigo estudiando y sigo trabajando solo: hablas directo conmigo desde la primera reunión hasta el soporte. Estos sitios están en línea; los sistemas internos de OMED y del colegio son privados para cada cliente.',
+      work: [],
+      sites: ['oncomed.pe', 'liceum.pe', 'santamarialaura.edu.pe', 'iac.pe', 'yachaytambo.pe', 'hombreuniversal.com']
+    }
   ];
 
   missionVision = [
