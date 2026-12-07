@@ -71,59 +71,64 @@ Application bundle generation complete.
   </div>
 </section>
 
-<!-- Mi historia: tres capítulos con fecha. A la izquierda el año grande cambia mientras bajas;
-     a la derecha lo que pasó, con los proyectos reales y sus pantallas. -->
+<!-- Mi historia: solo quién soy. La foto queda fija a la izquierda; a la derecha mi trayectoria
+     con fechas, lo que investigo, lo que he certificado y lo que hago fuera del código. -->
 <section class="nos-story" data-section="historia" [class.is-visible]="sectionVisible.historia" aria-labelledby="nos-story-title">
   <header class="nos-story-head">
     <h2 id="nos-story-title" class="nos-story-heading">Mi historia</h2>
-    <p class="nos-story-intro">De la universidad a mis primeros clientes: una clínica, un colegio en Abancay y un instituto en Cusco. Todo hecho por mí, de punta a punta.</p>
+    <p class="nos-story-intro">Estudio Ingeniería de Software en la UPC y trabajo como desarrollador full-stack, 100 % remoto desde Lima, con clientes en Perú, El Salvador y Bolivia.</p>
   </header>
 
   <div class="nos-story-body">
-    <aside class="nos-story-aside" aria-hidden="true">
-      <span class="nos-story-years">
-        <span *ngFor="let chapter of story; let i = index" class="nos-story-year" [class.is-active]="i === 0" [attr.data-index]="i">{{ chapter.year }}</span>
+    <figure class="nos-story-portrait">
+      <span class="nos-story-photo">
+        <img src="/assets/nosotros/juan-diego.webp" [alt]="'Foto de ' + owner.name" width="800" height="800" loading="lazy" decoding="async" />
       </span>
-      <span class="nos-story-places">
-        <span *ngFor="let chapter of story; let i = index" class="nos-story-place" [class.is-active]="i === 0" [attr.data-index]="i">{{ chapter.place }}</span>
-      </span>
-    </aside>
+      <figcaption>
+        <span class="nos-story-name">{{ owner.name }}</span>
+        <span class="nos-story-role">Desarrollador full-stack · Lima, Perú (GMT-5)</span>
+        <span class="nos-story-links">
+          <a [href]="owner.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+          <a [href]="owner.github" target="_blank" rel="noopener noreferrer">GitHub <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+        </span>
+      </figcaption>
+    </figure>
 
-    <ol class="nos-story-list">
-      <li *ngFor="let chapter of story; let i = index" class="nos-story-chapter" [attr.data-index]="i">
-        <p class="nos-story-mark"><span>{{ chapter.year }}</span> {{ chapter.place }}</p>
-        <h3 class="nos-story-title">{{ chapter.title }}</h3>
-        <p class="nos-story-text">{{ chapter.text }}</p>
+    <div class="nos-story-content">
+      <div class="nos-story-block">
+        <h3 class="nos-story-subtitle">Trayectoria</h3>
+        <ol class="nos-story-timeline">
+          <li *ngFor="let step of timeline" class="nos-story-step" [class.is-next]="step.next">
+            <span class="nos-story-when">{{ step.when }}</span>
+            <span class="nos-story-what">
+              <strong>{{ step.title }}</strong>
+              <span>{{ step.text }}</span>
+            </span>
+          </li>
+        </ol>
+      </div>
 
-        <ul *ngIf="chapter.work.length" class="nos-story-work">
-          <li *ngFor="let item of chapter.work" class="nos-story-item">
-            <figure *ngIf="item.image" class="nos-story-shot">
-              <img [src]="item.image" [alt]="'Pantalla de ' + item.name" loading="lazy" decoding="async" />
-            </figure>
-            <div class="nos-story-item-body">
-              <h4 class="nos-story-item-name">{{ item.name }} <span>{{ item.where }}</span></h4>
-              <p>{{ item.text }}</p>
-              <a *ngIf="item.link" [routerLink]="item.link" class="nos-story-more">Ver el caso <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
-            </div>
+      <div class="nos-story-block">
+        <h3 class="nos-story-subtitle">Certificaciones</h3>
+        <ul class="nos-story-certs">
+          <li *ngFor="let cert of certifications" class="nos-story-cert">
+            <strong>{{ cert.name }}</strong>
+            <span>{{ cert.by }} · {{ cert.year }}</span>
           </li>
         </ul>
+      </div>
 
-        <ul *ngIf="chapter.sites.length" class="nos-story-sites">
-          <li *ngFor="let site of chapter.sites">
-            <a [href]="'https://' + site" target="_blank" rel="noopener">{{ site }} <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
-          </li>
-        </ul>
-
-        <div *ngIf="i === story.length - 1" class="nos-story-me">
-          <p class="nos-story-me-name">{{ owner.name }}</p>
-          <p class="nos-story-me-role">{{ owner.role }} · {{ owner.study }}, {{ owner.universityShort }}</p>
-          <div class="nos-story-me-links">
-            <a [href]="owner.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
-            <a [href]="owner.github" target="_blank" rel="noopener noreferrer">GitHub <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
-          </div>
+      <div class="nos-story-block nos-story-extra">
+        <div>
+          <h3 class="nos-story-subtitle">Idiomas</h3>
+          <p>Español nativo e inglés intermedio.</p>
         </div>
-      </li>
-    </ol>
+        <div>
+          <h3 class="nos-story-subtitle">Fuera del código</h3>
+          <p>Juego vóley. Por eso mi investigación de bachiller analiza partidos de vóley con visión computacional.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -4,8 +4,6 @@ import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
 import { SITE_OWNER } from '../../core/seo/site.config';
 
-type StoryWork = { name: string; where: string; text: string; image: string; link: string };
-type StoryChapter = { year: string; place: string; title: string; text: string; work: StoryWork[]; sites: string[] };
 
 @Component({
   selector: 'app-nosotros',
@@ -40,61 +38,23 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   ];
   activeLayer: number | null = null;
 
-  /** Mi historia: tres capítulos tomados del CV */
-  readonly story: StoryChapter[] = [
-    {
-      year: '2023',
-      place: 'Lima',
-      title: 'Empiezo Ingeniería de Software',
-      text: 'Entro a la Universidad Peruana de Ciencias Aplicadas (UPC). Hoy curso el 8.º ciclo y egreso en 2027.',
-      work: [],
-      sites: []
-    },
-    {
-      year: '2025',
-      place: 'Cusco, Tacna y Abancay',
-      title: 'Abro NeoWeb',
-      text: 'En diciembre empiezo a hacer webs y sistemas con código real, sin plantillas ni WordPress. Llevo cada proyecto solo: requerimientos con el cliente, diseño, frontend, backend, despliegue y soporte.',
-      work: [
-        {
-          name: 'Gestión OMED',
-          where: 'Clínica en Cusco y Tacna',
-          text: 'El sitio web de la clínica y un sistema interno para consultas, cirugías, pagos y recursos humanos.',
-          image: '/assets/portfolio/scrolls-hd/gestion-financiera.webp',
-          link: '/portafolio/omed-financial'
-        },
-        {
-          name: 'Santa María Laura',
-          where: 'Colegio en Abancay',
-          text: 'Sitio institucional y portal académico con cuentas para administradores, docentes, alumnos y padres. La asistencia se marca con un código de barras propio de cada alumno.',
-          image: '/assets/portfolio/scrolls-hd/portal-sml.webp',
-          link: '/portafolio/sml-portal'
-        },
-        {
-          name: 'LICEUM',
-          where: 'Instituto de cirugía laparoscópica, Cusco',
-          text: 'El sitio web del instituto. Ahora construyo su panel de administración y el portal de alumnos.',
-          image: '/assets/portfolio/scrolls-hd/liceum.webp',
-          link: '/portafolio/liceum'
-        },
-        {
-          name: 'Prospección comercial',
-          where: 'Herramienta propia',
-          text: 'Una app con Google Places que encuentra negocios sin página web en el Perú, filtra por departamento, provincia y distrito, quita duplicados y exporta la lista a CSV.',
-          image: '',
-          link: ''
-        }
-      ],
-      sites: []
-    },
-    {
-      year: 'Hoy',
-      place: 'Lima, remoto a todo el Perú',
-      title: '8 proyectos en producción',
-      text: 'Sigo estudiando y sigo trabajando solo: hablas directo conmigo desde la primera reunión hasta el soporte. Estos sitios están en línea; los sistemas internos de OMED y del colegio son privados para cada cliente.',
-      work: [],
-      sites: ['oncomed.pe', 'liceum.pe', 'santamarialaura.edu.pe', 'iac.pe', 'yachaytambo.pe', 'hombreuniversal.com']
-    }
+  /** Mi historia: trayectoria y certificaciones tomadas del CV */
+  readonly timeline = [
+    { when: '2023', title: 'Empiezo Ingeniería de Software', text: 'En la Universidad Peruana de Ciencias Aplicadas (UPC). Hoy curso el 8.º ciclo.', next: false },
+    { when: 'Abr 2024', title: 'Asistente de TI en la Clínica OMED', text: 'Medio tiempo y remoto, para un centro oncológico con sedes en Cusco y Tacna.', next: false },
+    { when: 'Ago 2025', title: 'Fundo NeoWeb', text: 'Mi emprendimiento de desarrollo web y marketing digital. Lo llevo solo, de los requerimientos al soporte.', next: false },
+    { when: '2026', title: 'Investigo visión computacional', text: 'Mi trabajo de bachiller en la UPC: una app que detecta jugadores, balón y acciones técnicas en videos de vóley.', next: false },
+    { when: '2027', title: 'Egreso de la carrera', text: 'Termino Ingeniería de Software en el ciclo 2027-2.', next: true }
+  ];
+
+  readonly certifications = [
+    { name: 'Google Cybersecurity Professional Certificate', by: 'Google', year: '2025' },
+    { name: 'Blockchain y Smart Contracts', by: 'University at Buffalo', year: '2025' },
+    { name: 'Marketing en redes sociales de Meta', by: 'Meta', year: '2025' },
+    { name: 'Doing Business in China', by: 'The Chinese University of Hong Kong', year: '2025' },
+    { name: 'IA Generativa', by: 'IBM', year: '2024' },
+    { name: 'Scrum Master Certification', by: 'LearnQuest', year: '2024' },
+    { name: 'Python for Everybody', by: 'University of Michigan', year: '2024' }
   ];
 
   missionVision = [

@@ -433,11 +433,12 @@
 }
 
 /* ----- Mi historia -----
-   Tres capítulos con fecha. A la izquierda, fijo, el año grande y el lugar; a la derecha lo que pasó,
-   con los proyectos reales y sus pantallas. El año cambia cuando el capítulo cruza la pantalla. */
+   Solo quién soy: la foto fija a la izquierda y, a la derecha, la trayectoria con fechas,
+   las certificaciones, los idiomas y lo que hago fuera del código. */
 .nos-story {
   --ink: #0a0a0b;
   --soft: #f4f4f6;
+  --muted: #55555e;
   padding: 168px 32px 176px;
   background: #ffffff;
   color: var(--ink);
@@ -454,8 +455,8 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: end;
-  gap: 32px 64px;
-  margin-bottom: 120px;
+  gap: 32px 72px;
+  margin-bottom: 112px;
 }
 
 .nos-story-heading {
@@ -467,7 +468,7 @@
 }
 
 .nos-story-intro {
-  max-width: 36rem;
+  max-width: 38rem;
   margin: 0;
   font-size: clamp(1.25rem, 1.9vw, 1.75rem);
   line-height: 1.35;
@@ -477,227 +478,205 @@
 .nos-story-body {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 64px;
+  gap: 72px;
   align-items: start;
 }
 
-/* El año y el lugar se quedan fijos mientras se lee el capítulo */
-.nos-story-aside {
+/* La foto se queda mientras se lee la columna de la derecha */
+.nos-story-portrait {
   position: sticky;
-  top: 18vh;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.nos-story-years,
-.nos-story-places {
-  display: grid;
-  overflow: hidden;
-}
-
-.nos-story-year,
-.nos-story-place {
-  grid-area: 1 / 1;
-  transform: translateY(105%);
-  opacity: 0;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-}
-
-.nos-story-year {
-  font-size: clamp(6rem, 13vw, 13rem);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
-}
-
-.nos-story-place {
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.nos-story-year.is-active,
-.nos-story-place.is-active {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.nos-story-year.is-past,
-.nos-story-place.is-past {
-  transform: translateY(-105%);
-}
-
-.nos-story-list {
-  display: flex;
-  flex-direction: column;
-  gap: 144px;
+  top: 14vh;
+  max-width: 440px;
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-/* La fecha de cada capítulo solo se ve en el celular, donde no hay columna fija */
-.nos-story-mark {
-  display: none;
-}
-
-.nos-story-title {
-  margin: 0;
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-.nos-story-text {
-  max-width: 40rem;
-  margin: 24px 0 0;
-  font-size: 1.125rem;
-  line-height: 1.6;
-}
-
-.nos-story-work {
-  display: flex;
-  flex-direction: column;
-  gap: 64px;
-  margin: 56px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nos-story-shot {
-  margin: 0 0 24px;
-  aspect-ratio: 16 / 10;
+.nos-story-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--soft);
 }
 
-.nos-story-shot img {
+.nos-story-photo img {
   display: block;
   width: 100%;
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: top;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: 50% 30%;
 }
 
-.nos-story-item:hover .nos-story-shot img {
-  transform: scale(1.03);
+.nos-story-portrait figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
 }
 
-.nos-story-item-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  align-items: baseline;
-}
-
-.nos-story-item-name {
-  grid-column: 1 / -1;
-  margin: 0;
+.nos-story-name {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.nos-story-item-name span {
-  margin-left: 8px;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: #55555e;
-}
-
-.nos-story-item-body p {
-  max-width: 36rem;
-  margin: 0;
+.nos-story-role {
   font-size: 1.0625rem;
-  line-height: 1.55;
+  color: var(--muted);
 }
 
-.nos-story-more,
-.nos-story-sites a,
-.nos-story-me-links a {
+.nos-story-links {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+}
+
+.nos-story-links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.nos-story-more .material-icons,
-.nos-story-sites .material-icons,
-.nos-story-me-links .material-icons {
+.nos-story-links .material-icons {
   font-size: 18px;
   transition: transform 0.3s ease;
 }
 
-.nos-story-more:hover .material-icons,
-.nos-story-sites a:hover .material-icons,
-.nos-story-me-links a:hover .material-icons {
+.nos-story-links a:hover .material-icons {
   transform: translate(2px, -2px);
 }
 
-.nos-story-more:focus-visible,
-.nos-story-sites a:focus-visible,
-.nos-story-me-links a:focus-visible {
+.nos-story-links a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
-/* Los sitios en línea, como pastillas que llevan a cada web */
-.nos-story-sites {
+.nos-story-content {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 40px 0 0;
+  flex-direction: column;
+  gap: 112px;
+}
+
+.nos-story-subtitle {
+  margin: 0 0 32px;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Trayectoria: la fecha grande a la izquierda, lo que pasó a la derecha */
+.nos-story-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nos-story-sites a {
-  padding: 12px 18px;
-  border-radius: 999px;
+.nos-story-step {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 28px 32px;
+  border-radius: 16px;
   background: var(--soft);
-  font-size: 1rem;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-.nos-story-sites a:hover {
+.nos-story-step:hover {
   background: var(--ink);
   color: #ffffff;
 }
 
-.nos-story-me {
-  margin-top: 56px;
-  padding: 32px;
-  border-radius: 18px;
-  background: var(--soft);
-}
-
-.nos-story-me-name {
-  margin: 0;
-  font-size: 1.5rem;
+.nos-story-when {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.nos-story-me-role {
-  margin: 6px 0 0;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-}
-
-.nos-story-me-links {
+.nos-story-what {
   display: flex;
-  gap: 24px;
-  margin-top: 20px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nos-story-what strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nos-story-what span {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+/* Lo que todavía no pasa va sin fondo */
+.nos-story-step.is-next {
+  background: transparent;
+  box-shadow: none;
+}
+
+.nos-story-step.is-next .nos-story-when {
+  color: var(--muted);
+}
+
+.nos-story-step.is-next:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.nos-story-certs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nos-story-cert {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nos-story-cert strong {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.nos-story-cert span {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.nos-story-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.nos-story-extra .nos-story-subtitle {
+  margin-bottom: 16px;
+}
+
+.nos-story-extra p {
+  max-width: 28rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
 /* ----- Misión y visión ----- */
@@ -1175,7 +1154,7 @@
     height: 440px;
   }
 
-  /* Sin columna fija: cada capítulo lleva su propio año arriba */
+  /* Una sola columna: la foto va arriba y deja de estar fija */
   .nos-story {
     padding: 112px 20px 120px;
   }
@@ -1186,39 +1165,31 @@
   }
 
   .nos-story-head {
-    margin-bottom: 72px;
+    margin-bottom: 56px;
   }
 
-  .nos-story-aside {
-    display: none;
+  .nos-story-body {
+    gap: 72px;
   }
 
-  .nos-story-list {
-    gap: 96px;
+  .nos-story-portrait {
+    position: static;
+    max-width: 420px;
   }
 
-  .nos-story-mark {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin: 0 0 20px;
-    font-size: 1.125rem;
-    font-weight: 500;
+  .nos-story-content {
+    gap: 80px;
   }
 
-  .nos-story-item-body {
+  .nos-story-step {
     grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 24px;
   }
 
-  .nos-story-mark {
-    flex-wrap: wrap;
-  }
-
-  .nos-story-mark span {
-    font-size: clamp(4rem, 20vw, 6rem);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.06em;
+  .nos-story-certs,
+  .nos-story-extra {
+    grid-template-columns: 1fr;
   }
 
   .nos-header {
@@ -1287,7 +1258,7 @@
 @media (prefers-reduced-motion: reduce) {
   .nos-layer,
   .nos-hero-cta,
-  .nos-story-shot img,
+  .nos-story-photo img,
   .nos-label,
   .nos-intro,
   .nos-purpose-card,
@@ -1308,10 +1279,3 @@
   }
 }
 
-/* Con movimiento reducido el año cambia sin deslizarse */
-@media (prefers-reduced-motion: reduce) {
-  .nos-story-year,
-  .nos-story-place {
-    transition: none !important;
-  }
-}

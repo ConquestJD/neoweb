@@ -76,58 +76,53 @@ function setupHero(root: HTMLElement) {
   }
 }
 
-/** Mi historia: cada parte entra al llegar; el año de la columna fija cambia con el capítulo que se lee */
+/** Mi historia: el título y la foto entran primero; cada fecha de la trayectoria y cada
+ *  certificado suben al llegar, y la foto se acerca despacio mientras bajas. */
 function setupHistoria(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector<HTMLElement>('.nos-story');
   if (!section) return;
 
   const heading = section.querySelector('.nos-story-heading');
   const intro = section.querySelector('.nos-story-intro');
-  const aside = section.querySelector('.nos-story-aside');
+  const portrait = section.querySelector('.nos-story-portrait');
+  const photo = section.querySelector('.nos-story-photo img');
 
   const head = gsap.timeline({
     defaults: { ease: EASE_EXPO },
     scrollTrigger: { trigger: section, start: 'top 75%', once: true },
+    onStart: () => section.classList.add('is-visible'),
     onComplete: () => onComplete?.()
   });
   if (heading) head.fromTo(heading, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1.1 }, 0);
   if (intro) head.fromTo(intro, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0.12);
-  if (aside) head.fromTo(aside, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9 }, 0.2);
+  if (portrait) {
+    head.fromTo(
+      portrait,
+      { opacity: 0, y: 40, clipPath: 'inset(10% 0 0 0 round 18px)' },
+      { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0 round 18px)', duration: 1.2, onComplete: () => gsap.set(portrait, { clearProps: 'clipPath' }) },
+      0.2
+    );
+  }
 
-  // Cada capítulo y cada proyecto suben al entrar
-  section.querySelectorAll<HTMLElement>('.nos-story-chapter').forEach((chapter) => {
-    const parts = chapter.querySelectorAll(':scope > .nos-story-mark, :scope > .nos-story-title, :scope > .nos-story-text, :scope > .nos-story-sites, :scope > .nos-story-me');
-    gsap.fromTo(parts, { opacity: 0, y: 28 }, {
-      opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE_EXPO,
-      scrollTrigger: { trigger: chapter, start: 'top 80%', once: true }
+  // Un leve acercamiento de la foto mientras la sección cruza la pantalla
+  if (photo) {
+    gsap.fromTo(photo, { yPercent: -3, scale: 1.1 }, {
+      yPercent: 3,
+      scale: 1.1,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
     });
-  });
-  section.querySelectorAll<HTMLElement>('.nos-story-item').forEach((item) => {
-    const shot = item.querySelector('.nos-story-shot');
-    const body = item.querySelector('.nos-story-item-body');
-    const tl = gsap.timeline({ scrollTrigger: { trigger: item, start: 'top 82%', once: true } });
-    if (shot) tl.fromTo(shot, { opacity: 0, y: 40, clipPath: 'inset(12% 0 0 0 round 14px)' }, { opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0 round 14px)', duration: 1.1, ease: EASE_EXPO }, 0);
-    if (body) tl.fromTo(body, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: EASE_EXPO }, 0.15);
-  });
+  }
 
-  // El año grande: el que está antes queda arriba, el que viene espera abajo
-  const years = section.querySelectorAll<HTMLElement>('.nos-story-year, .nos-story-place');
-  const setActive = (index: number) => {
-    years.forEach((el) => {
-      const i = Number(el.dataset['index']);
-      el.classList.toggle('is-active', i === index);
-      el.classList.toggle('is-past', i < index);
+  section.querySelectorAll<HTMLElement>('.nos-story-block').forEach((block) => {
+    const title = block.querySelectorAll('.nos-story-subtitle');
+    const items = block.querySelectorAll('.nos-story-step, .nos-story-cert, .nos-story-extra p');
+    const tl = gsap.timeline({
+      defaults: { ease: EASE_EXPO },
+      scrollTrigger: { trigger: block, start: 'top 80%', once: true }
     });
-  };
-  section.querySelectorAll<HTMLElement>('.nos-story-chapter').forEach((chapter, index) => {
-    ScrollTrigger.create({
-      trigger: chapter,
-      start: 'top 55%',
-      end: 'bottom 55%',
-      onEnter: () => setActive(index),
-      onEnterBack: () => setActive(index),
-      onLeaveBack: () => setActive(Math.max(0, index - 1))
-    });
+    tl.fromTo(title, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9 }, 0);
+    tl.fromTo(items, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.07 }, 0.1);
   });
 }
 
