@@ -18,6 +18,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { getServicioBySlug, ServicioConfig, ServicioPlanComparisonRow } from './servicios.data';
 import { initServicioGsapAnimations } from './servicio-gsap-animations';
+import { SITE_PHONE } from '../../core/seo/site.config';
 import { StepSceneComponent, StepSceneKind } from '../../shared/components/step-scene/step-scene.component';
 
 /**
@@ -49,10 +50,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   activeIncludeIndex = 1;
   /** Plan visible en la comparación cuando la pantalla es angosta */
   comparePlan = 1;
-  ctaMagnetX = 0;
-  ctaMagnetY = 0;
-  ctaMagnetActive = false;
   ctaVisible = false;
+  readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, quiero cotizar mi proyecto.')}`;
 
   private routeSub?: Subscription;
   private observer?: IntersectionObserver;
@@ -60,7 +59,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   private isFirstServiceLoad = true;
   private gsapCleanup: (() => void) | null = null;
   private processScrollUnbind: (() => void) | null = null;
-  private ctaMagnetRect: DOMRect | null = null;
   private storyScrollRaf = 0;
 
   constructor(
@@ -165,9 +163,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.comparePlan = 1;
     this.sectionsVisible = {};
     this.ctaVisible = false;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
   }
 
   @HostListener('window:resize')
@@ -175,7 +170,6 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId) || this.destroyed) {
       return;
     }
-    this.ctaMagnetRect = null;
     this.bindProcessStoryScroll();
   }
 
@@ -685,29 +679,5 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     details.open = false;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
-  }
-
-  onCtaMouseMove(event: MouseEvent) {
-    const wrap = event.currentTarget as HTMLElement;
-    if (!this.ctaMagnetRect) {
-      this.ctaMagnetRect = wrap.getBoundingClientRect();
-    }
-    const rect = this.ctaMagnetRect;
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const maxOffset = window.innerWidth <= 768 ? 12 : 24;
-    const deltaX = (event.clientX - centerX) * 0.18;
-    const deltaY = (event.clientY - centerY) * 0.18;
-
-    this.ctaMagnetX = Math.max(-maxOffset, Math.min(maxOffset, deltaX));
-    this.ctaMagnetY = Math.max(-maxOffset, Math.min(maxOffset, deltaY));
-    this.ctaMagnetActive = true;
-  }
-
-  onCtaMouseLeave() {
-    this.ctaMagnetRect = null;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
   }
 }

@@ -231,82 +231,91 @@ function setupProcess(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.svc-cta');
+  const section = root.querySelector<HTMLElement>('.svc-cta');
   if (!section) return;
 
-  const outline = section.querySelector('.svc-cta-outline');
-  const title = section.querySelector('.svc-cta-title');
-  const desc = section.querySelector('.svc-cta-desc');
-  const magnet = section.querySelector('.svc-magnet-wrap');
-  const btn = section.querySelector('.svc-magnet-btn');
-  const link = section.querySelector('.svc-cta-link');
+  const outline = section.querySelector<HTMLElement>('.svc-cta-outline');
+  const fill = section.querySelector<HTMLElement>('.svc-cta-fill');
+  const magnet = section.querySelector<HTMLElement>('.svc-magnet-wrap');
+  const inner = section.querySelector<HTMLElement>('.svc-magnet-inner');
+  const label = section.querySelector<HTMLElement>('.svc-cta-label');
+  const desc = section.querySelector<HTMLElement>('.svc-cta-desc');
+  const links = section.querySelectorAll('.svc-cta-link');
 
-  gsap.set([outline, title, desc, magnet, link].filter(Boolean), { opacity: 0 });
+  gsap.set([outline, magnet].filter(Boolean), { opacity: 0 });
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 85%',
-      once: true
-    },
+    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+    // La clase se pone aquí mismo: no depende de que Angular vuelva a pintar
+    onStart: () => section.classList.add('is-visible'),
     onComplete: () => onComplete?.()
   });
 
-  // Botón primero: no esperar a outline/título/desc
   if (magnet) {
-    tl.fromTo(
-      magnet,
-      { opacity: 0, scale: 0.78 },
-      { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' },
-      0
-    );
-  }
-  if (btn) {
-    tl.fromTo(
-      btn,
-      { boxShadow: '0 0 0 0 rgba(0,0,0,0)' },
-      {
-        boxShadow: '0 18px 40px rgba(0,0,0,0.22)',
-        duration: 0.45,
-        yoyo: true,
-        repeat: 1
-      },
-      0.15
-    );
+    tl.fromTo(magnet, { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 0);
   }
   if (outline) {
     tl.fromTo(
       outline,
-      { opacity: 0, y: 28, filter: 'blur(6px)', letterSpacing: '0.06em' },
-      {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        letterSpacing: '0.01em',
-        duration: 0.85,
-        ease: EASE_EXPO
-      },
+      { opacity: 0, y: 32, letterSpacing: '0.06em' },
+      { opacity: 1, y: 0, letterSpacing: '-0.02em', duration: 0.85, ease: EASE_EXPO },
       0.05
     );
   }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5 },
-      0.1
-    );
-  }
   if (desc) {
-    tl.fromTo(desc, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 0.18);
+    tl.fromTo(desc, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 0.2);
   }
-  if (link) {
-    tl.fromTo(
-      link,
-      { opacity: 0, y: 12, x: -6 },
-      { opacity: 1, y: 0, x: 0, duration: 0.4 },
-      0.22
+  tl.fromTo(links, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 }, 0.28);
+
+  // El texto de fondo se desliza un poco mientras la sección cruza la pantalla
+  if (outline && fill) {
+    gsap.fromTo(
+      [outline, fill],
+      { xPercent: 4 },
+      {
+        xPercent: -4,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+      }
     );
+  }
+
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // Una luz sigue al cursor y va llenando las letras de blanco
+  section.addEventListener('pointermove', (event) => {
+    if (!fill) return;
+    const box = fill.getBoundingClientRect();
+    section.style.setProperty('--sx', `${event.clientX - box.left}px`);
+    section.style.setProperty('--sy', `${event.clientY - box.top}px`);
+    section.classList.add('is-lit');
+  });
+  section.addEventListener('pointerleave', () => section.classList.remove('is-lit'));
+
+  // Botón magnético: el círculo sigue al cursor y la etiqueta un poco más
+  if (magnet && inner) {
+    const moveX = gsap.quickTo(inner, 'x', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const moveY = gsap.quickTo(inner, 'y', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const labelX = label ? gsap.quickTo(label, 'x', { duration: 0.6, ease: 'power3.out' }) : null;
+    const labelY = label ? gsap.quickTo(label, 'y', { duration: 0.6, ease: 'power3.out' }) : null;
+
+    magnet.addEventListener('pointermove', (event) => {
+      const box = magnet.getBoundingClientRect();
+      const dx = event.clientX - (box.left + box.width / 2);
+      const dy = event.clientY - (box.top + box.height / 2);
+      moveX(dx * 0.22);
+      moveY(dy * 0.22);
+      labelX?.(dx * 0.1);
+      labelY?.(dy * 0.1);
+      inner.classList.add('is-active');
+    });
+    magnet.addEventListener('pointerleave', () => {
+      moveX(0);
+      moveY(0);
+      labelX?.(0);
+      labelY?.(0);
+      inner.classList.remove('is-active');
+    });
   }
 }

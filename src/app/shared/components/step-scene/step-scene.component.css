@@ -34,7 +34,19 @@
 }
 
 :host(.is-active) .stage {
-  transform: rotateX(52deg) rotateZ(-34deg) scale(var(--scene-scale, 1));
+  transform:
+    rotateX(calc(52deg + var(--tilt-x, 0deg)))
+    rotateZ(calc(-34deg + var(--tilt-z, 0deg)))
+    scale(var(--scene-scale, 1));
+}
+
+/* Con el mouse encima la escena sigue al cursor más rápido y se acerca un poco */
+:host(.is-active.is-hover) .stage {
+  transform:
+    rotateX(calc(52deg + var(--tilt-x, 0deg)))
+    rotateZ(calc(-34deg + var(--tilt-z, 0deg)))
+    scale(calc(1.04 * var(--scene-scale, 1)));
+  transition-duration: 0.8s;
 }
 
 /* Piezas: en reposo casi planas; al activarse suben a su altura (--z) */
@@ -494,6 +506,185 @@
   }
 }
 
+
+/* ===================== Microinteracciones ===================== */
+
+/* Mouse encima: cada pieza se levanta un poco más, en cascada */
+:host(.is-active.is-hover) .slab:not(.design-cards .slab),
+:host(.is-active.is-hover) .block,
+:host(.is-active.is-hover) .token,
+:host(.is-active.is-hover) .design-cards {
+  transform: translateZ(calc(var(--z, 0px) * 1.3 + 4px));
+  transition-duration: 0.7s;
+  transition-delay: calc(var(--d, 0ms) * 0.35);
+}
+
+/* Tocar: las piezas bajan rápido y vuelven a subir con su orden de siempre */
+:host(.is-active.is-rebuilding) .slab:not(.design-cards .slab),
+:host(.is-active.is-rebuilding) .block,
+:host(.is-active.is-rebuilding) .token,
+:host(.is-active.is-rebuilding) .ring,
+:host(.is-active.is-rebuilding) .design-cards {
+  transform: translateZ(calc(var(--z, 0px) * 0.1));
+  transition-duration: 0.28s;
+  transition-delay: 0ms;
+}
+
+/* En reposo, la pieza de arriba de cada escena flota despacio */
+:host(.is-active) .plan-date,
+:host(.is-active) .design-swatch,
+:host(.is-active) .block.is-accent,
+:host(.is-active) .token:last-of-type,
+:host(.is-active) .live-badge {
+  animation: scene-float 4.2s ease-in-out 1.4s infinite;
+}
+
+@keyframes scene-float {
+  50% {
+    translate: 0 0 10px;
+  }
+}
+
+/* Gesto propio de cada escena al pasar el mouse */
+/* Hablamos: los checks se marcan uno tras otro y la fecha avanza */
+:host(.is-hover) .plan-sheet .row .tick {
+  animation: tick-pop 0.5s var(--ease) both;
+}
+
+:host(.is-hover) .plan-sheet .row:nth-child(5) .tick {
+  animation-delay: 0.12s;
+}
+
+:host(.is-hover) .plan-sheet .row:nth-child(6) .tick {
+  animation-delay: 0.24s;
+}
+
+@keyframes tick-pop {
+  0% {
+    scale: 0.4;
+  }
+
+  60% {
+    scale: 1.25;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+:host(.is-hover) .date-grid i.is-on {
+  animation: date-walk 1.6s steps(1) infinite;
+}
+
+@keyframes date-walk {
+  0% {
+    translate: 0 0;
+  }
+
+  33% {
+    translate: calc(100% + 5px) 0;
+  }
+
+  66% {
+    translate: calc(200% + 10px) 0;
+  }
+}
+
+/* Diseño: la paleta prueba colores */
+:host(.is-hover) .design-swatch i {
+  animation: swatch-hop 0.9s var(--ease) both;
+}
+
+:host(.is-hover) .design-swatch i:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+:host(.is-hover) .design-swatch i:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes swatch-hop {
+  40% {
+    translate: 0 0 14px;
+    scale: 1.15;
+  }
+}
+
+:host(.is-hover) .design-hero .pill {
+  scale: 1.12;
+}
+
+.design-hero .pill {
+  transition: scale 0.4s var(--ease);
+}
+
+/* Revisión: los checks saltan y la burbuja de chat avisa */
+:host(.is-hover) .token .tick {
+  animation: token-spin 0.7s var(--ease) both;
+}
+
+:host(.is-hover) .token:nth-of-type(2) .tick {
+  animation-delay: 0.1s;
+}
+
+:host(.is-hover) .token:nth-of-type(3) .tick {
+  animation-delay: 0.2s;
+}
+
+@keyframes token-spin {
+  0% {
+    rotate: 0deg;
+    scale: 1.3;
+  }
+
+  50% {
+    scale: 1.6;
+  }
+
+  100% {
+    rotate: 360deg;
+    scale: 1.3;
+  }
+}
+
+:host(.is-hover) .chat {
+  animation: chat-ping 1.2s ease-in-out infinite;
+}
+
+@keyframes chat-ping {
+  50% {
+    scale: 1.25;
+  }
+}
+
+/* Al aire: la señal sale en ondas */
+:host(.is-active.is-hover) .ring {
+  animation: ring-wave 1.8s ease-out infinite;
+}
+
+:host(.is-active.is-hover) .ring + .ring {
+  animation-delay: 0.45s;
+}
+
+@keyframes ring-wave {
+  0% {
+    scale: 0.92;
+  }
+
+  50% {
+    scale: 1.06;
+  }
+
+  100% {
+    scale: 0.92;
+  }
+}
+
+:host(.is-hover) .dot.is-live {
+  animation-duration: 0.9s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage,
   .slab,
@@ -504,7 +695,12 @@
     transition: none !important;
   }
 
-  :host(.is-active) .dot.is-live {
+  :host(.is-active) .dot.is-live,
+  :host(.is-active) .plan-date,
+  :host(.is-active) .design-swatch,
+  :host(.is-active) .block.is-accent,
+  :host(.is-active) .token:last-of-type,
+  :host(.is-active) .live-badge {
     animation: none;
   }
 }

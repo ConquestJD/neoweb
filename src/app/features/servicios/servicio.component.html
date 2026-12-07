@@ -295,34 +295,37 @@
     </div>
   </section>
   
-  <!-- ===================== CTA ===================== -->
-  <section class="svc-cta svc-reveal" id="svc-cta" [class.is-visible]="ctaVisible" data-section-id="cta">
-    <p class="svc-cta-outline" aria-hidden="true">{{ s.hero.titleHighlight }}</p>
-    <div class="svc-cta-inner">
-      <div class="svc-cta-copy">
-        <h2 class="svc-cta-title">
-          {{ s.ctaSection.titleLine1 }}
-          <span class="svc-cta-highlight">{{ s.ctaSection.titleHighlight }}</span>
-        </h2>
-        <p class="svc-cta-desc">{{ s.ctaSection.description }}</p>
-      </div>
-      <div
-        class="svc-magnet-wrap"
-        (mousemove)="onCtaMouseMove($event)"
-        (mouseleave)="onCtaMouseLeave()">
-        <div
-          class="svc-magnet-inner"
-          [class.is-active]="ctaMagnetActive"
-          [style.transform]="'translate(' + ctaMagnetX + 'px, ' + ctaMagnetY + 'px)'">
-          <a routerLink="/contacto" class="svc-magnet-btn">
-            <span>Hablemos</span>
-          </a>
+  <!-- ===================== CTA (igual que en Inicio) ===================== -->
+  <section class="svc-cta" id="svc-cta" [style.--ground]="heroCopy.ground" [class.is-visible]="ctaVisible" data-section-id="cta" aria-labelledby="svc-cta-title">
+    <h2 id="svc-cta-title" class="svc-cta-sr">{{ s.ctaSection.titleLine1 }} {{ s.ctaSection.titleHighlight }}</h2>
+    <div class="svc-cta-stage">
+      <p class="svc-cta-outline" aria-hidden="true">{{ s.ctaSection.titleLine1 }}<br>{{ s.ctaSection.titleHighlight }}</p>
+      <p class="svc-cta-fill" aria-hidden="true">{{ s.ctaSection.titleLine1 }}<br>{{ s.ctaSection.titleHighlight }}</p>
+      <div class="svc-cta-inner">
+        <div class="svc-magnet-wrap">
+          <div class="svc-magnet-inner">
+            <a routerLink="/contacto" class="svc-magnet-btn" aria-label="Hablemos: ir a contacto">
+              <span class="svc-cta-label" aria-hidden="true">
+                <span class="svc-cta-label-a">Hablemos</span>
+                <span class="svc-cta-label-b">Escríbeme <span class="material-icons">arrow_outward</span></span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
-      <a routerLink="/portafolio" class="svc-cta-link">
-        <span>Ver portafolio</span>
-        <span class="material-icons">arrow_forward</span>
-      </a>
+    </div>
+    <div class="svc-cta-foot">
+      <p class="svc-cta-desc">{{ s.ctaSection.description }}</p>
+      <div class="svc-cta-links">
+        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="svc-cta-link">
+          <span>Escribir por WhatsApp</span>
+          <span class="material-icons" aria-hidden="true">arrow_outward</span>
+        </a>
+        <a routerLink="/portafolio" class="svc-cta-link">
+          <span>Ver proyectos</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
     </div>
   </section>
   </ng-container>
