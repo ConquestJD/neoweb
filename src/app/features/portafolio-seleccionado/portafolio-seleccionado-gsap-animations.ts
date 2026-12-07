@@ -223,8 +223,9 @@ function setupFeatures(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="features"]');
   if (!section) return;
 
-  const items = section.querySelectorAll('.ps-feature-item');
-  gsap.set(items, { opacity: 0, y: 32 });
+  const side = section.querySelectorAll('.ps-cap-title, .ps-cap-lead');
+  const shot = section.querySelector('.ps-cap-shot');
+  const items = section.querySelectorAll('.ps-cap-item');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
@@ -232,47 +233,15 @@ function setupFeatures(root: HTMLElement, onComplete?: () => void) {
     onStart: () => onComplete?.()
   });
 
-  headerReveal(section, tl, true);
+  if (side.length) tl.fromTo(side, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
+  if (shot) tl.fromTo(shot, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.1, ease: EASE_EXPO, clearProps: 'transform' }, 0.2);
   if (items.length) {
-    tl.to(items, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: EASE_SOFT }, 0.28);
-
-    items.forEach((item, i) => {
-      const num = item.querySelector('.ps-feature-num');
-      const text = item.querySelector('.ps-feature-text');
-      const arrow = item.querySelector('.ps-feature-arrow');
-      const delay = 0.35 + i * 0.08;
-
-      if (num) {
-        gsap.fromTo(
-          num,
-          { opacity: 0, x: -16 },
-          {
-            opacity: 1, x: 0, duration: 0.45, delay,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (text) {
-        gsap.fromTo(
-          text,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1, y: 0, duration: 0.5, delay: delay + 0.05,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (arrow) {
-        gsap.fromTo(
-          arrow,
-          { opacity: 0, rotate: -20, scale: 0.6 },
-          {
-            opacity: 1, rotate: 0, scale: 1, duration: 0.45, delay: delay + 0.12, ease: 'back.out(1.8)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-    });
+    tl.fromTo(
+      items,
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform' },
+      0.15
+    );
   }
 }
 

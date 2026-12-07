@@ -134,18 +134,25 @@
   </section>
 
   <!-- Capacidades -->
-  <section class="ps-section ps-section-dark" data-section="features" [class.is-visible]="sectionVisible['features']">
-    <div class="ps-inner">
-      <div class="ps-header ps-header-light">
-        <h2 class="ps-label ps-label-light">Capacidades</h2>
-        <p class="ps-intro ps-intro-light">Funcionalidades implementadas con impacto directo en la operación.</p>
+  <section class="ps-cap" data-section="features" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-cap-title">
+    <div class="ps-cap-inner">
+      <div class="ps-cap-side">
+        <h2 id="ps-cap-title" class="ps-cap-title">Capacidades</h2>
+        <p class="ps-cap-lead">Lo que {{ project.title }} puede hacer hoy con su {{ project.results.type | lowercase }}.</p>
+        <figure class="ps-cap-shot">
+          <img
+            [src]="'/' + heroShot.src"
+            [class.is-tall]="heroShot.tall"
+            [alt]="'Una parte de la página de ' + project.title"
+            loading="lazy"
+            decoding="async">
+        </figure>
       </div>
 
-      <ul class="ps-feature-list">
-        <li *ngFor="let feature of project.features; let i = index" class="ps-feature-item" [style.--item-index]="i">
-          <span class="ps-feature-num">{{ formatNumber(i + 1) }}</span>
-          <span class="ps-feature-text">{{ feature }}</span>
-          <span class="material-icons ps-feature-arrow" aria-hidden="true">arrow_outward</span>
+      <ul class="ps-cap-list">
+        <li *ngFor="let feature of project.features" class="ps-cap-item">
+          <span class="ps-cap-check" aria-hidden="true"><span class="material-icons">check</span></span>
+          <span class="ps-cap-text">{{ feature }}</span>
         </li>
       </ul>
     </div>
