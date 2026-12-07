@@ -11,7 +11,9 @@
           *ngFor="let p of introPieces"
           class="pf-p"
           [attr.data-kind]="p.kind"
-          [attr.data-tone]="p.tone"
+          [style.--fill]="p.fill"
+          [style.--fill2]="p.fill2"
+          [style.--s]="p.s"
           [class.is-far]="p.far"
           [style.--x.px]="p.x"
           [style.--y.px]="p.y"
@@ -41,6 +43,42 @@
               </ng-container>
               <ng-container *ngSwitchCase="'pill'">
                 <i class="pf-p-line" style="width: 60%"></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'chart'">
+                <i class="pf-p-line" style="width: 46%"></i>
+                <i class="pf-p-bars"><b style="--h: 40%"></b><b style="--h: 72%"></b><b style="--h: 55%"></b><b style="--h: 92%"></b><b style="--h: 64%"></b></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'cal'">
+                <i class="pf-p-cal-head"></i>
+                <i class="pf-p-cal"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="is-on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'profile'">
+                <i class="pf-p-avatar"></i>
+                <i class="pf-p-line" style="width: 70%"></i>
+                <i class="pf-p-line" style="width: 46%"></i>
+                <i class="pf-p-btn"></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'photo'">
+                <i class="pf-p-sun"></i>
+                <i class="pf-p-hill"></i>
+                <i class="pf-p-hill is-back"></i>
+              </ng-container>
+              <ng-container *ngSwitchCase="'palette'">
+                <b style="background: #ff6b4a"></b><b style="background: #ffc53d"></b><b style="background: #4cc9a0"></b><b style="background: #4a9eff"></b><b style="background: #ff7eb3"></b>
+              </ng-container>
+              <ng-container *ngSwitchCase="'toggle'"><i class="pf-p-knob"></i></ng-container>
+              <ng-container *ngSwitchCase="'type'"><span class="pf-p-aa">Aa</span></ng-container>
+              <ng-container *ngSwitchCase="'tag'"><span class="pf-p-tag">&lt;/&gt;</span></ng-container>
+              <ng-container *ngSwitchCase="'ring'"><i class="pf-p-ring-in"><span>87</span></i></ng-container>
+              <ng-container *ngSwitchCase="'pin'"><i class="pf-p-pin-dot"></i></ng-container>
+              <ng-container *ngSwitchCase="'check'"><i class="pf-p-tick"></i></ng-container>
+              <ng-container *ngSwitchCase="'stars'"><b></b><b></b><b></b><b></b><b class="is-off"></b></ng-container>
+              <ng-container *ngSwitchCase="'form'">
+                <i class="pf-p-line" style="width: 40%"></i>
+                <i class="pf-p-field"></i>
+                <i class="pf-p-line" style="width: 34%"></i>
+                <i class="pf-p-field"></i>
+                <i class="pf-p-btn is-wide"></i>
               </ng-container>
               <ng-container *ngSwitchCase="'chat'">
                 <i class="pf-p-line" style="width: 78%"></i>

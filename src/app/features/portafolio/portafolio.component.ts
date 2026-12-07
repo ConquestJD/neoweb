@@ -57,23 +57,29 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
   // Hero: piezas de una web repartidas en espiral alrededor del camino de la cámara.
   // Posiciones fijas (no al azar) para que el servidor y el navegador pinten lo mismo.
   readonly introPieces = (() => {
-    const kinds = ['win', 'slab', 'code', 'pill', 'phone', 'slab', 'chat', 'win', 'slab', 'pill', 'code', 'slab'];
-    const tones = ['navy', 'green', 'teal', 'sand'];
-    return Array.from({ length: 30 }, (_, i) => {
+    const kinds = [
+      'win', 'ring', 'chart', 'slab', 'phone', 'palette', 'type', 'cal', 'pill', 'photo', 'check', 'code',
+      'profile', 'toggle', 'stars', 'tag', 'chat', 'pin', 'form', 'slab', 'win', 'photo', 'tag', 'chart'
+    ];
+    // Colores variados: coral, ámbar, menta, cielo, rosa, lima, azul eléctrico, naranja, turquesa
+    const colors = ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#b6e05a', '#3f6bff', '#ff9f43', '#1fb5a8'];
+    return Array.from({ length: 36 }, (_, i) => {
       const angle = i * 2.39996; // ángulo dorado: nunca dos piezas en la misma línea
-      const radius = 330 + ((i * 97) % 280);
+      const radius = 330 + ((i * 97) % 300);
       let x = Math.round(Math.cos(angle) * radius * 1.35);
       let y = Math.round(Math.sin(angle) * radius * 0.8);
       // La esquina de abajo a la izquierda es de los textos: las piezas que caerían ahí suben
       if (x < 160 && y > 40) y = -y;
       return {
         kind: kinds[i % kinds.length],
-        tone: tones[(i * 3) % tones.length],
+        fill: colors[(i * 4) % colors.length],
+        fill2: colors[(i * 4 + 3) % colors.length],
+        s: (0.75 + ((i * 37) % 60) / 100).toFixed(2),
         x,
         y,
-        z: -250 - i * 150,
-        ry: Math.round(Math.sin(i * 1.7) * 28),
-        rx: Math.round(Math.cos(i * 1.3) * 14),
+        z: -250 - i * 125,
+        ry: Math.round(Math.sin(i * 1.7) * 34),
+        rx: Math.round(Math.cos(i * 1.3) * 18),
         f: (i * 0.73) % 7,
         far: i % 3 === 2
       };
