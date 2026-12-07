@@ -64,6 +64,17 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
   touched = { nombre: false, contacto: false };
   private advanceTimer: ReturnType<typeof setTimeout> | null = null;
 
+  /** Canales: cada uno con para qué sirve. WhatsApp primero porque es lo más rápido. */
+  readonly channels: { name: string; for: string; handle: string; action: string; url: string; external: boolean; main?: boolean; copy?: string }[] = [
+    { name: 'WhatsApp', for: 'Lo más rápido. Te respondo el mismo día.', handle: 'Abrir el chat', action: 'abrir el chat', url: 'https://wa.me/51942820836', external: true, main: true },
+    { name: 'Correo', for: 'Para enviarme un brief, fotos o archivos.', handle: 'contacto@neoweb.website', action: 'escribir un correo', url: 'mailto:contacto@neoweb.website', external: false, copy: 'contacto@neoweb.website' },
+    { name: 'Instagram', for: 'Para ver mis proyectos y escribirme por mensaje.', handle: '@neoweb.agency', action: 'ver el perfil', url: 'https://instagram.com/neoweb.agency', external: true },
+    { name: 'Facebook', for: 'Para escribirme por Messenger.', handle: 'NeoWeb', action: 'ver la página', url: 'https://www.facebook.com/profile.php?id=61583086977279', external: true },
+    { name: 'LinkedIn', for: 'Para hablar de trabajo o alianzas.', handle: 'Juan Diego Huamán', action: 'ver el perfil', url: 'https://www.linkedin.com/in/juandiegohuaman/', external: true }
+  ];
+  readonly copied = signal(false);
+  private copiedTimer: ReturnType<typeof setTimeout> | null = null;
+
   sectionVisible = {
     form: false,
     channels: false,
@@ -203,6 +214,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       clearTimeout(this.faqIntroTimeout);
     }
     if (this.advanceTimer) clearTimeout(this.advanceTimer);
+    if (this.copiedTimer) clearTimeout(this.copiedTimer);
   }
 
   private prefersReducedMotion(): boolean {
@@ -229,6 +241,33 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
   goToForm(event: Event) {
     event.preventDefault();
     this.host.nativeElement.querySelector('#formulario')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  copyEmail(email: string) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const done = () => {
+      this.copied.set(true);
+      if (this.copiedTimer) clearTimeout(this.copiedTimer);
+      this.copiedTimer = setTimeout(() => this.copied.set(false), 2200);
+    };
+    // Respaldo para navegadores sin acceso al portapapeles moderno
+    const fallback = () => {
+      const area = document.createElement('textarea');
+      area.value = email;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      if (ok) done();
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
   }
 
   toggleFaq(index: number) {

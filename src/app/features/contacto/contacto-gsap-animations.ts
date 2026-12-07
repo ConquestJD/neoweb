@@ -81,108 +81,26 @@ function setupForm(root: HTMLElement, onComplete?: () => void) {
     .fromTo(panels, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: EASE_EXPO, clearProps: 'transform' }, 0.2);
 }
 
+/** Canales: el título sube y las filas entran una tras otra, con el nombre
+ *  saliendo de su máscara. */
 function setupChannels(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.con-channels');
+  const section = root.querySelector('.con-ch');
   if (!section) return;
 
-  const label = section.querySelector('.con-label');
-  const intro = section.querySelector('.con-intro');
-  const cards = section.querySelectorAll('.con-channel-card');
+  const head = section.querySelectorAll('.con-ch-title, .con-ch-intro');
+  const rows = section.querySelectorAll('.con-ch-row');
 
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  gsap.set(cards, { opacity: 0, y: 44 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
-    onComplete: () => onComplete?.()
+  gsap.fromTo(head, { opacity: 0, y: 32 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true }
   });
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      { opacity: 1, y: 0, duration: 0.75, stagger: 0.12, ease: EASE_SOFT },
-      0.28
-    );
-
-    cards.forEach((card, i) => {
-      const icon = card.querySelector('.con-channel-icon');
-      const title = card.querySelector('h3');
-      const text = card.querySelector('p');
-      const link = card.querySelector('.con-channel-link, .con-social-links');
-      const delay = 0.35 + i * 0.12;
-
-      if (icon) {
-        gsap.fromTo(
-          icon,
-          { opacity: 0, scale: 0.5, rotate: -18 },
-          {
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            duration: 0.55,
-            delay,
-            ease: 'back.out(2)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (title) {
-        gsap.fromTo(
-          title,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            delay: delay + 0.08,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (text) {
-        gsap.fromTo(
-          text,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            delay: delay + 0.14,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (link) {
-        gsap.fromTo(
-          link,
-          { opacity: 0, x: -10 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.45,
-            delay: delay + 0.2,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-    });
-  }
+  if (!rows.length) return;
+  gsap.fromTo(rows, { opacity: 0, y: 40 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE_EXPO, clearProps: 'transform',
+    scrollTrigger: { trigger: rows[0], start: 'top 85%', once: true },
+    onComplete: () => onComplete?.()
+  });
 }
 
 function setupSchedule(root: HTMLElement, onComplete?: () => void) {

@@ -5,7 +5,6 @@
 /* GSAP controla las intros */
 :host.gsap-enabled .con-label,
 :host.gsap-enabled .con-intro,
-:host.gsap-enabled .con-channel-card,
 :host.gsap-enabled .con-schedule-card,
 :host.gsap-enabled .con-schedule-note,
 :host.gsap-enabled .faq-label,
@@ -15,7 +14,6 @@
   transition: none !important;
 }
 
-:host.gsap-enabled .con-channels-grid,
 :host.gsap-enabled .con-schedule-grid {
   perspective: 1000px;
 }
@@ -977,113 +975,291 @@
   }
 }
 
-/* ----- Canales ----- */
-.con-channels {
-  background: #fafafa;
-  color: #1f150c;
+/* ===== Canales: una fila grande por canal ===== */
+.con-ch {
+  --ink: #0a0a0b;
+  --tile: #17171b;
+  --wa: #25d366;
+  padding: 160px 32px 176px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
 }
 
-.con-channels-grid {
+.con-ch-head,
+.con-ch-list {
+  width: min(1376px, 100%);
+  margin: 0 auto;
+}
+
+.con-ch-head {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 72px;
 }
 
-.con-channel-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 100%;
-  padding: clamp(22px, 3vw, 30px);
-  border: 1px solid rgba(31, 21, 12, 0.12);
-  border-radius: 8px;
+.con-ch-title {
+  margin: 0;
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.con-ch-intro {
+  max-width: 30rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.con-ch-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 96px;
+  padding: 0;
+  list-style: none;
+}
+
+.con-ch-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr) 64px;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 28px 28px 36px;
+  border-radius: 24px;
+  background: var(--tile);
+  color: #ffffff;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Relleno blanco que sube al pasar el mouse */
+.con-ch-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: #ffffff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toda la fila es el enlace */
+.con-ch-name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.con-ch-name {
   color: inherit;
   text-decoration: none;
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease;
+  font-size: clamp(2.5rem, 5.2vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.con-section.is-visible .con-channel-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
-.con-section.is-visible .con-channel-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
-.con-section.is-visible .con-channel-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
-
-.con-channel-card:hover {
-  box-shadow: 0 20px 48px rgba(31, 21, 12, 0.08);
+.con-ch-name:focus-visible {
+  outline: none;
 }
 
-.con-channel-icon {
-  font-size: 22px;
-  color: #1f150c;
+.con-ch-name:focus-visible::after {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+  border-radius: 24px;
 }
 
-.con-channel-card h3 {
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #1f150c;
+.con-ch-for {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.4s ease;
 }
 
-.con-channel-card p {
-  margin: 0;
-  flex: 1;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: rgba(31, 21, 12, 0.62);
-}
-
-.con-channel-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #1f150c;
-}
-
-.con-channel-link .material-icons {
-  font-size: 18px;
-  transition: transform 0.25s ease;
-}
-
-.con-channel-card:hover .con-channel-link .material-icons {
-  transform: translateX(4px);
-}
-
-.con-channel-card--social {
-  cursor: default;
-}
-
-.con-social-links {
+.con-ch-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-.con-social-links a {
+.con-ch-go {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #26262c;
+  color: #ffffff;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.con-ch-go .material-icons {
+  font-size: 26px;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.con-ch-row.is-main .con-ch-go {
+  background: var(--wa);
+  color: var(--ink);
+}
+
+.con-ch-row:hover::before,
+.con-ch-row:focus-within::before {
+  transform: scaleY(1);
+}
+
+.con-ch-row:hover,
+.con-ch-row:focus-within {
+  color: var(--ink);
+}
+
+.con-ch-row:hover .con-ch-name,
+.con-ch-row:focus-within .con-ch-name {
+  transform: translateX(12px);
+}
+
+.con-ch-row:hover .con-ch-for,
+.con-ch-row:focus-within .con-ch-for {
+  color: #55555e;
+}
+
+.con-ch-row:hover .con-ch-go,
+.con-ch-row:focus-within .con-ch-go {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.con-ch-row.is-main:hover .con-ch-go,
+.con-ch-row.is-main:focus-within .con-ch-go {
+  background: var(--wa);
+  color: var(--ink);
+}
+
+.con-ch-row:hover .con-ch-go .material-icons,
+.con-ch-row:focus-within .con-ch-go .material-icons {
+  transform: rotate(45deg);
+}
+
+.con-ch-row:active {
+  transform: scale(0.995);
+}
+
+/* Copiar el correo: queda encima del enlace de la fila */
+.con-ch-copy {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  padding: 8px 14px;
-  border: 1px solid rgba(31, 21, 12, 0.12);
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border: 0;
   border-radius: 999px;
-  color: #1f150c;
-  text-decoration: none;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.82rem;
+  background: #26262c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
-  transition: background 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.con-social-links a:hover {
-  background: rgba(31, 21, 12, 0.04);
+.con-ch-copy .material-icons {
+  font-size: 18px;
+}
+
+.con-ch-row:hover .con-ch-copy,
+.con-ch-row:focus-within .con-ch-copy {
+  background: #ebebef;
+  color: var(--ink);
+}
+
+.con-ch-copy:hover {
+  background: #dcdce2 !important;
+}
+
+.con-ch-copy:active {
+  transform: scale(0.96);
+}
+
+.con-ch-copy:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .con-ch-row {
+    grid-template-columns: minmax(0, 1fr) 56px;
+    grid-template-areas:
+      'name go'
+      'for go'
+      'meta go';
+    gap: 6px 24px;
+  }
+
+  .con-ch-name { grid-area: name; margin-bottom: 10px; justify-self: start; }
+  .con-ch-for { grid-area: for; }
+  .con-ch-meta { grid-area: meta; margin-top: 6px; }
+  .con-ch-go { grid-area: go; width: 56px; height: 56px; }
+}
+
+@media (max-width: 968px) {
+  .con-ch {
+    padding: 112px 20px 120px;
+  }
+
+  .con-ch-head {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .con-ch-list {
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .con-ch-row {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .con-ch-name {
+    font-size: clamp(2.25rem, 11vw, 3rem);
+  }
+
+  .con-ch-go {
+    width: 48px;
+    height: 48px;
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .con-ch-row::before,
+  .con-ch-name,
+  .con-ch-go .material-icons {
+    transition: none;
+  }
+
+  .con-ch-row:hover .con-ch-name,
+  .con-ch-row:focus-within .con-ch-name {
+    transform: none;
+  }
 }
 
 /* ----- Horarios ----- */
@@ -1375,7 +1551,6 @@
     align-items: start;
   }
 
-  .con-channels-grid,
   .con-schedule-grid {
     grid-template-columns: 1fr;
   }
@@ -1394,7 +1569,6 @@
 @media (prefers-reduced-motion: reduce) {
   .con-label,
   .con-intro,
-  .con-channel-card,
   .con-schedule-card,
   .con-schedule-note,
   .faq-label,

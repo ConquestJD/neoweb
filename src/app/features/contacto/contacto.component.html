@@ -177,39 +177,28 @@
   </div>
 </section>
 
-<section class="con-section con-channels" data-section="channels" [class.is-visible]="sectionVisible.channels">
-  <div class="con-inner">
-    <div class="con-header con-header--center">
-      <h2 class="con-label">Canales de contacto</h2>
-      <p class="con-intro">Elige el canal que prefieras. Estoy disponible para ayudarte a hacer crecer tu negocio.</p>
-    </div>
+<!-- Canales: una lista grande, una fila por canal, con para qué sirve cada uno.
+     WhatsApp va primero porque es lo más rápido. -->
+<section class="con-ch" data-section="channels" aria-labelledby="con-ch-title">
+  <header class="con-ch-head">
+    <h2 id="con-ch-title" class="con-ch-title">Canales de contacto</h2>
+    <p class="con-ch-intro">WhatsApp es lo más rápido. Si prefieres otro medio, también te leo ahí y te respondo yo mismo.</p>
+  </header>
 
-    <div class="con-channels-grid">
-      <a href="https://wa.me/51942820836" target="_blank" rel="noopener noreferrer" class="con-channel-card">
-        <span class="material-icons con-channel-icon">call</span>
-        <h3>WhatsApp</h3>
-        <p>Respuesta inmediata para resolver dudas y definir tu proyecto.</p>
-        <span class="con-channel-link">Abrir WhatsApp <span class="material-icons">arrow_forward</span></span>
-      </a>
-
-      <a href="mailto:contacto@neoweb.website" class="con-channel-card">
-        <span class="material-icons con-channel-icon">mail</span>
-        <h3>Email</h3>
-        <p>Envíame tu brief o consulta detallada. Respondo en menos de 24 horas.</p>
-        <span class="con-channel-link">contacto@neoweb.website <span class="material-icons">arrow_forward</span></span>
-      </a>
-
-      <div class="con-channel-card con-channel-card--social">
-        <span class="material-icons con-channel-icon">share</span>
-        <h3>Redes sociales</h3>
-        <p>Sígueme y contáctame a través de mis redes.</p>
-        <div class="con-social-links">
-          <a href="https://instagram.com/neoweb.agency" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.facebook.com/profile.php?id=61583086977279" target="_blank" rel="noopener noreferrer">Facebook</a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <ul class="con-ch-list">
+    <li *ngFor="let c of channels" class="con-ch-row" [class.is-main]="c.main">
+      <a class="con-ch-name" [href]="c.url" [attr.target]="c.external ? '_blank' : null"
+        [attr.rel]="c.external ? 'noopener noreferrer' : null" [attr.aria-label]="c.name + ': ' + c.action">{{ c.name }}</a>
+      <span class="con-ch-for">{{ c.for }}</span>
+      <span class="con-ch-meta">
+        {{ c.handle }}
+        <button *ngIf="c.copy" type="button" class="con-ch-copy" (click)="copyEmail(c.copy)" [attr.aria-label]="copied() ? 'Correo copiado' : 'Copiar el correo ' + c.copy">
+          <span class="material-icons" aria-hidden="true">{{ copied() ? 'check' : 'content_copy' }}</span>{{ copied() ? 'Copiado' : 'Copiar' }}
+        </button>
+      </span>
+      <span class="con-ch-go" aria-hidden="true"><span class="material-icons">arrow_outward</span></span>
+    </li>
+  </ul>
 </section>
 
 <section class="con-section con-schedule" data-section="schedule" [class.is-visible]="sectionVisible.schedule">
