@@ -201,69 +201,32 @@ function setupValores(root: HTMLElement, onComplete?: () => void) {
   }
 }
 
+/** Tecnologías: título e intro suben, luego los nombres del muro entran uno tras otro. */
 function setupTech(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.nos-tech');
+  const section = root.querySelector('.nos-tools');
   if (!section) return;
 
-  const label = section.querySelector('.nos-label');
-  const intro = section.querySelector('.nos-intro');
-  const cards = section.querySelectorAll('.nos-tech-card');
+  const head = section.querySelectorAll('.nos-tools-heading, .nos-tools-intro, .nos-tools-filter');
+  const items = section.querySelectorAll('.nos-tools-item');
+  const note = section.querySelector('.nos-tools-note');
 
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  gsap.set(cards, { opacity: 0, y: 28, scale: 0.9 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 74%',
-      once: true
-    },
+  gsap.fromTo(head, { opacity: 0, y: 32 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,
+    scrollTrigger: { trigger: section, start: 'top 75%', once: true },
     onComplete: () => onComplete?.()
   });
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
+  if (items.length) {
+    gsap.fromTo(items, { opacity: 0, y: 40 }, {
+      opacity: 1, y: 0, duration: 0.8, stagger: 0.04, ease: EASE,
+      scrollTrigger: { trigger: items[0], start: 'top 85%', once: true }
+    });
   }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.55,
-        stagger: { each: 0.045, from: 'start' },
-        ease: 'back.out(1.5)'
-      },
-      0.28
-    );
-
-    const logos = section.querySelectorAll('.nos-tech-logo');
-    if (logos.length) {
-      gsap.fromTo(
-        logos,
-        { opacity: 0, scale: 0.6, rotate: -12 },
-        {
-          opacity: 1,
-          scale: 1,
-          rotate: 0,
-          duration: 0.5,
-          stagger: 0.045,
-          delay: 0.35,
-          ease: 'back.out(1.8)',
-          scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-        }
-      );
-    }
+  if (note) {
+    gsap.fromTo(note, { opacity: 0, y: 20 }, {
+      opacity: 1, y: 0, duration: 0.7, ease: EASE_SOFT,
+      scrollTrigger: { trigger: note, start: 'top 90%', once: true }
+    });
   }
 }
 

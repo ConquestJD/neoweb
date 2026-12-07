@@ -1,9 +1,11 @@
-import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding, signal } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding, signal, computed } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
 import { SITE_OWNER } from '../../core/seo/site.config';
 
+
+type TechFilter = 'all' | 'design' | 'code' | 'server';
 
 @Component({
   selector: 'app-nosotros',
@@ -102,23 +104,33 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   readonly yourTime = signal('Coordinamos reuniones en tu zona horaria, estés donde estés.');
   private clockTimer?: ReturnType<typeof setInterval>;
 
-  technologies = [
-    { name: 'Angular', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg', icon: 'code' },
-    { name: 'React', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', icon: 'code' },
-    { name: 'TypeScript', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', icon: 'code' },
-    { name: 'JavaScript', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', icon: 'code' },
-    { name: 'Node.js', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg', icon: 'code' },
-    { name: 'Python', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', icon: 'code' },
-    { name: 'FastAPI', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg', icon: 'code' },
-    { name: 'MySQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', icon: 'code' },
-    { name: 'PostgreSQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', icon: 'code' },
-    { name: 'MongoDB', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', icon: 'code' },
-    { name: 'TailwindCSS', image: 'https://api.iconify.design/devicon:tailwindcss.svg?color=%2306b6d4', icon: 'code' },
-    { name: 'Angular Material', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg', icon: 'code' },
-    { name: 'Firebase', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg', icon: 'code' },
-    { name: 'Git', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg', icon: 'code' },
-    { name: 'Figma', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg', icon: 'code' }
+/** Tecnologías: cada una pertenece a una de las tres capas del hero */
+  readonly technologies = [
+    { name: 'Figma', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg', layer: 'design' },
+    { name: 'Tailwind CSS', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg', layer: 'design' },
+    { name: 'Angular Material', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularmaterial/angularmaterial-original.svg', layer: 'design' },
+    { name: 'Angular', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg', layer: 'code' },
+    { name: 'React', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', layer: 'code' },
+    { name: 'TypeScript', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg', layer: 'code' },
+    { name: 'JavaScript', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', layer: 'code' },
+    { name: 'Python', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg', layer: 'code' },
+    { name: 'Node.js', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg', layer: 'server' },
+    { name: 'FastAPI', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg', layer: 'server' },
+    { name: 'MySQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg', layer: 'server' },
+    { name: 'PostgreSQL', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg', layer: 'server' },
+    { name: 'MongoDB', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg', layer: 'server' },
+    { name: 'Firebase', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-plain.svg', layer: 'server' },
+    { name: 'Git', image: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg', layer: 'server' }
   ];
+
+  readonly techFilters: { key: TechFilter; name: string; note: string }[] = [
+    { key: 'all', name: 'Todas', note: '15 herramientas que elijo por desempeño, estabilidad y escalabilidad.' },
+    { key: 'design', name: 'Diseño', note: 'Diseño cada pantalla en Figma y la llevo a código con Tailwind CSS o Angular Material.' },
+    { key: 'code', name: 'Código', note: 'Programo las interfaces con Angular o React en TypeScript, y la lógica con Python.' },
+    { key: 'server', name: 'Servidor', note: 'APIs con Node.js o FastAPI, bases de datos SQL o NoSQL, y cada cambio publicado con Git.' }
+  ];
+  readonly techFilter = signal<TechFilter>('all');
+  readonly techNote = computed(() => this.techFilters.find(f => f.key === this.techFilter())!.note);
 
   private sectionObserver?: IntersectionObserver;
   private gsapCleanup: (() => void) | null = null;
