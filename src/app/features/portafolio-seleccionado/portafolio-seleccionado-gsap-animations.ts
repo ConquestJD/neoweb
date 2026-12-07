@@ -133,61 +133,43 @@ function setupImpact(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="impact"]');
   if (!section) return;
 
-  const metrics = section.querySelectorAll('.ps-metric');
-  gsap.set(metrics, { opacity: 0, y: 40, scale: 0.94 });
+  const head = section.querySelectorAll('.ps-imp-title, .ps-imp-intro');
+  const tiles = section.querySelectorAll('.ps-imp-tile');
+  const shot = section.querySelector('.ps-imp-shot');
+  const counters = section.querySelectorAll<HTMLElement>('.ps-imp-value[data-count]');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: { trigger: section, start: 'top 74%', once: true },
+    scrollTrigger: { trigger: section, start: 'top 72%', once: true },
     onStart: () => onComplete?.()
   });
 
-  headerReveal(section, tl);
-  if (metrics.length) {
-    tl.to(
-      metrics,
-      { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.1, ease: 'back.out(1.35)' },
-      0.28
+  if (head.length) tl.fromTo(head, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0);
+  if (tiles.length) {
+    tl.fromTo(
+      tiles,
+      { opacity: 0, y: 56 },
+      { opacity: 1, y: 0, duration: 1, ease: EASE_EXPO, stagger: 0.1, clearProps: 'transform' },
+      0.15
     );
-
-    metrics.forEach((metric, i) => {
-      const icon = metric.querySelector('.ps-metric-icon');
-      const value = metric.querySelector('.ps-metric-value');
-      const label = metric.querySelector('.ps-metric-label');
-      const delay = 0.35 + i * 0.1;
-
-      if (icon) {
-        gsap.fromTo(
-          icon,
-          { opacity: 0, scale: 0.5, rotate: -16 },
-          {
-            opacity: 1, scale: 1, rotate: 0, duration: 0.5, delay, ease: 'back.out(2)',
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (value) {
-        gsap.fromTo(
-          value,
-          { opacity: 0, y: 16, scale: 0.9 },
-          {
-            opacity: 1, y: 0, scale: 1, duration: 0.6, delay: delay + 0.08, ease: EASE_EXPO,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (label) {
-        gsap.fromTo(
-          label,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1, y: 0, duration: 0.45, delay: delay + 0.14,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-    });
   }
+  if (shot) tl.fromTo(shot, { yPercent: 60 }, { yPercent: 0, duration: 1.4, ease: EASE_EXPO, clearProps: 'transform' }, 0.45);
+
+  // Las cifras cuentan desde cero; el prefijo y sufijo (+, %) se mantienen
+  counters.forEach((el) => {
+    const target = Number(el.dataset['count']);
+    const original = el.textContent ?? '';
+    const [prefix, suffix] = original.split(String(target));
+    const state = { n: 0 };
+    tl.call(() => { el.textContent = `${prefix}0${suffix}`; }, [], 0);
+    tl.to(state, {
+      n: target,
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => { el.textContent = `${prefix}${Math.round(state.n)}${suffix}`; },
+      onComplete: () => { el.textContent = original; }
+    }, 0.35);
+  });
 }
 
 function setupStory(root: HTMLElement, onComplete?: () => void) {

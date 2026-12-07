@@ -109,20 +109,37 @@
   </section>
 
   <!-- Impacto -->
-  <section class="ps-section ps-section-muted" data-section="impact" [class.is-visible]="sectionVisible['impact']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Impacto</h2>
-        <p class="ps-intro">Indicadores clave después de la implementación.</p>
+  <section class="ps-imp" data-section="impact" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-imp-title">
+    <div class="ps-imp-inner">
+      <div class="ps-imp-head">
+        <h2 id="ps-imp-title" class="ps-imp-title">Impacto</h2>
+        <p class="ps-imp-intro">Lo que hoy tiene {{ project.title }} y antes no tenía.</p>
       </div>
 
-      <div class="ps-metrics">
-        <article *ngFor="let metric of project.results.metrics; let i = index" class="ps-metric" [style.--item-index]="i">
-          <span class="material-icons ps-metric-icon" aria-hidden="true">{{ metric.icon }}</span>
-          <strong class="ps-metric-value">{{ metric.value }}</strong>
-          <span class="ps-metric-label">{{ metric.label }}</span>
-        </article>
-      </div>
+      <ul class="ps-imp-grid">
+        <li
+          *ngFor="let metric of project.results.metrics; let i = index"
+          class="ps-imp-tile"
+          [class.is-lead]="i === 0"
+          [class.is-ink]="i === 2"
+          [class.is-wide]="i === 3">
+          <span class="material-icons ps-imp-icon" aria-hidden="true">{{ metric.icon }}</span>
+          <div class="ps-imp-copy">
+            <strong
+              class="ps-imp-value"
+              [class.is-long]="metric.value.length > 12"
+              [attr.data-count]="countTarget(metric.value)">{{ metric.value }}</strong>
+            <span class="ps-imp-label">{{ metric.label }}</span>
+          </div>
+          <img
+            *ngIf="i === 0"
+            class="ps-imp-shot"
+            [src]="'/' + heroShot.src"
+            alt=""
+            loading="lazy"
+            decoding="async">
+        </li>
+      </ul>
     </div>
   </section>
 

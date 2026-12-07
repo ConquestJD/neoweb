@@ -818,6 +818,12 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
   }
 
+  /** "+100%" -> "100", "15+" -> "15": las cifras que la animación cuenta desde cero; el resto queda como texto */
+  countTarget(value: string): string | null {
+    const match = value.match(/^\+?(\d+)(%|\+)?$/);
+    return match ? match[1] : null;
+  }
+
   getHeroColor(): string {
     return this.project?.heroColor ?? '#1f150c';
   }
