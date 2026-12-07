@@ -99,7 +99,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "titleHighlight": "fáciles de elegir",
       "description": "Dime qué necesita tu cliente al entrar. ¿Solo escribirte? ¿Conocer la empresa? ¿Ver un servicio en concreto? Cada plan entrega una cosa distinta, hecha a medida, sin plantillas."
     },
-    "plansSubtitle": "Landing: una página. Sitio: cinco páginas con menú. Sitio Pro: eso más páginas sueltas para tus servicios. En los tres va el nombre de tu web y el alojamiento los primeros 6 meses.",
+    "plansSubtitle": "Landing: una página. Sitio: cinco páginas con menú. Sitio Pro: eso más páginas sueltas para tus servicios. En los tres van el dominio, el hosting y el candado SSL por 1 año.",
     "includesSection": {
       "badgeIcon": "check_circle",
       "badgeText": "Qué recibes",
@@ -126,7 +126,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       {
         "icon": "code",
         "title": "En los tres planes",
-        "description": "Diseño hecho para ti, se ve bien en el celular, botón para escribirte, nombre de tu web y alojamiento 6 meses."
+        "description": "Diseño hecho para ti, se ve bien en el celular, botón para escribirte, dominio, hosting y SSL por 1 año."
       }
     ],
     "showBenefitsSection": true,
@@ -148,8 +148,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "icon": "https",
-        "title": "Nombre de tu web 6 meses",
-        "description": "El nombre (ej. tunegocio.pe) y el lugar donde se guarda la web van incluidos medio año. Después puedes seguir conmigo o llevarla a otro lado."
+        "title": "Dominio y hosting por 1 año",
+        "description": "El nombre (ej. tunegocio.pe), el lugar donde se guarda la web y el candado SSL van incluidos el primer año. Después renuevas a S/ 450 al año o te la llevas a otro lado."
       },
       {
         "icon": "search",
@@ -197,8 +197,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "icon": "https",
-        "title": "Nombre de tu web 6 meses",
-        "description": "El nombre (ej. tunegocio.pe) y el lugar donde se guarda la web van incluidos medio año. Después puedes seguir conmigo o llevarla a otro lado."
+        "title": "Dominio y hosting por 1 año",
+        "description": "El nombre (ej. tunegocio.pe), el lugar donde se guarda la web y el candado SSL van incluidos el primer año. Después renuevas a S/ 450 al año o te la llevas a otro lado."
       },
       {
         "icon": "search",
@@ -261,8 +261,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       },
       {
         "icon": "https",
-        "title": "Nombre de web 6 meses",
-        "description": "El .pe o .com y el alojamiento van en el precio al inicio. Luego decides si sigues con mantenimiento o te la llevas."
+        "title": "Dominio y hosting por 1 año",
+        "description": "El .pe o .com, el alojamiento y el SSL van en el precio el primer año. Luego renuevas a S/ 450 al año o te la llevas."
       },
       {
         "icon": "tune",
@@ -290,7 +290,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Por qué elegirte, preguntas frecuentes y datos de contacto",
           "Se ve bien en el celular",
           "Botón de WhatsApp o formulario para que te escriban",
-          "Nombre de tu web (ej. tunegocio.pe) y alojamiento 6 meses",
+          "Tu dominio (ej. tunegocio.pe), hosting y SSL por 1 año",
+          "Lista para aparecer en Google (SEO básico)",
           "Lista en aproximadamente 1 semana"
         ],
         "note": "No incluye páginas aparte de Nosotros o Servicios. Si la gente necesita recorrer tu empresa, elige Sitio."
@@ -310,7 +311,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Página de preguntas frecuentes",
           "Página Contacto: formulario y WhatsApp",
           "Se ve bien en el celular",
-          "Nombre de tu web y alojamiento 6 meses",
+          "Dominio, hosting y SSL por 1 año",
+          "3 correos con tu dominio (ej. ventas@tunegocio.pe)",
+          "Tu ficha en Google Maps y SEO básico",
           "Lista en 1 a 2 semanas"
         ],
         "note": "Tus servicios están juntos en una página. Si “Ortodoncia” o “Delivery” necesitan su propia página, elige Sitio Pro."
@@ -328,6 +331,8 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
           "Ves cuánta gente entra a tu web y desde dónde",
           "Cada página extra queda pensada para que te encuentren al buscar ese servicio",
           "Enlaces a tu Facebook o Instagram",
+          "Dominio, hosting y SSL por 1 año",
+          "5 correos con tu dominio",
           "Lista en 2 a 3 semanas"
         ],
         "note": "Tú no editas la web solo: cada cambio me lo pides. Un panel para publicar tú, o conectar el formulario a otra herramienta, se cotiza aparte."
@@ -338,8 +343,9 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Diseño hecho para tu negocio, no con plantilla",
       "Se ve bien en el celular",
       "Botón para escribirte (WhatsApp o formulario)",
-      "Candado de seguridad al abrir la web",
-      "Nombre de tu web y alojamiento 6 meses"
+      "Dominio, hosting y candado SSL por 1 año",
+      "Lista para aparecer en Google (SEO básico)",
+      "Pagas en 2 partes: 50% al empezar y 50% antes de publicar"
     ],
     "plansBenefitsTitle": "Esto no entra en el precio (se cotiza)",
     "plansBenefits": [
@@ -348,7 +354,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
       "Otra página tipo anuncio si ya tienes un Sitio conmigo"
     ],
     "plansGuaranteeLabel": "Después de publicarla",
-    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Después puedes seguir con mantenimiento mensual desde S/ 150.",
+    "plansGuarantee": "Los primeros 30 días te ayudo a corregir fallas y detalles chicos que entren en el plan, sin costo extra. Desde el segundo año, dominio y hosting cuestan S/ 450 al año. El mantenimiento mensual es opcional, desde S/ 150.",
     "plansComparisonHeaders": {
       "start": "Landing",
       "pro": "Sitio",
@@ -367,6 +373,24 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
         "start": "Que te escriban",
         "pro": "Que te conozcan",
         "premium": "Que elijan un servicio"
+      },
+      {
+        "label": "Dominio, hosting y SSL",
+        "start": "1 año incluido",
+        "pro": "1 año incluido",
+        "premium": "1 año incluido"
+      },
+      {
+        "label": "Correos con tu dominio",
+        "start": false,
+        "pro": "3 correos",
+        "premium": "5 correos"
+      },
+      {
+        "label": "Aparecer en Google",
+        "start": "SEO básico",
+        "pro": "SEO básico + Google Maps",
+        "premium": "SEO por página + Google Maps"
       },
       {
         "label": "¿Hay menú para cambiar de página?",

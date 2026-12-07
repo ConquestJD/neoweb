@@ -435,7 +435,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           'Una página: bajas y está todo (oferta, por qué tú, contacto)',
           'Botón de WhatsApp o formulario para escribirte',
           'Se ve bien en el celular',
-          'Nombre de tu web y alojamiento 6 meses',
+          'Dominio, hosting y SSL por 1 año',
           'Lista en aproximadamente 1 semana'
         ]
       },
@@ -448,7 +448,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           '5 páginas con menú: Inicio, Nosotros, Servicios, Preguntas y Contacto',
           'WhatsApp y formulario',
           'Se ve bien en el celular',
-          'Nombre de tu web y alojamiento 6 meses',
+          'Dominio, hosting y SSL por 1 año',
           'Lista en 1 a 2 semanas'
         ]
       },
@@ -474,7 +474,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           'Una página: bajas y está todo (oferta, por qué tú, contacto)',
           'Botón de WhatsApp o formulario para escribirte',
           'Se ve bien en el celular',
-          'Nombre de tu web y alojamiento 6 meses',
+          'Dominio, hosting y SSL por 1 año',
           'Lista en aproximadamente 1 semana'
         ]
       },
@@ -487,7 +487,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
           '5 páginas con menú: Inicio, Nosotros, Servicios, Preguntas y Contacto',
           'WhatsApp y formulario',
           'Se ve bien en el celular',
-          'Nombre de tu web y alojamiento 6 meses',
+          'Dominio, hosting y SSL por 1 año',
           'Lista en 1 a 2 semanas'
         ]
       },

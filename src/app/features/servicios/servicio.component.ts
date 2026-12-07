@@ -435,11 +435,11 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   // Planes en pocas palabras: para qué sirve, qué recibes, tres puntos y el plazo
   private readonly planCopies: Record<string, { intro: string; plans: { forWho: string; deliver: string; items: string[]; time: string }[] }> = {
     'pagina-web': {
-      intro: 'Tres tamaños con precio cerrado. En los tres van el diseño a medida, el nombre de tu web y el alojamiento por 6 meses.',
+      intro: 'Precio final y sin pagos el primer año: dominio, hosting y SSL ya van incluidos. Pagas en 2 partes, 50% al empezar y 50% antes de publicar.',
       plans: [
-        { forWho: 'Que te escriban', deliver: '1 página que se recorre al bajar', items: ['Portada con tu oferta', 'Botón de WhatsApp o formulario', 'Ideal para anuncios'], time: 'Lista en 1 semana' },
-        { forWho: 'Que te conozcan', deliver: '5 páginas con menú', items: ['Inicio, Nosotros, Servicios, Preguntas y Contacto', 'Formulario y WhatsApp', 'Tus servicios en una sola lista'], time: 'Lista en 1 a 2 semanas' },
-        { forWho: 'Que elijan un servicio', deliver: 'Las 5 páginas + hasta 4 más', items: ['Una página por servicio, sede o equipo', 'Ves cuánta gente entra', 'Pensada para aparecer en Google'], time: 'Lista en 2 a 3 semanas' }
+        { forWho: 'Que te escriban', deliver: '1 página que se recorre al bajar', items: ['Tu oferta y un botón de WhatsApp', 'Dominio, hosting y SSL por 1 año', 'Lista para aparecer en Google'], time: 'Lista en 1 semana' },
+        { forWho: 'Que te conozcan', deliver: '5 páginas con menú', items: ['Inicio, Nosotros, Servicios, Preguntas y Contacto', '3 correos con tu dominio', 'Tu ficha en Google Maps'], time: 'Lista en 1 a 2 semanas' },
+        { forWho: 'Que elijan un servicio', deliver: 'Las 5 páginas + hasta 4 más', items: ['Una página por servicio, sede o equipo', '5 correos con tu dominio', 'Ves cuánta gente entra a tu web'], time: 'Lista en 2 a 3 semanas' }
       ]
     },
     'rediseno-paginas-web': {
@@ -459,6 +459,13 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       ]
     }
   };
+
+  /** La línea de después de entregar: en Página web también dice cuánto cuesta renovar */
+  get afterLine() {
+    return this.service?.slug === 'pagina-web'
+      ? 'Después de entregar: 30 días de ajustes sin costo. Desde el segundo año, dominio y hosting a S/ 450 al año.'
+      : 'Después de entregar: 30 días de ajustes sin costo. Luego, mantenimiento desde S/ 150 al mes.';
+  }
 
   get planCopy() {
     return this.planCopies[this.service?.slug ?? ''] ?? this.planCopies['pagina-web'];
@@ -486,6 +493,13 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
           { label: 'Otro servicio', states: ['off', 'off', 'add'] },
           { label: 'El equipo', states: ['off', 'off', 'add'] },
           { label: 'Una sede', states: ['off', 'off', 'add'] }
+        ] },
+        { title: 'Para que te encuentren y te escriban', tiles: [
+          { label: 'Dominio, hosting y SSL por 1 año', states: ['add', 'on', 'on'] },
+          { label: 'SEO básico', states: ['add', 'on', 'on'] },
+          { label: 'Correos con tu dominio', states: ['off', 'add', 'on'] },
+          { label: 'Ficha en Google Maps', states: ['off', 'add', 'on'] },
+          { label: 'Ves cuánta gente entra', states: ['off', 'off', 'add'] }
         ] }
       ],
       plans: [

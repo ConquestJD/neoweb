@@ -21,7 +21,7 @@ const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
   {
     slug: 'pagina-web',
     name: 'Página web',
-    summary: 'Tu página o tu sitio hecho desde cero, rápido y pensado para que te escriban. Incluye el nombre de tu web y el alojamiento por 6 meses.',
+    summary: 'Tu página o tu sitio hecho desde cero, rápido y pensado para que te escriban. Incluye dominio, hosting y SSL por 1 año.',
     project: 'LICEUM, cursos de cirugía en Cusco',
     image: '/assets/home/servicios/liceum.webp',
     imageAlt: 'Página de inicio de liceum.pe: cursos de cirugía laparoscópica, endoscópica y robótica en Cusco',
@@ -246,7 +246,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       question: '¿Qué pasa después de publicar?',
-      answer: 'Tu web incluye el nombre de dominio y el alojamiento por 6 meses, y 30 días de ajustes sin costo. Después puedes seguir con un mantenimiento mensual o llevarla a tu propio proveedor: la web es tuya.'
+      answer: 'Una página web nueva incluye dominio, hosting y SSL por 1 año, y 30 días de ajustes sin costo. Desde el segundo año la renovación es S/ 450 al año, o puedes llevarla a tu propio proveedor: la web es tuya.'
     },
     {
       question: '¿Usas WordPress, Wix o plantillas?',
