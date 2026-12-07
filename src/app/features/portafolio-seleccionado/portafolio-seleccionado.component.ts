@@ -166,7 +166,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     {
       id: 'omed-financial',
       title: 'Gestión Financiera OMED',
-      category: 'Software a Medida',
+      category: 'Clínica OMED · Cusco y Tacna',
       heroColor: '#0B3D45',
       imageUrl: 'assets/portfolio/scrolls-hd/gestion-financiera.webp',
       imageUrl2: 'assets/portfolio/scrolls-hd/gestion-financiera.webp',
@@ -269,7 +269,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     {
       id: 'sml-portal',
       title: 'Portal SML',
-      category: 'Plataforma Educativa Interna',
+      category: 'Colegio Santa María Laura',
       heroColor: '#6B1230',
       imageUrl: 'assets/portfolio/scrolls-hd/portal-sml.webp',
       imageUrl2: 'assets/portfolio/scrolls-hd/portal-sml.webp',
@@ -782,6 +782,40 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       this.project.imageUrl3
     ].filter(img => img !== undefined && img !== null) as string[];
     return images;
+  }
+
+  /** Captura de página completa por proyecto: la usa el hero en vez de un mockup */
+  private readonly heroShots: Record<string, { src: string; tall: boolean }> = {
+    'liceum': { src: 'assets/portfolio/scrolls-hd/liceum.webp', tall: true },
+    'omed': { src: 'assets/portfolio/scrolls/omed-scroll.webp', tall: true },
+    'omed-financial': { src: 'assets/portfolio/scrolls-hd/gestion-financiera.webp', tall: false },
+    'sml-web': { src: 'assets/portfolio/scrolls-hd/sml.webp', tall: true },
+    'sml-portal': { src: 'assets/portfolio/scrolls-hd/portal-sml.webp', tall: false },
+    'hombre-universal': { src: 'assets/portfolio/scrolls-hd/hombreuniversal.webp', tall: true },
+    'yachaytambo': { src: 'assets/portfolio/scrolls-hd/yachaytambo.webp', tall: true }
+  };
+
+  shotPaused = false;
+
+  get heroShot(): { src: string; tall: boolean } {
+    const id = this.project?.id ?? '';
+    return this.heroShots[id] ?? { src: this.project?.imageUrl ?? '', tall: false };
+  }
+
+  get projectIndex(): number {
+    return this.project ? this.allProjects.findIndex(p => p.id === this.project!.id) : 0;
+  }
+
+  get nextProject(): Project | null {
+    if (!this.project) return null;
+    return this.allProjects[(this.projectIndex + 1) % this.allProjects.length] ?? null;
+  }
+
+  /** "https://www.liceum.pe/" -> "liceum.pe"; vacío si el proyecto no tiene sitio público */
+  get siteDomain(): string {
+    const url = this.project?.results.websiteUrl ?? '#';
+    if (url === '#') return '';
+    return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
   }
 
   getHeroColor(): string {

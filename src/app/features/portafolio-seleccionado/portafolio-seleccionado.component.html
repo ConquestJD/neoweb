@@ -1,39 +1,78 @@
 <ng-container *ngIf="showPage && project">
 
   <!-- Hero -->
-  <section class="ps-hero" [style.--hero-color]="getHeroColor()">
-    <div class="ps-hero-bg" aria-hidden="true"></div>
-    <div class="ps-hero-overlay" aria-hidden="true"></div>
-
-    <div class="ps-inner ps-breadcrumb">
-      <a routerLink="/portafolio" class="ps-back">
+  <section class="ps-hero" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-hero-title">
+    <div class="ps-inner ps-hero-top">
+      <a routerLink="/portafolio" class="ps-hero-nav">
         <span class="material-icons" aria-hidden="true">arrow_back</span>
-        <span>Volver al portafolio</span>
+        <span>Portafolio</span>
+      </a>
+      <p class="ps-hero-count" aria-label="Proyecto {{ projectIndex + 1 }} de {{ allProjects.length }}">
+        <span>{{ formatNumber(projectIndex + 1) }}</span><span class="ps-hero-count-sep">/</span><span>{{ formatNumber(allProjects.length) }}</span>
+      </p>
+      <a *ngIf="nextProject" [routerLink]="['/portafolio', nextProject.id]" class="ps-hero-nav ps-hero-next">
+        <span class="ps-hero-next-label">Siguiente</span>
+        <span class="ps-hero-next-name">{{ nextProject.title }}</span>
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
       </a>
     </div>
 
     <div class="ps-inner ps-hero-grid">
       <div class="ps-hero-copy">
-        <p class="ps-hero-eyebrow">{{ project.results.type }}</p>
-        <p class="ps-hero-cat">{{ project.category }}</p>
-        <h1 class="ps-hero-title">{{ project.title }}</h1>
+        <h1 id="ps-hero-title" class="ps-hero-title">{{ project.title }}</h1>
         <p class="ps-hero-desc">{{ project.description }}</p>
+
         <div class="ps-hero-actions">
+          <a routerLink="/contacto" class="ps-hero-cta">
+            <span>Quiero algo así</span>
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+          </a>
           <a
-            *ngIf="project.results.websiteUrl !== '#'"
+            *ngIf="siteDomain"
             [href]="project.results.websiteUrl"
             target="_blank"
             rel="noopener"
-            class="ps-hero-cta">
-            Visitar sitio
+            class="ps-hero-link">
+            Ver {{ siteDomain }}
+            <span class="material-icons" aria-hidden="true">north_east</span>
           </a>
-          <a routerLink="/contacto" class="ps-hero-link">Quiero algo similar</a>
         </div>
+
+        <dl class="ps-hero-facts">
+          <div><dt>Qué hice</dt><dd>{{ project.results.type }}</dd></div>
+          <div><dt>Para</dt><dd>{{ project.category }}</dd></div>
+          <div><dt>Estado</dt><dd>{{ siteDomain ? 'En línea' : 'En uso interno' }}</dd></div>
+        </dl>
       </div>
 
-      <div class="ps-hero-media">
-        <img [src]="'/' + project.imageUrl" [alt]="project.title + ' — vista principal'" loading="eager">
-      </div>
+      <figure class="ps-hero-shot" [class.is-tall]="heroShot.tall" [class.is-paused]="shotPaused">
+        <div class="ps-hero-shot-bar">
+          <span class="ps-hero-shot-url">
+            <span class="material-icons" aria-hidden="true">{{ siteDomain ? 'lock' : 'admin_panel_settings' }}</span>
+            {{ siteDomain || 'Acceso privado' }}
+          </span>
+          <button
+            *ngIf="heroShot.tall"
+            type="button"
+            class="ps-hero-shot-toggle"
+            [attr.aria-pressed]="shotPaused"
+            (click)="shotPaused = !shotPaused">
+            <span class="material-icons" aria-hidden="true">{{ shotPaused ? 'play_arrow' : 'pause' }}</span>
+            <span>{{ shotPaused ? 'Recorrer' : 'Pausar' }}</span>
+          </button>
+        </div>
+        <div class="ps-hero-shot-view">
+          <img
+            class="ps-hero-shot-img"
+            [src]="'/' + heroShot.src"
+            [alt]="'Página de ' + project.title + ' completa'"
+            loading="eager"
+            decoding="async">
+        </div>
+        <figcaption class="ps-hero-shot-cap">
+          {{ heroShot.tall ? 'La página real, de arriba abajo.' : 'Pantalla real del sistema.' }}
+        </figcaption>
+      </figure>
     </div>
   </section>
 

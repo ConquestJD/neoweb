@@ -47,78 +47,40 @@ function setupHero(root: HTMLElement) {
   const section = root.querySelector('.ps-hero');
   if (!section) return;
 
-  const bg = section.querySelector('.ps-hero-bg');
-  const overlay = section.querySelector('.ps-hero-overlay');
-  const back = section.querySelector('.ps-back');
-  const eyebrow = section.querySelector('.ps-hero-eyebrow');
-  const cat = section.querySelector('.ps-hero-cat');
+  const top = section.querySelector('.ps-hero-top');
   const title = section.querySelector('.ps-hero-title');
-  const desc = section.querySelector('.ps-hero-desc');
-  const actions = section.querySelector('.ps-hero-actions');
-  const media = section.querySelector('.ps-hero-media');
-  const img = section.querySelector('.ps-hero-media img');
-
-  if (bg) gsap.set(bg, { opacity: 0 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-  gsap.set([back, eyebrow, cat, title, desc, actions, media].filter(Boolean), { opacity: 0 });
-  if (img) gsap.set(img, { scale: 1.12 });
+  const rest = section.querySelectorAll('.ps-hero-desc, .ps-hero-actions, .ps-hero-facts');
+  const shot = section.querySelector('.ps-hero-shot');
 
   const tl = gsap.timeline({ defaults: { ease: EASE } });
 
-  if (bg) tl.to(bg, { opacity: 1, duration: 0.9, ease: EASE_SOFT }, 0);
-  if (overlay) tl.to(overlay, { opacity: 1, duration: 0.8 }, 0.05);
-  if (back) {
-    tl.fromTo(back, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.55 }, 0.2);
-  }
-  if (eyebrow) {
-    tl.fromTo(
-      eyebrow,
-      { opacity: 0, y: 14, letterSpacing: '0.28em' },
-      { opacity: 1, y: 0, letterSpacing: '0.14em', duration: 0.6 },
-      0.3
-    );
-  }
-  if (cat) tl.fromTo(cat, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.4);
+  if (top) tl.fromTo(top, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.6 }, 0);
   if (title) {
     tl.fromTo(
       title,
-      { opacity: 0, y: 48, clipPath: 'inset(0 0 100% 0)' },
+      { opacity: 0, yPercent: 40, clipPath: 'inset(0 0 100% 0)' },
       {
         opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.05,
+        yPercent: 0,
+        clipPath: 'inset(0% 0% -0.2em 0%)',
+        duration: 1.1,
         ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
+        onComplete: () => gsap.set(title, { clearProps: 'clipPath' })
       },
-      0.45
+      0.15
     );
   }
-  if (desc) {
+  if (rest.length) {
+    tl.fromTo(rest, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.09 }, 0.45);
+  }
+  if (shot) {
     tl.fromTo(
-      desc,
-      { opacity: 0, y: 18, filter: 'blur(5px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75 },
-      0.7
+      shot,
+      { opacity: 0, y: 120 },
+      { opacity: 1, y: 0, duration: 1.3, ease: EASE_EXPO, clearProps: 'transform' },
+      0.3
     );
   }
-  if (actions) {
-    tl.fromTo(
-      actions,
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.4)' },
-      0.9
-    );
-  }
-  if (media) {
-    tl.fromTo(
-      media,
-      { opacity: 0, x: 40, rotateY: -6 },
-      { opacity: 1, x: 0, rotateY: 0, duration: 1, ease: EASE_SOFT },
-      0.5
-    );
-  }
-  if (img) tl.to(img, { scale: 1, duration: 1.25, ease: EASE_SOFT }, 0.5);
 }
 
 function headerReveal(
