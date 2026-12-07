@@ -1,18 +1,60 @@
 <!-- Contacto NeoWeb -->
 
-<section class="con-hero">
-  <div class="con-hero-bg" aria-hidden="true"></div>
-  <div class="con-hero-overlay" aria-hidden="true"></div>
-  <div class="con-hero-inner">
-    <h1 class="con-hero-title">Hablemos de<br>tu proyecto</h1>
-    <p class="con-hero-desc">
-      Cuéntame sobre tu web o tu sistema. Te respondo en menos de 24h con un plan claro para hacer crecer tu negocio.
-    </p>
-    <a routerLink="/portafolio" class="con-hero-link">Ver portafolio</a>
+<!-- Hero: hablas directo con quien hace tu web. El chat arma tu primer mensaje de WhatsApp
+     según lo que necesitas, y el estado dice si estoy en horario según la hora de Lima. -->
+<section class="con-hero" aria-labelledby="con-hero-title">
+  <div class="con-hero-grid">
+    <div class="con-hero-copy">
+      <h1 id="con-hero-title" class="con-hero-title">
+        <span class="con-hero-line"><span>Hablemos de</span></span>
+        <span class="con-hero-line"><span>tu proyecto</span></span>
+      </h1>
+      <p class="con-hero-desc">
+        Cuéntame qué necesita tu negocio. Te respondo yo mismo, por WhatsApp, con una propuesta clara, un plazo y un precio.
+      </p>
+      <p class="con-hero-status" [class.is-open]="availability().open" aria-live="polite">
+        <i aria-hidden="true"></i>{{ availability().text }}
+      </p>
+      <a href="#formulario" class="con-hero-link" (click)="goToForm($event)">
+        Prefiero el formulario <span class="material-icons" aria-hidden="true">arrow_downward</span>
+      </a>
+    </div>
+
+    <div class="con-chat">
+      <header class="con-chat-head">
+        <img src="/assets/nosotros/juan-diego.webp" alt="Foto de Juan Diego" width="56" height="56" decoding="async" fetchpriority="high" />
+        <span class="con-chat-who">
+          <strong>Juan Diego</strong>
+          <span>NeoWeb · {{ availability().short }}</span>
+        </span>
+      </header>
+
+      <div class="con-chat-body">
+        <p class="con-chat-in">Hola, soy Juan Diego. ¿Qué necesita tu negocio?</p>
+
+        <div class="con-chat-topics" role="radiogroup" aria-label="Qué necesita tu negocio">
+          <button
+            *ngFor="let t of topics; let i = index"
+            type="button"
+            role="radio"
+            class="con-chat-topic"
+            [attr.aria-checked]="topic() === i"
+            (click)="pickTopic(i)">{{ t.label }}</button>
+        </div>
+
+        @for (d of [topics[topic()].draft]; track d) {
+          <p class="con-chat-out">{{ d }}<small>Tu mensaje</small></p>
+        }
+      </div>
+
+      <a class="con-chat-send" [href]="draftUrl()" target="_blank" rel="noopener noreferrer">
+        Enviar por WhatsApp <span class="material-icons" aria-hidden="true">send</span>
+      </a>
+    </div>
   </div>
 </section>
 
-<section class="con-section con-form" data-section="form" [class.is-visible]="sectionVisible.form">
+<section id="formulario" class="con-section con-form" data-section="form" [class.is-visible]="sectionVisible.form">
   <div class="con-inner">
     <div class="con-form-grid">
       <div class="con-form-intro">

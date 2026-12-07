@@ -34,59 +34,32 @@ export function initContactoGsapAnimations(
   return () => ctx.revert();
 }
 
+/** Hero: el título sube línea por línea y el chat se arma como una conversación:
+ *  llega el saludo, aparecen las opciones y luego tu mensaje. */
 function setupHero(root: HTMLElement) {
   const section = root.querySelector('.con-hero');
   if (!section) return;
 
-  const bg = section.querySelector('.con-hero-bg');
-  const overlay = section.querySelector('.con-hero-overlay');
-  const title = section.querySelector('.con-hero-title');
-  const desc = section.querySelector('.con-hero-desc');
-  const link = section.querySelector('.con-hero-link');
-
-  if (bg) gsap.set(bg, { scale: 1.14, opacity: 0.35 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-  gsap.set([title, desc, link].filter(Boolean), { opacity: 0 });
+  const lines = section.querySelectorAll('.con-hero-line > span');
+  const copy = section.querySelectorAll('.con-hero-desc, .con-hero-status, .con-hero-link');
+  const chat = section.querySelector('.con-chat');
+  const head = section.querySelector('.con-chat-head');
+  const greet = section.querySelector('.con-chat-in');
+  const topics = section.querySelectorAll('.con-chat-topic');
+  const draft = section.querySelector('.con-chat-out');
+  const send = section.querySelector('.con-chat-send');
 
   const tl = gsap.timeline({ defaults: { ease: EASE } });
 
-  if (bg) {
-    tl.to(bg, { scale: 1.02, opacity: 1, duration: 1.75, ease: EASE_SOFT }, 0);
-  }
-  if (overlay) {
-    tl.to(overlay, { opacity: 1, duration: 1.1 }, 0.1);
-  }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 56, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.15,
-        ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
-      },
-      0.35
-    );
-  }
-  if (desc) {
-    tl.fromTo(
-      desc,
-      { opacity: 0, y: 22, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.85 },
-      0.7
-    );
-  }
-  if (link) {
-    tl.fromTo(
-      link,
-      { opacity: 0, y: 14, x: -8 },
-      { opacity: 1, y: 0, x: 0, duration: 0.6 },
-      0.95
-    );
-  }
+  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.15, stagger: 0.1, ease: EASE_EXPO }, 0.1)
+    .fromTo(copy, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 }, 0.5);
+
+  if (chat) tl.fromTo(chat, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1, ease: EASE_EXPO }, 0.3);
+  if (head) tl.fromTo(head, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: EASE_SOFT }, 0.6);
+  if (greet) tl.fromTo(greet, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: EASE_SOFT }, 0.85);
+  if (topics.length) tl.fromTo(topics, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.07, ease: EASE_SOFT }, 1.15);
+  if (draft) tl.fromTo(draft, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: EASE_SOFT, clearProps: 'transform,opacity' }, 1.6);
+  if (send) tl.fromTo(send, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.8);
 }
 
 function setupForm(root: HTMLElement, onComplete?: () => void) {
