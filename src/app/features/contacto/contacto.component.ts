@@ -47,9 +47,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
   readonly draftUrl = computed(() =>
     `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.topics[this.topic()].draft)}`);
 
-  /** Estado según la hora de Lima y el horario de atención */
-  readonly availability = signal(this.readAvailability());
-  private availabilityTimer?: ReturnType<typeof setInterval>;
 
   sectionVisible = {
     form: false,
@@ -152,8 +149,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.availability.set(this.readAvailability());
-    this.availabilityTimer = setInterval(() => this.availability.set(this.readAvailability()), 30000);
 
     if (this.prefersReducedMotion()) {
       this.revealAllInstant();
@@ -182,7 +177,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.sectionObserver?.disconnect();
-    if (this.availabilityTimer) clearInterval(this.availabilityTimer);
 
     if (this.gsapCleanup) {
       this.gsapCleanup();
@@ -215,30 +209,6 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
   goToForm(event: Event) {
     event.preventDefault();
     this.host.nativeElement.querySelector('#formulario')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  /** Horario: lunes a viernes 9:00–20:00, sábados 10:00–16:00, domingos cerrado (hora de Lima) */
-  private readAvailability() {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Lima', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).formatToParts(new Date());
-    const get = (type: string) => parts.find(p => p.type === type)?.value ?? '';
-    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-    const h = Number(get('hour'));
-    const now = get('hour') + ':' + get('minute');
-    const mins = h * 60 + Number(get('minute'));
-
-    const hours = (d: number) => d === 0 ? null : d === 6 ? [600, 960] : [540, 1200];
-    const today = hours(day);
-    if (today && mins >= today[0] && mins < today[1]) {
-      return { open: true, short: 'en horario de atención', text: `En Lima son las ${now} y estoy disponible: te respondo hoy.` };
-    }
-    if (today && mins < today[0]) {
-      const start = day === 6 ? '10:00' : '9:00';
-      return { open: false, short: 'fuera de horario', text: `En Lima son las ${now}. Empiezo a las ${start} y te respondo hoy mismo.` };
-    }
-    const next = day === 5 ? 'el sábado desde las 10:00' : day === 6 || day === 0 ? 'el lunes desde las 9:00' : 'mañana desde las 9:00';
-    return { open: false, short: 'fuera de horario', text: `En Lima son las ${now}. Escríbeme igual: te respondo ${next}.` };
   }
 
   toggleFaq(index: number) {

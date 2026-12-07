@@ -1,7 +1,7 @@
 <!-- Contacto NeoWeb -->
 
 <!-- Hero: hablas directo con quien hace tu web. El chat arma tu primer mensaje de WhatsApp
-     según lo que necesitas, y el estado dice si estoy en horario según la hora de Lima. -->
+     según lo que necesitas. -->
 <section class="con-hero" aria-labelledby="con-hero-title">
   <div class="con-hero-grid">
     <div class="con-hero-copy">
@@ -11,9 +11,6 @@
       </h1>
       <p class="con-hero-desc">
         Cuéntame qué necesita tu negocio. Te respondo yo mismo, por WhatsApp, con una propuesta clara, un plazo y un precio.
-      </p>
-      <p class="con-hero-status" [class.is-open]="availability().open" aria-live="polite">
-        <i aria-hidden="true"></i>{{ availability().text }}
       </p>
       <a href="#formulario" class="con-hero-link" (click)="goToForm($event)">
         Prefiero el formulario <span class="material-icons" aria-hidden="true">arrow_downward</span>
@@ -25,7 +22,7 @@
         <img src="/assets/nosotros/juan-diego.webp" alt="Foto de Juan Diego" width="56" height="56" decoding="async" fetchpriority="high" />
         <span class="con-chat-who">
           <strong>Juan Diego</strong>
-          <span>NeoWeb · {{ availability().short }}</span>
+          <span>NeoWeb · Te respondo en menos de 24 h</span>
         </span>
       </header>
 

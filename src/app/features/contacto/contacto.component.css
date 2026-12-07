@@ -83,36 +83,6 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
-.con-hero-status {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  max-width: 32rem;
-  margin: 28px 0 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #ffffff;
-}
-
-.con-hero-status i {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #8a8a94;
-  transform: translateY(-1px);
-}
-
-.con-hero-status.is-open i {
-  background: var(--wa);
-  animation: conPulse 2.4s ease-out infinite;
-}
-
-@keyframes conPulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-  70%, 100% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
-}
-
 .con-hero-link {
   position: relative;
   display: inline-flex;
@@ -357,7 +327,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .con-hero-status.is-open i,
   .con-chat-out {
     animation: none !important;
   }

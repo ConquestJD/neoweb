@@ -41,7 +41,7 @@ function setupHero(root: HTMLElement) {
   if (!section) return;
 
   const lines = section.querySelectorAll('.con-hero-line > span');
-  const copy = section.querySelectorAll('.con-hero-desc, .con-hero-status, .con-hero-link');
+  const copy = section.querySelectorAll('.con-hero-desc, .con-hero-link');
   const chat = section.querySelector('.con-chat');
   const head = section.querySelector('.con-chat-head');
   const greet = section.querySelector('.con-chat-in');
