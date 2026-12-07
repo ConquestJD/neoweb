@@ -47,6 +47,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
   activeProcessIndex = 0;
   /** Plan elegido en «Así se entiende» */
   activeIncludeIndex = 1;
+  /** Plan visible en la comparación cuando la pantalla es angosta */
+  comparePlan = 1;
   processCopyNonce = 0;
   ctaMagnetX = 0;
   ctaMagnetY = 0;
@@ -186,6 +188,7 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ property: 'og:description', content: service.metaDescription });
     this.activeProcessIndex = 0;
     this.activeIncludeIndex = 1;
+    this.comparePlan = 1;
     this.processCopyNonce = 0;
     this.sectionsVisible = {};
     this.ctaVisible = false;
@@ -604,8 +607,35 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
     return `url("${encodeURI(this.getStepImage(index))}")`;
   }
 
-  isCompareBool(value: string | boolean): boolean {
-    return typeof value === 'boolean';
+  /** El precio ya va en la cabecera, así que su fila sobra */
+  get compareRows() {
+    return (this.service?.plansComparison ?? []).filter(row => !/^precio/i.test(row.label.trim()));
+  }
+
+  compareHeader(index: number): string {
+    const headers = this.service?.plansComparisonHeaders;
+    const fromHeaders = [headers?.start, headers?.pro, headers?.premium][index];
+    return fromHeaders || this.planName(this.service?.plans?.[index]?.name ?? '');
+  }
+
+  /** «Sí, hasta 4» se muestra como una marca y «hasta 4»; «No» como una raya */
+  compareCell(value: string | boolean): { kind: 'yes' | 'no' | 'text'; text: string } {
+    if (value === true) return { kind: 'yes', text: '' };
+    if (value === false) return { kind: 'no', text: '' };
+    const raw = String(value ?? '').trim();
+    const match = raw.match(/^(Sí|No)(?:\s*[,(]\s*(.*?)\)?)?$/);
+    if (match) {
+      const rest = (match[2] ?? '').trim();
+      return { kind: match[1] === 'Sí' ? 'yes' : 'no', text: rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : '' };
+    }
+    return { kind: 'text', text: raw };
+  }
+
+  closeCompare(details: HTMLDetailsElement) {
+    const top = details.getBoundingClientRect().top + window.scrollY - 140;
+    details.open = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   onCtaMouseMove(event: MouseEvent) {

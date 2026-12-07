@@ -91,33 +91,67 @@
       </p>
 
       <!-- El detalle, para quien quiera revisarlo -->
-      <details *ngIf="s.plansComparison?.length" class="svc-pl-more">
+      <details *ngIf="s.plansComparison?.length" #more class="svc-pl-more">
         <summary>
-          <span>Ver la comparación completa</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="svc-pl-more-text">
+            <span class="svc-pl-more-title">Ver la comparación completa</span>
+            <span class="svc-pl-more-sub">{{ compareRows.length }} detalles de los 3 planes, lado a lado</span>
+          </span>
+          <span class="svc-pl-more-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
         </summary>
 
         <div class="svc-pl-more-body">
-          <div class="svc-pl-compare-scroll">
-            <table class="svc-pl-table">
+          <!-- Móvil: eliges qué plan ver en la tabla -->
+          <div class="svc-pl-switch" role="group" aria-label="Plan a mostrar">
+            <button
+              *ngFor="let plan of s.plans; let i = index"
+              type="button"
+              class="svc-pl-switch-btn"
+              [class.is-active]="comparePlan === i"
+              [attr.aria-pressed]="comparePlan === i"
+              (click)="comparePlan = i">
+              {{ planName(plan.name) }}
+            </button>
+          </div>
+
+          <div class="svc-pl-compare-box">
+            <table class="svc-pl-table" [attr.data-show]="comparePlan">
               <thead>
                 <tr>
-                  <th scope="col"><span class="sr-only">Detalle</span></th>
-                  <th scope="col">{{ s.plansComparisonHeaders?.start || 'Start' }}</th>
-                  <th scope="col" class="is-featured">{{ s.plansComparisonHeaders?.pro || 'Pro' }}</th>
-                  <th scope="col">{{ s.plansComparisonHeaders?.premium || 'Premium' }}</th>
+                  <th scope="col" class="svc-pl-th-label"><span class="sr-only">Detalle</span></th>
+                  <th *ngFor="let plan of s.plans; let c = index" scope="col" class="svc-pl-th" [class.is-featured]="c === 1" [attr.data-col]="c">
+                    <span class="svc-pl-th-name">{{ compareHeader(c) }}</span>
+                    <span class="svc-pl-th-price">{{ plan.price }}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let row of s.plansComparison">
+                <tr *ngFor="let row of compareRows; let r = index" [class.is-lead]="r === 0">
                   <th scope="row">{{ row.label }}</th>
-                  <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1">
-                    <svg *ngIf="cell === true" class="svc-pl-yes" viewBox="0 0 16 16" role="img" aria-label="Incluido"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span *ngIf="cell === false" class="svc-pl-no" aria-label="No incluido">—</span>
-                    <ng-container *ngIf="!isCompareBool(cell)">{{ cell }}</ng-container>
+                  <td *ngFor="let cell of [row.start, row.pro, row.premium]; let c = index" [class.is-featured]="c === 1" [attr.data-col]="c">
+                    <ng-container *ngIf="compareCell(cell) as v">
+                      <span class="svc-pl-cell" [attr.data-kind]="v.kind">
+                        <svg *ngIf="v.kind === 'yes'" class="svc-pl-mark" viewBox="0 0 16 16" role="img" aria-label="Sí"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg *ngIf="v.kind === 'no'" class="svc-pl-mark" viewBox="0 0 16 16" role="img" aria-label="No"><path d="M4.5 8h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span *ngIf="v.text">{{ v.text }}</span>
+                      </span>
+                    </ng-container>
                   </td>
                 </tr>
               </tbody>
+              <tfoot>
+                <tr>
+                  <td></td>
+                  <td *ngFor="let plan of s.plans; let c = index" [class.is-featured]="c === 1" [attr.data-col]="c">
+                    <a routerLink="/contacto" class="svc-pl-table-cta">
+                      Elegir {{ planName(plan.name) }}
+                      <span class="material-icons" aria-hidden="true">arrow_forward</span>
+                    </a>
+                  </td>
+                </tr>
+              </tfoot>
             </table>
           </div>
 
@@ -141,6 +175,11 @@
               </ul>
             </div>
           </div>
+
+          <button type="button" class="svc-pl-close" (click)="closeCompare(more)">
+            Cerrar la comparación
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </details>
     </div>
