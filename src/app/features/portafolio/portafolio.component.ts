@@ -333,12 +333,17 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     }
   ];
 
-  stats = [
-    { number: String(this.projects.length), label: 'Proyectos entregados', icon: 'rocket_launch' },
-    { number: '5', label: 'Clientes reales', icon: 'groups' },
-    { number: 'Multi-país', label: 'Alcance (Perú · El Salvador · Bolivia)', icon: 'public' },
-    { number: 'Full-stack', label: 'Front + Back end', icon: 'code' }
-  ];
+// En números: cada cifra se arma con los nombres reales que la prueban
+  readonly statRows = (() => {
+    const clients = ['LICEUM', 'OMED', 'Santa María Laura', 'Hombre Universal', 'Yachay Tambo'];
+    const systems = this.projects.filter((p) => !!p.screenUrl).map((p) => p.title);
+    return [
+      { value: this.projects.length, label: 'proyectos entregados', items: this.projects.map((p) => p.title) },
+      { value: clients.length, label: 'negocios que confiaron en mí', items: clients },
+      { value: 3, label: 'países a los que llegan estas webs', items: ['Perú', 'El Salvador', 'Bolivia'] },
+      { value: systems.length, label: 'sistemas internos hechos a medida', items: systems }
+    ];
+  })();
 
   private sectionObserver?: IntersectionObserver;
   private gridIntroTimeout: ReturnType<typeof setTimeout> | null = null;

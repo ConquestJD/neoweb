@@ -5,23 +5,11 @@
 }
 
 /* GSAP controla las intros; evitamos pelear con keyframes CSS */
-:host.gsap-enabled .portfolio-marquee,
-:host.gsap-enabled .portfolio-label,
-:host.gsap-enabled .portfolio-intro,
-:host.gsap-enabled .portfolio-card,
-:host.gsap-enabled .pf-stats-label,
-:host.gsap-enabled .pf-stats-intro,
-:host.gsap-enabled .pf-stat-card,
 :host.gsap-enabled .cta-headline-outline,
 :host.gsap-enabled .cta-magnet-wrap,
 :host.gsap-enabled .cta-container,
 :host.gsap-enabled .cta-link-secondary {
   animation: none !important;
-}
-
-:host.gsap-enabled .portfolio-grid,
-:host.gsap-enabled .pf-stats-grid {
-  perspective: 1000px;
 }
 
 /* ----- Hero: viaje entre las piezas de una web -----
@@ -993,106 +981,109 @@
   display: none;
 }
 
-/* ----- Stats ----- */
+/* ----- En números: campo claro entre dos negros, cifras enormes con su prueba al lado ----- */
 .pf-stats {
-  background: #fafafa;
-  color: #1f150c;
+  padding: 160px 32px 180px;
+  background: #f4f4f6;
+  color: #0a0a0b;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-.pf-stats-inner {
-  width: min(96vw, 1440px);
+.pf-stats-head,
+.pf-stats-list {
+  width: min(100%, 1376px);
   margin: 0 auto;
-  padding: 72px clamp(12px, 2vw, 24px);
 }
 
-.pf-stats-header {
+.pf-stats-head {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
   align-items: end;
-  gap: 48px;
-  margin-bottom: 40px;
+  gap: 32px;
+  margin-bottom: 96px;
 }
 
-.pf-stats-label {
+.pf-stats-heading {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: #1f150c;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 .pf-stats-intro {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: rgba(31, 21, 12, 0.58);
-  max-width: 520px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
-.pf-stats.is-visible .pf-stats-label {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.12s;
-}
-
-.pf-stats.is-visible .pf-stats-intro {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.2s;
-}
-
-.pf-stats-grid {
+.pf-stats-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 24px);
+  gap: 12px;
+  margin-block: 0;
 }
 
-.pf-stat-card {
-  padding: clamp(22px, 3vw, 28px);
-  border: 1px solid rgba(31, 21, 12, 0.12);
-  border-radius: 8px;
+/* Cada fila es una franja: un paso de tono sobre el fondo, sin líneas */
+.pf-stats-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  padding: 28px 40px;
+  border-radius: 18px;
   background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.4s ease;
 }
 
-.pf-stats.is-visible .pf-stat-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
-.pf-stats.is-visible .pf-stat-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
-.pf-stats.is-visible .pf-stat-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
-.pf-stats.is-visible .pf-stat-card:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.46s; }
-
-.pf-stat-icon {
-  font-size: 22px;
-  color: #1f150c;
+.pf-stats-row:hover {
+  background: #0a0a0b;
+  color: #ffffff;
 }
 
-.pf-stat-value {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
-  font-weight: 500;
+.pf-stats-value {
+  margin: 0;
+}
+
+.pf-stats-num {
+  display: block;
+  font-size: clamp(6rem, 13vw, 12.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-stats-body {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.pf-stats-what {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #1f150c;
+  letter-spacing: -0.03em;
 }
 
-.pf-stat-label {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: rgba(31, 21, 12, 0.58);
+.pf-stats-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-stats-item {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ebebef;
+  font-size: 0.975rem;
+  font-weight: 500;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.pf-stats-row:hover .pf-stats-item {
+  background: #2a2a31;
+  color: #ffffff;
 }
 
 /* ----- CTA (mismo bloque que home) ----- */
@@ -1346,14 +1337,20 @@
 
 /* ----- Responsive ----- */
 @media (max-width: 968px) {
-  .pf-stats-header {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    align-items: start;
+  .pf-stats {
+    padding: 112px 16px 128px;
   }
 
-  .pf-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pf-stats-head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .pf-stats-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 28px 22px;
   }
 }
 
@@ -1444,9 +1441,6 @@
     right: 10px;
   }
 
-  .pf-stats-inner {
-    padding: 36px 12px 56px;
-  }
 
   .cta-section {
     min-height: 70vh;
@@ -1485,9 +1479,10 @@
   .pf-work-link,
   .pf-work-heading,
   .pf-work-intro,
-  .pf-stats-label,
+  .pf-stats-heading,
   .pf-stats-intro,
-  .pf-stat-card,
+  .pf-stats-row,
+  .pf-stats-item,
   .cta-headline-outline,
   .cta-container,
   .cta-link-secondary,

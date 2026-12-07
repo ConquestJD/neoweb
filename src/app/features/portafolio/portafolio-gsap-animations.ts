@@ -173,102 +173,40 @@ function setupGrid(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupStats(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.pf-stats');
+  const section = root.querySelector<HTMLElement>('.pf-stats');
   if (!section) return;
 
-  const label = section.querySelector('.pf-stats-label');
+  const heading = section.querySelector('.pf-stats-heading');
   const intro = section.querySelector('.pf-stats-intro');
-  const cards = section.querySelectorAll('.pf-stat-card');
+  const rows = Array.from(section.querySelectorAll<HTMLElement>('.pf-stats-row'));
 
-  gsap.set([label, intro].filter(Boolean), { opacity: 0, y: 28 });
-  gsap.set(cards, { opacity: 0, y: 40, scale: 0.94 });
-
-  const tl = gsap.timeline({
-    defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 74%',
-      once: true
-    },
+  gsap.timeline({
+    defaults: { ease: EASE_EXPO },
+    scrollTrigger: { trigger: section, start: 'top 80%', once: true },
     onComplete: () => onComplete?.()
+  })
+    .fromTo(heading, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.1 }, 0)
+    .fromTo(intro, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9 }, 0.12);
+
+  // Cada franja entra sola: la cifra cuenta desde cero y sus nombres aparecen uno tras otro
+  rows.forEach((row) => {
+    const num = row.querySelector<HTMLElement>('.pf-stats-num');
+    const what = row.querySelector('.pf-stats-what');
+    const items = row.querySelectorAll('.pf-stats-item');
+    const to = Number(num?.dataset['to'] ?? 0);
+    const counter = { v: 0 };
+
+    gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 82%', once: true } })
+      .fromTo(row, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE_EXPO }, 0)
+      .to(counter, {
+        v: to,
+        duration: 1.2,
+        ease: 'power2.out',
+        onUpdate: () => { if (num) num.textContent = String(Math.round(counter.v)); }
+      }, 0.1)
+      .fromTo(what, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: EASE_SOFT }, 0.2)
+      .fromTo(items, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: EASE_SOFT }, 0.3);
   });
-
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.to(intro, { opacity: 1, y: 0, duration: 0.65 }, 0.12);
-  }
-  if (cards.length) {
-    tl.to(
-      cards,
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'back.out(1.35)'
-      },
-      0.28
-    );
-
-    cards.forEach((card, i) => {
-      const icon = card.querySelector('.pf-stat-icon');
-      const value = card.querySelector('.pf-stat-value');
-      const text = card.querySelector('.pf-stat-label');
-      const delay = 0.35 + i * 0.1;
-
-      if (icon) {
-        gsap.fromTo(
-          icon,
-          { opacity: 0, scale: 0.5, rotate: -20 },
-          {
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            duration: 0.55,
-            delay,
-            ease: 'back.out(2)',
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (value) {
-        gsap.fromTo(
-          value,
-          { opacity: 0, y: 18, scale: 0.9 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.65,
-            delay: delay + 0.08,
-            ease: EASE_EXPO,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (text) {
-        gsap.fromTo(
-          text,
-          { opacity: 0, y: 10 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            delay: delay + 0.16,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-    });
-  }
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {

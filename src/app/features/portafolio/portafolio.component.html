@@ -187,20 +187,26 @@
   </div>
 </section>
 
-<section class="pf-stats" data-section="stats" [class.is-visible]="sectionVisible.stats">
-  <div class="pf-stats-inner">
-    <div class="pf-stats-header">
-      <h2 class="pf-stats-label">En números</h2>
-      <p class="pf-stats-intro">Resultados y alcance de los proyectos entregados hasta hoy.</p>
+<section class="pf-stats" aria-labelledby="pf-stats-title">
+  <header class="pf-stats-head">
+    <h2 id="pf-stats-title" class="pf-stats-heading">En números</h2>
+    <p class="pf-stats-intro">Cada web y cada sistema lo diseño y lo programo yo, de la pantalla al servidor. Esto es lo entregado hasta hoy.</p>
+  </header>
+
+  <!-- Cada cifra lleva al lado su prueba: los nombres reales que la forman -->
+  <dl class="pf-stats-list">
+    <div *ngFor="let row of statRows" class="pf-stats-row">
+      <dt class="pf-stats-value">
+        <span class="pf-stats-num" [attr.data-to]="row.value">{{ row.value }}</span>
+      </dt>
+      <dd class="pf-stats-body">
+        <span class="pf-stats-what">{{ row.label }}</span>
+        <span class="pf-stats-items">
+          <span *ngFor="let item of row.items" class="pf-stats-item">{{ item }}</span>
+        </span>
+      </dd>
     </div>
-    <div class="pf-stats-grid">
-      <article *ngFor="let stat of stats" class="pf-stat-card">
-        <span class="material-icons pf-stat-icon">{{ stat.icon }}</span>
-        <strong class="pf-stat-value">{{ stat.number }}</strong>
-        <span class="pf-stat-label">{{ stat.label }}</span>
-      </article>
-    </div>
-  </div>
+  </dl>
 </section>
 
 <section class="cta-section" data-section="cta" [class.is-visible]="ctaVisible">
