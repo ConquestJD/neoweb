@@ -22,31 +22,47 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
 
   private readonly whatsappNumber = '51942820836';
 
-  form = {
-    nombre: '',
-    contacto: '',
-    servicio: '',
-    mensaje: ''
-  };
-
-  servicios = [
-    'Página web (landing o sitio)',
-    'Rediseño de web',
-    'Software a medida',
-    'Otro'
-  ];
-
   /** Hero: lo que el visitante elige en el chat arma su primer mensaje de WhatsApp */
   readonly topics = [
-    { label: 'Una página web', service: 'Página web (landing o sitio)', draft: 'Hola Juan Diego. Tengo un negocio y quiero una página web para que me encuentren en Google y me escriban.' },
-    { label: 'Renovar mi web', service: 'Rediseño de web', draft: 'Hola Juan Diego. Ya tengo una web, pero está desactualizada y no me trae clientes. Quiero renovarla.' },
-    { label: 'Un sistema a medida', service: 'Software a medida', draft: 'Hola Juan Diego. Llevo mi negocio entre Excel y WhatsApp, y necesito un sistema hecho para cómo trabajamos.' },
-    { label: 'Otra cosa', service: 'Otro', draft: 'Hola Juan Diego. Tengo una idea para mi negocio y me gustaría conversarla contigo.' }
+    { label: 'Una página web', draft: 'Hola Juan Diego. Tengo un negocio y quiero una página web para que me encuentren en Google y me escriban.' },
+    { label: 'Renovar mi web', draft: 'Hola Juan Diego. Ya tengo una web, pero está desactualizada y no me trae clientes. Quiero renovarla.' },
+    { label: 'Un sistema a medida', draft: 'Hola Juan Diego. Llevo mi negocio entre Excel y WhatsApp, y necesito un sistema hecho para cómo trabajamos.' },
+    { label: 'Otra cosa', draft: 'Hola Juan Diego. Tengo una idea para mi negocio y me gustaría conversarla contigo.' }
   ];
   readonly topic = signal(0);
   readonly draftUrl = computed(() =>
     `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.topics[this.topic()].draft)}`);
 
+  /** Formulario: cuatro preguntas, una a la vez, que arman el mensaje de WhatsApp */
+  readonly services = [
+    {
+      label: 'Una página web', hint: 'Para que te encuentren y te escriban.', name: 'una página web',
+      goals: ['Que me encuentren en Google', 'Que me escriban por WhatsApp', 'Mostrar mis productos o servicios', 'Verme más profesional']
+    },
+    {
+      label: 'Renovar mi web', hint: 'Ya tienes una y no te trae clientes.', name: 'renovar mi web',
+      goals: ['Que se vea actual', 'Que me escriban más', 'Que cargue rápido en el celular', 'Cambiar textos y fotos']
+    },
+    {
+      label: 'Un sistema a medida', hint: 'Para ordenar pedidos, ventas o inventario.', name: 'un sistema a medida',
+      goals: ['Ordenar los pedidos', 'Controlar ventas e inventario', 'Dejar de depender del Excel', 'Ver reportes sin armarlos a mano']
+    },
+    {
+      label: 'Otra cosa', hint: 'Cuéntamela y vemos cómo ayudarte.', name: 'otra cosa',
+      goals: [] as string[]
+    }
+  ];
+  readonly whenOptions = ['Lo antes posible', 'En las próximas semanas', 'En uno o dos meses', 'Aún no lo sé'];
+
+  readonly stepCount = 4;
+  readonly stepIndexes = [0, 1, 2, 3];
+  readonly step = signal(0);
+  readonly sent = signal(false);
+  stepDir: 'fwd' | 'back' = 'fwd';
+
+  brief = { service: -1, goals: [] as string[], detail: '', when: '', nombre: '', contacto: '' };
+  touched = { nombre: false, contacto: false };
+  private advanceTimer: ReturnType<typeof setTimeout> | null = null;
 
   sectionVisible = {
     form: false,
@@ -186,6 +202,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     if (this.faqIntroTimeout) {
       clearTimeout(this.faqIntroTimeout);
     }
+    if (this.advanceTimer) clearTimeout(this.advanceTimer);
   }
 
   private prefersReducedMotion(): boolean {
@@ -203,7 +220,10 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
 
   pickTopic(index: number) {
     this.topic.set(index);
-    this.form.servicio = this.topics[index].service;
+    if (this.brief.service !== index) {
+      this.brief.service = index;
+      this.brief.goals = [];
+    }
   }
 
   goToForm(event: Event) {
@@ -215,27 +235,119 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     this.activeFaqIndex = this.activeFaqIndex === index ? -1 : index;
   }
 
-  get formValido(): boolean {
-    return this.form.nombre.trim().length > 1 && this.form.contacto.trim().length > 4;
+  /* ----- Formulario por pasos ----- */
+  get goalOptions(): string[] {
+    return this.brief.service >= 0 ? this.services[this.brief.service].goals : [];
   }
 
-  enviarPorWhatsApp() {
-    if (!this.formValido) {
+  get canContinue(): boolean {
+    const s = this.step();
+    if (s === 0) return this.brief.service >= 0;
+    if (s === 2) return !!this.brief.when;
+    return true;
+  }
+
+  get nombreError(): string {
+    return this.brief.nombre.trim().length < 2 ? 'Escribe tu nombre o el de tu negocio.' : '';
+  }
+
+  get contactoError(): string {
+    const v = this.brief.contacto.trim();
+    if (!v) return 'Déjame un WhatsApp o un correo para responderte.';
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const digits = v.replace(/\D/g, '').length;
+    if (v.includes('@') && !isEmail) return 'Revisa el correo, parece incompleto.';
+    if (!isEmail && digits < 9) return 'Escribe un número de al menos 9 dígitos o un correo.';
+    return '';
+  }
+
+  get firstName(): string {
+    return this.brief.nombre.trim().split(/[\s,]+/)[0] || '';
+  }
+
+  get summaryLines(): { key: string; label: string; text: string }[] {
+    const b = this.brief;
+    const lines: { key: string; label: string; text: string }[] = [];
+    if (b.service >= 0) lines.push({ key: 'service', label: 'Necesito', text: this.services[b.service].label });
+    if (b.goals.length) lines.push({ key: 'goals', label: 'Quiero', text: b.goals.map((g, i) => i ? g.charAt(0).toLowerCase() + g.slice(1) : g).join(', ') });
+    if (b.detail.trim()) lines.push({ key: 'detail', label: 'Detalle', text: b.detail.trim() });
+    if (b.when) lines.push({ key: 'when', label: 'Para', text: b.when });
+    if (b.contacto.trim()) lines.push({ key: 'contact', label: 'Mi contacto', text: b.contacto.trim() });
+    return lines;
+  }
+
+  trackLine = (_: number, l: { key: string }) => l.key;
+
+  get whatsappUrl(): string {
+    const name = this.brief.nombre.trim();
+    const text = [
+      `Hola Juan Diego${name ? ', soy ' + name : ''}.`,
+      ...this.summaryLines.map(l => `${l.label}: ${l.text}`)
+    ].join('\n');
+    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  }
+
+  pickService(i: number) {
+    if (this.brief.service !== i) {
+      this.brief.service = i;
+      this.brief.goals = [];
+      this.topic.set(i);
+    }
+    this.autoAdvance(1);
+  }
+
+  pickWhen(w: string) {
+    this.brief.when = w;
+    this.autoAdvance(3);
+  }
+
+  toggleGoal(g: string) {
+    const goals = this.brief.goals;
+    this.brief.goals = goals.includes(g) ? goals.filter(x => x !== g) : [...goals, g];
+  }
+
+  goTo(n: number) {
+    if (this.advanceTimer) clearTimeout(this.advanceTimer);
+    if (n > this.step() && !this.canContinue) return;
+    this.stepDir = n < this.step() ? 'back' : 'fwd';
+    this.step.set(Math.max(0, Math.min(this.stepCount - 1, n)));
+    this.focusQuestion();
+  }
+
+  send() {
+    this.touched = { nombre: true, contacto: true };
+    if (this.nombreError || this.contactoError) {
+      const id = this.nombreError ? 'con-nombre' : 'con-contacto';
+      this.host.nativeElement.querySelector<HTMLInputElement>('#' + id)?.focus();
       return;
     }
-
-    const lineas = [
-      `Hola, soy ${this.form.nombre.trim()}.`,
-      this.form.servicio ? `Me interesa: ${this.form.servicio}.` : '',
-      this.form.mensaje.trim() ? `Detalle: ${this.form.mensaje.trim()}` : '',
-      `Mi contacto: ${this.form.contacto.trim()}`
-    ].filter(Boolean);
-
-    const texto = encodeURIComponent(lineas.join('\n'));
-    const url = `https://wa.me/${this.whatsappNumber}?text=${texto}`;
-
     if (isPlatformBrowser(this.platformId)) {
-      window.open(url, '_blank');
+      window.open(this.whatsappUrl, '_blank', 'noopener');
     }
+    this.sent.set(true);
+    this.focusQuestion();
+  }
+
+  restart() {
+    this.brief = { service: -1, goals: [], detail: '', when: '', nombre: '', contacto: '' };
+    this.touched = { nombre: false, contacto: false };
+    this.stepDir = 'back';
+    this.sent.set(false);
+    this.step.set(0);
+    this.focusQuestion();
+  }
+
+  /** Avanza solo tras elegir una opción, con una pausa corta para ver la selección */
+  private autoAdvance(n: number) {
+    if (this.advanceTimer) clearTimeout(this.advanceTimer);
+    this.advanceTimer = setTimeout(() => this.goTo(n), 280);
+  }
+
+  /** Lleva el foco a la pregunta nueva para lectores de pantalla y teclado */
+  private focusQuestion() {
+    if (!isPlatformBrowser(this.platformId)) return;
+    setTimeout(() => {
+      this.host.nativeElement.querySelector<HTMLElement>('.con-brief-q')?.focus({ preventScroll: true });
+    }, 60);
   }
 }

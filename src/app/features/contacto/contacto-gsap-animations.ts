@@ -62,76 +62,23 @@ function setupHero(root: HTMLElement) {
   if (send) tl.fromTo(send, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.8);
 }
 
+/** Formulario: el título y la intro suben, luego entran la tarjeta de preguntas
+ *  y el mensaje que se va armando. */
 function setupForm(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.con-form');
+  const section = root.querySelector('.con-brief');
   if (!section) return;
 
-  const label = section.querySelector('.con-label');
-  const intro = section.querySelector('.con-intro');
-  const points = section.querySelectorAll('.con-points li');
-  const card = section.querySelector('.con-form-card');
-  const fields = section.querySelectorAll('.con-field');
-  const submit = section.querySelector('.con-submit');
-  const note = section.querySelector('.con-form-note');
-
-  gsap.set([label, intro, card, submit, note].filter(Boolean), { opacity: 0 });
-  gsap.set(points, { opacity: 0, x: -16 });
-  gsap.set(fields, { opacity: 0, y: 22 });
+  const head = section.querySelectorAll('.con-brief-title, .con-brief-intro');
+  const panels = section.querySelectorAll('.con-brief-card, .con-brief-preview');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: {
-      trigger: section,
-      start: 'top 72%',
-      once: true
-    },
+    scrollTrigger: { trigger: section, start: 'top 72%', once: true },
     onComplete: () => onComplete?.()
   });
 
-  if (label) {
-    tl.fromTo(
-      label,
-      { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-      { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: EASE_EXPO },
-      0
-    );
-  }
-  if (intro) {
-    tl.fromTo(intro, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 0.12);
-  }
-  if (points.length) {
-    tl.to(
-      points,
-      { opacity: 1, x: 0, duration: 0.5, stagger: 0.08 },
-      0.28
-    );
-  }
-  if (card) {
-    tl.fromTo(
-      card,
-      { opacity: 0, y: 40, scale: 0.98 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: EASE_SOFT },
-      0.25
-    );
-  }
-  if (fields.length) {
-    tl.to(
-      fields,
-      { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
-      0.45
-    );
-  }
-  if (submit) {
-    tl.fromTo(
-      submit,
-      { opacity: 0, y: 16, scale: 0.96 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.5)' },
-      0.75
-    );
-  }
-  if (note) {
-    tl.fromTo(note, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 }, 0.9);
-  }
+  tl.fromTo(head, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0)
+    .fromTo(panels, { opacity: 0, y: 48 }, { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: EASE_EXPO, clearProps: 'transform' }, 0.2);
 }
 
 function setupChannels(root: HTMLElement, onComplete?: () => void) {

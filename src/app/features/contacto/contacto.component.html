@@ -51,68 +51,129 @@
   </div>
 </section>
 
-<section id="formulario" class="con-section con-form" data-section="form" [class.is-visible]="sectionVisible.form">
-  <div class="con-inner">
-    <div class="con-form-grid">
-      <div class="con-form-intro">
-        <h2 class="con-label">Cuéntame tu proyecto</h2>
-        <p class="con-intro">
-          Déjame tus datos y una breve descripción. Te respondo por WhatsApp en menos de 24 horas con una propuesta clara.
-        </p>
-        <ul class="con-points">
-          <li>Respuesta en menos de 24h</li>
-          <li>Consulta y cotización sin costo</li>
-          <li>Trato directo conmigo, de principio a fin</li>
-        </ul>
+<!-- Formulario: cuatro preguntas, una a la vez. A la derecha se arma el mensaje que te llega
+     por WhatsApp, así ves exactamente qué vas a enviar. -->
+<section id="formulario" class="con-brief" data-section="form" aria-labelledby="con-brief-title">
+  <header class="con-brief-head">
+    <h2 id="con-brief-title" class="con-brief-title">Cuéntame tu proyecto</h2>
+    <p class="con-brief-intro">Cuatro preguntas cortas. Con tus respuestas te escribo por WhatsApp con una propuesta, un plazo y un precio.</p>
+  </header>
+
+  <div class="con-brief-body">
+    <div class="con-brief-card">
+      <div class="con-brief-progress" role="progressbar" aria-label="Avance del formulario"
+        aria-valuemin="0" [attr.aria-valuemax]="stepCount" [attr.aria-valuenow]="sent() ? stepCount : step()">
+        <i *ngFor="let s of stepIndexes" [class.is-done]="sent() || s < step()" [class.is-current]="!sent() && s === step()"></i>
       </div>
 
-      <form class="con-form-card" #contactForm="ngForm" (ngSubmit)="enviarPorWhatsApp()" novalidate>
-        <div class="con-field">
-          <label for="nombre">Nombre <span class="con-required">*</span></label>
-          <input
-            type="text"
-            id="nombre"
-            name="nombre"
-            placeholder="Tu nombre o el de tu negocio"
-            [(ngModel)]="form.nombre"
-            required>
-        </div>
+      @if (!sent()) {
+        @for (s of [step()]; track s) {
+          <div class="con-brief-step" [class.is-back]="stepDir === 'back'">
+            @switch (s) {
+              @case (0) {
+                <h3 class="con-brief-q" tabindex="-1">¿Qué necesitas?</h3>
+                <div class="con-brief-options" role="radiogroup" aria-label="Qué necesitas">
+                  <button *ngFor="let o of services; let i = index" type="button" role="radio"
+                    class="con-brief-option" [attr.aria-checked]="brief.service === i" (click)="pickService(i)">
+                    <span class="con-brief-option-text"><strong>{{ o.label }}</strong><span>{{ o.hint }}</span></span>
+                    <span class="material-icons" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              }
+              @case (1) {
+                <h3 class="con-brief-q" tabindex="-1">{{ goalOptions.length ? '¿Qué quieres lograr?' : 'Cuéntame tu idea' }}</h3>
+                @if (goalOptions.length) {
+                  <p class="con-brief-help" id="con-goals-help">Elige todo lo que aplique.</p>
+                  <div class="con-brief-chips" role="group" aria-describedby="con-goals-help">
+                    <button *ngFor="let g of goalOptions" type="button" class="con-brief-chip"
+                      [attr.aria-pressed]="brief.goals.includes(g)" (click)="toggleGoal(g)">
+                      <span class="material-icons" aria-hidden="true">{{ brief.goals.includes(g) ? 'check' : 'add' }}</span>{{ g }}
+                    </button>
+                  </div>
+                }
+                <div class="con-brief-field">
+                  <label for="con-detail">{{ goalOptions.length ? 'Algo más que deba saber (opcional)' : 'Qué tienes en mente' }}</label>
+                  <textarea id="con-detail" name="detail" rows="3" [(ngModel)]="brief.detail"
+                    placeholder="Por ejemplo: vendo postres por pedido y quiero que me escriban desde Instagram."></textarea>
+                </div>
+              }
+              @case (2) {
+                <h3 class="con-brief-q" tabindex="-1">¿Para cuándo lo necesitas?</h3>
+                <div class="con-brief-options is-compact" role="radiogroup" aria-label="Para cuándo lo necesitas">
+                  <button *ngFor="let w of whenOptions" type="button" role="radio"
+                    class="con-brief-option" [attr.aria-checked]="brief.when === w" (click)="pickWhen(w)">
+                    <span class="con-brief-option-text"><strong>{{ w }}</strong></span>
+                    <span class="material-icons" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              }
+              @case (3) {
+                <h3 class="con-brief-q" tabindex="-1">¿Cómo te llamas y dónde te respondo?</h3>
+                <form id="con-brief-form" class="con-brief-fields" (ngSubmit)="send()" novalidate>
+                  <div class="con-brief-field" [class.has-error]="touched.nombre && nombreError">
+                    <label for="con-nombre">Tu nombre o el de tu negocio</label>
+                    <input id="con-nombre" name="nombre" type="text" autocomplete="name" [(ngModel)]="brief.nombre"
+                      (blur)="touched.nombre = true" [attr.aria-invalid]="!!(touched.nombre && nombreError)"
+                      aria-describedby="con-nombre-error" placeholder="Rosa, de Pastelería Rosita" />
+                    <p id="con-nombre-error" class="con-brief-error" aria-live="polite">{{ touched.nombre ? nombreError : '' }}</p>
+                  </div>
+                  <div class="con-brief-field" [class.has-error]="touched.contacto && contactoError">
+                    <label for="con-contacto">WhatsApp o correo</label>
+                    <input id="con-contacto" name="contacto" type="text" autocomplete="tel" inputmode="email" [(ngModel)]="brief.contacto"
+                      (blur)="touched.contacto = true" [attr.aria-invalid]="!!(touched.contacto && contactoError)"
+                      aria-describedby="con-contacto-error" placeholder="999 888 777 o tu@correo.com" />
+                    <p id="con-contacto-error" class="con-brief-error" aria-live="polite">{{ touched.contacto ? contactoError : '' }}</p>
+                  </div>
+                </form>
+              }
+            }
+          </div>
+        }
 
-        <div class="con-field">
-          <label for="contacto">WhatsApp o correo <span class="con-required">*</span></label>
-          <input
-            type="text"
-            id="contacto"
-            name="contacto"
-            placeholder="Ej: 999 888 777 o tu@correo.com"
-            [(ngModel)]="form.contacto"
-            required>
+        <div class="con-brief-nav">
+          @if (step() > 0) {
+            <button type="button" class="con-brief-back" (click)="goTo(step() - 1)">
+              <span class="material-icons" aria-hidden="true">arrow_back</span>Atrás
+            </button>
+          }
+          @if (step() < stepCount - 1) {
+            <button type="button" class="con-brief-next" [disabled]="!canContinue" (click)="goTo(step() + 1)">
+              Continuar<span class="material-icons" aria-hidden="true">arrow_forward</span>
+            </button>
+          } @else {
+            <button type="submit" form="con-brief-form" class="con-brief-send">
+              Enviar por WhatsApp<span class="material-icons" aria-hidden="true">send</span>
+            </button>
+          }
         </div>
-
-        <div class="con-field">
-          <label for="servicio">¿Qué necesitas?</label>
-          <select id="servicio" name="servicio" [(ngModel)]="form.servicio">
-            <option value="" disabled selected>Selecciona un servicio</option>
-            <option *ngFor="let s of servicios" [value]="s">{{ s }}</option>
-          </select>
+      } @else {
+        <div class="con-brief-done" role="status">
+          <span class="material-icons con-brief-done-icon" aria-hidden="true">check</span>
+          <h3 class="con-brief-q" tabindex="-1">Gracias, {{ firstName }}</h3>
+          <p>Se abrió WhatsApp con tu mensaje listo. Envíalo y te respondo en menos de 24 horas.</p>
+          <div class="con-brief-nav">
+            <a class="con-brief-send" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+              Abrir WhatsApp otra vez<span class="material-icons" aria-hidden="true">open_in_new</span>
+            </a>
+            <button type="button" class="con-brief-back" (click)="restart()">Empezar de nuevo</button>
+          </div>
         </div>
-
-        <div class="con-field">
-          <label for="mensaje">Mensaje</label>
-          <textarea
-            id="mensaje"
-            name="mensaje"
-            rows="4"
-            placeholder="Cuéntame brevemente qué quieres lograr"
-            [(ngModel)]="form.mensaje"></textarea>
-        </div>
-
-        <button type="submit" class="con-submit" [disabled]="!formValido">
-          Enviar por WhatsApp
-        </button>
-        <p class="con-form-note">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-      </form>
+      }
     </div>
+
+    <aside class="con-brief-preview" aria-label="Vista previa de tu mensaje">
+      <h3 class="con-brief-preview-title">Tu mensaje</h3>
+      <div class="con-brief-msg">
+        <p class="con-brief-line is-greet">Hola Juan Diego{{ brief.nombre.trim() ? ', soy ' + brief.nombre.trim() : '' }}.</p>
+        <p *ngFor="let l of summaryLines; trackBy: trackLine" class="con-brief-line">
+          <span>{{ l.label }}</span>{{ l.text }}
+        </p>
+        @if (!summaryLines.length) {
+          <p class="con-brief-empty">Tus respuestas aparecen aquí a medida que avanzas.</p>
+        }
+      </div>
+      <p class="con-brief-preview-note">Se abre WhatsApp con este texto y tú decides si lo envías.</p>
+    </aside>
   </div>
 </section>
 
