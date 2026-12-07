@@ -36,58 +36,43 @@ export function initNosotrosGsapAnimations(
   return () => ctx.revert();
 }
 
+/** Hero: el nombre sube línea por línea, las capas de la pila se separan al llegar
+ *  y se abren un poco más mientras bajas. */
 function setupHero(root: HTMLElement) {
-  const section = root.querySelector('.nos-hero');
+  const section = root.querySelector<HTMLElement>('.nos-hero');
   if (!section) return;
 
-  const bg = section.querySelector('.nos-hero-bg');
-  const overlay = section.querySelector('.nos-hero-overlay');
-  const title = section.querySelector('.nos-hero-title');
-  const cta = section.querySelector('.nos-hero-cta');
-  const desc = section.querySelector('.nos-hero-desc');
+  const lines = section.querySelectorAll('.nos-hero-line > span');
+  const lead = section.querySelector('.nos-hero-lead');
+  const actions = section.querySelectorAll('.nos-hero-actions > a');
+  const scene = section.querySelector<HTMLElement>('.nos-stack-scene');
+  const faces = section.querySelectorAll('.nos-layer-face');
+  const caption = section.querySelector('.nos-stack-caption');
 
-  if (bg) gsap.set(bg, { scale: 1.14, opacity: 0.35 });
-  if (overlay) gsap.set(overlay, { opacity: 0 });
-  gsap.set([title, cta, desc].filter(Boolean), { opacity: 0 });
+  const tl = gsap.timeline({ defaults: { ease: EASE_EXPO } });
+  tl.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0.15);
+  if (lead) tl.fromTo(lead, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9 }, 0.45);
+  tl.fromTo(actions, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.07 }, 0.55);
 
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
+  // Las capas llegan juntas y se separan: la de abajo primero
+  if (scene) {
+    tl.fromTo(scene, { '--spread': -2.2 }, { '--spread': 0, duration: 1.6, ease: 'expo.inOut' }, 0.2);
+  }
+  tl.fromTo(
+    Array.from(faces).reverse(),
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, duration: 1, stagger: 0.1, ease: EASE },
+    0.25
+  );
+  if (caption) tl.fromTo(caption, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 0.9);
 
-  if (bg) {
-    tl.to(bg, { scale: 1.02, opacity: 1, duration: 1.8, ease: EASE_SOFT }, 0);
-  }
-  if (overlay) {
-    tl.to(overlay, { opacity: 1, duration: 1.15 }, 0.1);
-  }
-  if (title) {
-    tl.fromTo(
-      title,
-      { opacity: 0, y: 56, clipPath: 'inset(0 0 100% 0)' },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% -0.4em 0%)',
-        duration: 1.15,
-        ease: EASE_EXPO,
-        onComplete: () => gsap.set(title, { clipPath: 'none' })
-      },
-      0.35
-    );
-  }
-  if (cta) {
-    tl.fromTo(
-      cta,
-      { opacity: 0, scale: 0.84, y: 20 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(1.7)' },
-      0.75
-    );
-  }
-  if (desc) {
-    tl.fromTo(
-      desc,
-      { opacity: 0, y: 20, filter: 'blur(6px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.85 },
-      0.95
-    );
+  // Al bajar, la pila se abre un poco más
+  if (scene) {
+    gsap.to(scene, {
+      '--spread': 1,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: 0.6 }
+    });
   }
 }
 

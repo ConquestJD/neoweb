@@ -1,16 +1,73 @@
 <!-- Nosotros NeoWeb -->
 
-<section class="nos-hero">
-  <div class="nos-hero-bg" aria-hidden="true"></div>
-  <div class="nos-hero-overlay" aria-hidden="true"></div>
-  <div class="nos-hero-inner">
-    <h1 class="nos-hero-title">
-      Desarrollo web con<br>código sólido y trato directo
-    </h1>
-    <a routerLink="/contacto" class="nos-hero-cta">Contactar</a>
-    <p class="nos-hero-desc">
-      Soy {{ owner.name }}, desarrollador full-stack y estudiante de {{ owner.study }} en la {{ owner.universityShort }}. Diseño y construyo sitios web y sistemas a medida para negocios que quieren vender más por internet.
-    </p>
+<!-- Hero: una sola persona hace las tres capas de cada web. La pila muestra las tres, reales:
+     la pantalla de un proyecto, el código de esta misma página y el servidor que la publica. -->
+<section class="nos-hero" aria-labelledby="nos-hero-title">
+  <div class="nos-hero-grid">
+    <div class="nos-hero-copy">
+      <h1 id="nos-hero-title" class="nos-hero-title">
+        <span class="nos-hero-line"><span>Hola, soy</span></span>
+        <span class="nos-hero-line"><span>Juan Diego</span></span>
+      </h1>
+      <p class="nos-hero-lead">
+        Desarrollador full-stack en Lima y la única persona detrás de NeoWeb. Diseño, programo y publico cada proyecto, así que hablas directo conmigo.
+      </p>
+      <div class="nos-hero-actions">
+        <a routerLink="/contacto" class="nos-hero-cta">Escríbeme <span class="material-icons" aria-hidden="true">arrow_outward</span></a>
+        <a routerLink="/portafolio" class="nos-hero-link">Ver mi trabajo <span class="material-icons" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+
+    <figure class="nos-stack" [class.has-active]="activeLayer !== null" (mouseleave)="activeLayer = null">
+      <div class="nos-stack-scene">
+        <div
+          *ngFor="let layer of layers; let i = index"
+          class="nos-layer"
+          [attr.data-kind]="layer.kind"
+          [style.--i]="i"
+          [class.is-active]="activeLayer === i"
+          (mouseenter)="activeLayer = i">
+          <div class="nos-layer-face">
+            <span class="nos-layer-bar">
+              <i class="nos-layer-dots" aria-hidden="true"><b></b><b></b><b></b></i>
+              <span class="nos-layer-name">{{ layer.name }}</span>
+              <span class="nos-layer-file">{{ layer.file }}</span>
+            </span>
+            <ng-container [ngSwitch]="layer.kind">
+              <span *ngSwitchCase="'design'" class="nos-layer-shot">
+                <img src="/assets/portfolio/scrolls-hd/liceum.webp" alt="Página de inicio de LICEUM, un proyecto de NeoWeb" decoding="async" fetchpriority="high" />
+              </span>
+              <pre *ngSwitchCase="'code'" class="nos-layer-code"><code><span class="k">&#64;Component</span>(&#123;
+  selector: <span class="s">'app-nosotros'</span>,
+  standalone: <span class="k">true</span>,
+  templateUrl: <span class="s">'./nosotros.component.html'</span>
+&#125;)
+<span class="k">export class</span> <span class="t">NosotrosComponent</span> &#123;
+  <span class="k">readonly</span> owner = SITE_OWNER;
+  activeLayer: <span class="t">number</span> | <span class="k">null</span> = <span class="k">null</span>;
+&#125;</code></pre>
+              <pre *ngSwitchCase="'server'" class="nos-layer-code is-term"><code><span class="p">$</span> ng build
+<span class="ok">✔</span> Building...
+Initial total     151.33 kB
+Application bundle generation complete.
+<span class="p">$</span> git push origin main
+<span class="ok">✔</span> Publicado en neoweb.website</code></pre>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <figcaption class="nos-stack-caption">
+        <p>Lo que ves, el código y el servidor de cada web: las tres capas las hago yo.</p>
+        <div class="nos-stack-tabs">
+          <button
+            *ngFor="let layer of layers; let i = index"
+            type="button"
+            class="nos-stack-tab"
+            [attr.aria-pressed]="activeLayer === i"
+            (click)="activeLayer = activeLayer === i ? null : i">{{ layer.name }}</button>
+        </div>
+      </figcaption>
+    </figure>
   </div>
 </section>
 

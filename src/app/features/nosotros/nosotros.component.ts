@@ -29,6 +29,14 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
 
   readonly owner = SITE_OWNER;
 
+  /** Las tres capas del hero: lo que se ve, el código y el servidor */
+  readonly layers = [
+    { kind: 'design', name: 'Diseño', file: 'liceum.pe' },
+    { kind: 'code', name: 'Código', file: 'nosotros.component.ts' },
+    { kind: 'server', name: 'Servidor', file: 'deploy' }
+  ];
+  activeLayer: number | null = null;
+
   stats = [
     { value: '2025', label: 'Inicio del proyecto' },
     { value: String(Object.keys(PORTFOLIO_PROJECTS).length), label: 'Proyectos entregados' }
