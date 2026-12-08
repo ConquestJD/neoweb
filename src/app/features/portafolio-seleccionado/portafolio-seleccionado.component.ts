@@ -901,6 +901,48 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     return key ? this.screenNames[key] : this.project?.title ?? '';
   }
 
+  /** Cada tecnología explicada por lo que le da al cliente, no por cómo se programa */
+  private readonly techInfo: Record<string, { group: 0 | 1 | 2; purpose: string }> = {
+    'angular material': { group: 0, purpose: 'Botones, formularios y menús iguales en todas las pantallas.' },
+    'html5': { group: 0, purpose: 'Una estructura clara que entienden los navegadores y los buscadores.' },
+    'css3': { group: 0, purpose: 'Un diseño propio que se adapta al celular, la tablet y la computadora.' },
+    'responsive ui': { group: 0, purpose: 'Se usa igual de cómodo desde el celular que desde la computadora.' },
+    'chart.js': { group: 0, purpose: 'Gráficos que permiten leer los números de un vistazo.' },
+    'angular': { group: 0, purpose: 'La base del sitio: carga rápido y pasa de una página a otra sin esperas.' },
+    'typescript': { group: 1, purpose: 'Menos fallas: todo se revisa antes de publicarse.' },
+    'rxjs': { group: 1, purpose: 'La información en pantalla se actualiza al instante.' },
+    'fastapi': { group: 1, purpose: 'El servidor que atiende cada inscripción y cada pago.' },
+    'python': { group: 1, purpose: 'Las reglas del negocio: cálculos, validaciones y avisos.' },
+    'rest api': { group: 1, purpose: 'Conecta las pantallas con los datos de forma ordenada.' },
+    'mysql': { group: 1, purpose: 'Guarda la información ordenada, respaldada y lista para consultar.' },
+    'jwt auth': { group: 2, purpose: 'Cada persona entra con su cuenta y ve solo lo que le corresponde.' },
+    'izipay api': { group: 2, purpose: 'Cobros con tarjeta en línea a través de una pasarela peruana.' },
+    'jspdf': { group: 2, purpose: 'Reportes y comprobantes en PDF con un clic.' },
+    'xlsx': { group: 2, purpose: 'La información se descarga en Excel para trabajarla aparte.' },
+    'seo on-page': { group: 2, purpose: 'Preparado para que Google lo encuentre y lo muestre bien.' }
+  };
+
+  private readonly techGroups = [
+    { name: 'Lo que ves', note: 'Lo que usan las personas, en cualquier pantalla.' },
+    { name: 'Lo que lo hace funcionar', note: 'Datos, reglas y velocidad detrás de cada pantalla.' },
+    { name: 'Seguridad y servicios', note: 'Accesos protegidos y servicios que se conectan al proyecto.' }
+  ];
+
+  get stackGroups(): Array<{ name: string; note: string; compact: boolean; items: Array<{ name: string; purpose: string }> }> {
+    const groups = this.techGroups.map(g => ({ ...g, items: [] as Array<{ name: string; purpose: string }> }));
+    for (const tech of this.project?.technologies ?? []) {
+      // 'Angular 19' usa la misma explicación que 'Angular'
+      const key = tech.toLowerCase().replace(/\s+\d+$/, '');
+      const info = this.techInfo[key] ?? { group: 1, purpose: '' };
+      groups[info.group].items.push({ name: tech, purpose: info.purpose });
+    }
+    // Los grupos cortos (1-2 herramientas) van de a dos, lado a lado; si queda uno suelto, ocupa todo el ancho
+    const result = groups.filter(g => g.items.length).map(g => ({ ...g, compact: g.items.length <= 2 }));
+    const compact = result.filter(g => g.compact);
+    if (compact.length % 2) compact[compact.length - 1].compact = false;
+    return result;
+  }
+
   get impact(): Array<{ before: string; after: string }> {
     return this.impactRows[this.project?.id ?? ''] ?? [];
   }

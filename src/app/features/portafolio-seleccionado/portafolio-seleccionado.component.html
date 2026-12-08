@@ -196,18 +196,27 @@
     </div>
   </section>
 
-  <!-- Stack -->
-  <section class="ps-section" data-section="stack" [class.is-visible]="sectionVisible['stack']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Stack</h2>
-        <p class="ps-intro">Tecnologías utilizadas en la construcción del proyecto.</p>
+  <!-- Stack: cada tecnología explicada por lo que aporta -->
+  <section *ngIf="stackGroups.length" class="ps-stk" data-section="stack" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-stk-title">
+    <div class="ps-stk-inner">
+      <div class="ps-stk-head">
+        <h2 id="ps-stk-title" class="ps-stk-title">Con qué está hecho</h2>
+        <p class="ps-stk-lead">Las herramientas detrás de {{ project.title }} y lo que cada una le aporta, en palabras simples.</p>
       </div>
 
-      <div class="ps-stack-grid">
-        <span *ngFor="let tech of project.technologies; let i = index" class="ps-stack-chip" [style.--item-index]="i">
-          {{ tech }}
-        </span>
+      <div class="ps-stk-groups">
+        <div *ngFor="let group of stackGroups" class="ps-stk-group" [class.is-compact]="group.compact">
+          <div class="ps-stk-group-head">
+            <h3 class="ps-stk-group-name">{{ group.name }}</h3>
+            <p class="ps-stk-group-note">{{ group.note }}</p>
+          </div>
+          <ul class="ps-stk-list">
+            <li *ngFor="let tech of group.items" class="ps-stk-item">
+              <span class="ps-stk-name">{{ tech.name }}</span>
+              <span *ngIf="tech.purpose" class="ps-stk-purpose">{{ tech.purpose }}</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

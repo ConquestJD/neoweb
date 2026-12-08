@@ -346,29 +346,26 @@ function setupStack(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="stack"]');
   if (!section) return;
 
-  const chips = section.querySelectorAll('.ps-stack-chip');
-  gsap.set(chips, { opacity: 0, y: 20, scale: 0.9 });
-
-  const tl = gsap.timeline({
+  const head = section.querySelectorAll('.ps-stk-title, .ps-stk-lead');
+  gsap.timeline({
     defaults: { ease: EASE },
     scrollTrigger: { trigger: section, start: 'top 76%', once: true },
     onStart: () => onComplete?.()
+  }).fromTo(head, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform' });
+
+  // Cada grupo entra al llegar: primero el bloque, luego su nombre y sus herramientas en cascada
+  section.querySelectorAll('.ps-stk-group').forEach((group) => {
+    const label = group.querySelector('.ps-stk-group-head');
+    const items = group.querySelectorAll('.ps-stk-item');
+    gsap.timeline({
+      defaults: { ease: EASE },
+      scrollTrigger: { trigger: group, start: 'top 84%', once: true }
+    })
+      .fromTo(group, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform' })
+      .fromTo(label, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform' }, 0.15)
+      .fromTo(items, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform' }, 0.25);
   });
-
-  headerReveal(section, tl);
-  if (chips.length) {
-    tl.to(
-      chips,
-      {
-        opacity: 1, y: 0, scale: 1, duration: 0.5,
-        stagger: { each: 0.045, from: 'start' },
-        ease: 'back.out(1.5)'
-      },
-      0.28
-    );
-  }
 }
-
 function setupPlans(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="plans"]');
   if (!section) return;
