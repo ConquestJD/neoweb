@@ -205,17 +205,50 @@
       </div>
 
       <div class="ps-stk-groups">
-        <div *ngFor="let group of stackGroups" class="ps-stk-group" [class.is-compact]="group.compact">
-          <div class="ps-stk-group-head">
-            <h3 class="ps-stk-group-name">{{ group.name }}</h3>
-            <p class="ps-stk-group-note">{{ group.note }}</p>
+        <div *ngFor="let group of stackGroups; let gi = index" class="ps-stk-group" [class.is-compact]="group.compact" [class.has-visual]="!!group.visual" [class.is-flip]="gi % 2 === 1">
+          <div class="ps-stk-text">
+            <div class="ps-stk-group-head">
+              <h3 class="ps-stk-group-name">{{ group.name }}</h3>
+              <p class="ps-stk-group-note">{{ group.note }}</p>
+            </div>
+            <ul class="ps-stk-list">
+              <li *ngFor="let tech of group.items" class="ps-stk-item">
+                <span class="ps-stk-name">{{ tech.name }}</span>
+                <span *ngIf="tech.purpose" class="ps-stk-purpose">{{ tech.purpose }}</span>
+              </li>
+            </ul>
           </div>
-          <ul class="ps-stk-list">
-            <li *ngFor="let tech of group.items" class="ps-stk-item">
-              <span class="ps-stk-name">{{ tech.name }}</span>
-              <span *ngIf="tech.purpose" class="ps-stk-purpose">{{ tech.purpose }}</span>
-            </li>
-          </ul>
+
+          <figure *ngIf="group.visual as v" class="ps-stk-visual" [ngClass]="'is-' + v.kind" [class.has-mobile]="v.kind === 'shot' && !!mobileShot($any(v).src)">
+            <ng-container [ngSwitch]="v.kind">
+              <ng-container *ngSwitchCase="'screens'">
+                <img class="ps-stk-desk" [src]="'/' + $any(v).src" [alt]="$any(v).alt" width="1800" height="1125" loading="lazy" decoding="async">
+                <img class="ps-stk-phone" [src]="'/' + $any(v).mobile" alt="" width="585" height="1266" loading="lazy" decoding="async">
+              </ng-container>
+              <ng-container *ngSwitchCase="'shot'">
+                <picture>
+                  <source *ngIf="mobileShot($any(v).src) as m" media="(max-width: 640px)" [attr.srcset]="'/' + m">
+                  <img class="ps-stk-shot" [src]="'/' + $any(v).src" [alt]="$any(v).alt" width="1800" height="1125" loading="lazy" decoding="async">
+                </picture>
+              </ng-container>
+              <ng-container *ngSwitchCase="'search'">
+                <div class="ps-stk-serp" data-ui>
+                  <p class="ps-stk-query">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>{{ $any(v).query }}</span>
+                  </p>
+                  <div class="ps-stk-result">
+                    <p class="ps-stk-result-site">
+                      <span class="ps-stk-result-mark" aria-hidden="true">{{ $any(v).site.charAt(0) }}</span>
+                      <span><strong>{{ $any(v).site }}</strong><br>https://{{ $any(v).url }}</span>
+                    </p>
+                    <p class="ps-stk-result-title">{{ $any(v).title }}</p>
+                    <p class="ps-stk-result-desc">{{ $any(v).desc }}</p>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </figure>
         </div>
       </div>
     </div>

@@ -357,13 +357,16 @@ function setupStack(root: HTMLElement, onComplete?: () => void) {
   section.querySelectorAll('.ps-stk-group').forEach((group) => {
     const label = group.querySelector('.ps-stk-group-head');
     const items = group.querySelectorAll('.ps-stk-item');
+    const pics = group.querySelectorAll('.ps-stk-visual img, .ps-stk-serp');
     gsap.timeline({
       defaults: { ease: EASE },
       scrollTrigger: { trigger: group, start: 'top 84%', once: true }
     })
       .fromTo(group, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, clearProps: 'transform' })
       .fromTo(label, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, clearProps: 'transform' }, 0.15)
-      .fromTo(items, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform' }, 0.25);
+      .fromTo(items, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform' }, 0.25)
+      // Las pantallas suben desde el borde del bloque de color, una tras otra
+      .fromTo(pics, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.12, clearProps: 'transform' }, 0.2);
   });
 }
 function setupPlans(root: HTMLElement, onComplete?: () => void) {

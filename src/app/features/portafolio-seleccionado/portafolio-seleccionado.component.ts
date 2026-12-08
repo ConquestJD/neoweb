@@ -29,6 +29,19 @@ interface Project {
   };
 }
 
+type StackVisual =
+  | { kind: 'screens'; src: string; mobile: string; alt: string }
+  | { kind: 'shot'; src: string; alt: string }
+  | { kind: 'search'; query: string; site: string; url: string; title: string; desc: string };
+
+interface StackGroup {
+  name: string;
+  note: string;
+  compact: boolean;
+  visual: StackVisual | null;
+  items: Array<{ name: string; purpose: string }>;
+}
+
 @Component({
   selector: 'app-portafolio-seleccionado',
   standalone: true,
@@ -928,18 +941,70 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     { name: 'Seguridad y servicios', note: 'Accesos protegidos y servicios que se conectan al proyecto.' }
   ];
 
-  get stackGroups(): Array<{ name: string; note: string; compact: boolean; items: Array<{ name: string; purpose: string }> }> {
-    const groups = this.techGroups.map(g => ({ ...g, items: [] as Array<{ name: string; purpose: string }> }));
+  /** Lo que se ve en buscadores: el título y la descripción reales de cada sitio */
+  private readonly searchSnippets: Record<string, { query: string; site: string; url: string; title: string; desc: string }> = {
+    'omed': {
+      query: 'centro oncológico en Cusco',
+      site: 'Clínica Omed', url: 'oncomed.pe',
+      title: 'Clínica Omed (Oncomed) | Centro Oncológico en Cusco y Tacna · Perú',
+      desc: 'Centro oncológico especializado en Cusco y Tacna. Diagnóstico, cirugía oncológica, quimioterapia, ginecología oncológica y atención integral del cáncer con especialistas certificados.'
+    },
+    'sml-web': {
+      query: 'colegio en Abancay',
+      site: 'Colegio Santa María Laura', url: 'santamarialaura.edu.pe',
+      title: 'Colegio Santa María Laura | Abancay, Apurímac',
+      desc: 'Colegio Santa María Laura en Abancay, Apurímac. Educación inicial, primaria y secundaria con excelencia académica y valores desde 1993.'
+    },
+    'hombre-universal': {
+      query: 'revista de pensamiento y filosofía',
+      site: 'Hombre Universal', url: 'hombreuniversal.com',
+      title: 'Hombre Universal — Pensamiento, cultura y espiritualidad',
+      desc: 'Publicación dedicada al pensamiento y la búsqueda de un ser humano total, cabal y completo.'
+    },
+    'yachaytambo': {
+      query: 'retiro vivencial Valle Sagrado',
+      site: 'Yachaytambo', url: 'yachaytambo.pe',
+      title: 'Yachaytambo · Retiros Mente que Sana · Urubamba · Tacna',
+      desc: 'Retiro vivencial Mente que Sana en Urubamba (Valle Sagrado) y Tacna. Psiconeuroinmunología, neurociencia y sabiduría andina.'
+    }
+  };
+
+  private stackCache: { id: string; groups: StackGroup[] } | null = null;
+
+  /** Se calcula una vez por proyecto para que la vista no recree los bloques en cada ciclo */
+  get stackGroups(): StackGroup[] {
+    const id = this.project?.id ?? '';
+    if (this.stackCache?.id === id) return this.stackCache.groups;
+
+    const groups: StackGroup[] = this.techGroups.map(g => ({ ...g, items: [], compact: false, visual: null }));
     for (const tech of this.project?.technologies ?? []) {
       // 'Angular 19' usa la misma explicación que 'Angular'
       const key = tech.toLowerCase().replace(/\s+\d+$/, '');
       const info = this.techInfo[key] ?? { group: 1, purpose: '' };
       groups[info.group].items.push({ name: tech, purpose: info.purpose });
     }
-    // Los grupos cortos (1-2 herramientas) van de a dos, lado a lado; si queda uno suelto, ocupa todo el ancho
-    const result = groups.filter(g => g.items.length).map(g => ({ ...g, compact: g.items.length <= 2 }));
-    const compact = result.filter(g => g.compact);
-    if (compact.length % 2) compact[compact.length - 1].compact = false;
+
+    // Una imagen real del proyecto por grupo
+    const shots = (this.project?.galleryImages ?? []).filter(src => src.includes('/galeria/'));
+    const alt = (what: string) => `${this.project?.title ?? ''}: ${what}`;
+    if (shots.length >= 3) {
+      groups[0].visual = { kind: 'screens', src: shots[0], mobile: this.mobileShot(shots[0]) ?? '', alt: alt('inicio en computadora y celular') };
+      groups[1].visual = { kind: 'shot', src: shots[2], alt: alt(this.screenName(shots[2]).toLowerCase()) };
+      const snippet = this.searchSnippets[id];
+      const payShot = shots.find(src => src.includes('curso-seleccionado'));
+      if (snippet) groups[2].visual = { kind: 'search', ...snippet };
+      else if (payShot) groups[2].visual = { kind: 'shot', src: payShot, alt: alt('curso con precio e inscripción') };
+    } else if (this.heroShot.src) {
+      groups[0].visual = { kind: 'shot', src: this.heroShot.src, alt: alt('pantalla de acceso') };
+    }
+
+    // Los grupos sin imagen y cortos (1-2 herramientas) van de a dos, lado a lado
+    const result = groups.filter(g => g.items.length);
+    const compact = result.filter(g => !g.visual && g.items.length <= 2);
+    if (compact.length % 2) compact.pop();
+    compact.forEach(g => g.compact = true);
+
+    this.stackCache = { id, groups: result };
     return result;
   }
 
