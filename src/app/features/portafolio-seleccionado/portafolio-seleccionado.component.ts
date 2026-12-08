@@ -3,6 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { initPortafolioSeleccionadoGsapAnimations } from './portafolio-seleccionado-gsap-animations';
+import { SERVICIOS } from '../servicios/servicios.data';
 
 interface Project {
   id: string;
@@ -34,6 +35,22 @@ type StackVisual =
   | { kind: 'shot'; src: string; alt: string }
   | { kind: 'search'; query: string; site: string; url: string; title: string; desc: string };
 
+interface Investment {
+  planName: string;
+  serviceName: string;
+  serviceSlug: string;
+  price: string;
+  fromPrice: boolean;
+  summary: string;
+  includes: string[];
+  extras: Array<{ text: string; included: boolean }>;
+  time: string;
+  guaranteeLabel: string;
+  guarantee: string;
+  payment: string;
+  team: boolean;
+}
+
 interface StackGroup {
   name: string;
   note: string;
@@ -55,7 +72,6 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   project: Project | null = null;
   showPage = true;
   relatedProjects: Project[] = [];
-  servicePlans: any[] = [];
   sectionVisible: Record<string, boolean> = {};
   ctaVisible = false;
   ctaMagnetX = 0;
@@ -443,138 +459,6 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   ];
 
   // Planes por tipo de servicio
-  plansByService: any = {
-    'landing-page': [
-      {
-        name: 'LANDING',
-        price: 'S/ 900',
-        icon: 'star',
-        features: [
-          'Una página: bajas y está todo (oferta, por qué tú, contacto)',
-          'Botón de WhatsApp o formulario para escribirte',
-          'Se ve bien en el celular',
-          'Dominio, hosting y SSL por 1 año',
-          'Lista en aproximadamente 1 semana'
-        ]
-      },
-      {
-        name: 'SITIO',
-        price: 'S/ 1,800',
-        icon: 'rocket_launch',
-        featured: true,
-        features: [
-          '5 páginas con menú: Inicio, Nosotros, Servicios, Preguntas y Contacto',
-          'WhatsApp y formulario',
-          'Se ve bien en el celular',
-          'Dominio, hosting y SSL por 1 año',
-          'Lista en 1 a 2 semanas'
-        ]
-      },
-      {
-        name: 'SITIO PRO',
-        price: 'S/ 2,800',
-        icon: 'diamond',
-        features: [
-          'Las 5 páginas del Sitio',
-          'Hasta 4 páginas extra (un servicio, el equipo, una sede…)',
-          'Ves cuánta gente entra a tu web',
-          'Lista en 2 a 3 semanas',
-          'Un panel para editar tú se cotiza aparte'
-        ]
-      }
-    ],
-    'pagina-web': [
-      {
-        name: 'LANDING',
-        price: 'S/ 900',
-        icon: 'star',
-        features: [
-          'Una página: bajas y está todo (oferta, por qué tú, contacto)',
-          'Botón de WhatsApp o formulario para escribirte',
-          'Se ve bien en el celular',
-          'Dominio, hosting y SSL por 1 año',
-          'Lista en aproximadamente 1 semana'
-        ]
-      },
-      {
-        name: 'SITIO',
-        price: 'S/ 1,800',
-        icon: 'rocket_launch',
-        featured: true,
-        features: [
-          '5 páginas con menú: Inicio, Nosotros, Servicios, Preguntas y Contacto',
-          'WhatsApp y formulario',
-          'Se ve bien en el celular',
-          'Dominio, hosting y SSL por 1 año',
-          'Lista en 1 a 2 semanas'
-        ]
-      },
-      {
-        name: 'SITIO PRO',
-        price: 'S/ 2,800',
-        icon: 'diamond',
-        features: [
-          'Las 5 páginas del Sitio',
-          'Hasta 4 páginas extra (un servicio, el equipo, una sede…)',
-          'Ves cuánta gente entra a tu web',
-          'Lista en 2 a 3 semanas',
-          'Un panel para editar tú se cotiza aparte'
-        ]
-      }
-    ],
-    'full-digital': [
-      {
-        name: 'PERSONALIZADO',
-        price: 'Cotización',
-        icon: 'auto_awesome',
-        features: [
-          'Solución digital completa a medida',
-          'Análisis de necesidades',
-          'Diseño UI/UX personalizado',
-          'Sistema completo a medida',
-          'Integraciones avanzadas',
-          'Panel administrativo completo',
-          'Soporte técnico extendido',
-          'Actualizaciones continuas'
-        ]
-      }
-    ],
-    'digitalizacion-procesos': [
-      {
-        name: 'DIARIO',
-        price: 'S/ 6,000',
-        icon: 'star',
-        features: [
-          'El equipo registra el trabajo del día y lo consulta',
-          'Un reporte de ese trabajo',
-          'Sin ingresos ni gastos',
-          'Lista en 4 a 6 semanas'
-        ]
-      },
-      {
-        name: 'CONTROL',
-        price: 'S/ 9,000',
-        icon: 'rocket_launch',
-        featured: true,
-        features: [
-          'Todo lo de Diario',
-          'Ingresos, gastos y un reporte de las finanzas',
-          'Lista en 2 a 3 meses'
-        ]
-      },
-      {
-        name: 'AMPLÍA',
-        price: 'Desde S/ 12,000',
-        icon: 'diamond',
-        features: [
-          'Todo lo de Control',
-          'Eliges una: otra sede, otro módulo, o copiar datos a otro programa',
-          'S/ 12,000 es el piso; se cotiza'
-        ]
-      }
-    ]
-  };
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -1008,6 +892,116 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     return result;
   }
 
+  /**
+   * Inversión: el plan de Servicios del que partiría un proyecto como este,
+   * y lo que este proyecto sumó encima (incluido en el plan o cotizado aparte).
+   */
+  private readonly investmentBriefs: Record<string, { slug: string; plan: string; summary: string; extras: Array<{ text: string; included: boolean }> }> = {
+    'liceum': {
+      slug: 'pagina-web', plan: 'SITIO PRO',
+      summary: 'Un proyecto como LICEUM parte de Sitio Pro y suma inscripciones con pago en línea y un panel propio.',
+      extras: [
+        { text: 'Inscripciones en línea con pago por tarjeta', included: false },
+        { text: 'Panel para administrar cursos, fechas e inscritos', included: false },
+        { text: 'Versión en inglés', included: false }
+      ]
+    },
+    'omed': {
+      slug: 'pagina-web', plan: 'SITIO PRO',
+      summary: 'Una web como la de Clínica OMED parte de Sitio Pro: cada especialidad y cada sede con su propia página.',
+      extras: [
+        { text: 'Páginas de especialidades y de las sedes Cusco y Tacna', included: true },
+        { text: 'Más páginas de las 9 del plan: staff médico y perfiles', included: false }
+      ]
+    },
+    'omed-financial': {
+      slug: 'digitalizacion-procesos', plan: 'AMPLÍA',
+      summary: 'Un sistema como el de OMED es Amplía: ingresos, gastos y caja chica de dos sedes en un solo lugar.',
+      extras: [
+        { text: 'La extra de este proyecto: Cusco y Tacna en el mismo sistema', included: true },
+        { text: 'Reportes que se descargan en PDF y Excel', included: false }
+      ]
+    },
+    'sml-web': {
+      slug: 'pagina-web', plan: 'SITIO PRO',
+      summary: 'Una web como la del Colegio Santa María Laura parte de Sitio Pro, con una página por nivel educativo.',
+      extras: [
+        { text: 'Páginas de Inicial, Primaria, Secundaria y Admisión', included: true },
+        { text: 'Blog para publicar las noticias del colegio', included: false }
+      ]
+    },
+    'sml-portal': {
+      slug: 'digitalizacion-procesos', plan: 'DIARIO',
+      summary: 'Un portal como el del colegio parte de Diario: notas, asistencia y cursos registrados cada día.',
+      extras: [
+        { text: 'Acceso para alumnos y padres, además de los profesores', included: false },
+        { text: 'Mensajes entre profesores y padres', included: false }
+      ]
+    },
+    'hombre-universal': {
+      slug: 'pagina-web', plan: 'SITIO PRO',
+      summary: 'Una publicación como Hombre Universal parte de Sitio Pro, con una sección por cada tipo de escrito.',
+      extras: [
+        { text: 'Secciones de artículos, ensayos, memorias, libretos y Paramitas', included: true },
+        { text: 'Acceso para lectores registrados', included: false }
+      ]
+    },
+    'yachaytambo': {
+      slug: 'pagina-web', plan: 'SITIO PRO',
+      summary: 'Una web como la de Yachaytambo parte de Sitio Pro: el retiro, sus dos sedes, el calendario y las tarifas.',
+      extras: [
+        { text: 'Páginas de experiencia, sedes, calendario y tarifas', included: true },
+        { text: 'Versión en inglés', included: false }
+      ]
+    }
+  };
+
+  private investmentCache: { id: string; value: Investment | null } | null = null;
+
+  get investment(): Investment | null {
+    const id = this.project?.id ?? '';
+    if (this.investmentCache?.id === id) return this.investmentCache.value;
+
+    const brief = this.investmentBriefs[id];
+    const service = brief ? SERVICIOS[brief.slug] : undefined;
+    const plan = service?.plans.find(p => p.name === brief?.plan);
+    let value: Investment | null = null;
+
+    if (brief && service && plan) {
+      // Las líneas de plazo y de opciones a elegir se muestran aparte o no aplican a un caso ya hecho
+      const time = plan.features.find(f => f.startsWith('Lista en'))?.replace('Lista en', '').trim() ?? '';
+      // "Todo lo de Control" se reemplaza por lo que trae Control (y Control, por lo de Diario)
+      const expand = (features: string[]): string[] => features.flatMap(f => {
+        const base = /^Todo lo de (.+)$/.exec(f);
+        const prev = base && service.plans.find(p => p.name.toLowerCase() === base[1].toLowerCase());
+        return prev ? expand(prev.features) : [f];
+      });
+      const skip = /^(Lista en|Eliges|Opción \d|S\/ [\d,]+ es el piso|El equipo sigue registrando)/;
+      const includes = [...new Set(expand(plan.features))].filter(f => !skip.test(f));
+      const price = plan.price.replace(/^Desde\s+/i, '');
+      value = {
+        // 'SITIO PRO' -> 'Sitio Pro'
+        planName: plan.name.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()),
+        // 'Software a Medida en Perú' -> 'Software a medida'
+        serviceName: ((t: string) => t.charAt(0) + t.slice(1).toLowerCase())(service.pageTitle.split('|')[0].replace(/ en Perú/i, '').trim()),
+        serviceSlug: service.slug,
+        price,
+        fromPrice: /^Desde/i.test(plan.price) || brief.extras.some(e => !e.included),
+        summary: brief.summary,
+        includes,
+        extras: brief.extras,
+        time,
+        guaranteeLabel: service.plansGuaranteeLabel ?? 'Después de entregarlo',
+        guarantee: service.plansGuarantee ?? '',
+        payment: service.plansHighlights?.find(h => h.includes('50%')) ?? '',
+        team: service.plansHighlights?.some(h => /sin pago por usuario/i.test(h)) ?? false
+      };
+    }
+
+    this.investmentCache = { id, value };
+    return value;
+  }
+
   get impact(): Array<{ before: string; after: string }> {
     return this.impactRows[this.project?.id ?? ''] ?? [];
   }
@@ -1091,10 +1085,6 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       this.relatedProjects = [...this.relatedProjects, ...otherProjects];
     }
 
-    const serviceTypeForPlans = found.id === 'omed-financial'
-      ? 'digitalizacion-procesos'
-      : found.serviceType;
-    this.servicePlans = this.plansByService[serviceTypeForPlans] || [];
 
     if (!shouldRemount) {
       if (isPlatformBrowser(this.platformId)) {

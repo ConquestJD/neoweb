@@ -254,36 +254,53 @@
     </div>
   </section>
 
-  <!-- Planes -->
-  <section
-    *ngIf="servicePlans?.length"
-    class="ps-section ps-section-muted"
-    data-section="plans"
-    [class.is-visible]="sectionVisible['plans']">
-    <div class="ps-inner">
-      <div class="ps-header">
-        <h2 class="ps-label">Inversión</h2>
-        <p class="ps-intro">Planes orientativos para proyectos del mismo tipo.</p>
+  <!-- Inversión: el plan del que parte un proyecto así y lo que este sumó -->
+  <section *ngIf="investment as inv" class="ps-inv" data-section="plans" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-inv-title">
+    <div class="ps-inv-inner">
+      <div class="ps-inv-side">
+        <h2 id="ps-inv-title" class="ps-inv-title">Inversión</h2>
+        <p class="ps-inv-lead">{{ inv.summary }}</p>
+        <dl *ngIf="inv.time || inv.payment || inv.team" class="ps-inv-facts">
+          <div *ngIf="inv.time"><dt>Plazo del plan</dt><dd>{{ inv.time }}</dd></div>
+          <div *ngIf="inv.payment"><dt>Forma de pago</dt><dd>50% al empezar, 50% antes de publicar</dd></div>
+          <div *ngIf="inv.team"><dt>Usuarios</dt><dd>Entra todo tu equipo, sin pago por usuario</dd></div>
+        </dl>
+        <div class="ps-inv-actions">
+          <a routerLink="/contacto" class="ps-inv-cta">Cotizar algo así</a>
+          <a [routerLink]="['/servicios', inv.serviceSlug]" class="ps-inv-link">Ver todos los planes de {{ inv.serviceName }}</a>
+        </div>
       </div>
 
-      <div class="ps-plans-grid" [class.ps-plans-single]="servicePlans.length === 1">
-        <article
-          *ngFor="let plan of servicePlans; let i = index"
-          class="ps-plan-card"
-          [class.ps-plan-card--dark]="plan.featured"
-          [class.ps-plan-card--light]="!plan.featured"
-          [style.--item-index]="i">
-          <div class="ps-plan-head">
-            <p class="ps-plan-name">{{ plan.name }}</p>
-            <span *ngIf="plan.featured" class="ps-plan-tag">Recomendado</span>
+      <!-- La hoja de cotización -->
+      <article class="ps-inv-sheet" aria-label="Plan de referencia">
+        <header class="ps-inv-sheet-head">
+          <p class="ps-inv-plan">Plan {{ inv.planName }}<span>{{ inv.serviceName }}</span></p>
+          <p class="ps-inv-price"><span *ngIf="inv.fromPrice" class="ps-inv-from">desde</span>{{ inv.price }}</p>
+        </header>
+
+        <div class="ps-inv-cols">
+          <div class="ps-inv-col">
+            <h3 class="ps-inv-col-title">El plan incluye</h3>
+            <ul class="ps-inv-list">
+              <li *ngFor="let item of inv.includes">{{ item }}</li>
+            </ul>
           </div>
-          <p class="ps-plan-price">{{ plan.price }}</p>
-          <ul class="ps-plan-features">
-            <li *ngFor="let feature of plan.features">{{ feature }}</li>
-          </ul>
-          <a routerLink="/contacto" class="ps-plan-cta">Solicitar plan</a>
-        </article>
-      </div>
+          <div class="ps-inv-col is-extras">
+            <h3 class="ps-inv-col-title">Lo que sumó {{ project.title }}</h3>
+            <ul class="ps-inv-extras">
+              <li *ngFor="let extra of inv.extras" [class.is-quoted]="!extra.included">
+                <span class="ps-inv-extra-text">{{ extra.text }}</span>
+                <span class="ps-inv-extra-state">{{ extra.included ? 'Entra en el plan' : 'Se cotiza aparte' }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <footer *ngIf="inv.guarantee" class="ps-inv-sheet-foot">
+          <p class="ps-inv-guarantee-label">{{ inv.guaranteeLabel }}</p>
+          <p class="ps-inv-guarantee">{{ inv.guarantee }}</p>
+        </footer>
+      </article>
     </div>
   </section>
 

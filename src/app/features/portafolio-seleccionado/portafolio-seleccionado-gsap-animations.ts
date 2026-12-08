@@ -373,8 +373,10 @@ function setupPlans(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="plans"]');
   if (!section) return;
 
-  const cards = section.querySelectorAll('.ps-plan-card');
-  gsap.set(cards, { opacity: 0, y: 52, rotateX: 8 });
+  const side = section.querySelectorAll('.ps-inv-title, .ps-inv-lead, .ps-inv-facts, .ps-inv-actions');
+  const sheet = section.querySelector('.ps-inv-sheet');
+  const rows = section.querySelectorAll('.ps-inv-list li, .ps-inv-extras li, .ps-inv-sheet-foot');
+  const price = section.querySelector('.ps-inv-price');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
@@ -382,54 +384,12 @@ function setupPlans(root: HTMLElement, onComplete?: () => void) {
     onStart: () => onComplete?.()
   });
 
-  headerReveal(section, tl);
-  if (cards.length) {
-    tl.to(
-      cards,
-      { opacity: 1, y: 0, rotateX: 0, duration: 0.85, stagger: 0.12, ease: EASE_SOFT },
-      0.3
-    );
-
-    cards.forEach((card, i) => {
-      const price = card.querySelector('.ps-plan-price');
-      const features = card.querySelectorAll('.ps-plan-features li');
-      const cta = card.querySelector('.ps-plan-cta');
-      const delay = 0.4 + i * 0.12;
-
-      if (price) {
-        gsap.fromTo(
-          price,
-          { opacity: 0, y: 16, scale: 0.94 },
-          {
-            opacity: 1, y: 0, scale: 1, duration: 0.6, delay, ease: 'back.out(1.4)',
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (features.length) {
-        gsap.fromTo(
-          features,
-          { opacity: 0, x: -10 },
-          {
-            opacity: 1, x: 0, duration: 0.4, stagger: 0.04, delay: delay + 0.1,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-      if (cta) {
-        gsap.fromTo(
-          cta,
-          { opacity: 0, y: 12 },
-          {
-            opacity: 1, y: 0, duration: 0.5, delay: delay + 0.25,
-            scrollTrigger: { trigger: section, start: 'top 72%', once: true }
-          }
-        );
-      }
-    });
-  }
+  tl.fromTo(side, { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform' }, 0);
+  // La hoja sube como un papel que se deja sobre la mesa; luego el precio y las líneas en cascada
+  if (sheet) tl.fromTo(sheet, { opacity: 0, y: 72 }, { opacity: 1, y: 0, duration: 1.1, clearProps: 'transform' }, 0.15);
+  if (price) tl.fromTo(price, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, clearProps: 'transform' }, 0.5);
+  if (rows.length) tl.fromTo(rows, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, clearProps: 'transform' }, 0.6);
 }
-
 function setupRelated(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="related"]');
   if (!section) return;
