@@ -837,6 +837,9 @@
 
 /* ----- Galería ----- */
 .ps-gal {
+  /* Ancho de cada captura: el que quepa en pantalla manteniendo 16:10 */
+  --gal-w: min(72vw, 1080px);
+  padding: 0; /* anula el padding global de section */
   background: var(--hero-color, #17171b);
   color: #ffffff;
   overflow: hidden;
@@ -905,7 +908,7 @@
 .ps-gal-track::-webkit-scrollbar { display: none; }
 
 .ps-gal-slide {
-  flex: 0 0 min(72vw, 1080px);
+  flex: 0 0 var(--gal-w);
   scroll-snap-align: center;
 }
 
@@ -917,12 +920,22 @@
   gap: 16px;
 }
 
-.ps-gal-figure img {
+.ps-gal-shot {
+  display: block;
+  width: 100%;
+}
+
+/* Captura real del navegador: sin marco de dispositivo, solo la pantalla */
+.ps-gal-shot img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 64vh;
-  object-fit: contain;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.55);
   transform-origin: center center;
   will-change: transform;
 }
@@ -955,6 +968,10 @@
 }
 
 /* Escritorio con animación: la sección se fija y la galería avanza con el scroll */
+.ps-gal.is-pinned {
+  --gal-w: min(72vw, 1180px, calc((100svh - 330px) * 1.6));
+}
+
 .ps-gal.is-pinned .ps-gal-stage {
   height: 100svh;
   min-height: 640px;
@@ -967,9 +984,9 @@
   overflow: visible;
   scroll-snap-type: none;
   margin-top: 24px;
-  padding-right: calc((100vw - min(72vw, 1080px)) / 2);
-  padding-left: calc((100vw - min(72vw, 1080px)) / 2);
-  gap: 6vw;
+  padding-right: calc((100vw - var(--gal-w)) / 2);
+  padding-left: calc((100vw - var(--gal-w)) / 2);
+  gap: 5vw;
   will-change: transform;
 }
 
@@ -988,11 +1005,17 @@
   .ps-gal-stage { padding: 112px 0 96px; }
   .ps-gal-head { padding: 0 20px; }
   .ps-gal-track { padding: 0 20px; gap: 16px; margin-top: 40px; }
-  .ps-gal-slide { flex-basis: 86vw; }
+  .ps-gal { --gal-w: 86vw; }
 }
 
 @media (max-width: 640px) {
   .ps-gal-now { display: none; }
+  /* En móvil se muestra la versión de teléfono de cada pantalla */
+  .ps-gal { --gal-w: 64vw; }
+  .ps-gal-shot img {
+    aspect-ratio: 390 / 844;
+    border-radius: 18px;
+  }
 }
 
 /* ----- Secciones ----- */

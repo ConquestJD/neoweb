@@ -66,10 +66,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       imageUrl2: 'assets/portfolio/liceum-cursos.webp',
       imageUrl3: 'assets/portfolio/liceum-curso-seleccionado.webp',
       galleryImages: [
-        'assets/portfolio/liceum-inicio.webp',
-        'assets/portfolio/liceum-cursos.webp',
-        'assets/portfolio/liceum-curso-seleccionado.webp',
-        'assets/portfolio/liceum-incripcion.webp'
+        'assets/portfolio/galeria/liceum-inicio.webp',
+        'assets/portfolio/galeria/liceum-cursos.webp',
+        'assets/portfolio/galeria/liceum-agenda.webp',
+        'assets/portfolio/galeria/liceum-curso-seleccionado.webp',
+        'assets/portfolio/galeria/liceum-quienes-somos.webp'
       ],
       description: 'Plataforma institucional y comercial para cursos médicos, inscripciones y comunicación académica.',
       technologies: ['Angular 19', 'TypeScript', 'Angular Material', 'FastAPI', 'Python', 'MySQL', 'Izipay API'],
@@ -119,10 +120,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       imageUrl2: 'assets/portfolio/omed-especialidades-medicas.webp',
       imageUrl3: 'assets/portfolio/omed-sobre-nosotros.webp',
       galleryImages: [
-        'assets/portfolio/omed-inicio.webp',
-        'assets/portfolio/omed-especialidades-medicas.webp',
-        'assets/portfolio/omed-sede-cusco.webp',
-        'assets/portfolio/omed-sobre-nosotros.webp'
+        'assets/portfolio/galeria/omed-inicio.webp',
+        'assets/portfolio/galeria/omed-trayectoria.webp',
+        'assets/portfolio/galeria/omed-especialidades-medicas.webp',
+        'assets/portfolio/galeria/omed-sede-cusco.webp',
+        'assets/portfolio/galeria/omed-staff-medico.webp'
       ],
       description: 'Sitio web médico para presentar sedes, especialidades y rutas claras de contacto para pacientes.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'Angular Material', 'SEO On-Page'],
@@ -222,10 +224,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       imageUrl2: 'assets/portfolio/sml-educacion-formativa.webp',
       imageUrl3: 'assets/portfolio/sml-infraestructura.webp',
       galleryImages: [
-        'assets/portfolio/sml-inicio.webp',
-        'assets/portfolio/sml-educacion-formativa.webp',
-        'assets/portfolio/sml-infraestructura.webp',
-        'assets/portfolio/sml-blog.webp'
+        'assets/portfolio/galeria/sml-inicio.webp',
+        'assets/portfolio/galeria/sml-educacion-formativa.webp',
+        'assets/portfolio/galeria/sml-infraestructura.webp',
+        'assets/portfolio/galeria/sml-nivel-primaria.webp',
+        'assets/portfolio/galeria/sml-admision.webp'
       ],
       description: 'Sitio institucional para el colegio privado Santa María Laura: comunica su propuesta educativa, niveles, infraestructura y proceso de admisión 2026.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
@@ -325,10 +328,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       imageUrl2: 'assets/portfolio/hombre-universal-articulos.webp',
       imageUrl3: 'assets/portfolio/hombre-universal-acerca-de.webp',
       galleryImages: [
-        'assets/portfolio/hombre-universal-inicio.webp',
-        'assets/portfolio/hombre-universal-acerca-de.webp',
-        'assets/portfolio/hombre-universal-articulos.webp',
-        'assets/portfolio/hombre-universal-paramitas.webp'
+        'assets/portfolio/galeria/hombre-universal-inicio.webp',
+        'assets/portfolio/galeria/hombre-universal-acerca-del-autor.webp',
+        'assets/portfolio/galeria/hombre-universal-articulos.webp',
+        'assets/portfolio/galeria/hombre-universal-lectura.webp',
+        'assets/portfolio/galeria/hombre-universal-paramitas.webp'
       ],
       description: 'Publicación digital orientada al descubrimiento del Hombre Trascendental: una síntesis de ciencia, arte, filosofía y educación para personas en búsqueda de sentido y crecimiento interior.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
@@ -378,10 +382,11 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       imageUrl2: 'assets/portfolio/yachaytambo-experiencia.webp',
       imageUrl3: 'assets/portfolio/yachaytambo-sedes.webp',
       galleryImages: [
-        'assets/portfolio/yachaytambo-inicio.webp',
-        'assets/portfolio/yachaytambo-experiencia.webp',
-        'assets/portfolio/yachaytambo-calendarios.webp',
-        'assets/portfolio/yachaytambo-sedes.webp'
+        'assets/portfolio/galeria/yachaytambo-inicio.webp',
+        'assets/portfolio/galeria/yachaytambo-experiencia.webp',
+        'assets/portfolio/galeria/yachaytambo-sedes.webp',
+        'assets/portfolio/galeria/yachaytambo-calendarios.webp',
+        'assets/portfolio/galeria/yachaytambo-tarifas.webp'
       ],
       description: 'Sitio web para retiros vivenciales “Mente que Sana”: experiencia, sedes en Urubamba y Tacna, calendario, tarifas y reserva.',
       technologies: ['Angular', 'TypeScript', 'HTML5', 'CSS3', 'SEO On-Page'],
@@ -862,21 +867,31 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   private readonly screenNames: Record<string, string> = {
     'inicio': 'Inicio',
     'cursos': 'Cursos',
+    'agenda': 'Agenda de cursos',
     'curso-seleccionado': 'Detalle de un curso',
-    'incripcion': 'Inscripción y pago',
+    'quienes-somos': 'Quiénes somos',
+    'trayectoria': 'Trayectoria y especialidades',
     'especialidades-medicas': 'Especialidades médicas',
     'sede-cusco': 'Sede Cusco',
-    'sobre-nosotros': 'Sobre nosotros',
+    'staff-medico': 'Staff médico',
     'educacion-formativa': 'Educación formativa',
     'infraestructura': 'Infraestructura',
-    'blog': 'Blog institucional',
-    'acerca-de': 'Acerca del proyecto',
+    'nivel-primaria': 'Nivel primaria',
+    'admision': 'Admisión',
+    'acerca-del-autor': 'Acerca del autor',
     'articulos': 'Artículos',
+    'lectura': 'Lectura de un artículo',
     'paramitas': 'Paramitas',
     'experiencia': 'La experiencia',
+    'sedes': 'Sedes',
     'calendarios': 'Calendario de retiros',
-    'sedes': 'Sedes'
+    'tarifas': 'Tarifas'
   };
+
+  /** Las capturas de la galería tienen su versión de móvil al lado (sufijo -movil) */
+  mobileShot(src: string): string | null {
+    return src.includes('/galeria/') ? src.replace('.webp', '-movil.webp') : null;
+  }
 
   screenName(src: string): string {
     const file = src.split('/').pop()?.replace('.webp', '') ?? '';

@@ -291,7 +291,8 @@ function setupGallery(root: HTMLElement, onComplete?: () => void) {
     section.classList.add('is-pinned');
     let active = -1;
 
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    // Recorrido exacto para pasar del centro de la primera pantalla al de la última
+    const distance = () => Math.max(0, slides[slides.length - 1].offsetLeft - slides[0].offsetLeft);
 
     const focus = () => {
       const center = window.innerWidth / 2;
@@ -322,6 +323,8 @@ function setupGallery(root: HTMLElement, onComplete?: () => void) {
         end: () => `+=${distance()}`,
         pin: true,
         scrub: 0.8,
+        // Al soltar el scroll, la galería se asienta en la pantalla más cercana, centrada
+        snap: { snapTo: 1 / (slides.length - 1), duration: { min: 0.25, max: 0.6 }, delay: 0.08, ease: 'power2.inOut', inertia: false },
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           if (barFill) gsap.set(barFill, { scaleX: self.progress });
