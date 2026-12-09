@@ -1,0 +1,161 @@
+<header class="lr-hero">
+  <div class="lr-inner lr-hero-grid">
+    <h1 class="lr-title">Libro de Reclamaciones</h1>
+    <div class="lr-hero-side">
+      <p class="lr-lead">Si algo no salió como esperabas, regístralo aquí. Te respondo en un plazo máximo de 15 días hábiles.</p>
+      <dl class="lr-facts">
+        <div>
+          <dt>Proveedor</dt>
+          <dd>{{ legal.tradeName }}, de {{ legal.holder }}</dd>
+        </div>
+        <div>
+          <dt>{{ legal.ruc ? 'RUC' : 'Domicilio' }}</dt>
+          <dd>{{ legal.ruc || legal.city }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="lr-body">
+  <div class="lr-inner lr-body-grid">
+    <aside class="lr-side">
+      <h2 class="lr-side-title">Antes de empezar</h2>
+      <dl class="lr-defs">
+        <div>
+          <dt>Reclamo</dt>
+          <dd>Desacuerdo con el servicio o producto que contrataste.</dd>
+        </div>
+        <div>
+          <dt>Queja</dt>
+          <dd>Malestar con la atención, que no tiene que ver con el servicio en sí.</dd>
+        </div>
+      </dl>
+      <p class="lr-note">Presentar un reclamo no te impide acudir a otras vías de solución ni es un requisito previo para denunciar ante el INDECOPI.</p>
+    </aside>
+
+    @if (sheet(); as s) {
+      <section class="lr-done" aria-labelledby="lr-done-title">
+        <h2 id="lr-done-title" tabindex="-1">Hoja N° {{ s.number }}</h2>
+        <p class="lr-done-lead">Se abrió tu correo con la hoja completa, dirigida a {{ email }} y con copia para ti. <strong>Envíalo</strong> para que quede registrada. Guarda también esta hoja como constancia.</p>
+
+        <dl class="lr-sheet">
+          <div><dt>Fecha</dt><dd>{{ s.date }}</dd></div>
+          <div><dt>Tipo</dt><dd>{{ s.data.tipo === 'reclamo' ? 'Reclamo' : 'Queja' }}</dd></div>
+          <div><dt>Nombre</dt><dd>{{ s.data.nombre }}</dd></div>
+          <div><dt>{{ s.data.docTipo }}</dt><dd>{{ s.data.docNumero }}</dd></div>
+          <div><dt>Domicilio</dt><dd>{{ s.data.domicilio }}</dd></div>
+          <div><dt>Teléfono</dt><dd>{{ s.data.telefono }}</dd></div>
+          <div><dt>Correo</dt><dd>{{ s.data.correo }}</dd></div>
+          @if (s.data.apoderado) {
+            <div><dt>Padre, madre o apoderado</dt><dd>{{ s.data.apoderado }}</dd></div>
+          }
+          <div><dt>Bien contratado</dt><dd>{{ s.data.bien === 'servicio' ? 'Servicio' : 'Producto' }}{{ s.data.monto ? ' · S/ ' + s.data.monto : '' }}</dd></div>
+          <div class="is-wide"><dt>Descripción</dt><dd>{{ s.data.descripcion }}</dd></div>
+          <div class="is-wide"><dt>Detalle</dt><dd>{{ s.data.detalle }}</dd></div>
+          <div class="is-wide"><dt>Pedido</dt><dd>{{ s.data.pedido }}</dd></div>
+        </dl>
+
+        <div class="lr-actions">
+          <a class="lr-btn" [href]="mailto()">Abrir el correo otra vez</a>
+          <button type="button" class="lr-btn is-soft" (click)="print()">Imprimir o guardar PDF</button>
+          <button type="button" class="lr-link" (click)="reset()">Registrar otra</button>
+        </div>
+      </section>
+    } @else {
+      <form class="lr-form" novalidate (ngSubmit)="submit()" aria-labelledby="lr-form-title">
+        <h2 id="lr-form-title" class="lr-form-title">Hoja de reclamación</h2>
+
+        <fieldset>
+          <legend>1. Tus datos</legend>
+          <div class="lr-grid">
+            <div class="lr-field is-wide">
+              <label for="lr-nombre">Nombre completo</label>
+              <input id="lr-nombre" name="nombre" autocomplete="name" [(ngModel)]="claim.nombre" [attr.aria-invalid]="!!show('nombre')" aria-describedby="lr-nombre-e">
+              <p id="lr-nombre-e" class="lr-error" aria-live="polite">{{ show('nombre') }}</p>
+            </div>
+            <div class="lr-field">
+              <label for="lr-doctipo">Documento</label>
+              <select id="lr-doctipo" name="docTipo" [(ngModel)]="claim.docTipo">
+                @for (t of docTypes; track t) { <option [value]="t">{{ t }}</option> }
+              </select>
+              <p class="lr-error" aria-hidden="true"></p>
+            </div>
+            <div class="lr-field">
+              <label for="lr-docnumero">Número de documento</label>
+              <input id="lr-docnumero" name="docNumero" inputmode="numeric" [(ngModel)]="claim.docNumero" [attr.aria-invalid]="!!show('docNumero')" aria-describedby="lr-docnumero-e">
+              <p id="lr-docnumero-e" class="lr-error" aria-live="polite">{{ show('docNumero') }}</p>
+            </div>
+            <div class="lr-field is-wide">
+              <label for="lr-domicilio">Domicilio</label>
+              <input id="lr-domicilio" name="domicilio" autocomplete="street-address" [(ngModel)]="claim.domicilio" [attr.aria-invalid]="!!show('domicilio')" aria-describedby="lr-domicilio-e">
+              <p id="lr-domicilio-e" class="lr-error" aria-live="polite">{{ show('domicilio') }}</p>
+            </div>
+            <div class="lr-field">
+              <label for="lr-telefono">Teléfono</label>
+              <input id="lr-telefono" name="telefono" type="tel" autocomplete="tel" [(ngModel)]="claim.telefono" [attr.aria-invalid]="!!show('telefono')" aria-describedby="lr-telefono-e">
+              <p id="lr-telefono-e" class="lr-error" aria-live="polite">{{ show('telefono') }}</p>
+            </div>
+            <div class="lr-field">
+              <label for="lr-correo">Correo</label>
+              <input id="lr-correo" name="correo" type="email" autocomplete="email" [(ngModel)]="claim.correo" [attr.aria-invalid]="!!show('correo')" aria-describedby="lr-correo-e">
+              <p id="lr-correo-e" class="lr-error" aria-live="polite">{{ show('correo') }}</p>
+            </div>
+            <div class="lr-field is-wide">
+              <label for="lr-apoderado">Si eres menor de edad: nombre de tu padre, madre o apoderado <span class="lr-optional">(opcional)</span></label>
+              <input id="lr-apoderado" name="apoderado" [(ngModel)]="claim.apoderado">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Lo que contrataste</legend>
+          <div class="lr-choice" role="radiogroup" aria-label="Tipo de bien">
+            <label><input type="radio" name="bien" value="servicio" [(ngModel)]="claim.bien"><span>Servicio</span></label>
+            <label><input type="radio" name="bien" value="producto" [(ngModel)]="claim.bien"><span>Producto</span></label>
+          </div>
+          <div class="lr-grid">
+            <div class="lr-field">
+              <label for="lr-monto">Monto reclamado en soles <span class="lr-optional">(opcional)</span></label>
+              <input id="lr-monto" name="monto" inputmode="decimal" [(ngModel)]="claim.monto">
+            </div>
+            <div class="lr-field is-wide">
+              <label for="lr-descripcion">Descripción</label>
+              <input id="lr-descripcion" name="descripcion" placeholder="Ej. Página web plan Sitio" [(ngModel)]="claim.descripcion" [attr.aria-invalid]="!!show('descripcion')" aria-describedby="lr-descripcion-e">
+              <p id="lr-descripcion-e" class="lr-error" aria-live="polite">{{ show('descripcion') }}</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Tu reclamo o queja</legend>
+          <div class="lr-choice" role="radiogroup" aria-label="Reclamo o queja">
+            <label><input type="radio" name="tipo" value="reclamo" [(ngModel)]="claim.tipo"><span>Reclamo</span></label>
+            <label><input type="radio" name="tipo" value="queja" [(ngModel)]="claim.tipo"><span>Queja</span></label>
+          </div>
+          <div class="lr-field">
+            <label for="lr-detalle">¿Qué pasó?</label>
+            <textarea id="lr-detalle" name="detalle" rows="5" [(ngModel)]="claim.detalle" [attr.aria-invalid]="!!show('detalle')" aria-describedby="lr-detalle-e"></textarea>
+            <p id="lr-detalle-e" class="lr-error" aria-live="polite">{{ show('detalle') }}</p>
+          </div>
+          <div class="lr-field">
+            <label for="lr-pedido">¿Qué solución esperas?</label>
+            <textarea id="lr-pedido" name="pedido" rows="3" [(ngModel)]="claim.pedido" [attr.aria-invalid]="!!show('pedido')" aria-describedby="lr-pedido-e"></textarea>
+            <p id="lr-pedido-e" class="lr-error" aria-live="polite">{{ show('pedido') }}</p>
+          </div>
+        </fieldset>
+
+        <div class="lr-field">
+          <label class="lr-check">
+            <input type="checkbox" name="acepto" [(ngModel)]="claim.acepto" [attr.aria-invalid]="!!show('acepto')" aria-describedby="lr-acepto-e">
+            <span>Confirmo que los datos son correctos. Se usan solo para atender este caso, como explica la <a routerLink="/politica-privacidad">política de privacidad</a>.</span>
+          </label>
+          <p id="lr-acepto-e" class="lr-error" aria-live="polite">{{ show('acepto') }}</p>
+        </div>
+
+        <button type="submit" class="lr-btn lr-submit">Registrar y enviar</button>
+        <p class="lr-help">Al registrar se abre tu correo con la hoja completa, para NeoWeb y con copia para ti.</p>
+      </form>
+    }
+  </div>
+</div>

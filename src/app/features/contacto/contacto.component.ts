@@ -74,7 +74,7 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
 
   /** Canales: cada uno con para qué sirve. WhatsApp primero porque es lo más rápido. */
   readonly channels: { name: string; for: string; handle: string; action: string; url: string; external: boolean; main?: boolean; copy?: string }[] = [
-    { name: 'WhatsApp', for: 'Lo más rápido. Te respondo el mismo día.', handle: 'Abrir el chat', action: 'abrir el chat', url: 'https://wa.me/51942820836', external: true, main: true },
+    { name: 'WhatsApp', for: 'Lo más rápido. Te respondo en menos de 24 horas.', handle: 'Abrir el chat', action: 'abrir el chat', url: 'https://wa.me/51942820836', external: true, main: true },
     { name: 'Correo', for: 'Para enviarme un brief, fotos o archivos.', handle: 'contacto@neoweb.website', action: 'escribir un correo', url: 'mailto:contacto@neoweb.website', external: false, copy: 'contacto@neoweb.website' },
     { name: 'Instagram', for: 'Para ver mis proyectos y escribirme por mensaje.', handle: '@neoweb.agency', action: 'ver el perfil', url: 'https://instagram.com/neoweb.agency', external: true },
     { name: 'Facebook', for: 'Para escribirme por Messenger.', handle: 'NeoWeb', action: 'ver la página', url: 'https://www.facebook.com/profile.php?id=61583086977279', external: true },

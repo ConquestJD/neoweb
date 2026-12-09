@@ -54,7 +54,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
     { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos' },
     { name: 'Portafolio', note: 'Webs y sistemas que ya están funcionando.', route: '/portafolio', page: true },
     { name: 'Sobre mí', note: 'Quién diseña y programa cada proyecto.', route: '/nosotros', page: true },
-    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo el mismo día.', route: '/contacto', page: true }
+    { name: 'Contacto', note: 'Cuéntame tu caso y te respondo en menos de 24 horas.', route: '/contacto', page: true }
   ];
 
   /** La escena 3D que acompaña al servicio señalado */

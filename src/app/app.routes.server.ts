@@ -14,6 +14,7 @@ const STATIC_PAGES = [
   'contacto',
   'politica-privacidad',
   'terminos-condiciones',
+  'libro-de-reclamaciones',
   '404'
 ];
 

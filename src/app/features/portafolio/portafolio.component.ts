@@ -227,7 +227,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       id: 'sml-web',
       title: 'Santa María Laura',
-      category: 'Colegio Privado · Lima',
+      category: 'Colegio Privado · Abancay',
       imageUrl: 'assets/portfolio/sml-inicio.webp',
       scrollUrl: '/assets/portfolio/scrolls-hd/sml.webp',
       description: 'Sitio institucional para comunicar propuesta educativa, niveles, infraestructura y proceso de admisión.',

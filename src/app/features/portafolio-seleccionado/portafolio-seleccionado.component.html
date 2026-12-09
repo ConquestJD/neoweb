@@ -200,8 +200,8 @@
   <section *ngIf="stackGroups.length" class="ps-stk" data-section="stack" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-stk-title">
     <div class="ps-stk-inner">
       <div class="ps-stk-head">
-        <h2 id="ps-stk-title" class="ps-stk-title">Con qué está hecho</h2>
-        <p class="ps-stk-lead">Las herramientas detrás de {{ project.title }} y lo que cada una le aporta, en palabras simples.</p>
+        <h2 id="ps-stk-title" class="ps-stk-title">Qué hay detrás</h2>
+        <p class="ps-stk-lead">Lo que hace que {{ project.title }} funcione bien todos los días, explicado sin tecnicismos.</p>
       </div>
 
       <div class="ps-stk-groups">
@@ -213,8 +213,7 @@
             </div>
             <ul class="ps-stk-list">
               <li *ngFor="let tech of group.items" class="ps-stk-item">
-                <span class="ps-stk-name">{{ tech.name }}</span>
-                <span *ngIf="tech.purpose" class="ps-stk-purpose">{{ tech.purpose }}</span>
+                <span class="ps-stk-name">{{ tech.purpose }}</span>
               </li>
             </ul>
           </div>

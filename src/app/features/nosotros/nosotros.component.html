@@ -122,8 +122,8 @@
           <p>Español nativo e inglés intermedio.</p>
         </div>
         <div>
-          <h3 class="nos-story-subtitle">Fuera del código</h3>
-          <p>Juego vóley. Por eso mi investigación de bachiller analiza partidos de vóley con visión computacional.</p>
+          <h3 class="nos-story-subtitle">Fuera del trabajo</h3>
+          <p>Juego vóley.</p>
         </div>
       </div>
     </div>
@@ -193,8 +193,8 @@
      y ve el orden real: lo que le preguntaría, lo que le propondría y con qué lo construiría. -->
 <section class="nos-tools" data-section="tech" [class.is-visible]="sectionVisible.tech" aria-labelledby="nos-tools-title">
   <header class="nos-tools-head">
-    <h2 id="nos-tools-title" class="nos-tools-heading">Tecnologías</h2>
-    <p class="nos-tools-intro">No elijo la herramienta primero. Escucho qué necesita tu negocio, te propongo una solución y recién ahí decido con qué construirla.</p>
+    <h2 id="nos-tools-title" class="nos-tools-heading">Cómo lo resuelvo</h2>
+    <p class="nos-tools-intro">No empiezo por la solución. Primero escucho qué necesita tu negocio, luego te propongo algo concreto y te lo entrego funcionando.</p>
   </header>
 
   <div class="nos-tools-body">
@@ -228,21 +228,15 @@
           <p class="nos-tools-solution-text">{{ item.text }}</p>
         </div>
         <div class="nos-tools-step">
-          <h3 class="nos-tools-step-title">Lo construyo con</h3>
-          <ul class="nos-tools-chips">
-            <li *ngFor="let tool of item.tools"><img [src]="toolImage(tool)" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool }}</li>
+          <h3 class="nos-tools-step-title">Lo que recibes</h3>
+          <ul class="nos-tools-gets">
+            <li *ngFor="let get of item.gets">{{ get }}</li>
           </ul>
         </div>
       </ng-container>
     </div>
   </div>
 
-  <div class="nos-tools-all">
-    <h3 class="nos-tools-all-title">Todas las herramientas que uso</h3>
-    <ul class="nos-tools-chips">
-      <li *ngFor="let tool of allTools"><img [src]="toolImage(tool)" alt="" width="18" height="18" loading="lazy" decoding="async" />{{ tool }}</li>
-    </ul>
-  </div>
 </section>
 
 <!-- CTA: el mismo cierre que Inicio y Portafolio -->

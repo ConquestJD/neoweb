@@ -200,7 +200,7 @@ function setupTech(root: HTMLElement, onComplete?: () => void) {
   if (!section) return;
 
   const head = section.querySelectorAll('.nos-tools-heading, .nos-tools-intro');
-  const cards = section.querySelectorAll('.nos-tools-need, .nos-tools-panel, .nos-tools-all');
+  const cards = section.querySelectorAll('.nos-tools-need, .nos-tools-panel');
 
   gsap.fromTo(head, { opacity: 0, y: 32 }, {
     opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: EASE,

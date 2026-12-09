@@ -47,7 +47,6 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     { when: '2023', title: 'Empiezo Ingeniería de Software', text: 'En la Universidad Peruana de Ciencias Aplicadas (UPC). Hoy curso el 8.º ciclo.', next: false },
     { when: 'Abr 2024', title: 'Asistente de TI en la Clínica OMED', text: 'Medio tiempo y remoto, para un centro oncológico con sedes en Cusco y Tacna.', next: false },
     { when: 'Ago 2025', title: 'Fundo NeoWeb', text: 'Mi emprendimiento de desarrollo web y marketing digital. Lo llevo solo, de los requerimientos al soporte.', next: false },
-    { when: '2026', title: 'Investigo visión computacional', text: 'Mi trabajo de bachiller en la UPC: una app que detecta jugadores, balón y acciones técnicas en videos de vóley.', next: false },
     { when: '2027', title: 'Egreso de la carrera', text: 'Termino Ingeniería de Software en el ciclo 2027-2.', next: true }
   ];
 
@@ -93,33 +92,32 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
       ask: ['¿Qué busca tu cliente cuando necesita lo que vendes?', '¿Por dónde te contactan hoy?'],
       title: 'Una web rápida, pensada para aparecer en Google',
       text: 'Una página a medida que carga rápido en el celular, explica bien lo que ofreces y lleva cada visita a escribirte por WhatsApp.',
-      tools: ['Figma', 'Angular', 'Tailwind CSS']
+      gets: ['Tu web publicada con tu propio dominio', 'Un botón directo a tu WhatsApp', 'Lista para aparecer en Google']
     },
     {
       need: 'Los pedidos por WhatsApp se me pierden',
       ask: ['¿Cuántos pedidos recibes en un día normal?', '¿Quién los atiende y dónde los anota hoy?'],
       title: 'Un sistema de pedidos a tu medida',
       text: 'Cada pedido queda registrado con su estado, ves en un panel qué falta entregar y tu cliente recibe la confirmación sin que la escribas a mano.',
-      tools: ['React', 'Node.js', 'MongoDB']
+      gets: ['Cada pedido con su estado', 'Un panel con lo que falta entregar', 'Confirmación automática para tu cliente']
     },
     {
       need: 'Llevo el negocio en Excel y ya no me alcanza',
       ask: ['¿Qué datos anotas cada día?', '¿Qué reporte te gustaría tener sin armarlo a mano?'],
       title: 'Un sistema de gestión hecho para tu negocio',
       text: 'Inventario, ventas y clientes en un solo lugar, con los reportes que hoy armas a mano listos en un clic.',
-      tools: ['Angular', 'Python', 'FastAPI', 'PostgreSQL']
+      gets: ['Inventario, ventas y clientes en un solo lugar', 'Reportes listos en un clic', 'Acceso con usuario para tu equipo']
     },
     {
       need: 'Mi web está vieja y no me trae clientes',
       ask: ['¿Qué es lo que más te preguntan tus clientes?', '¿Qué parte de tu web ya no te representa?'],
       title: 'Un rediseño enfocado en conseguir contactos',
       text: 'Rehago la web con tu marca de hoy y ordeno la información según lo que buscan tus clientes, para que te escriban más.',
-      tools: ['Figma', 'Angular', 'Tailwind CSS', 'Firebase']
+      gets: ['Tu marca de hoy en toda la web', 'La información en el orden que busca tu cliente', 'Tu misma dirección web']
     }
   ];
   readonly activeNeed = signal(0);
 
-  readonly allTools = ['Figma', 'Tailwind CSS', 'Angular Material', 'Angular', 'React', 'TypeScript', 'JavaScript', 'Python', 'Node.js', 'FastAPI', 'MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'Git'];
 
   private readonly toolIcons: Record<string, string> = {
     'Figma': 'figma/figma-original', 'Tailwind CSS': 'tailwindcss/tailwindcss-original',
@@ -131,9 +129,6 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
     'MongoDB': 'mongodb/mongodb-original', 'Firebase': 'firebase/firebase-plain', 'Git': 'git/git-original'
   };
 
-  toolImage(name: string) {
-    return 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/' + this.toolIcons[name] + '.svg';
-  }
 
   private sectionObserver?: IntersectionObserver;
   private gsapCleanup: (() => void) | null = null;

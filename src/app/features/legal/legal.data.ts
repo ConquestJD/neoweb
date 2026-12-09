@@ -199,6 +199,7 @@ export const TERMS: LegalDoc = {
       title: 'Ley aplicable y reclamos',
       blocks: [
         { p: `Estos términos se rigen por las leyes del Perú. Si surge un desacuerdo, primero intentamos resolverlo conversando: escríbeme a ${SITE_EMAIL} y te respondo en un máximo de 15 días hábiles.` },
+        { p: 'Si eres consumidor, también puedes registrar un reclamo o una queja en el Libro de Reclamaciones de este sitio (neoweb.website/libro-de-reclamaciones). Te respondo en un plazo máximo de 15 días hábiles.' },
         { p: 'Si no llegamos a un acuerdo, el caso se resuelve ante los jueces de Lima, sin perjuicio de los derechos que la ley te reconoce como consumidor, incluido acudir a INDECOPI.' }
       ]
     },
@@ -244,7 +245,8 @@ export const PRIVACY: LegalDoc = {
           'Nombre y, si aplica, el nombre de tu negocio.',
           'Teléfono o WhatsApp y correo electrónico.',
           'Lo que me cuentas de tu proyecto: qué necesitas, para cuándo y los archivos que compartes.',
-          'Si me contratas: los datos para emitir comprobantes y coordinar pagos.'
+          'Si me contratas: los datos para emitir comprobantes y coordinar pagos.',
+          'Si presentas un reclamo o una queja: los datos que pide el Libro de Reclamaciones, como tu documento de identidad y domicilio.'
         ] },
         { p: 'No te pido datos sensibles. Si al contarme tu proyecto incluyes datos de otras personas, asegúrate de tener su permiso.' }
       ]
@@ -269,7 +271,8 @@ export const PRIVACY: LegalDoc = {
           'Responder tus mensajes y preguntas.',
           'Preparar y enviarte una propuesta.',
           'Hacer el trabajo contratado, darte soporte y avisarte del mantenimiento.',
-          'Emitir comprobantes y cumplir obligaciones tributarias y legales.'
+          'Emitir comprobantes y cumplir obligaciones tributarias y legales.',
+          'Atender los reclamos y quejas del Libro de Reclamaciones.'
         ] },
         { p: 'No te envío publicidad ni boletines. Si algún día quiero hacerlo, te pediré permiso antes.' }
       ]

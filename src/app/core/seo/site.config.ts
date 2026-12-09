@@ -67,6 +67,7 @@ export const PORTFOLIO_PROJECTS: Record<string, string> = {
 };
 
 export const ROUTE_LABELS: Record<string, string> = {
+  'libro-de-reclamaciones': 'Libro de Reclamaciones',
   inicio: 'Inicio',
   servicios: 'Servicios',
   portafolio: 'Portafolio',
@@ -85,5 +86,5 @@ export const SITE_LEGAL = {
   tradeName: SITE_NAME,
   ruc: '',
   city: SITE_OWNER.city,
-  updated: '8 de diciembre de 2026'
+  updated: '9 de diciembre de 2026'
 } as const;

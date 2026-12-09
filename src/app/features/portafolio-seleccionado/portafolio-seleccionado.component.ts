@@ -264,7 +264,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     {
       id: 'sml-web',
       title: 'Santa María Laura',
-      category: 'Colegio Privado · Lima',
+      category: 'Colegio Privado · Abancay',
       heroColor: '#7A0E2C',
       imageUrl: 'assets/portfolio/sml-inicio.webp',
       imageUrl2: 'assets/portfolio/sml-educacion-formativa.webp',
@@ -908,8 +908,12 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     for (const tech of this.project?.technologies ?? []) {
       // 'Angular 19' usa la misma explicación que 'Angular'
       const key = tech.toLowerCase().replace(/\s+\d+$/, '');
-      const info = this.techInfo[key] ?? { group: 1, purpose: '' };
-      groups[info.group].items.push({ name: tech, purpose: info.purpose });
+      const info = this.techInfo[key];
+      // Solo se muestra lo que aporta, en palabras simples; sin nombres de herramientas
+      if (!info?.purpose) continue;
+      const group = groups[info.group];
+      if (group.items.some(item => item.purpose === info.purpose)) continue;
+      group.items.push({ name: tech, purpose: info.purpose });
     }
 
     // Una imagen real del proyecto por grupo

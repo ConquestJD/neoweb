@@ -41,6 +41,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/terminos-condiciones/terminos-condiciones').then(m => m.TerminosCondiciones),
   },
   {
+    path: 'libro-de-reclamaciones',
+    loadComponent: () => import('./features/libro-reclamaciones/libro-reclamaciones.component').then(m => m.LibroReclamacionesComponent)
+  },
+  {
     path: '404',
     loadComponent: () => import('./features/error404/error404.component').then(m => m.Error404Component),
   },

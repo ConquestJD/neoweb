@@ -35,6 +35,10 @@ const PAGE_META: Record<string, PageMeta> = {
     title: 'Términos y condiciones | NeoWeb',
     description: 'Cómo trabaja NeoWeb: propuesta y precio, pagos 50/50, plazos, cambios, soporte de 60 días, mantenimiento anual, propiedad del trabajo y cancelación.'
   },
+  '/libro-de-reclamaciones': {
+    title: 'Libro de Reclamaciones | NeoWeb',
+    description: 'Registra un reclamo o una queja sobre un servicio de NeoWeb. Recibes una copia de tu hoja y una respuesta en un plazo máximo de 15 días hábiles.'
+  },
   '/404': {
     title: 'Página no encontrada | NeoWeb',
     description: 'La página que buscas no existe o se movió. Vuelve al inicio o revisa los servicios y proyectos de NeoWeb.'
@@ -52,8 +56,8 @@ const PAGE_META: Record<string, PageMeta> = {
     description: 'Sistema interno para la Clínica OMED: el equipo registra ingresos, gastos y la operación diaria, y la dirección ve sus números al día.'
   },
   '/portafolio/sml-web': {
-    title: 'Santa María Laura: web para colegio | Caso NeoWeb',
-    description: 'Sitio institucional para el colegio Santa María Laura: propuesta educativa, niveles, infraestructura y proceso de admisión.'
+    title: 'Santa María Laura: web para colegio en Abancay | Caso NeoWeb',
+    description: 'Sitio institucional para el colegio Santa María Laura de Abancay: propuesta educativa, niveles, infraestructura y proceso de admisión.'
   },
   '/portafolio/sml-portal': {
     title: 'Portal SML: plataforma educativa interna | Caso NeoWeb',

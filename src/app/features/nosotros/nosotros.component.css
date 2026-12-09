@@ -1032,8 +1032,7 @@
 }
 
 .nos-tools-head,
-.nos-tools-body,
-.nos-tools-all {
+.nos-tools-body {
   max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
@@ -1193,55 +1192,33 @@
   line-height: 1.55;
 }
 
-.nos-tools-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.nos-tools-gets {
+  display: grid;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nos-tools-chips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #f4f4f6;
-  font-size: 0.9375rem;
+.nos-tools-gets li {
+  position: relative;
+  padding-left: 32px;
+  font-size: 1.125rem;
   font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.4;
 }
 
-.nos-tools-chips li:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.nos-tools-chips img {
-  width: 18px;
-  height: 18px;
-}
-
-/* Todas las herramientas */
-.nos-tools-all {
-  margin-top: 96px;
-}
-
-.nos-tools-all-title {
-  margin: 0 0 20px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.nos-tools-all .nos-tools-chips li {
-  background: #ffffff;
-}
-
-.nos-tools-all .nos-tools-chips li:hover {
-  background: var(--ink);
+.nos-tools-gets li::before {
+  content: 'check';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: 'Material Icons';
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
 }
 
 @media (max-width: 968px) {
@@ -1271,10 +1248,6 @@
     padding: 32px 24px;
     border-radius: 24px;
     gap: 32px;
-  }
-
-  .nos-tools-all {
-    margin-top: 72px;
   }
 }
 
