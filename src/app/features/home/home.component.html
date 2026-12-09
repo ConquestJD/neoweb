@@ -81,26 +81,31 @@
     <span class="material-icons">arrow_outward</span>
   </span>
 
-  <div class="container">
-    <header class="services-header">
-      <h2 id="services-title">Lo que hago</h2>
-      <p>Webs y sistemas hechos desde cero. Estos son los tres servicios, con proyectos que ya están funcionando.</p>
-    </header>
-  </div>
+  <div class="svc-stage">
+    <div class="svc-side">
+      <header class="services-header">
+        <h2 id="services-title">Lo que hago</h2>
+        <p>Webs y sistemas hechos desde cero. Cada servicio, con un proyecto que ya está funcionando.</p>
+      </header>
 
-  <div class="services-scenes">
-    <article
-      *ngFor="let service of services; let i = index"
-      class="services-scene"
-      [attr.aria-labelledby]="'service-title-' + i">
-      <div class="services-scene-pin">
-        <a
-          class="services-scene-media"
-          [routerLink]="service.route"
-          tabindex="-1"
-          aria-hidden="true">
-          <picture>
-            <source media="(max-width: 1023px)" [attr.srcset]="service.imageMobile">
+      <!-- En pantallas grandes: los tres servicios, el activo resaltado -->
+      <ul class="svc-names" aria-label="Servicios">
+        <li *ngFor="let service of services; let i = index">
+          <button type="button" class="svc-name" [class.is-active]="i === 0" [attr.data-index]="i" [attr.aria-label]="'Ver ' + service.name">
+            {{ service.name }}
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="svc-items">
+      <article
+        *ngFor="let service of services; let i = index"
+        class="svc-item"
+        [class.is-tall]="service.imageHeight > 1200"
+        [attr.aria-labelledby]="'service-title-' + i">
+        <a class="svc-screens" [routerLink]="service.route" tabindex="-1" aria-hidden="true">
+          <span class="svc-desk">
             <img
               [src]="service.image"
               [alt]="service.imageAlt"
@@ -108,25 +113,32 @@
               [attr.height]="service.imageHeight"
               loading="lazy"
               decoding="async">
-          </picture>
+          </span>
+          <span class="svc-phone">
+            <img
+              [src]="service.imageMobile"
+              alt=""
+              width="780"
+              height="3400"
+              loading="lazy"
+              decoding="async">
+          </span>
         </a>
-        <div class="services-scene-scrim" aria-hidden="true"></div>
 
-        <div class="services-scene-text">
-          <span class="services-scene-count" aria-hidden="true">{{ i + 1 }}/{{ services.length }}</span>
+        <div class="svc-text">
           <h3 [id]="'service-title-' + i">{{ service.name }}</h3>
-          <p class="services-scene-summary">{{ service.summary }}</p>
-          <p class="services-scene-project">Proyecto: {{ service.project }}</p>
+          <p class="svc-summary">{{ service.summary }}</p>
+          <p class="svc-project">{{ service.project }}</p>
           <a
-            class="services-scene-link"
+            class="svc-link"
             [routerLink]="service.route"
             [attr.aria-label]="'Ver el servicio de ' + (service.name | lowercase)">
             <span>Ver el servicio</span>
             <span class="material-icons" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   </div>
 </section>
 

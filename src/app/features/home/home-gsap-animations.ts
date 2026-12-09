@@ -410,59 +410,149 @@ function setupServices(
   onComplete?: () => void
 ) {
   const section = root.querySelector<HTMLElement>('#services-section');
-  if (!section) return;
+  const stage = section?.querySelector<HTMLElement>('.svc-stage');
+  if (!section || !stage) return;
 
-  const header = section.querySelectorAll('.services-header > *');
-  const scenes = Array.from(section.querySelectorAll<HTMLElement>('.services-scene'));
-  const isWide = window.matchMedia('(min-width: 1024px)').matches;
+  const items = Array.from(section.querySelectorAll<HTMLElement>('.svc-item'));
+  const names = Array.from(section.querySelectorAll<HTMLButtonElement>('.svc-name'));
+  if (!items.length) return;
 
-  // Título y texto de la sección
-  gsap.from(header, {
-    opacity: 0,
-    y: 28,
-    duration: 0.8,
-    stagger: 0.08,
-    ease: EASE,
-    scrollTrigger: { trigger: section, start: 'top 78%', once: true },
-    onStart: () => onStart?.(),
-    onComplete: () => onComplete?.()
-  });
+  // Cuánto tiene que subir una captura para mostrarse completa dentro de su marco
+  const travel = (img: HTMLElement) => () =>
+    Math.min(0, (img.parentElement?.clientHeight ?? 0) - img.offsetHeight);
+  const shots = (item: HTMLElement) =>
+    Array.from(item.querySelectorAll<HTMLElement>('.svc-desk img, .svc-phone img'));
 
-  scenes.forEach((scene) => {
-    const media = scene.querySelector<HTMLElement>('.services-scene-media');
-    const shot = media?.querySelector<HTMLImageElement>('img');
-    const scrim = scene.querySelector<HTMLElement>('.services-scene-scrim');
-    const text = scene.querySelectorAll('.services-scene-text > *');
-    if (!media || !shot || !scrim) return;
+  const mm = gsap.matchMedia();
 
-    // Empieza como una ventana al centro y se abre hasta ocupar toda la pantalla;
-    // luego aparece el texto y la web sigue bajando un poco mientras se lee
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: scene,
-        start: 'top 35%',
-        end: 'bottom bottom',
-        scrub: 0.6,
-        invalidateOnRefresh: true
+  // Pantallas grandes: la escena queda fija y cada proyecto se recorre con el scroll
+  mm.add('(min-width: 1024px) and (min-height: 640px)', () => {
+    stage.classList.add('is-pinned');
+    const count = items.length;
+    const HOLD = 1;
+    const SWAP = 0.45;
+
+    gsap.from(section.querySelectorAll('.services-header > *, .svc-name'), {
+      opacity: 0,
+      y: 32,
+      duration: 0.8,
+      stagger: 0.07,
+      ease: EASE,
+      scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+      onStart: () => onStart?.(),
+      onComplete: () => onComplete?.()
+    });
+    gsap.from(items[0].querySelector('.svc-desk'), {
+      clipPath: 'inset(14% 10% 14% 10% round 20px)',
+      duration: 1.1,
+      ease: 'power3.inOut',
+      scrollTrigger: { trigger: section, start: 'top 60%', once: true }
+    });
+    gsap.from(items[0].querySelectorAll('.svc-phone, .svc-text'), {
+      opacity: 0,
+      y: 56,
+      duration: 0.9,
+      stagger: 0.1,
+      delay: 0.35,
+      ease: EASE,
+      scrollTrigger: { trigger: section, start: 'top 60%', once: true }
+    });
+
+    gsap.set(items.slice(1), { autoAlpha: 0 });
+
+    const starts: number[] = [];
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    items.forEach((item, i) => {
+      starts.push(tl.duration());
+      shots(item).forEach((img) => tl.to(img, { y: travel(img), duration: HOLD, ease: 'power1.inOut' }, starts[i]));
+      const next = items[i + 1];
+      if (!next) return;
+      const at = starts[i] + HOLD;
+      tl.to(item, { autoAlpha: 0, y: -48, duration: SWAP * 0.6, ease: 'power2.in' }, at)
+        .fromTo(next, { autoAlpha: 0, y: 72 }, { autoAlpha: 1, y: 0, duration: SWAP, ease: 'power3.out' }, at + SWAP * 0.35)
+        .fromTo(
+          next.querySelector('.svc-desk'),
+          { clipPath: 'inset(18% 8% 0% 8% round 20px)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: SWAP, ease: 'power3.out' },
+          at + SWAP * 0.35
+        );
+    });
+
+    let active = -1;
+    const setActive = (index: number) => {
+      if (index === active) return;
+      active = index;
+      names.forEach((name, i) => {
+        name.classList.toggle('is-active', i === index);
+        name.toggleAttribute('aria-current', i === index);
+      });
+    };
+    setActive(0);
+
+    const trigger = ScrollTrigger.create({
+      trigger: stage,
+      start: 'top top',
+      end: () => '+=' + window.innerHeight * count * 1.15,
+      pin: true,
+      scrub: 0.6,
+      animation: tl,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const time = self.progress * tl.duration();
+        let index = 0;
+        starts.forEach((start, i) => { if (i > 0 && time >= start - SWAP * 0.5) index = i; });
+        setActive(index);
       }
     });
 
-    tl.fromTo(
-      media,
-      { clipPath: isWide ? 'inset(10% 38% round 12px)' : 'inset(16% 20% round 12px)' },
-      // Mismo formato al inicio y al final para que el navegador no lo simplifique
-      { clipPath: 'inset(0.01% 0.01% round 0.1px)', duration: 1, ease: 'power2.inOut' }
-    )
-      .fromTo(shot, { scale: 1.2 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
-      .fromTo(scrim, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.85)
-      .fromTo(
-        text,
-        { opacity: 0, y: 48 },
-        { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: EASE },
-        1
-      )
-      .to(shot, { objectPosition: '50% 30%', duration: 0.9 }, 1);
+    // Cada nombre lleva a su proyecto dentro de la escena
+    const go = (event: Event) => {
+      const index = Number((event.currentTarget as HTMLElement).dataset['index'] ?? 0);
+      const progress = (starts[index] + (index ? 0.02 : 0)) / tl.duration();
+      window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * progress + 2, behavior: 'smooth' });
+    };
+    names.forEach((name) => name.addEventListener('click', go));
+
+    return () => {
+      names.forEach((name) => name.removeEventListener('click', go));
+      stage.classList.remove('is-pinned');
+    };
+  });
+
+  // Celular y tablet: un proyecto debajo del otro; cada captura baja mientras pasa
+  mm.add('(max-width: 1023px), (max-height: 639px)', () => {
+    gsap.from(section.querySelectorAll('.services-header > *'), {
+      opacity: 0,
+      y: 28,
+      duration: 0.8,
+      stagger: 0.08,
+      ease: EASE,
+      scrollTrigger: { trigger: section, start: 'top 78%', once: true },
+      onStart: () => onStart?.(),
+      onComplete: () => onComplete?.()
+    });
+
+    items.forEach((item) => {
+      gsap.from(item.querySelector('.svc-desk'), {
+        clipPath: 'inset(10% 8% 10% 8% round 14px)',
+        duration: 1,
+        ease: 'power3.inOut',
+        scrollTrigger: { trigger: item, start: 'top 85%', once: true }
+      });
+      gsap.from(item.querySelectorAll('.svc-phone, .svc-text > *'), {
+        opacity: 0,
+        y: 32,
+        duration: 0.8,
+        stagger: 0.07,
+        ease: EASE,
+        scrollTrigger: { trigger: item, start: 'top 75%', once: true }
+      });
+      shots(item).forEach((img) => gsap.to(img, {
+        y: travel(img),
+        ease: 'none',
+        scrollTrigger: { trigger: item, start: 'top 75%', end: 'bottom 25%', scrub: 0.6, invalidateOnRefresh: true }
+      }));
+    });
   });
 
   setupServicesCursor(section);
@@ -483,7 +573,7 @@ function setupServicesCursor(section: HTMLElement) {
     onUpdate: () => cursor.classList.remove('is-visible')
   });
 
-  section.querySelectorAll<HTMLElement>('.services-scene-media').forEach((visual) => {
+  section.querySelectorAll<HTMLElement>('.svc-screens').forEach((visual) => {
     visual.addEventListener('pointerenter', (event) => {
       gsap.set(cursor, { x: event.clientX + 16, y: event.clientY + 16 });
       cursor.classList.add('is-visible');
