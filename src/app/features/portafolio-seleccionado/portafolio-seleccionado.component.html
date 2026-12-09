@@ -363,50 +363,31 @@
     </div>
   </section>
 
-  <!-- Cierre: el portafolio como una fila de casos y el siguiente lugar libre para el visitante -->
-  <section class="ps-end" data-section="cta" [style.--hero-color]="getHeroColor()" aria-labelledby="ps-end-title">
-    <div class="ps-end-inner">
-      <div class="ps-end-head">
-        <h2 id="ps-end-title" class="ps-end-title">Hagamos el proyecto {{ allProjects.length + 1 }}</h2>
-        <div class="ps-end-side">
-          <p class="ps-end-lead">Cuéntanos qué necesita tu negocio. Te respondemos con una propuesta y un precio claro, sin compromiso.</p>
-          <a routerLink="/contacto" class="ps-end-cta">
-            Cotizar un proyecto
-            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+  <!-- CTA final: el mismo bloque que inicio -->
+  <section class="cta-section" id="cta-section" data-section="cta" [class.is-visible]="ctaVisible" aria-labelledby="cta-title">
+    <h2 id="cta-title" class="cta-sr-only">Tu próximo caso de éxito</h2>
+    <p class="cta-headline-outline" aria-hidden="true">Tu próximo caso<br>de éxito</p>
+    <p class="cta-headline-fill" aria-hidden="true">Tu próximo caso<br>de éxito</p>
+    <div class="cta-container">
+      <div class="cta-magnet-wrap">
+        <div class="cta-magnet-inner">
+          <a routerLink="/contacto" class="cta-magnet-btn" aria-label="Hablemos: ir a contacto">
+            <span class="cta-label" aria-hidden="true">
+              <span class="cta-label-a">Hablemos</span>
+              <span class="cta-label-b">Escríbeme <span class="material-icons">arrow_outward</span></span>
+            </span>
           </a>
         </div>
       </div>
-
-      <div class="ps-end-body">
-        <ol class="ps-end-steps">
-          <li>
-            <h3>Te escuchamos</h3>
-            <p>Una conversación para entender tu negocio y lo que necesitas.</p>
-          </li>
-          <li>
-            <h3>Te proponemos</h3>
-            <p>Qué haremos, en cuánto tiempo y a qué precio, por escrito.</p>
-          </li>
-          <li>
-            <h3>Lo entregamos</h3>
-            <p>Listo para usar, con 60 días de soporte después de publicarlo.</p>
-          </li>
-        </ol>
-
-        <div class="ps-end-wall">
-          <a
-            *ngFor="let t of portfolioTiles"
-            class="ps-end-tile"
-            [class.is-current]="t.id === project.id"
-            [routerLink]="['/portafolio', t.id]"
-            [attr.aria-label]="'Ver caso ' + t.title">
-            <img [src]="t.shot" alt="" loading="lazy" width="1800" height="1125">
-          </a>
-          <a routerLink="/contacto" class="ps-end-tile ps-end-yours">
-            <span>El tuyo</span>
-            <span class="material-icons" aria-hidden="true">arrow_outward</span>
-          </a>
-        </div>
+      <div class="cta-links">
+        <a [href]="whatsappUrl" target="_blank" rel="noopener" class="cta-link-secondary">
+          <span>Escribir por WhatsApp</span>
+          <span class="material-icons" aria-hidden="true">arrow_outward</span>
+        </a>
+        <a routerLink="/portafolio" class="cta-link-secondary">
+          <span>Ver proyectos</span>
+          <span class="material-icons" aria-hidden="true">arrow_forward</span>
+        </a>
       </div>
     </div>
   </section>

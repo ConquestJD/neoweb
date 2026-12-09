@@ -413,23 +413,86 @@ function setupRelated(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.ps-end');
+  const section = root.querySelector<HTMLElement>('#cta-section');
   if (!section) return;
 
-  const title = section.querySelector('.ps-end-title');
-  const side = section.querySelectorAll('.ps-end-lead, .ps-end-cta');
-  const steps = section.querySelectorAll('.ps-end-steps li');
-  const tiles = section.querySelectorAll('.ps-end-tile');
+  const outline = section.querySelector<HTMLElement>('.cta-headline-outline');
+  const fill = section.querySelector<HTMLElement>('.cta-headline-fill');
+  const magnet = section.querySelector<HTMLElement>('.cta-magnet-wrap');
+  const inner = section.querySelector<HTMLElement>('.cta-magnet-inner');
+  const label = section.querySelector<HTMLElement>('.cta-label');
+  const links = section.querySelectorAll('.cta-link-secondary');
+
+  gsap.set([outline, magnet].filter(Boolean), { opacity: 0 });
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: { trigger: section, start: 'top 74%', once: true },
-    onStart: () => onComplete?.()
+    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+    // La clase se pone aquí mismo: no depende de que Angular vuelva a pintar
+    onStart: () => section.classList.add('is-visible'),
+    onComplete: () => onComplete?.()
   });
 
-  if (title) tl.fromTo(title, { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0 -0.2em 0)', duration: 0.9, ease: EASE_EXPO, clearProps: 'clipPath,transform' }, 0);
-  if (side.length) tl.fromTo(side, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform' }, 0.12);
-  if (steps.length) tl.fromTo(steps, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform' }, 0.3);
-  // Los casos se colocan uno a uno y al final aparece el lugar libre
-  if (tiles.length) tl.fromTo(tiles, { opacity: 0, y: 32, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.06, ease: EASE_SOFT, clearProps: 'transform' }, 0.35);
+  if (magnet) {
+    tl.fromTo(magnet, { opacity: 0, scale: 0.78 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, 0);
+  }
+  if (outline) {
+    tl.fromTo(
+      outline,
+      { opacity: 0, y: 32, letterSpacing: '0.06em' },
+      { opacity: 1, y: 0, letterSpacing: '-0.02em', duration: 0.85, ease: EASE_EXPO },
+      0.05
+    );
+  }
+  tl.fromTo(links, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.08 }, 0.25);
+
+  // El texto de fondo se desliza un poco mientras la sección cruza la pantalla
+  if (outline && fill) {
+    gsap.fromTo(
+      [outline, fill],
+      { xPercent: 4 },
+      {
+        xPercent: -4,
+        ease: 'none',
+        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+      }
+    );
+  }
+
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  // Una luz sigue al cursor y va llenando las letras de blanco
+  section.addEventListener('pointermove', (event) => {
+    const box = section.getBoundingClientRect();
+    section.style.setProperty('--sx', `${event.clientX - box.left}px`);
+    section.style.setProperty('--sy', `${event.clientY - box.top}px`);
+    section.classList.add('is-lit');
+  });
+  section.addEventListener('pointerleave', () => section.classList.remove('is-lit'));
+
+  // Botón magnético: el círculo sigue al cursor y la etiqueta un poco más
+  if (magnet && inner) {
+    const moveX = gsap.quickTo(inner, 'x', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const moveY = gsap.quickTo(inner, 'y', { duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+    const labelX = label ? gsap.quickTo(label, 'x', { duration: 0.6, ease: 'power3.out' }) : null;
+    const labelY = label ? gsap.quickTo(label, 'y', { duration: 0.6, ease: 'power3.out' }) : null;
+
+    magnet.addEventListener('pointermove', (event) => {
+      const box = magnet.getBoundingClientRect();
+      const dx = event.clientX - (box.left + box.width / 2);
+      const dy = event.clientY - (box.top + box.height / 2);
+      moveX(dx * 0.22);
+      moveY(dy * 0.22);
+      labelX?.(dx * 0.1);
+      labelY?.(dy * 0.1);
+      inner.classList.add('is-active');
+    });
+    magnet.addEventListener('pointerleave', () => {
+      moveX(0);
+      moveY(0);
+      labelX?.(0);
+      labelY?.(0);
+      inner.classList.remove('is-active');
+    });
+  }
 }

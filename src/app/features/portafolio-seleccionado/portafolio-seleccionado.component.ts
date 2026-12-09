@@ -4,6 +4,7 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { initPortafolioSeleccionadoGsapAnimations } from './portafolio-seleccionado-gsap-animations';
 import { SERVICIOS } from '../servicios/servicios.data';
+import { SITE_PHONE } from '../../core/seo/site.config';
 
 interface Project {
   id: string;
@@ -84,8 +85,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   /** Más casos: el resto del portafolio, empezando por el siguiente proyecto */
   relatedCases: RelatedCase[] = [];
   activeCase = 0;
-  /** Cierre: todos los casos en fila, cada uno con su captura de inicio */
-  portfolioTiles: Array<{ id: string; title: string; shot: string }> = [];
+  readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, tengo una duda sobre mi web.')}`;
   sectionVisible: Record<string, boolean> = {};
   ctaVisible = false;
 
@@ -1109,13 +1109,6 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     this.ctaVisible = false;
 
     this.relatedCases = this.buildRelatedCases(found);
-    if (!this.portfolioTiles.length) {
-      this.portfolioTiles = this.allProjects.map(p => ({
-        id: p.id,
-        title: p.title,
-        shot: '/' + (p.galleryImages?.[0] ?? this.heroShots[p.id]?.src ?? p.imageUrl)
-      }));
-    }
     this.activeCase = 0;
 
 
