@@ -59,6 +59,16 @@ interface StackGroup {
   items: Array<{ name: string; purpose: string }>;
 }
 
+interface RelatedCase {
+  id: string;
+  title: string;
+  category: string;
+  type: string;
+  color: string;
+  shot: string;
+  mobile: string | null;
+}
+
 @Component({
   selector: 'app-portafolio-seleccionado',
   standalone: true,
@@ -71,7 +81,9 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
 
   project: Project | null = null;
   showPage = true;
-  relatedProjects: Project[] = [];
+  /** Más casos: el resto del portafolio, empezando por el siguiente proyecto */
+  relatedCases: RelatedCase[] = [];
+  activeCase = 0;
   sectionVisible: Record<string, boolean> = {};
   ctaVisible = false;
   ctaMagnetX = 0;
@@ -785,6 +797,33 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     'tarifas': 'Tarifas'
   };
 
+  /** Cada caso con su captura real: inicio en computadora y celular; los sistemas, su pantalla de acceso */
+  private buildRelatedCases(current: Project): RelatedCase[] {
+    const start = this.allProjects.findIndex(p => p.id === current.id);
+    const n = this.allProjects.length;
+    const cases: RelatedCase[] = [];
+    for (let k = 1; k < n; k++) {
+      const p = this.allProjects[(start + k) % n];
+      const gallery = p.galleryImages?.[0];
+      const shot = gallery ?? this.heroShots[p.id]?.src ?? p.imageUrl;
+      const mobile = gallery ? this.mobileShot(gallery) : null;
+      cases.push({
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        type: p.results.type,
+        color: p.heroColor,
+        shot: '/' + shot,
+        mobile: mobile ? '/' + mobile : null
+      });
+    }
+    return cases;
+  }
+
+  setActiveCase(i: number) {
+    this.activeCase = i;
+  }
+
   /** Las capturas de la galería tienen su versión de móvil al lado (sufijo -movil) */
   mobileShot(src: string): string | null {
     return src.includes('/galeria/') ? src.replace('.webp', '-movil.webp') : null;
@@ -1074,16 +1113,8 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     this.ctaMagnetY = 0;
     this.ctaMagnetActive = false;
 
-    this.relatedProjects = this.allProjects
-      .filter(p => p.id !== projectId && p.serviceType === found.serviceType)
-      .slice(0, 3);
-
-    if (this.relatedProjects.length < 3) {
-      const otherProjects = this.allProjects
-        .filter(p => p.id !== projectId && !this.relatedProjects.find(rp => rp.id === p.id))
-        .slice(0, 3 - this.relatedProjects.length);
-      this.relatedProjects = [...this.relatedProjects, ...otherProjects];
-    }
+    this.relatedCases = this.buildRelatedCases(found);
+    this.activeCase = 0;
 
 
     if (!shouldRemount) {

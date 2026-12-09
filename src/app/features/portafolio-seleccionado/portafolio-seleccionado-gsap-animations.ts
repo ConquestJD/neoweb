@@ -394,11 +394,10 @@ function setupRelated(root: HTMLElement, onComplete?: () => void) {
   const section = root.querySelector('[data-section="related"]');
   if (!section) return;
 
-  const link = section.querySelector('.ps-link');
-  const cards = section.querySelectorAll('.ps-related-card');
-
-  gsap.set([link].filter(Boolean), { opacity: 0, x: -12 });
-  gsap.set(cards, { opacity: 0, y: 48 });
+  const title = section.querySelector('.ps-more-title');
+  const side = section.querySelectorAll('.ps-more-lead, .ps-more-all');
+  const items = section.querySelectorAll('.ps-more-list li');
+  const stage = section.querySelector('.ps-more-stage');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
@@ -406,36 +405,11 @@ function setupRelated(root: HTMLElement, onComplete?: () => void) {
     onStart: () => onComplete?.()
   });
 
-  headerReveal(section, tl);
-  if (link) tl.to(link, { opacity: 1, x: 0, duration: 0.55 }, 0.2);
-  if (cards.length) {
-    tl.to(cards, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: EASE_SOFT }, 0.3);
-
-    cards.forEach((card, i) => {
-      const media = card.querySelector('.ps-related-media img');
-      const info = card.querySelector('.ps-related-info');
-      if (media) {
-        gsap.fromTo(
-          media,
-          { scale: 1.16 },
-          {
-            scale: 1, duration: 1.15, delay: 0.35 + i * 0.12, ease: EASE_SOFT,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-      if (info) {
-        gsap.fromTo(
-          info,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1, y: 0, duration: 0.6, delay: 0.45 + i * 0.12,
-            scrollTrigger: { trigger: section, start: 'top 74%', once: true }
-          }
-        );
-      }
-    });
-  }
+  if (title) tl.fromTo(title, { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.9, ease: EASE_EXPO, clearProps: 'clipPath,transform' }, 0);
+  if (side.length) tl.fromTo(side, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform' }, 0.12);
+  // Los nombres entran en cascada; el escenario sube detrás con la captura del primer caso
+  if (items.length) tl.fromTo(items, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, clearProps: 'transform' }, 0.3);
+  if (stage) tl.fromTo(stage, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 1, ease: EASE_SOFT, clearProps: 'transform' }, 0.35);
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {

@@ -304,38 +304,60 @@
     </div>
   </section>
 
-  <!-- Relacionados -->
-  <section
-    *ngIf="relatedProjects.length"
-    class="ps-section"
-    data-section="related"
-    [class.is-visible]="sectionVisible['related']">
-    <div class="ps-inner">
-      <div class="ps-header ps-header-row">
-        <div>
-          <h2 class="ps-label">Más casos</h2>
-          <p class="ps-intro">Proyectos relacionados que también podrían interesarte.</p>
+  <!-- Más casos: lista de nombres y un escenario con la captura real del caso activo -->
+  <section *ngIf="relatedCases.length" class="ps-more" data-section="related" aria-labelledby="ps-more-title">
+    <div class="ps-more-inner">
+      <div class="ps-more-head">
+        <h2 id="ps-more-title" class="ps-more-title">Más casos</h2>
+        <div class="ps-more-side">
+          <p class="ps-more-lead">Otros {{ relatedCases.length }} proyectos, cada uno hecho a la medida de su negocio.</p>
+          <a routerLink="/portafolio" class="ps-more-all">
+            Ver todo el portafolio
+            <span class="material-icons" aria-hidden="true">arrow_forward</span>
+          </a>
         </div>
-        <a routerLink="/portafolio" class="ps-link">
-          Ver todo el portafolio
-          <span class="material-icons" aria-hidden="true">arrow_forward</span>
-        </a>
       </div>
 
-      <div class="ps-related-grid">
+      <div class="ps-more-body">
+        <ul class="ps-more-list">
+          <li *ngFor="let c of relatedCases; let i = index">
+            <a
+              class="ps-more-item"
+              [class.is-active]="i === activeCase"
+              [routerLink]="['/portafolio', c.id]"
+              [style.--case-color]="c.color"
+              (mouseenter)="setActiveCase(i)"
+              (focus)="setActiveCase(i)">
+              <span class="ps-more-thumb" [class.has-mobile]="c.mobile" aria-hidden="true">
+                <img class="ps-more-desk" [src]="c.shot" alt="" loading="lazy" width="1800" height="1125">
+                <img *ngIf="c.mobile" class="ps-more-phone" [src]="c.mobile" alt="" loading="lazy" width="585" height="1266">
+              </span>
+              <span class="ps-more-swatch" aria-hidden="true"></span>
+              <span class="ps-more-text">
+                <h3 class="ps-more-name">{{ c.title }}</h3>
+                <span class="ps-more-meta">{{ c.category }}</span>
+              </span>
+              <span class="material-icons ps-more-arrow" aria-hidden="true">arrow_forward</span>
+            </a>
+          </li>
+        </ul>
+
         <a
-          *ngFor="let related of relatedProjects; let i = index"
-          [routerLink]="['/portafolio', related.id]"
-          class="ps-related-card"
-          [style.--item-index]="i">
-          <div class="ps-related-media">
-            <img [src]="'/' + related.imageUrl" [alt]="related.title" loading="lazy">
-            <div class="ps-related-scrim" aria-hidden="true"></div>
-            <div class="ps-related-info">
-              <span class="ps-related-type">{{ related.results.type }}</span>
-              <h3>{{ related.title }}</h3>
-            </div>
-          </div>
+          class="ps-more-stage"
+          [routerLink]="['/portafolio', relatedCases[activeCase].id]"
+          tabindex="-1"
+          aria-hidden="true">
+          <figure
+            *ngFor="let c of relatedCases; let i = index"
+            class="ps-more-frame"
+            [class.is-active]="i === activeCase"
+            [class.has-mobile]="c.mobile"
+            [style.--case-color]="c.color">
+            <img class="ps-more-desk" [src]="c.shot" alt="" loading="lazy" width="1800" height="1125">
+            <img *ngIf="c.mobile" class="ps-more-phone" [src]="c.mobile" alt="" loading="lazy" width="585" height="1266">
+            <figcaption class="ps-more-cap">{{ c.type }}</figcaption>
+          </figure>
+          <span class="ps-more-go material-icons">arrow_outward</span>
         </a>
       </div>
     </div>
