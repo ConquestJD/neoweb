@@ -84,12 +84,10 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   /** Más casos: el resto del portafolio, empezando por el siguiente proyecto */
   relatedCases: RelatedCase[] = [];
   activeCase = 0;
+  /** Cierre: todos los casos en fila, cada uno con su captura de inicio */
+  portfolioTiles: Array<{ id: string; title: string; shot: string }> = [];
   sectionVisible: Record<string, boolean> = {};
   ctaVisible = false;
-  ctaMagnetX = 0;
-  ctaMagnetY = 0;
-  ctaMagnetActive = false;
-  private ctaMagnetRect: DOMRect | null = null;
 
   private routeSub?: Subscription;
   private sectionObserver?: IntersectionObserver;
@@ -1109,11 +1107,15 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     this.project = found;
     this.sectionVisible = {};
     this.ctaVisible = false;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
 
     this.relatedCases = this.buildRelatedCases(found);
+    if (!this.portfolioTiles.length) {
+      this.portfolioTiles = this.allProjects.map(p => ({
+        id: p.id,
+        title: p.title,
+        shot: '/' + (p.galleryImages?.[0] ?? this.heroShots[p.id]?.src ?? p.imageUrl)
+      }));
+    }
     this.activeCase = 0;
 
 
@@ -1188,29 +1190,4 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
     this.ctaVisible = true;
     this.cdr.markForCheck();
   }
-
-  onCtaMouseMove(event: MouseEvent) {
-    const wrap = event.currentTarget as HTMLElement;
-    if (!this.ctaMagnetRect) {
-      this.ctaMagnetRect = wrap.getBoundingClientRect();
-    }
-    const rect = this.ctaMagnetRect;
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    const maxOffset = window.innerWidth <= 768 ? 12 : 24;
-    const deltaX = (event.clientX - centerX) * 0.18;
-    const deltaY = (event.clientY - centerY) * 0.18;
-
-    this.ctaMagnetX = Math.max(-maxOffset, Math.min(maxOffset, deltaX));
-    this.ctaMagnetY = Math.max(-maxOffset, Math.min(maxOffset, deltaY));
-    this.ctaMagnetActive = true;
-  }
-
-  onCtaMouseLeave() {
-    this.ctaMagnetRect = null;
-    this.ctaMagnetX = 0;
-    this.ctaMagnetY = 0;
-    this.ctaMagnetActive = false;
-  }
 }
-

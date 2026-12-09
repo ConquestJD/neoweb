@@ -413,55 +413,23 @@ function setupRelated(root: HTMLElement, onComplete?: () => void) {
 }
 
 function setupCta(root: HTMLElement, onComplete?: () => void) {
-  const section = root.querySelector('.cta-section');
+  const section = root.querySelector('.ps-end');
   if (!section) return;
 
-  const outline = section.querySelector('.cta-headline-outline');
-  const magnet = section.querySelector('.cta-magnet-wrap');
-  const btn = section.querySelector('.cta-magnet-btn');
-  const secondary = section.querySelector('.cta-link-secondary');
-
-  gsap.set([outline, magnet, secondary].filter(Boolean), { opacity: 0 });
+  const title = section.querySelector('.ps-end-title');
+  const side = section.querySelectorAll('.ps-end-lead, .ps-end-cta');
+  const steps = section.querySelectorAll('.ps-end-steps li');
+  const tiles = section.querySelectorAll('.ps-end-tile');
 
   const tl = gsap.timeline({
     defaults: { ease: EASE },
-    scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+    scrollTrigger: { trigger: section, start: 'top 74%', once: true },
     onStart: () => onComplete?.()
   });
 
-  if (magnet) {
-    tl.fromTo(
-      magnet,
-      { opacity: 0, scale: 0.78 },
-      { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.6)' },
-      0
-    );
-  }
-  if (btn) {
-    tl.fromTo(
-      btn,
-      { boxShadow: '0 0 0 0 rgba(0,0,0,0)' },
-      { boxShadow: '0 20px 50px rgba(0,0,0,0.25)', duration: 0.45, yoyo: true, repeat: 1 },
-      0.15
-    );
-  }
-  if (outline) {
-    tl.fromTo(
-      outline,
-      { opacity: 0, y: 32, filter: 'blur(6px)', letterSpacing: '0.06em' },
-      {
-        opacity: 1, y: 0, filter: 'blur(0px)', letterSpacing: '0.01em',
-        duration: 0.85, ease: EASE_EXPO
-      },
-      0.05
-    );
-  }
-  if (secondary) {
-    tl.fromTo(
-      secondary,
-      { opacity: 0, y: 14, x: -6 },
-      { opacity: 1, y: 0, x: 0, duration: 0.45 },
-      0.2
-    );
-  }
+  if (title) tl.fromTo(title, { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, y: 0, clipPath: 'inset(0 0 -0.2em 0)', duration: 0.9, ease: EASE_EXPO, clearProps: 'clipPath,transform' }, 0);
+  if (side.length) tl.fromTo(side, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, clearProps: 'transform' }, 0.12);
+  if (steps.length) tl.fromTo(steps, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, clearProps: 'transform' }, 0.3);
+  // Los casos se colocan uno a uno y al final aparece el lugar libre
+  if (tiles.length) tl.fromTo(tiles, { opacity: 0, y: 32, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.06, ease: EASE_SOFT, clearProps: 'transform' }, 0.35);
 }
