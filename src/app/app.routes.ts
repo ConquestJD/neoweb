@@ -9,7 +9,7 @@ export const routes: Routes = [
   {
     path: 'inicio',
     loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent),
-    title: 'Agencia Digital en Perú | Desarrollo Web Personalizado | NeoWeb'
+    title: 'Agencia Digital en Perú: Webs y Software a Medida | NeoWeb'
   },
   {
     path: 'servicios/:slug',
@@ -23,32 +23,26 @@ export const routes: Routes = [
   {
     path: 'portafolio/:id',
     loadComponent: () => import('./features/portafolio-seleccionado/portafolio-seleccionado.component').then(m => m.PortafolioSeleccionadoComponent),
-    title: 'Proyecto - NeoWeb | Detalles del Proyecto'
   },
   {
     path: 'nosotros',
     loadComponent: () => import('./features/nosotros/nosotros.component').then(m => m.NosotrosComponent),
-    title: 'Sobre mí - NeoWeb | Desarrollador Web y de Software en Perú'
   },
   {
     path: 'contacto',
     loadComponent: () => import('./features/contacto/contacto.component').then(m => m.ContactoComponent),
-    title: 'Contacto - Agencia Digital NeoWeb | Lima, Perú'
   },
   {
     path: 'politica-privacidad',
     loadComponent: () => import('./features/politica-privacidad/politica-privacidad').then(m => m.PoliticaPrivacidad),
-    title: 'Política de Privacidad - NeoWeb'
   },
   {
     path: 'terminos-condiciones',
     loadComponent: () => import('./features/terminos-condiciones/terminos-condiciones').then(m => m.TerminosCondiciones),
-    title: 'Términos y Condiciones - NeoWeb'
   },
   {
     path: '404',
     loadComponent: () => import('./features/error404/error404.component').then(m => m.Error404Component),
-    title: '404 - Página no encontrada | NeoWeb'
   },
   {
     path: '**',

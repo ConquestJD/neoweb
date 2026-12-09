@@ -88,6 +88,8 @@ export class StepSceneComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    // En el prerender no hay window: nada que limpiar
+    if (!isPlatformBrowser(this.platformId)) return;
     cancelAnimationFrame(this.frame);
     window.clearTimeout(this.rebuildTimer);
     this.cleanup.forEach((fn) => fn());

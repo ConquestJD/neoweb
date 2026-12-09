@@ -733,7 +733,7 @@ export const SERVICIOS: Record<string, ServicioConfig> = {
   "digitalizacion-procesos": {
     "slug": "digitalizacion-procesos",
     "heroImage": "/assets/services/software a medida.webp",
-    "pageTitle": "Software a Medida en Perú | El día a día, las finanzas o se cotiza | NeoWeb",
+    "pageTitle": "Software a Medida en Perú | Sistemas para tu equipo | NeoWeb",
     "metaDescription": "Sistema interno para tu empresa: el equipo registra el día a día, ves ingresos y gastos, o ampliamos lo que falte. Cotiza con NeoWeb.",
     "hero": {
       "badgeIcon": "settings",

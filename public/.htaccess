@@ -28,29 +28,38 @@ DirectoryIndex index.html index.csr.html
   </IfModule>
 </Files>
 
+# Las páginas están prerenderizadas: cada ruta es una carpeta con su index.html.
+# Sin esto Apache redirige /inicio a /inicio/ y la URL no coincide con el canonical.
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Archivos estáticos conocidos (no reescribir: Google y crawlers los piden directo)
-  RewriteRule ^robots\.txt$ - [L]
-  RewriteRule ^llms\.txt$ - [L]
-  RewriteRule ^sitemap\.xml$ - [L]
-  RewriteRule ^favicon\.ico$ - [L]
-  RewriteRule ^icon-[0-9]+\.(png|webp)$ - [L]
-  RewriteRule ^favicon\.(png|webp)$ - [L]
-  RewriteRule ^nuevo-logo-texto-blanco\.webp$ - [L]
-  RewriteRule ^assets/ - [L]
+  # Sin www: una sola versión del sitio para Google
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-  # SPA: solo las rutas que existen van a index.html con estado 200.
-  # Al sumar un proyecto o servicio nuevo, agrégalo aquí.
-  RewriteRule ^(inicio|portafolio|nosotros|contacto|politica-privacidad|terminos-condiciones)/?$ index.html [L]
-  RewriteRule ^servicios/(pagina-web|rediseno-paginas-web|digitalizacion-procesos)/?$ index.html [L]
-  RewriteRule ^portafolio/(liceum|omed|omed-financial|sml-web|sml-portal|hombre-universal|yachaytambo)/?$ index.html [L]
+  # La portada vive en /inicio
+  RewriteRule ^$ /inicio [R=301,L]
+
+  # Quita la barra final: /portafolio/ → /portafolio
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # La 404 no se sirve como página normal
+  RewriteRule ^404$ - [R=404,L]
+
+  # Archivos que existen (imágenes, js, sitemap, robots...) se sirven tal cual
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Página prerenderizada: /portafolio/liceum → portafolio/liceum/index.html
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
 </IfModule>
 
-# Cualquier otra ruta responde 404 de verdad, con la app mostrando la página 404
-ErrorDocument 404 /index.html
+# Cualquier otra ruta responde 404 de verdad; la app la muestra con su diseño
+ErrorDocument 404 /index.csr.html
 
 <IfModule mod_expires.c>
   ExpiresActive On

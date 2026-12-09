@@ -179,7 +179,7 @@
             [class.is-still]="!!project.screenUrl"
             [class.is-active]="i === 0"
             [attr.data-index]="i">
-            <img [src]="project.scrollUrl || project.screenUrl || ('/' + project.imageUrl)" alt="" decoding="async" />
+            <img [src]="project.scrollUrl || project.screenUrl || ('/' + project.imageUrl)" alt="" loading="lazy" decoding="async" />
           </span>
         </span>
       </div>

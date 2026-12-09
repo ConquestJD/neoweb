@@ -2,6 +2,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// Algunos casos no tienen todas las secciones (ej. sin galería): no avisar por objetivos vacíos
+gsap.config({ nullTargetWarn: false });
 
 export type PsGsapCallbacks = {
   onSectionVisible?: (sectionId: string) => void;

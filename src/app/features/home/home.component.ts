@@ -80,7 +80,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
 
   private readonly pageTitle =
-    'Agencia Digital en Perú | Desarrollo Web y Software a Medida | NeoWeb';
+    'Agencia Digital en Perú: Webs y Software a Medida | NeoWeb';
   private readonly metaDescription =
     'Agencia digital en Perú: páginas web, rediseño web y software a medida. Sitios rápidos, optimizados para SEO y pensados para vender más. Cotiza con NeoWeb.';
 
