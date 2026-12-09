@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding, signal } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, signal } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initFooterGsapAnimations } from './footer-gsap-animations';
@@ -12,7 +12,6 @@ import { SITE_EMAIL, SITE_OWNER, SITE_PHONE } from '../../../core/seo/site.confi
   styleUrl: './footer.component.css'
 })
 export class FooterComponent implements AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
 
   readonly currentYear = new Date().getFullYear();
   readonly email = SITE_EMAIL;
@@ -39,12 +38,9 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
     { label: 'LinkedIn', url: SITE_OWNER.linkedin }
   ];
 
-  /** Hora actual en Lima; vacía en el servidor */
-  readonly limaTime = signal('');
   readonly copied = signal(false);
 
   private gsapCleanup: (() => void) | null = null;
-  private clockTimer: ReturnType<typeof setInterval> | null = null;
   private copiedTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
@@ -58,13 +54,13 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.startClock();
 
     if (this.prefersReducedMotion()) {
       return;
     }
 
-    this.gsapEnabled = true;
+    // Clase directa en el host: evita cambiar un binding después de revisar la vista (NG0100)
+    this.host.nativeElement.classList.add('gsap-enabled');
     this.ngZone.runOutsideAngular(() => {
       this.gsapCleanup = initFooterGsapAnimations(this.host.nativeElement);
     });
@@ -73,7 +69,6 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy() {
     this.gsapCleanup?.();
     this.gsapCleanup = null;
-    if (this.clockTimer) clearInterval(this.clockTimer);
     if (this.copiedTimer) clearTimeout(this.copiedTimer);
   }
 
@@ -92,18 +87,6 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
 
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: this.prefersReducedMotion() ? 'auto' : 'smooth' });
-  }
-
-  private startClock() {
-    const format = new Intl.DateTimeFormat('es-PE', {
-      timeZone: 'America/Lima',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
-    });
-    const tick = () => this.limaTime.set(format.format(new Date()));
-    tick();
-    this.clockTimer = setInterval(tick, 20000);
   }
 
   private prefersReducedMotion(): boolean {

@@ -42,11 +42,15 @@ DirectoryIndex index.html index.csr.html
   RewriteRule ^nuevo-logo-texto-blanco\.webp$ - [L]
   RewriteRule ^assets/ - [L]
 
-  # SPA: rutas de Angular → index.html
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  # SPA: solo las rutas que existen van a index.html con estado 200.
+  # Al sumar un proyecto o servicio nuevo, agrégalo aquí.
+  RewriteRule ^(inicio|portafolio|nosotros|contacto|politica-privacidad|terminos-condiciones)/?$ index.html [L]
+  RewriteRule ^servicios/(pagina-web|rediseno-paginas-web|digitalizacion-procesos)/?$ index.html [L]
+  RewriteRule ^portafolio/(liceum|omed|omed-financial|sml-web|sml-portal|hombre-universal|yachaytambo)/?$ index.html [L]
 </IfModule>
+
+# Cualquier otra ruta responde 404 de verdad, con la app mostrando la página 404
+ErrorDocument 404 /index.html
 
 <IfModule mod_expires.c>
   ExpiresActive On

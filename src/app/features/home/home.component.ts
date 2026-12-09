@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, HostBinding } from '@angular/core';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -69,7 +69,14 @@ type HomePortfolioProject = {
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
+  /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
+  private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private gsapOn = false;
+  get gsapEnabled() { return this.gsapOn; }
+  set gsapEnabled(value: boolean) {
+    this.gsapOn = value;
+    this.gsapHost.nativeElement.classList.toggle('gsap-enabled', value);
+  }
 
 
   private readonly pageTitle =

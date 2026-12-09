@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, Inject, PLATFORM_ID, NgZone, HostBinding } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild, ElementRef, Inject, PLATFORM_ID, NgZone, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -34,7 +34,14 @@ type PortfolioProject = {
   styleUrl: './portafolio.component.css'
 })
 export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
+  /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
+  private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private gsapOn = false;
+  get gsapEnabled() { return this.gsapOn; }
+  set gsapEnabled(value: boolean) {
+    this.gsapOn = value;
+    this.gsapHost.nativeElement.classList.toggle('gsap-enabled', value);
+  }
 
   private readonly pageTitle =
     'Portafolio de Proyectos Web en Perú | Casos Reales | NeoWeb';

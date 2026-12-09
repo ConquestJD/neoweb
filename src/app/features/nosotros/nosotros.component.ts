@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, HostBinding, signal } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, NgZone, ElementRef, signal, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { initNosotrosGsapAnimations } from './nosotros-gsap-animations';
@@ -13,7 +13,14 @@ import { SITE_OWNER, SITE_PHONE } from '../../core/seo/site.config';
   styleUrl: './nosotros.component.css'
 })
 export class NosotrosComponent implements AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
+  /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
+  private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private gsapOn = false;
+  get gsapEnabled() { return this.gsapOn; }
+  set gsapEnabled(value: boolean) {
+    this.gsapOn = value;
+    this.gsapHost.nativeElement.classList.toggle('gsap-enabled', value);
+  }
 
   sectionVisible = {
     historia: false,

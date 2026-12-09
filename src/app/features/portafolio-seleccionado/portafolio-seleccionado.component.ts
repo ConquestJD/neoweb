@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, ChangeDetectorRef, NgZone, HostBinding, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, ChangeDetectorRef, NgZone, ElementRef, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -78,7 +78,14 @@ interface RelatedCase {
   styleUrl: './portafolio-seleccionado.component.css'
 })
 export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
+  /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
+  private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private gsapOn = false;
+  get gsapEnabled() { return this.gsapOn; }
+  set gsapEnabled(value: boolean) {
+    this.gsapOn = value;
+    this.gsapHost.nativeElement.classList.toggle('gsap-enabled', value);
+  }
 
   project: Project | null = null;
   showPage = true;

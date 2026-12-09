@@ -201,31 +201,6 @@
   color: #fafafa;
 }
 
-.footer-clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px !important;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: #27272a;
-  font-size: 0.9375rem !important;
-  font-variant-numeric: tabular-nums;
-}
-
-.footer-clock-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4ade80;
-  animation: footerPulse 2s ease-out infinite;
-}
-
-@keyframes footerPulse {
-  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
-  70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-}
-
 /* El nombre a todo el ancho; cada letra se levanta al pasar */
 .footer-wordmark {
   display: flex;
@@ -379,8 +354,7 @@
   .footer-link .material-icons,
   .footer-letter,
   .footer-top-button,
-  .footer-top-button .material-icons,
-  .footer-clock-dot {
+  .footer-top-button .material-icons {
     transition: none !important;
     animation: none !important;
   }

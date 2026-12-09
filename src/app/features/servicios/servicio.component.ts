@@ -1,17 +1,4 @@
-import {
-  Component,
-  OnInit,
-  AfterViewInit,
-  Inject,
-  PLATFORM_ID,
-  ChangeDetectorRef,
-  NgZone,
-  OnDestroy,
-  HostListener,
-  HostBinding,
-  ElementRef,
-  ViewChild
-} from '@angular/core';
+import { Component, OnInit, AfterViewInit, Inject, PLATFORM_ID, ChangeDetectorRef, NgZone, OnDestroy, HostListener, ElementRef, ViewChild, inject } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -39,7 +26,14 @@ import { StepSceneComponent, StepSceneKind } from '../../shared/components/step-
   styleUrl: './servicio.component.css'
 })
 export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
-  @HostBinding('class.gsap-enabled') gsapEnabled = false;
+  /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
+  private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private gsapOn = false;
+  get gsapEnabled() { return this.gsapOn; }
+  set gsapEnabled(value: boolean) {
+    this.gsapOn = value;
+    this.gsapHost.nativeElement.classList.toggle('gsap-enabled', value);
+  }
   @ViewChild('processStory') processStory?: ElementRef<HTMLElement>;
 
   service?: ServicioConfig;
