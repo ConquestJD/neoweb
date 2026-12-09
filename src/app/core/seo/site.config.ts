@@ -75,3 +75,15 @@ export const ROUTE_LABELS: Record<string, string> = {
   'politica-privacidad': 'Política de Privacidad',
   'terminos-condiciones': 'Términos y Condiciones'
 };
+
+/**
+ * Datos legales que se muestran en Términos y en Privacidad.
+ * `ruc`: si NeoWeb tiene RUC, ponerlo aquí y aparece solo en ambas páginas. Vacío = no se muestra.
+ */
+export const SITE_LEGAL = {
+  holder: SITE_OWNER.name,
+  tradeName: SITE_NAME,
+  ruc: '',
+  city: SITE_OWNER.city,
+  updated: '8 de diciembre de 2026'
+} as const;

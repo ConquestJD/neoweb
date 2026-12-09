@@ -1,0 +1,83 @@
+<header class="lg-hero">
+  <div class="lg-inner lg-hero-grid">
+    <h1 class="lg-title">{{ doc().title }}</h1>
+    <div class="lg-hero-side">
+      <p class="lg-lead">{{ doc().lead }}</p>
+      <dl class="lg-facts">
+        <div>
+          <dt>Vigente desde</dt>
+          <dd>{{ updated }}</dd>
+        </div>
+        <div>
+          <dt>Aplica a</dt>
+          <dd>{{ doc().appliesTo }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<div class="lg-body">
+  <div class="lg-inner lg-body-grid">
+    <nav class="lg-index" aria-label="Contenido de la página">
+      <p class="lg-index-title">En esta página</p>
+      <ul>
+        @for (s of doc().sections; track s.id) {
+          <li>
+            <a [href]="'#' + s.id" (click)="goTo(s.id, $event)" [class.is-active]="activeId() === s.id" [attr.aria-current]="activeId() === s.id ? 'true' : null">{{ s.title }}</a>
+          </li>
+        }
+      </ul>
+      <a class="lg-index-other" [routerLink]="doc().other.route">
+        {{ doc().other.label }}
+        <span class="material-icons" aria-hidden="true">arrow_forward</span>
+      </a>
+    </nav>
+
+    <article class="lg-article">
+      <section class="lg-summary" aria-labelledby="lg-summary-title">
+        <h2 id="lg-summary-title">{{ doc().summaryTitle }}</h2>
+        <ul>
+          @for (item of doc().summary; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      <details class="lg-toc-mobile">
+        <summary>En esta página</summary>
+        <ul>
+          @for (s of doc().sections; track s.id) {
+            <li><a [href]="'#' + s.id" (click)="goTo(s.id, $event)">{{ s.title }}</a></li>
+          }
+        </ul>
+      </details>
+
+      @for (s of doc().sections; track s.id) {
+        <section class="lg-section" [id]="s.id" [attr.aria-labelledby]="s.id + '-t'">
+          <h2 [id]="s.id + '-t'">{{ s.title }}</h2>
+          @for (b of s.blocks; track $index) {
+            @if (isList(b)) {
+              <ul class="lg-list">
+                @for (li of b.list; track $index) {
+                  <li>{{ li }}</li>
+                }
+              </ul>
+            } @else {
+              <p>{{ paragraph(b) }}</p>
+            }
+          }
+        </section>
+      }
+
+      <aside class="lg-ask" aria-labelledby="lg-ask-title">
+        <h2 id="lg-ask-title">¿Algo no quedó claro?</h2>
+        <p>Escríbeme y te lo explico con tu caso concreto antes de que firmes o envíes nada.</p>
+        <div class="lg-ask-actions">
+          <a class="lg-ask-btn" [href]="'mailto:' + email">{{ email }}</a>
+          <a class="lg-ask-link" routerLink="/contacto">Ir a contacto</a>
+        </div>
+      </aside>
+    </article>
+  </div>
+</div>
