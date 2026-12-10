@@ -543,8 +543,23 @@ section {
   border-radius: 30px;
 }
 
+/* Alto fijo según el ancho, aunque el navegador no respete aspect-ratio */
+.svc-phone::before {
+  content: '';
+  display: block;
+  padding-top: calc(19.5 / 9 * 100%);
+}
+
+.is-pinned .svc-phone::before {
+  content: none;
+}
+
+/* La captura va fuera del flujo: el marco nunca crece con su alto (Safari estiraba el celular) */
 .svc-desk img,
 .svc-phone img {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   width: 100%;
   height: auto;
@@ -769,6 +784,7 @@ section {
   .svc-items { gap: 112px; margin-top: 72px; }
   .svc-screens { margin-right: 48px; }
   .svc-phone { right: -48px; bottom: -28px; width: 27%; aspect-ratio: 9 / 15; border-width: 4px; border-radius: 20px; }
+  .svc-phone::before { padding-top: calc(15 / 9 * 100%); }
   .svc-text { grid-template-columns: 1fr; gap: 16px; margin-top: 64px; }
   .svc-text h3 { grid-row: auto; }
 }
