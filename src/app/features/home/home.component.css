@@ -643,7 +643,9 @@ section {
   gap: 72px;
   height: 100vh;
   height: 100svh;
-  padding: 128px 40px 56px;
+  /* Al fijarse con el scroll pierde el margin auto: se centra con el relleno */
+  max-width: none;
+  padding: 128px max(40px, calc((100% - 1360px) / 2)) 56px;
 }
 
 .is-pinned .svc-side {
@@ -709,11 +711,24 @@ section {
   margin-right: clamp(64px, 7vw, 120px);
 }
 
+/* La pantalla de computadora mantiene 16:10 en cualquier alto; el celular se mide con ella */
+.is-pinned .svc-screens {
+  --desk-w: min(100cqw, 160cqh);
+  container-type: size;
+}
+
+.is-pinned .svc-desk {
+  inset: auto auto 0 0;
+  width: var(--desk-w);
+  height: calc(var(--desk-w) / 1.6);
+}
+
 .is-pinned .svc-phone {
-  right: calc(clamp(64px, 7vw, 120px) * -1);
+  right: auto;
+  left: calc(var(--desk-w) + clamp(64px, 7vw, 120px) - var(--desk-w) * 0.2135);
   bottom: -28px;
-  width: auto;
-  height: 74%;
+  width: calc(var(--desk-w) * 0.2135);
+  height: calc(var(--desk-w) * 0.4625);
 }
 
 .is-pinned .svc-text {

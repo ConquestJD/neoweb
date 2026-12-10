@@ -426,7 +426,7 @@ function setupServices(
   const mm = gsap.matchMedia();
 
   // Pantallas grandes: la escena queda fija y cada proyecto se recorre con el scroll
-  mm.add('(min-width: 1024px) and (min-height: 640px)', () => {
+  mm.add('(min-width: 1024px) and (min-height: 640px) and (min-aspect-ratio: 501/400)', () => {
     stage.classList.add('is-pinned');
     const count = items.length;
     const HOLD = 1;
@@ -520,7 +520,7 @@ function setupServices(
   });
 
   // Celular y tablet: un proyecto debajo del otro; cada captura baja mientras pasa
-  mm.add('(max-width: 1023px), (max-height: 639px)', () => {
+  mm.add('(max-width: 1023px), (max-height: 639px), (max-aspect-ratio: 5/4)', () => {
     gsap.from(section.querySelectorAll('.services-header > *'), {
       opacity: 0,
       y: 28,
