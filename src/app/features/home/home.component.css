@@ -767,8 +767,8 @@ section {
   .svc-stage { padding: 112px 20px 128px; }
   .services-header { grid-template-columns: 1fr; }
   .svc-items { gap: 112px; margin-top: 72px; }
-  .svc-screens { margin-right: 64px; }
-  .svc-phone { right: -64px; bottom: -32px; width: 30%; border-width: 4px; border-radius: 22px; }
+  .svc-screens { margin-right: 48px; }
+  .svc-phone { right: -48px; bottom: -28px; width: 27%; aspect-ratio: 9 / 15; border-width: 4px; border-radius: 20px; }
   .svc-text { grid-template-columns: 1fr; gap: 16px; margin-top: 64px; }
   .svc-text h3 { grid-row: auto; }
 }

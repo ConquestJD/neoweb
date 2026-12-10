@@ -313,3 +313,9 @@ section {
     padding: 80px 0;
   }
 }
+
+/* Menú móvil abierto: la página de atrás no se desplaza */
+html.nav-locked,
+html.nav-locked body {
+  overflow: hidden;
+}

@@ -1,7 +1,7 @@
 /* Navbar NeoWeb
-   - Barra mínima: logo, «Menú» y «Cotizar proyecto»
-   - Una pastilla blanca descansa en «Cotizar» y se desliza al botón que señalas
-   - El menú cubre la pantalla: nombres grandes y la web real de un proyecto por cada enlace */
+   - Barra: logo, enlaces con una pastilla blanca que viaja y «Cotizar proyecto»
+   - Escritorio: «Servicios» abre un panel con un proyecto real por servicio
+   - Móvil: el menú ocupa la pantalla con servicios, páginas y la acción principal */
 
 :host {
   display: block;
@@ -72,8 +72,7 @@
   gap: 2px;
 }
 
-.nav-pill,
-.nav-menu-pill {
+.nav-pill {
   position: absolute;
   top: 0;
   left: 0;
@@ -91,13 +90,11 @@
     opacity 0.3s ease;
 }
 
-.nav-pill.is-shown,
-.nav-menu-pill.is-shown {
+.nav-pill.is-shown {
   opacity: 1;
 }
 
-.nav-pill.no-travel,
-.nav-menu-pill.no-travel {
+.nav-pill.no-travel {
   transition: opacity 0.3s ease;
 }
 
@@ -234,208 +231,334 @@
   rotate: -45deg;
 }
 
-/* Menú: una tarjeta que baja desde la barra (no cubre la pantalla) */
-.nav-menu {
-  position: absolute;
-  top: 100%;
-  left: 12px;
-  right: 12px;
-  z-index: 1;
-  max-height: calc(100svh - 96px);
-  margin-top: 4px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+/* Fondo oscuro detrás del panel (solo escritorio) */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(10, 10, 11, 0.6);
+  opacity: 0;
   visibility: hidden;
-  border-radius: 18px;
-  background: #111114;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.nav-backdrop.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease;
+}
+
+/* ----- Panel de servicios / menú ----- */
+.nav-menu {
+  visibility: hidden;
+  color: var(--nav-ink);
 }
 
 .nav-menu.is-open {
   visibility: visible;
 }
 
-.nav-menu-inner {
+.nav-services {
   display: grid;
-  gap: 20px;
-  padding: 12px 12px 20px;
-}
-
-.nav-menu-list {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nav-menu-pill {
-  list-style: none;
-  border-radius: 14px;
-}
-
-.nav-menu-item {
+/* Cada servicio: la captura real de un proyecto, el nombre y para qué sirve */
+.nav-service {
   position: relative;
-  z-index: 1;
-}
-
-.nav-menu-link {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 16px 14px;
-  border-radius: 14px;
+  display: grid;
   color: var(--nav-ink);
   text-decoration: none;
-  transition: color 0.35s ease;
+  transition: background-color 0.3s ease;
 }
 
-.nav-menu-link.is-lit {
-  color: var(--nav-ground);
-}
-
-/* Cada nombre sube desde su propia máscara */
-.nav-menu-mask {
+.nav-service-shot {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  aspect-ratio: 16 / 10;
+  background: #26262b;
 }
 
-.nav-menu-name {
+.nav-service-shot img {
   display: block;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: scale 0.7s var(--nav-ease);
 }
 
-.nav-menu-note {
+.nav-service-text {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nav-service-name {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.nav-service-note {
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--nav-muted);
-  transition: color 0.35s ease;
 }
 
-.nav-menu-link.is-lit .nav-menu-note {
-  color: rgba(11, 11, 13, 0.7);
+.nav-service-arrow {
+  width: 18px;
+  height: 18px;
+  transition: translate 0.45s var(--nav-ease);
 }
 
-/* Ilustraciones 3D de los servicios (solo escritorio) */
-.nav-menu-preview {
-  display: none;
+.nav-service:hover .nav-service-shot img,
+.nav-service:focus-visible .nav-service-shot img {
+  scale: 1.05;
+}
+
+.nav-service:hover .nav-service-arrow,
+.nav-service:focus-visible .nav-service-arrow {
+  translate: 4px 0;
+}
+
+.nav-service:active {
+  scale: 0.985;
+}
+
+.nav-pages {
+  display: grid;
+}
+
+.nav-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+  color: var(--nav-ink);
+  text-decoration: none;
+}
+
+/* La página en la que estás lleva un punto */
+.nav-page.is-current::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.nav-menu-foot p {
   margin: 0;
-}
-
-.nav-scenes {
-  position: relative;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: 12px;
-  background: #1c1c21;
-}
-
-.nav-menu-foot {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0 16px;
   font-size: 0.9375rem;
+  line-height: 1.45;
   color: var(--nav-muted);
 }
 
-.nav-menu-foot a {
-  align-self: flex-start;
-  color: var(--nav-ink);
+.nav-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.nav-foot-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: var(--nav-ink);
+  color: var(--nav-ground);
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
+  transition: scale 0.15s ease;
+}
+
+.nav-foot-cta:active {
+  scale: 0.97;
+}
+
+.nav-foot-link {
+  color: var(--nav-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .nav-brand:focus-visible,
 .nav-link:focus-visible,
 .nav-cta:focus-visible,
 .nav-menu-button:focus-visible,
-.nav-menu-link:focus-visible,
-.nav-menu-foot a:focus-visible {
+.nav-page:focus-visible,
+.nav-foot-cta:focus-visible,
+.nav-foot-link:focus-visible {
   outline: 2px solid var(--nav-ink);
   outline-offset: 4px;
   border-radius: 999px;
 }
 
-.nav-menu-link.is-lit:focus-visible {
-  outline-color: var(--nav-ink);
+.nav-service:focus-visible {
+  outline: 2px solid var(--nav-ink);
+  outline-offset: 3px;
 }
 
-/* Escritorio: los enlaces a la vista y «Servicios» abre un panel debajo */
+/* ----- Escritorio: panel ancho bajo la barra, un servicio por columna ----- */
 @media (min-width: 1024px) {
   .nav-links {
     display: flex;
   }
 
-  .nav-menu-button {
+  .nav-menu-button,
+  .nav-pages,
+  .nav-foot-cta {
     display: none;
   }
 
   .nav-menu {
+    position: absolute;
+    top: calc(100% + 4px);
     left: 50%;
-    right: auto;
-    width: min(840px, calc(100vw - 40px));
+    z-index: 1;
+    width: min(1360px, calc(100vw - 40px));
     translate: -50% 0;
+    border-radius: 24px;
+    background: #121215;
   }
 
   .nav-menu-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 24px;
+    display: grid;
+    gap: 8px;
     padding: 12px;
   }
 
-  .nav-menu-item.is-page,
+  .nav-services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .nav-service {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: 20px 16px;
+    padding: 10px 10px 24px;
+    border-radius: 18px;
+    background: #1b1b1f;
+  }
+
+  .nav-service:hover,
+  .nav-service.is-current {
+    background: #26262b;
+  }
+
+  .nav-service-shot {
+    grid-column: 1 / -1;
+    border-radius: 12px;
+  }
+
+  .nav-service-text {
+    padding: 0 0 0 12px;
+  }
+
+  .nav-service-name {
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  }
+
+  .nav-service-arrow {
+    width: 22px;
+    height: 22px;
+    margin: 4px 14px 0 0;
+  }
+
   .nav-menu-foot {
-    display: none;
-  }
-
-  .nav-menu-name {
-    font-size: clamp(1.625rem, 2.2vw, 2rem);
-  }
-
-  .nav-menu-preview {
-    display: block;
-    padding: 8px 8px 4px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 12px 6px;
   }
 }
 
-/* Móvil: tarjeta compacta, solo los nombres */
+/* ----- Móvil: el menú ocupa la pantalla ----- */
 @media (max-width: 1023px) {
   .nav-menu {
-    left: auto;
-    width: min(320px, calc(100vw - 24px));
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--nav-ground);
   }
 
   .nav-menu-inner {
-    gap: 12px;
-    padding: 8px 8px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    min-height: 100%;
+    padding: 96px 20px 32px;
   }
 
-  .nav-menu-link {
-    padding: 10px 14px 11px;
+  .nav-services {
+    gap: 8px;
   }
 
-  .nav-menu-name {
-    font-size: 1.25rem;
+  .nav-service {
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px 8px 8px;
+    border-radius: 18px;
+    background: #17171a;
   }
 
-  .nav-menu-note,
-  .nav-menu-foot span {
-    display: none;
+  .nav-service.is-current {
+    background: #26262b;
+  }
+
+  .nav-service-shot {
+    border-radius: 11px;
+  }
+
+  .nav-service-name {
+    font-size: 1.1875rem;
+  }
+
+  .nav-service-note {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .nav-pages {
+    gap: 4px;
+  }
+
+  .nav-page {
+    padding: 4px 0;
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
   }
 
   .nav-menu-foot {
-    gap: 8px;
-    padding: 4px 14px 0;
-    font-size: 0.875rem;
+    display: grid;
+    gap: 18px;
+    margin-top: auto;
+  }
+
+  .nav-foot-actions {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+
+  .nav-foot-cta {
+    width: 100%;
   }
 }
 
@@ -444,8 +567,8 @@
     height: 68px;
   }
 
-  .nav-menu {
-    max-height: calc(100svh - 84px);
+  .nav-menu-inner {
+    padding-top: 84px;
   }
 
   .nav-brand img {
@@ -460,10 +583,19 @@
   .nav-cta svg {
     display: none;
   }
+
+  .nav-service {
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: 14px;
+  }
 }
 
 @media (max-width: 400px) {
   .nav-cta-long {
+    display: none;
+  }
+
+  .nav-service-note {
     display: none;
   }
 }
@@ -473,14 +605,16 @@
   .nav::before,
   .nav-inner,
   .nav-pill,
-  .nav-menu-pill,
   .nav-link,
   .nav-chevron,
   .nav-cta,
   .nav-cta::before,
   .nav-cta svg,
   .nav-menu-icon span,
-  .nav-menu-link {
+  .nav-backdrop,
+  .nav-service,
+  .nav-service-shot img,
+  .nav-service-arrow {
     transition: none !important;
   }
 }

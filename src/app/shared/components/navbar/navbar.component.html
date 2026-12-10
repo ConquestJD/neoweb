@@ -1,9 +1,12 @@
-<!-- Navbar NeoWeb: enlaces a la vista con una pastilla que se desliza; «Servicios» abre una franja con la web real de cada proyecto -->
+<!-- Fondo oscuro detrás del panel de servicios (escritorio) -->
+<div class="nav-backdrop" [class.is-shown]="isMenuOpen" (click)="closeMenu()" aria-hidden="true"></div>
+
+<!-- Navbar NeoWeb: enlaces con una pastilla que se desliza; «Servicios» abre un panel con un proyecto real por servicio -->
 <header
   class="nav"
   (pointerleave)="onHeaderLeave()"
   (pointerenter)="cancelClose()"
-  [class.is-solid]="isScrolled && !isMenuOpen"
+  [class.is-solid]="isScrolled || isMenuOpen"
   [class.is-hidden]="isHidden && !isMenuOpen"
   [class.is-open]="isMenuOpen">
   <div class="nav-inner">
@@ -37,7 +40,6 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </a>
 
-      <!-- Móvil: el menú a pantalla completa -->
       <button
         type="button"
         class="nav-menu-button"
@@ -57,37 +59,33 @@
     [attr.aria-hidden]="!isMenuOpen"
     [attr.inert]="isMenuOpen ? null : ''">
     <div class="nav-menu-inner">
-      <nav class="nav-menu-nav" aria-label="Menú">
-        <ul class="nav-menu-list" (pointerleave)="restMenuPill()">
-          <li class="nav-menu-pill" aria-hidden="true"></li>
-          <li *ngFor="let item of menu; let i = index" class="nav-menu-item" [class.is-page]="item.page">
-            <a
-              [routerLink]="item.route"
-              routerLinkActive="is-current"
-              class="nav-menu-link"
-              (pointerenter)="pickItem(i, $event)"
-              (focus)="pickItem(i, $event)"
-              (click)="closeMenu()">
-              <span class="nav-menu-mask"><span class="nav-menu-name">{{ item.name }}</span></span>
-              <span class="nav-menu-note">{{ item.note }}</span>
+      <nav aria-label="Servicios">
+        <ul class="nav-services">
+          <li *ngFor="let service of services">
+            <a [routerLink]="service.route" routerLinkActive="is-current" class="nav-service" (click)="closeMenu()">
+              <span class="nav-service-shot">
+                <img [src]="service.image" alt="" width="800" height="500" decoding="async">
+              </span>
+              <span class="nav-service-text">
+                <span class="nav-service-name">{{ service.name }}</span>
+                <span class="nav-service-note">{{ service.note }}</span>
+              </span>
+              <svg class="nav-service-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </a>
           </li>
         </ul>
       </nav>
 
-      <!-- Una ilustración 3D por servicio, hecha con el navegador -->
-      <div class="nav-menu-preview" aria-hidden="true">
-        <div class="nav-scenes">
-          <app-service-scene kind="web" [class.is-active]="activeScene === 0"></app-service-scene>
-          <app-service-scene kind="redo" [class.is-active]="activeScene === 1"></app-service-scene>
-          <app-service-scene kind="gears" [class.is-active]="activeScene === 2"></app-service-scene>
-        </div>
-      </div>
+      <nav class="nav-pages" aria-label="Páginas">
+        <a *ngFor="let page of pages" [routerLink]="page.route" routerLinkActive="is-current" class="nav-page" (click)="closeMenu()">{{ page.name }}</a>
+      </nav>
 
       <div class="nav-menu-foot">
-        <a [href]="'mailto:' + email">{{ email }}</a>
-        <a [href]="whatsappUrl" target="_blank" rel="noopener">WhatsApp {{ phone }}</a>
-        <span>Webs y software para negocios de todo el Perú</span>
+        <p>¿No sabes cuál necesitas? Cuéntame tu caso y te propongo el camino.</p>
+        <div class="nav-foot-actions">
+          <a routerLink="/contacto" class="nav-foot-cta" (click)="closeMenu()">Cotizar proyecto</a>
+          <a [href]="whatsappUrl" class="nav-foot-link" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
