@@ -95,7 +95,7 @@ export const SITE_LEGAL = {
  * Solo cuenta visitas en `domains`, así las pruebas en localhost no ensucian los números.
  */
 export const SITE_ANALYTICS = {
-  websiteId: '',
+  websiteId: '4131c625-8e36-4833-b1cd-680f921858a4',
   script: 'https://cloud.umami.is/script.js',
   domains: 'neoweb.website'
 } as const;
