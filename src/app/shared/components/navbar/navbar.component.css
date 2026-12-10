@@ -498,51 +498,86 @@
   .nav-menu-inner {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 28px;
     min-height: 100%;
     padding: 96px 20px 32px;
   }
 
+  /* Los servicios: un solo campo de tono, nombres grandes como las páginas */
   .nav-services {
-    gap: 8px;
+    gap: 4px;
+    padding: 12px 20px;
+    border-radius: 24px;
+    background: #151518;
   }
 
   .nav-service {
-    grid-template-columns: 104px minmax(0, 1fr) auto;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
     gap: 16px;
-    padding: 8px 16px 8px 8px;
-    border-radius: 18px;
-    background: #17171a;
+    padding: 12px 0;
+    transition: opacity 0.2s ease;
   }
 
-  .nav-service.is-current {
-    background: #26262b;
+  .nav-service:active {
+    scale: 1;
+    opacity: 0.6;
   }
 
   .nav-service-shot {
-    border-radius: 11px;
+    display: none;
   }
 
   .nav-service-name {
-    font-size: 1.1875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(1.75rem, 7.4vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .nav-service.is-current .nav-service-name::after {
+    content: '';
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
   }
 
   .nav-service-note {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
+  }
+
+  .nav-service-arrow {
+    width: 22px;
+    height: 22px;
+    margin-top: 0.45em;
   }
 
   .nav-pages {
     gap: 4px;
+    padding: 0 20px;
   }
 
   .nav-page {
-    padding: 4px 0;
-    font-size: clamp(2.25rem, 9vw, 3rem);
+    padding: 6px 0;
+    font-size: clamp(1.75rem, 7.4vw, 2.5rem);
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.04em;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-page:active {
+    opacity: 0.6;
+  }
+
+  .nav-page.is-current::after {
+    width: 9px;
+    height: 9px;
   }
 
   .nav-menu-foot {
@@ -584,18 +619,10 @@
     display: none;
   }
 
-  .nav-service {
-    grid-template-columns: 88px minmax(0, 1fr) auto;
-    gap: 14px;
-  }
 }
 
 @media (max-width: 400px) {
   .nav-cta-long {
-    display: none;
-  }
-
-  .nav-service-note {
     display: none;
   }
 }
