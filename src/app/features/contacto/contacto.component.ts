@@ -3,6 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { initContactoGsapAnimations } from './contacto-gsap-animations';
+import { AnalyticsService } from '../../core/analytics/analytics.service';
 
 type ContactFaq = {
   topic: string;
@@ -21,6 +22,7 @@ type ContactFaq = {
 export class ContactoComponent implements AfterViewInit, OnDestroy {
   /** Clase directa en el host: cambiarla tras revisar la vista no dispara NG0100 */
   private readonly gsapHost = inject(ElementRef<HTMLElement>);
+  private readonly analytics = inject(AnalyticsService);
   private gsapOn = false;
   get gsapEnabled() { return this.gsapOn; }
   set gsapEnabled(value: boolean) {
@@ -413,6 +415,10 @@ export class ContactoComponent implements AfterViewInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       window.open(this.whatsappUrl, '_blank', 'noopener');
     }
+    this.analytics.track('formulario-enviado', {
+      servicio: this.brief.service >= 0 ? this.services[this.brief.service].label : 'sin elegir',
+      plazo: this.brief.when || 'sin elegir'
+    });
     this.sent.set(true);
     this.focusQuestion();
   }

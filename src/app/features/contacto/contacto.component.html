@@ -44,7 +44,7 @@
         }
       </div>
 
-      <a class="con-chat-send" [href]="draftUrl()" target="_blank" rel="noopener noreferrer">
+      <a class="con-chat-send" data-zona="chat" [href]="draftUrl()" target="_blank" rel="noopener noreferrer">
         Enviar por WhatsApp <span class="material-icons" aria-hidden="true">send</span>
       </a>
     </div>
@@ -152,7 +152,7 @@
           <h3 class="con-brief-q" tabindex="-1">Gracias, {{ firstName }}</h3>
           <p>Se abrió WhatsApp con tu mensaje listo. Envíalo y te respondo en menos de 24 horas.</p>
           <div class="con-brief-nav">
-            <a class="con-brief-send" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+            <a class="con-brief-send" data-zona="formulario" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
               Abrir WhatsApp otra vez<span class="material-icons" aria-hidden="true">open_in_new</span>
             </a>
             <button type="button" class="con-brief-back" (click)="restart()">Empezar de nuevo</button>

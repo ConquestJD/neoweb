@@ -4,6 +4,7 @@ import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/r
 import { PLATFORM_ID } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SeoService } from './core/seo/seo.service';
+import { AnalyticsService } from './core/analytics/analytics.service';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 
@@ -23,6 +24,7 @@ export class App implements OnInit, OnDestroy {
   private readonly viewport = inject(ViewportScroller);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly seo = inject(SeoService);
+  private readonly analytics = inject(AnalyticsService);
   private routerSub?: Subscription;
   private scrollTimers: ReturnType<typeof setTimeout>[] = [];
 
@@ -33,6 +35,7 @@ export class App implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.updateScrollState();
+    this.analytics.init();
 
     this.routerSub = this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {

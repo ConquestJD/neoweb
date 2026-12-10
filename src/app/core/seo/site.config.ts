@@ -86,5 +86,16 @@ export const SITE_LEGAL = {
   tradeName: SITE_NAME,
   ruc: '',
   city: SITE_OWNER.city,
-  updated: '9 de diciembre de 2026'
+  updated: '10 de diciembre de 2026'
+} as const;
+
+/**
+ * Medición de visitas con Umami (sin cookies, sin datos personales).
+ * `websiteId`: el ID que da Umami al registrar el sitio. Vacío = no se carga nada.
+ * Solo cuenta visitas en `domains`, así las pruebas en localhost no ensucian los números.
+ */
+export const SITE_ANALYTICS = {
+  websiteId: '',
+  script: 'https://cloud.umami.is/script.js',
+  domains: 'neoweb.website'
 } as const;

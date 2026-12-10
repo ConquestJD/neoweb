@@ -221,7 +221,7 @@ export const PRIVACY: LegalDoc = {
   summaryTitle: 'Lo importante, en corto',
   summary: [
     'Solo recibo los datos que tú me envías por WhatsApp, correo o el formulario.',
-    'Este sitio no usa cookies, analítica ni publicidad.',
+    'Este sitio no usa cookies ni publicidad. Solo cuenta visitas de forma anónima, sin saber quién eres.',
     'No vendo, no alquilo ni regalo tus datos.',
     'Los uso para responderte, preparar tu propuesta y trabajar en tu proyecto.',
     `Puedes pedir verlos, corregirlos o borrarlos escribiendo a ${SITE_EMAIL}.`
@@ -253,13 +253,14 @@ export const PRIVACY: LegalDoc = {
     },
     {
       id: 'sitio',
-      title: 'Lo que este sitio no hace',
+      title: 'Cookies y medición de visitas',
       blocks: [
         { list: [
           'No usa cookies propias ni de terceros.',
-          'No usa herramientas de analítica, publicidad ni seguimiento.',
-          'El formulario de contacto no guarda nada: solo arma un mensaje de WhatsApp que tú decides enviar.'
+          'No usa publicidad ni te sigue a otros sitios.',
+          'El formulario de contacto no guarda lo que escribes: solo arma un mensaje de WhatsApp que tú decides enviar.'
         ] },
+        { p: 'Para saber qué páginas sirven, cuento las visitas con Umami, una herramienta que no usa cookies ni guarda tu dirección IP. Registra datos anónimos y agregados: la página visitada, el sitio desde el que llegaste, el tipo de dispositivo y navegador, el país, y si tocaste un botón de contacto (por ejemplo, WhatsApp o Cotizar). No puede identificarte ni ve lo que escribes en el formulario.' },
         { p: 'Como en cualquier sitio, el servidor que lo aloja (Hostinger) registra datos técnicos de cada visita, como la dirección IP, la fecha y la página pedida, para que el sitio funcione y se mantenga seguro. Las fuentes tipográficas se cargan desde Google Fonts, que recibe tu dirección IP al mostrarlas.' }
       ]
     },
