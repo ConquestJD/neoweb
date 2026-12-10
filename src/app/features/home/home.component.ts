@@ -1,5 +1,5 @@
-import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, HostListener, AfterViewInit, OnDestroy, ViewChild, ElementRef, NgZone, inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { initHomeGsapAnimations } from './home-gsap-animations';
@@ -287,11 +287,17 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly scrollThrottle = 100;
   private gsapCleanup: (() => void) | null = null;
 
-  ngAfterViewInit() {
+  private readonly platformId = inject(PLATFORM_ID);
 
+  ngAfterViewInit() {
     if (!this.prefersReducedMotion()) {
-      // Desactiva keyframes CSS antes de montar timelines GSAP
+      // Desactiva keyframes CSS antes de montar timelines GSAP (también en el HTML prerenderizado)
       this.gsapEnabled = true;
+    }
+
+    // En el prerender no hay navegador: si este temporizador llega a correr ahí, GSAP rompe el build
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
     }
 
     this.initTimeout = setTimeout(() => {
