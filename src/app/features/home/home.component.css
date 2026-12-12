@@ -1036,20 +1036,22 @@ section {
   color: #18181b;
 }
 
+/* Soy yo quien escribe: va a la izquierda, como mis respuestas */
 .rv-typing {
   display: none;
-  align-self: flex-end;
+  align-self: flex-start;
   gap: 4px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: #fafafa;
+  border-bottom-left-radius: 4px;
+  background: #27272a;
 }
 
 .rv-typing i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #71717a;
+  background: #a1a1aa;
   animation: rvTyping 1s ease-in-out infinite;
 }
 

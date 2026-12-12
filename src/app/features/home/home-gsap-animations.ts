@@ -656,10 +656,10 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
           tl.set(typing, { display: 'inline-flex' }, 1.8).set(typing, { display: 'none' }, 3.1);
         }
         tl.to(last, { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 3.1);
-        // El cliente lee los mensajes: los checks se vuelven azules
+        // Leo el mensaje del cliente: su check se vuelve azul antes de que responda
         tl.call(() => {
           visual.querySelectorAll('.rv-tick').forEach((tick) => tick.classList.add('is-read'));
-        }, [], 4);
+        }, [], 0.9);
         break;
       }
       case 'code': {
