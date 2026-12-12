@@ -645,27 +645,31 @@ function setupWhy(root: HTMLElement, onComplete?: () => void) {
     });
 
     switch (reason.dataset['visual']) {
-      case 'chat': {
-        const msgs = visual.querySelectorAll<HTMLElement>('.rv-msg');
-        const typing = visual.querySelector<HTMLElement>('.rv-typing');
-        const last = msgs[msgs.length - 1];
-        gsap.set(msgs, { opacity: 0, y: 16, scale: 0.96 });
-        tl.to(msgs[0], { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 0.3)
-          .to(msgs[1], { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 1.1);
-        if (typing) {
-          tl.set(typing, { display: 'inline-flex' }, 1.8).set(typing, { display: 'none' }, 3.1);
-        }
-        tl.to(last, { opacity: 1, y: 0, scale: 1, duration: 0.5 }, 3.1);
-        // Leo el mensaje del cliente: su check se vuelve azul antes de que responda
-        tl.call(() => {
-          visual.querySelectorAll('.rv-tick').forEach((tick) => tick.classList.add('is-read'));
-        }, [], 0.9);
+      case 'direct': {
+        // En la agencia el pedido pasa de mano en mano; conmigo llega directo
+        const agency = visual.querySelectorAll('.rv-route-agency li');
+        const mine = visual.querySelectorAll('.rv-route-mine li');
+        const labels = visual.querySelectorAll('.rv-route-label');
+        gsap.set([labels, agency, mine], { opacity: 0, y: 12 });
+        tl.to(labels[0], { opacity: 1, y: 0, duration: 0.4 }, 0.1)
+          .to(agency, { opacity: 1, y: 0, duration: 0.4, stagger: 0.32 }, 0.3)
+          .to(labels[1], { opacity: 1, y: 0, duration: 0.4 }, 1.7)
+          .to(mine, { opacity: 1, y: 0, duration: 0.45, stagger: 0.18 }, 1.9);
         break;
       }
-      case 'code': {
-        const lines = visual.querySelectorAll('.rv-brief-list li');
-        gsap.set(lines, { opacity: 0, x: -10 });
-        tl.to(lines, { opacity: 1, x: 0, duration: 0.35, stagger: 0.14 }, 0.2);
+      case 'custom': {
+        // Tres plantillas iguales se apilan; la web hecha desde cero aparece al lado
+        const tpls = visual.querySelectorAll('.rv-tpl');
+        const real = visual.querySelector('.rv-custom-real img');
+        const captions = visual.querySelectorAll('figcaption');
+        gsap.set(tpls, { opacity: 0, y: 24 });
+        gsap.set(captions, { opacity: 0 });
+        tl.to(tpls, { opacity: 1, y: 0, duration: 0.5, stagger: 0.18 }, 0.2)
+          .to(captions[0], { opacity: 1, duration: 0.4 }, 0.9);
+        if (real) {
+          tl.from(real, { clipPath: 'inset(0 0 100% 0 round 8px)', duration: 0.8, ease: 'power3.inOut' }, 1.1);
+        }
+        tl.to(captions[1], { opacity: 1, duration: 0.4 }, 1.7);
         break;
       }
       case 'search': {

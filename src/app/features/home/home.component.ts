@@ -172,18 +172,18 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Diferenciales para showcase interactivo
   // Por qué trabajar conmigo: cada razón tiene su propia escena
-  readonly reasons: { title: string; description: string; points: string[]; visual: 'chat' | 'code' | 'search' | 'mail' }[] = [
+  readonly reasons: { title: string; description: string; points: string[]; visual: 'direct' | 'custom' | 'search' | 'mail' }[] = [
     {
       title: 'Hablas directo conmigo',
       description: 'Sin vendedores ni intermediarios. Me escribes por WhatsApp o correo y te responde quien hace tu web. Los primeros 60 días después de publicar, los ajustes chicos van sin costo.',
       points: ['Te responde quien hace tu web', '60 días de ajustes incluidos'],
-      visual: 'chat'
+      visual: 'direct'
     },
     {
       title: 'Hecha a tu medida, sin plantillas',
       description: 'Hago tu web desde cero, sin Wix ni WordPress. Así carga rápido en el celular, no depende de plugins y se ve como tu marca, no como una plantilla más.',
       points: ['Sin Wix ni WordPress', 'Rápida en el celular'],
-      visual: 'code'
+      visual: 'custom'
     },
     {
       title: 'Hecha para que te encuentren',

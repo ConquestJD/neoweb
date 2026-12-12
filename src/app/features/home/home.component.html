@@ -170,34 +170,47 @@
 
         <div class="reason-visual" [ngSwitch]="reason.visual" aria-hidden="true">
           <span class="rv-glow"></span>
-          <!-- Conversación directa -->
-          <div *ngSwitchCase="'chat'" class="rv-chat">
-            <div class="rv-chat-head">
-              <span class="rv-avatar">JD</span>
-              <div>
-                <strong>Juan Diego</strong>
-                <span class="rv-status"><i></i>En línea</span>
-              </div>
+          <!-- Hablas directo conmigo: el camino de tu pedido en una agencia y conmigo -->
+          <div *ngSwitchCase="'direct'" class="rv-route">
+            <div class="rv-route-row rv-route-agency">
+              <p class="rv-route-label">En una agencia</p>
+              <ol class="rv-route-steps">
+                <li>Tú</li>
+                <li>Vendedor</li>
+                <li>Gestor del proyecto</li>
+                <li>Quien hace tu web</li>
+              </ol>
             </div>
-            <div class="rv-chat-body">
-              <!-- El chat se ve desde el celular del cliente: él escribe a la derecha, yo respondo a la izquierda -->
-              <p class="rv-msg rv-msg-out">Hola, ¿puedes cambiar el horario de atención en la web? Ahora abrimos los sábados.<time>10:12 <span class="material-icons rv-tick">done_all</span></time></p>
-              <p class="rv-msg rv-msg-in">Claro, dame unos minutos.<time>10:14</time></p>
-              <span class="rv-typing"><i></i><i></i><i></i></span>
-              <p class="rv-msg rv-msg-in">Listo, ya está publicado. Revísalo desde tu celular.<time>10:31</time></p>
+            <div class="rv-route-row rv-route-mine">
+              <p class="rv-route-label">Conmigo</p>
+              <ol class="rv-route-steps">
+                <li>Tú</li>
+                <li class="rv-route-person">
+                  <span class="rv-avatar">JD</span>
+                  <span><strong>Juan Diego</strong><small>Quien hace tu web</small></span>
+                </li>
+              </ol>
             </div>
           </div>
 
-          <!-- Hecha a tu medida: lo que me pediste, convertido en tu web -->
-          <div *ngSwitchCase="'code'" class="rv-code rv-brief">
-            <div class="rv-code-tab">Lo que me pediste → lo que hice</div>
-            <ul class="rv-brief-list">
-              <li><span>Colores</span><b>Los de tu logo</b></li>
-              <li><span>Botón principal</span><b>Escríbeme por WhatsApp</b></li>
-              <li><span>Horario</span><b>Lun a sáb, 9 a 18 h</b></li>
-              <li><span>Fotos</span><b>Las de tu local</b></li>
-              <li><span>En el celular</span><b>Carga rápido</b></li>
-            </ul>
+          <!-- Sin plantillas: el mismo molde para todos frente a una web hecha desde cero -->
+          <div *ngSwitchCase="'custom'" class="rv-custom">
+            <figure class="rv-custom-col">
+              <div class="rv-tpl-stack">
+                <div class="rv-tpl" *ngFor="let name of ['Panadería Sol', 'Clínica Vida', 'Estudio Lex']">
+                  <span class="rv-tpl-bar"><b>{{ name }}</b><i></i><i></i><i></i></span>
+                  <span class="rv-tpl-hero"></span>
+                  <span class="rv-tpl-line"></span>
+                  <span class="rv-tpl-line is-short"></span>
+                  <span class="rv-tpl-btn"></span>
+                </div>
+              </div>
+              <figcaption>Con plantilla: otro nombre, la misma web</figcaption>
+            </figure>
+            <figure class="rv-custom-col rv-custom-real">
+              <img src="/assets/nav/yachaytambo.webp" alt="" width="800" height="500" loading="lazy" decoding="async">
+              <figcaption>Desde cero: Yachay Tambo, con su paisaje y su letra</figcaption>
+            </figure>
           </div>
 
           <!-- Que te encuentren -->
@@ -207,9 +220,9 @@
               <span class="rv-search-query" data-query="cursos de cirugía en cusco">cursos de cirugía en cusco</span>
             </div>
             <div class="rv-result">
-              <span class="rv-result-url">liceum.pe › cursos</span>
-              <span class="rv-result-title">Cursos de Cirugía Laparoscópica, Endoscópica y Robótica en Cusco</span>
-              <span class="rv-result-desc">Formación especializada con cirugías en vivo, endotraining avanzado y certificación internacional.</span>
+              <span class="rv-result-url">liceum.pe</span>
+              <span class="rv-result-title">Cursos de cirugía laparoscópica en Cusco | LICEUM</span>
+              <span class="rv-result-desc">Programas teórico-prácticos para médicos, con cirugías en vivo, endotraining y certificado.</span>
             </div>
             <div class="rv-result rv-result-ghost"><i></i><i></i><i></i></div>
           </div>
