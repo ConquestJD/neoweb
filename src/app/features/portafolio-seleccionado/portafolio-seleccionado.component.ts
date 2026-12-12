@@ -108,15 +108,15 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
       title: 'LICEUM',
       category: 'Centro de Investigación Médica',
       heroColor: '#0B2748',
-      imageUrl: 'assets/portfolio/liceum-inicio.webp',
-      imageUrl2: 'assets/portfolio/liceum-cursos.webp',
-      imageUrl3: 'assets/portfolio/liceum-curso-seleccionado.webp',
+      imageUrl: 'assets/portfolio/liceum-inicio-v2.webp',
+      imageUrl2: 'assets/portfolio/liceum-cursos-v2.webp',
+      imageUrl3: 'assets/portfolio/liceum-curso-seleccionado-v2.webp',
       galleryImages: [
-        'assets/portfolio/galeria/liceum-inicio.webp',
-        'assets/portfolio/galeria/liceum-cursos.webp',
-        'assets/portfolio/galeria/liceum-agenda.webp',
-        'assets/portfolio/galeria/liceum-curso-seleccionado.webp',
-        'assets/portfolio/galeria/liceum-quienes-somos.webp'
+        'assets/portfolio/galeria/liceum-inicio-v2.webp',
+        'assets/portfolio/galeria/liceum-cursos-v2.webp',
+        'assets/portfolio/galeria/liceum-agenda-v2.webp',
+        'assets/portfolio/galeria/liceum-curso-seleccionado-v2.webp',
+        'assets/portfolio/galeria/liceum-quienes-somos-v2.webp'
       ],
       description: 'Plataforma institucional y comercial para cursos médicos, inscripciones y comunicación académica.',
       technologies: ['Angular 19', 'TypeScript', 'Angular Material', 'FastAPI', 'Python', 'MySQL', 'Izipay API'],
@@ -705,7 +705,7 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
 
   /** Captura de página completa por proyecto: la usa el hero en vez de un mockup */
   private readonly heroShots: Record<string, { src: string; tall: boolean }> = {
-    'liceum': { src: 'assets/portfolio/scrolls-hd/liceum.webp', tall: true },
+    'liceum': { src: 'assets/portfolio/scrolls-hd/liceum-v2.webp', tall: true },
     'omed': { src: 'assets/portfolio/scrolls/omed-scroll.webp', tall: true },
     'omed-financial': { src: 'assets/portfolio/scrolls-hd/gestion-financiera.webp', tall: false },
     'sml-web': { src: 'assets/portfolio/scrolls-hd/sml.webp', tall: true },

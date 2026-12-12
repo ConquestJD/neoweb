@@ -74,7 +74,7 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
     const colors = ['#ff6b4a', '#ffc53d', '#4cc9a0', '#5ab8ff', '#ff7eb3', '#b6e05a', '#3f6bff', '#ff9f43', '#1fb5a8'];
     // Algunas piezas son mis proyectos reales: la web completa se va recorriendo dentro de la ventana
     const sites: Record<number, { name: string; src: string }> = {
-      1: { name: 'LICEUM', src: 'assets/portfolio/scrolls-hd/liceum.webp' },
+      1: { name: 'LICEUM', src: 'assets/portfolio/scrolls-hd/liceum-v2.webp' },
       7: { name: 'OMED', src: 'assets/portfolio/scrolls/omed-scroll.webp' },
       13: { name: 'Santa María Laura', src: 'assets/portfolio/scrolls-hd/sml.webp' },
       19: { name: 'Yachay Tambo', src: 'assets/portfolio/scrolls-hd/yachaytambo.webp' },
@@ -144,8 +144,8 @@ export class PortafolioComponent implements OnInit, AfterViewInit, OnDestroy {
       id: 'liceum',
       title: 'LICEUM',
       category: 'Centro de Investigación Médica',
-      imageUrl: 'assets/portfolio/liceum-inicio.webp',
-      scrollUrl: '/assets/portfolio/scrolls-hd/liceum.webp',
+      imageUrl: 'assets/portfolio/liceum-inicio-v2.webp',
+      scrollUrl: '/assets/portfolio/scrolls-hd/liceum-v2.webp',
       description: 'Plataforma institucional y comercial para cursos médicos, inscripciones y comunicación académica.',
       technologies: ['Angular 19', 'TypeScript', 'Angular Material', 'FastAPI', 'Python', 'MySQL', 'Izipay API'],
       results: {

@@ -46,7 +46,7 @@ export class NavbarComponent implements AfterViewInit, OnDestroy {
   readonly whatsappUrl = `https://wa.me/${SITE_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent('Hola Juan Diego, quiero hablar de un proyecto.')}`;
 
   readonly services: ServiceLink[] = [
-    { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/liceum.webp' },
+    { name: 'Página web', note: 'Hecha desde cero para que te encuentren y te escriban.', route: '/servicios/pagina-web', image: '/assets/nav/liceum-v2.webp' },
     { name: 'Rediseño web', note: 'Tu web actual, renovada para que traiga clientes.', route: '/servicios/rediseno-paginas-web', image: '/assets/nav/yachaytambo.webp' },
     { name: 'Software a medida', note: 'Un sistema para ordenar citas, ventas o finanzas.', route: '/servicios/digitalizacion-procesos', image: '/assets/nav/gestion-omed.webp' }
   ];

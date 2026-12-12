@@ -359,8 +359,8 @@ export class ServicioComponent implements OnInit, AfterViewInit, OnDestroy {
       lead: 'Hago tu web a la medida de tu negocio, sin plantillas, para que más clientes te encuentren y te escriban. Una página, un sitio con menú o un sitio con una página por servicio.',
       ground: '#0c2235',
       project: 'LICEUM, cursos de cirugía en Cusco',
-      desktop: '/assets/home/servicios/liceum.webp', desktopHeight: 3600,
-      phone: '/assets/home/servicios/liceum-movil.webp', phoneHeight: 3400
+      desktop: '/assets/home/servicios/liceum-v2.webp', desktopHeight: 3600,
+      phone: '/assets/home/servicios/liceum-movil-v2.webp', phoneHeight: 3400
     },
     'rediseno-paginas-web': {
       line1: 'Rediseño de',

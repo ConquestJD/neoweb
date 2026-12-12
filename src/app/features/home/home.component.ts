@@ -23,10 +23,10 @@ const HOME_SERVICES: Omit<HomeService, 'route'>[] = [
     name: 'Página web',
     summary: 'Tu página o tu sitio hecho desde cero, rápido y pensado para que te escriban. Incluye dominio, hosting y SSL por 1 año.',
     project: 'LICEUM, cursos de cirugía en Cusco',
-    image: '/assets/home/servicios/liceum.webp',
+    image: '/assets/home/servicios/liceum-v2.webp',
     imageAlt: 'Página de inicio de liceum.pe: cursos de cirugía laparoscópica, endoscópica y robótica en Cusco',
     imageHeight: 3600,
-    imageMobile: '/assets/home/servicios/liceum-movil.webp'
+    imageMobile: '/assets/home/servicios/liceum-movil-v2.webp'
   },
   {
     slug: 'rediseno-paginas-web',
@@ -109,7 +109,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Tarjetas del hero: proyectos publicados con el color de su marca
   readonly heroProjects = [
-    { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea para alumnos de todo el país.', image: '/assets/home/servicios/liceum.webp', imageHeight: 3600, ground: '#0c2235' },
+    { name: 'LICEUM', type: 'Cursos de cirugía', place: 'Cusco', result: 'Cursos, inscripción y pago en línea para alumnos de todo el país.', image: '/assets/home/servicios/liceum-v2.webp', imageHeight: 3600, ground: '#0c2235' },
     { name: 'OMED', type: 'Clínica oncológica', place: 'Cusco y Tacna', result: 'Especialidades, médicos y citas por WhatsApp para sus dos sedes.', image: '/assets/portfolio/scrolls/omed-scroll.webp', imageHeight: 1835, ground: '#073a37' },
     { name: 'Santa María Laura', type: 'Colegio privado', place: 'Abancay', result: 'Niveles, blog y la admisión 2026 siempre a la vista.', image: '/assets/home/proyectos/santa-maria-laura.webp', imageHeight: 900, ground: '#540b1d' },
     { name: 'Hombre Universal', type: 'Revista digital', place: 'Ciencia, arte y filosofía', result: 'Artículos, ensayos y acceso para sus lectores.', image: '/assets/home/proyectos/hombre-universal.webp', imageHeight: 3600, ground: '#16143c' },
@@ -124,7 +124,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       category: 'Cursos de cirugía',
       place: 'Cusco',
       result: 'Web con cursos, inscripción y pago en línea para alumnos de todo el país y del extranjero.',
-      image: '/assets/home/servicios/liceum.webp',
+      image: '/assets/home/servicios/liceum-v2.webp',
       imageAlt: 'Página de inicio de liceum.pe',
       imageHeight: 3600
     },
