@@ -51,6 +51,7 @@ export class NosotrosComponent implements AfterViewInit, OnDestroy {
   ];
 
   readonly certifications = [
+    { name: 'EF SET English Certificate · C1 Advanced', by: 'EF SET', year: '2026' },
     { name: 'Google Cybersecurity Professional Certificate', by: 'Google', year: '2025' },
     { name: 'Blockchain y Smart Contracts', by: 'University at Buffalo', year: '2025' },
     { name: 'Marketing en redes sociales de Meta', by: 'Meta', year: '2025' },
