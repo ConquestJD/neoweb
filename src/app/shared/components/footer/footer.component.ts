@@ -35,7 +35,8 @@ export class FooterComponent implements AfterViewInit, OnDestroy {
   readonly socialLinks = [
     { label: 'Instagram', url: 'https://instagram.com/neoweb.agency' },
     { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61583086977279' },
-    { label: 'LinkedIn', url: SITE_OWNER.linkedin }
+    { label: 'LinkedIn', url: SITE_OWNER.linkedin },
+    { label: 'GitHub', url: SITE_OWNER.github }
   ];
 
   readonly copied = signal(false);
