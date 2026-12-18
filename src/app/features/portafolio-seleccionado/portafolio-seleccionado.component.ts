@@ -731,6 +731,22 @@ export class PortafolioSeleccionadoComponent implements OnInit, AfterViewInit, O
   }
 
   /** "https://www.liceum.pe/" -> "liceum.pe"; vacío si el proyecto no tiene sitio público */
+  /** Código público en GitHub de cada caso (si existe). */
+  private readonly codeRepos: Record<string, Array<{ label: string; url: string }>> = {
+    'liceum': [{ label: 'API de ejemplo en GitHub', url: 'https://github.com/ConquestJD/course-enrollment-api' }],
+    'sml-portal': [
+      { label: 'Frontend en GitHub', url: 'https://github.com/ConquestJD/portal-SML' },
+      { label: 'API en GitHub', url: 'https://github.com/ConquestJD/sml-portal-api' }
+    ],
+    'sml-web': [{ label: 'Código en GitHub', url: 'https://github.com/ConquestJD/Colegio-Santa-Maria-Laura' }],
+    'hombre-universal': [{ label: 'API en GitHub', url: 'https://github.com/ConquestJD/Hombre-Universal-backend' }],
+    'yachaytambo': [{ label: 'Código en GitHub', url: 'https://github.com/ConquestJD/mente-que-sana' }]
+  };
+
+  get repos(): Array<{ label: string; url: string }> {
+    return this.project ? this.codeRepos[this.project.id] ?? [] : [];
+  }
+
   get siteDomain(): string {
     const url = this.project?.results.websiteUrl ?? '#';
     if (url === '#') return '';

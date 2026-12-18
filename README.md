@@ -1,54 +1,56 @@
-# NeoWeb · Sitio web de la agencia
+# NeoWeb · Studio website
 
-Sitio oficial de **[NeoWeb](https://neoweb.website)**, estudio de desarrollo web y marketing digital en Lima, Perú. Presenta los servicios, el portafolio de proyectos con casos de estudio y los canales de contacto.
+🇬🇧 English · 🇪🇸 [Español](README.es.md)
 
-🌐 **En vivo:** https://neoweb.website
+Official website of **[NeoWeb](https://neoweb.website)**, a web development and digital marketing studio based in Lima, Peru. It presents the services, a portfolio of client projects with case studies, and contact channels.
 
-## Funcionalidades
+🌐 **Live:** https://neoweb.website
 
-- **Inicio** con secciones animadas: propuesta de valor, proceso de trabajo, por qué NeoWeb y testimonios.
-- **Servicios** con página de detalle por servicio (`/servicios/:slug`) y tabla de precios.
-- **Portafolio** con listado de proyectos y caso de estudio por proyecto (`/portafolio/:id`).
-- **Nosotros**, **Contacto**, política de privacidad, términos y condiciones, y página 404.
-- **SEO técnico:** título y metadatos por ruta (`SeoService`), Open Graph, `llms.txt` y renderizado del lado del servidor (SSR).
-- **Rendimiento:** rutas con carga diferida (lazy loading) e imágenes en WebP.
+## Features
 
-## Stack
+- **Home page** with animated sections: value proposition, work process, why NeoWeb and testimonials.
+- **Services** with a detail page per service (`/servicios/:slug`) and a pricing table.
+- **Portfolio** with a project list and one case study per project (`/portafolio/:id`), linking to the public code where it exists.
+- **About**, **Contact**, privacy policy, terms and conditions, and a 404 page.
+- **Technical SEO:** per-route title and meta tags (`SeoService`), Open Graph, `llms.txt` and server-side rendering (SSR).
+- **Performance:** lazy-loaded routes and WebP images.
 
-| Capa | Tecnología |
+## Tech stack
+
+| Layer | Technology |
 |---|---|
 | Framework | Angular 20 (standalone components) + Angular SSR |
-| Estilos | TailwindCSS, Angular Material |
-| Animaciones | GSAP |
-| Servidor | Express (SSR) |
-| Despliegue | GitHub Actions → FTP a Hostinger |
+| Styles | TailwindCSS, Angular Material |
+| Animations | GSAP |
+| Server | Express (SSR) |
+| Deployment | GitHub Actions → FTP to Hostinger |
 
-## Estructura
+## Project structure
 
 ```text
 src/app/
-├── core/seo/                 # SeoService: títulos y metadatos por ruta
-├── features/                 # Páginas: home, servicios, portafolio, nosotros, contacto…
+├── core/seo/                 # SeoService: per-route titles and meta tags
+├── features/                 # Pages: home, servicios, portafolio, nosotros, contacto…
 └── shared/components/        # navbar, footer, card-project, card-service, pricing-table, testimonial…
-public/assets/                # Imágenes de inicio, servicios y portafolio
-scripts/                      # Utilidades de build y despliegue
+public/assets/                # Home, services and portfolio images
+scripts/                      # Build and deployment utilities
 ```
 
-## Desarrollo local
+## Local development
 
-Requisitos: Node.js 20+ y npm.
+Requirements: Node.js 20+ and npm.
 
 ```bash
 npm install
 npm start              # http://localhost:4200
-npm run build          # build de producción con SSR
-npm run serve:ssr      # sirve el build SSR en local
+npm run build          # production build with SSR
+npm run serve:ssr      # serves the SSR build locally
 ```
 
-## Despliegue
+## Deployment
 
-Cada push a `main` ejecuta `.github/workflows/deploy.yml`: compila el proyecto y lo sube por FTP a Hostinger. El archivo `public/.htaccess` resuelve las rutas de la SPA en Apache.
+Every push to `main` runs `.github/workflows/deploy.yml`: it builds the project and uploads it to Hostinger over FTP. `public/.htaccess` handles SPA routes on Apache.
 
 ---
 
-Desarrollado por [Juan Diego Huamán](https://www.linkedin.com/in/juandiegohuaman/) · NeoWeb
+Built by [Juan Diego Huamán](https://www.linkedin.com/in/juandiegohuaman/) · NeoWeb

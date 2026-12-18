@@ -36,6 +36,15 @@
             Ver {{ siteDomain }}
             <span class="material-icons" aria-hidden="true">north_east</span>
           </a>
+          <a
+            *ngFor="let repo of repos"
+            [href]="repo.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ps-hero-link">
+            {{ repo.label }}
+            <span class="material-icons" aria-hidden="true">north_east</span>
+          </a>
         </div>
 
         <dl class="ps-hero-facts">
